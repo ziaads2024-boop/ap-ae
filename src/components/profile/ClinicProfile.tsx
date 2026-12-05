@@ -76,7 +76,10 @@ export function ClinicProfile(props: ClinicProfileProps) {
   const inHealthcareCity = clinic.city?.slug === 'healthcare-city';
   const regulator = inHealthcareCity ? 'Dubai Healthcare City Authority' : emirate?.regulator.name;
   const path = `/clinic/${clinic.slug}/`;
-  const place = [clinic.area?.name || clinic.city?.name, clinic.emirate?.name].filter(Boolean).join(', ');
+  const areaName = clinic.area?.name || clinic.city?.name;
+  const emirateName = clinic.emirate?.name;
+  const place = [areaName === emirateName ? null : areaName, emirateName].filter(Boolean).join(', ');
+  const requestsOpen = !clinic.emirate || isLiveEmirate(clinic.emirate.slug);
   const crumbs = [
     { name: 'Home', path: '/' },
     ...(clinic.emirate ? [{ name: clinic.emirate.name, path: urls.emirate(clinic.emirate.slug) }] : []),
@@ -86,8 +89,19 @@ export function ClinicProfile(props: ClinicProfileProps) {
   const faqs = [...props.faqs, ...dataFaqs(props)].slice(0, 8);
   const mapsHref = clinic.googleMapsUrl || (clinic.latitude && clinic.longitude ? `https://www.google.com/maps/search/?api=1&query=${clinic.latitude},${clinic.longitude}` : null);
   const whatsappHref = clinic.whatsapp ? `https://wa.me/${clinic.whatsapp.replace(/[^\d]/g, '')}` : null;
-  const title = fitTitle(`${clinic.name}${place ? ` – Dentist in ${place}` : ''}`, ': Reviews & Prices');
-  const description = clip(`${clinic.name}${place ? ` in ${place}` : ''}: ${treatments.length ? `${treatments.slice(0, 4).map((t) => t.name.toLowerCase()).join(', ')}` : 'dental care'}${insurances.length ? `, accepts ${insurances.slice(0, 3).map((i) => i.name).join(', ')}` : ''}. See hours, location and Google reviews, and request an appointment.`);
+  const titleLocation = [areaName, emirateName].find((name) => name && !clinic.name.toLowerCase().includes(name.toLowerCase()));
+  const title = fitTitle(clinic.name, titleLocation ? ` in ${titleLocation}` : '', 50);
+  const profileDetails = [
+    clinic.address && 'location',
+    hours.length > 0 && 'opening hours',
+    (Boolean(clinic.rating && clinic.reviewCount) || googleReviews.length > 0) && 'Google reviews',
+    treatments.some((treatment) => treatment.priceFrom) && 'clinic-listed prices',
+    insurances.length > 0 && 'listed insurers',
+  ].filter((detail): detail is string => Boolean(detail));
+  const details = new Intl.ListFormat('en-AE', { type: 'conjunction' }).format(profileDetails);
+  const profileName = `${clinic.name}${place ? ` in ${place}` : ''}`;
+  const listing = details ? `See ${details} for ${profileName}.` : `View the dental clinic listing for ${profileName}.`;
+  const description = clip(`${listing}${requestsOpen ? ' Request an appointment online.' : ''}`);
   const heroImage = clinic.coverImageUrl || images[0]?.url || null;
   const avatar = clinic.logoUrl || heroImage || '';
 
@@ -387,7 +401,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
         {/* Sticky request panel */}
         <aside id="request" className="min-w-0 scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-3xl border border-black/10 bg-white p-5 shadow-[0_20px_50px_rgba(0,0,0,0.06)]">
-            {!clinic.emirate || isLiveEmirate(clinic.emirate.slug) ? (
+            {requestsOpen ? (
               <AppointmentRequest clinicId={clinic.id} clinicName={clinic.name} clinicPhone={clinic.phone} clinicClaimed={clinic.claimed} compact />
             ) : (
               <div className="text-sm leading-relaxed text-zinc-700">
@@ -408,7 +422,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
       </div>
       {/* Mobile action bar: the request form sits below the profile on small screens */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-black/10 bg-white/95 p-3 backdrop-blur lg:hidden">
-        {(!clinic.emirate || isLiveEmirate(clinic.emirate.slug)) && (
+        {requestsOpen && (
           <a href="#request" className="btn-ink flex-1">Request appointment</a>
         )}
         {clinic.phone && (
