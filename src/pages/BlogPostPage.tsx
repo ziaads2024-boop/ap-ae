@@ -515,6 +515,14 @@ const BlogPostPage = ({ postSlugProp, postDataProp, seoDataProp, dehydratedState
               </div>
             </div>
 
+            <p className="mb-6 rounded-2xl bg-tone-sky px-5 py-4 text-sm leading-relaxed text-ink">
+              This article offers general dental information. A licensed dentist can advise you after an examination.{' '}
+              <Link prefetch={false} href="/medical-review-policy/" className="font-semibold underline">
+                Read our medical review policy
+              </Link>
+              .
+            </p>
+
             {/* Featured Image Card */}
             {featuredImage && (
               <div className="card-modern overflow-hidden mb-6">

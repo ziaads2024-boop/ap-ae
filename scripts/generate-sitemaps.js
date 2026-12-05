@@ -5,19 +5,6 @@ const { createClient } = require('@supabase/supabase-js');
 
 const BASE_URL = 'https://www.appointpanda.ae';
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
-const SITEMAP_FILES = [
-  'sitemap.xml',
-  'sitemap-static.xml',
-  'sitemap-guides.xml',
-  'sitemap-states.xml',
-  'sitemap-cities.xml',
-  'sitemap-services.xml',
-  'sitemap-service-locations.xml',
-  'sitemap-profiles.xml',
-  'sitemap-posts.xml',
-  'sitemap-insurance.xml',
-];
-
 // Hand-written guide content (src/content) is TypeScript; jiti loads it so the
 // sitemap always lists every guide, even when the database is unreachable.
 function loadContent() {
@@ -190,15 +177,15 @@ ${urls.map((url) => `  <url>
 </urlset>`;
 }
 
-function generateSitemapIndexXml() {
-  const today = new Date().toISOString().split('T')[0];
-  const sitemapEntries = SITEMAP_FILES.filter((name) => name !== 'sitemap.xml');
+function generateSitemapIndexXml(sitemaps) {
+  const sitemapEntries = Object.entries(sitemaps)
+    .filter(([, xml]) => xml.includes('<url>'))
+    .map(([name]) => name);
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapEntries.map((name) => `  <sitemap>
     <loc>${BASE_URL}/${name}</loc>
-    <lastmod>${today}</lastmod>
   </sitemap>`).join('\n')}
 </sitemapindex>`;
 }
@@ -438,6 +425,11 @@ async function writeSitemap(filename, xml) {
   await fs.writeFile(path.join(PUBLIC_DIR, filename), `${xml}\n`, 'utf8');
 }
 
+async function writeSitemaps(sitemaps) {
+  await Promise.all(Object.entries(sitemaps).map(([name, xml]) => writeSitemap(name, xml)));
+  await writeSitemap('sitemap.xml', generateSitemapIndexXml(sitemaps));
+}
+
 async function main() {
   const supabase = createSupabaseClient();
   const content = loadContent();
@@ -452,7 +444,6 @@ async function main() {
 
   if (!supabase) {
     const fallbackSitemaps = {
-      'sitemap.xml': generateSitemapIndexXml(),
       'sitemap-static.xml': sm(buildStaticUrls()),
       'sitemap-guides.xml': sm(guideUrls),
       'sitemap-states.xml': sm([]),
@@ -464,9 +455,7 @@ async function main() {
       'sitemap-insurance.xml': sm([]),
     };
 
-    await Promise.all(
-      Object.entries(fallbackSitemaps).map(([filename, xml]) => writeSitemap(filename, xml))
-    );
+    await writeSitemaps(fallbackSitemaps);
 
     console.warn('[generate-sitemaps] Supabase env is unavailable during build. Generated static-only sitemaps.');
     return;
@@ -495,7 +484,6 @@ async function main() {
   }
 
   const sitemapXmlByFile = {
-    'sitemap.xml': generateSitemapIndexXml(),
     'sitemap-static.xml': sm(buildStaticUrls()),
     'sitemap-guides.xml': sm(guideUrls),
     'sitemap-states.xml': sm(stateUrls.filter(notAGuide)),
@@ -507,11 +495,9 @@ async function main() {
     'sitemap-insurance.xml': sm(insuranceUrls),
   };
 
-  await Promise.all(
-    Object.entries(sitemapXmlByFile).map(([filename, xml]) => writeSitemap(filename, xml))
-  );
+  await writeSitemaps(sitemapXmlByFile);
 
-  console.log(`[generate-sitemaps] Generated ${Object.keys(sitemapXmlByFile).length} sitemap files.`);
+  console.log(`[generate-sitemaps] Generated ${Object.keys(sitemapXmlByFile).length} child sitemaps and the sitemap index.`);
 }
 
 main().catch((error) => {

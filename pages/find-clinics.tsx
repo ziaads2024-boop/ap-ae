@@ -77,13 +77,16 @@ async function fetchClinics(opts: { emirate: string; area: string; treatments: s
   if (opts.area) {
     const area = dubaiAreaBySlug(opts.area);
     const slugs = area ? [area.slug, ...(area.aliases || [])] : [opts.area];
-    const { data: cities } = await supabase.from('cities').select('id').in('slug', slugs);
+    const { data: cities, error } = await supabase.from('cities').select('id').in('slug', slugs);
+    if (error) throw error;
     cityIds = (cities || []).map((c) => c.id);
     if (cityIds.length === 0) return { rows: [], unverified: [] };
   } else if (opts.emirate) {
-    const { data: state } = await supabase.from('states').select('id').eq('slug', opts.emirate).maybeSingle();
+    const { data: state, error: stateError } = await supabase.from('states').select('id').eq('slug', opts.emirate).maybeSingle();
+    if (stateError) throw stateError;
     if (!state) return { rows: [], unverified: [] };
-    const { data: cities } = await supabase.from('cities').select('id').eq('state_id', state.id);
+    const { data: cities, error: cityError } = await supabase.from('cities').select('id').eq('state_id', state.id);
+    if (cityError) throw cityError;
     cityIds = (cities || []).map((c) => c.id);
     if (cityIds.length === 0) return { rows: [], unverified: [] };
   }
@@ -117,7 +120,8 @@ async function fetchClinics(opts: { emirate: string; area: string; treatments: s
 
   if (opts.geo) {
     for (const radius of [0.1, 0.3, 0.75]) {
-      const { data } = await build(radius);
+      const { data, error } = await build(radius);
+      if (error) throw error;
       const rows = ((data || []) as unknown as ClinicRow[])
         .filter((c) => c.latitude != null && c.longitude != null)
         .map((c) => ({ ...c, distanceKm: haversineKm(opts.geo!.lat, opts.geo!.lng, c.latitude!, c.longitude!) }))
@@ -224,7 +228,7 @@ export default function FindClinicsPage() {
   return (
     <PageLayout>
       <SEOHead
-        title="Find a Dentist in Dubai: Search by Area, Treatment & Insurance"
+        title="Search Dubai Dentists by Area and Insurance"
         description="Search dentists in Dubai by area, reason for visit or insurance, compare Google ratings, and request an appointment online."
         canonical="/find-clinics/"
       />
@@ -253,7 +257,7 @@ export default function FindClinicsPage() {
                 </select>
               </label>
               <label>
-                <span className="sr-only">Area</span>
+                <span className="sr-only">Location</span>
                 <select value={emirate === 'dubai' ? area : `e:${emirate || 'all'}`} onChange={(e) => {
                   const v = e.target.value;
                   if (v.startsWith('e:')) setParams({ emirate: v.slice(2), area: '' });
@@ -313,7 +317,7 @@ export default function FindClinicsPage() {
             {geo.status === 'error' && <p className="mt-3 text-sm text-ink/80" role="status">{geo.message}</p>}
             {geoCoords && (
               <p className="mt-3 flex items-center gap-2 text-sm text-ink/80" role="status">
-                <MapPin className="h-4 w-4" /> Sorted by distance. Your location stays in your browser.
+                <MapPin className="h-4 w-4" /> Sorted by distance. Your location is used to find nearby clinics.
                 <button type="button" onClick={() => setGeo({ status: 'idle' })} className="inline-flex items-center gap-1 font-semibold underline"><X className="h-3.5 w-3.5" /> Clear</button>
               </p>
             )}

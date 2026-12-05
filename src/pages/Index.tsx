@@ -68,7 +68,6 @@ export default function IndexPage({ pageData }: IndexPageProps) {
     router.push(`/find-clinics/${qs ? `?${qs}` : ''}`);
   };
 
-  const clinicCount = pageData?.clinicCount || 0;
   const reviewCount = pageData?.reviewCount || 0;
   const topClinics = (pageData?.topDentalClinics || []).slice(0, 6);
   const countsByEmirate = new Map((pageData?.statesData || []).map((s) => [s.slug, s.clinicCount]));
@@ -76,24 +75,24 @@ export default function IndexPage({ pageData }: IndexPageProps) {
   return (
     <PageLayout>
       <SEOHead
-        title="Find a Dentist in Dubai | AppointPanda"
-        description="Find a licensed dentist in Dubai by area, reason for visit or insurance. Compare Google ratings and clinic-listed prices, read plain-language treatment guides and request an appointment."
+        title="Dubai Dental Directory | AppointPanda"
+        description="Compare Dubai dental clinics by area, treatment and insurance. See Google ratings, explore typical costs in AED and request an appointment."
         canonical="/"
       />
       <JsonLd data={[organizationSchema(), websiteSchema(), faqSchema(HOME_FAQS)]} />
 
       {/* Hero */}
       <section className="px-3 pt-4 lg:px-6">
-        <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] bg-tone-lemon px-6 pb-12 pt-14 lg:px-14 lg:pb-16 lg:pt-20">
+        <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] bg-tone-lemon px-5 pb-8 pt-8 sm:px-8 sm:pb-12 sm:pt-12 lg:px-14 lg:pb-16 lg:pt-16">
           {/* Soft shapes, a nod to the inflated 3D style in the reference, done in CSS */}
           <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 size-72 rounded-full bg-tone-lime opacity-80 lg:size-[26rem]" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-40 hidden size-56 rounded-[45%] bg-tone-sky opacity-90 lg:block" />
 
-          {/* Photo collage (desktop only, so it never delays the mobile hero) */}
+          {/* Desktop photo collage */}
           <div aria-hidden="true" className="pointer-events-none absolute right-10 top-14 hidden w-[360px] xl:block 2xl:right-16 2xl:w-[400px]">
             <div className="relative h-[460px]">
               <div className="absolute right-0 top-0 h-[300px] w-[270px] rotate-3 overflow-hidden rounded-[2.25rem] ring-4 ring-white shadow-[0_20px_40px_rgba(0,0,0,0.15)]">
-                <Image src={images.chairWhite.src} alt="" width={images.chairWhite.width} height={images.chairWhite.height} sizes="300px" priority className="h-full w-full object-cover" />
+                <Image src={images.chairWhite.src} alt="" width={images.chairWhite.width} height={images.chairWhite.height} sizes="300px" className="h-full w-full object-cover" />
               </div>
               <div className="absolute bottom-6 left-0 h-[190px] w-[200px] -rotate-6 overflow-hidden rounded-full ring-4 ring-white shadow-[0_20px_40px_rgba(0,0,0,0.15)]">
                 <Image src={images.braces.src} alt="" width={images.braces.width} height={images.braces.height} sizes="220px" className="h-full w-full object-cover" />
@@ -109,22 +108,21 @@ export default function IndexPage({ pageData }: IndexPageProps) {
           </div>
 
           <div className="relative max-w-4xl xl:max-w-3xl">
-            <span className="chip-label">Dubai dental directory</span>
-            <h1 className="display mt-6 text-[clamp(3.2rem,10vw,8.5rem)] text-ink">
-              Find a Dubai dentist{' '}<br />you can trust.
+            <h1 className="display max-w-[13ch] text-[clamp(2.75rem,7.4vw,7rem)] text-ink">
+              Find a dentist in Dubai
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80 md:text-xl">
-              Compare licensed clinics near you, understand the treatment before you go, and know what it usually costs in AED.
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/80 md:text-xl">
+              Compare clinics by area and treatment, check Google ratings and typical costs, and request an appointment.
             </p>
           </div>
 
           <form
-            className="relative mt-10 grid max-w-4xl gap-2 xl:max-w-3xl rounded-[1.75rem] bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.12)] md:grid-cols-[1fr_1fr_auto_auto]"
+            className="relative mt-6 grid max-w-4xl gap-2 xl:max-w-3xl rounded-[1.75rem] bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.12)] grid-cols-2 sm:mt-8 md:grid-cols-[1fr_1fr_auto_auto]"
             onSubmit={(e) => { e.preventDefault(); go(); }}
             role="search"
             aria-label="Find a dental clinic"
           >
-            <label className="relative">
+            <label className="relative col-span-2 md:col-span-1">
               <span className="sr-only">Reason for visit or treatment</span>
               <select value={what} onChange={(e) => setWhat(e.target.value)} className="h-14 w-full rounded-[1.25rem] bg-paper px-4 text-[15px] font-medium text-ink">
                 <option value="">Reason or treatment</option>
@@ -136,8 +134,8 @@ export default function IndexPage({ pageData }: IndexPageProps) {
                 </optgroup>
               </select>
             </label>
-            <label className="relative">
-              <span className="sr-only">Area</span>
+            <label className="relative col-span-2 md:col-span-1">
+              <span className="sr-only">Location</span>
               <select value={where} onChange={(e) => setWhere(e.target.value)} className="h-14 w-full rounded-[1.25rem] bg-paper px-4 text-[15px] font-medium text-ink">
                 <option value="">All of Dubai</option>
                 {dubaiAreas.map((a) => <option key={a.slug} value={a.slug}>{a.name}</option>)}
@@ -149,8 +147,8 @@ export default function IndexPage({ pageData }: IndexPageProps) {
             <button type="button" onClick={() => go(true)} className="btn-ghost h-14 rounded-[1.25rem]">
               <LocateFixed className="h-4 w-4" /> Near me
             </button>
-            <button type="submit" className="btn-ink h-14 rounded-[1.25rem] px-7">
-              <Search className="h-4 w-4" /> Search
+            <button type="submit" className="btn-ink h-14 rounded-[1.25rem] px-3 sm:px-7">
+              <Search className="h-4 w-4" /> Find clinics
             </button>
           </form>
 
@@ -183,7 +181,7 @@ export default function IndexPage({ pageData }: IndexPageProps) {
               <p className="font-semibold text-ink">Ratings, unedited</p>
               <p className="mt-1 text-sm leading-relaxed text-zinc-600">
                 {reviewCount > 0
-                  ? `Google ratings and review counts for ${clinicCount.toLocaleString()} listed clinics, shown as reported.`
+                  ? `${reviewCount.toLocaleString()} Google reviews in our directory. Ratings and review counts are shown as reported.`
                   : 'Clinic ratings come from Google and are shown as reported. We never write or edit reviews.'}
               </p>
             </div>
@@ -191,7 +189,7 @@ export default function IndexPage({ pageData }: IndexPageProps) {
           <li className="flex gap-4 rounded-3xl bg-white p-6 ring-1 ring-black/5">
             <Receipt className="h-6 w-6 shrink-0 text-primary" />
             <div>
-              <p className="font-semibold text-ink">Costs in AED, as a guide</p>
+              <p className="font-semibold text-ink">Typical costs in AED</p>
               <p className="mt-1 text-sm leading-relaxed text-zinc-600">Indicative price ranges for every treatment guide, plus what pushes a quote up or down.</p>
             </div>
           </li>
