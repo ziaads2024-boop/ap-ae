@@ -16,7 +16,7 @@ import { imageForEmirate, imageForService } from '@/content/images';
 
 export function serviceEmirateMeta(service: ServiceContent, emirate: EmirateContent) {
   return {
-    title: `${service.shortName} in ${emirate.name}: Costs, Clinics & Advice`,
+    title: `${service.name} in ${emirate.name}: Costs & Clinics`,
     description: `A local guide to ${service.name.toLowerCase()} in ${emirate.name}: ${emirate.regulator.short} licensing, insurance, indicative costs from ${formatAed(service.price.from)}, and licensed clinics near you.`,
   };
 }
@@ -53,7 +53,7 @@ export function ServiceEmirateGuide({
         tone={service.tone}
         crumbs={crumbs}
         label={`Local guide · ${emirate.name}`}
-        title={<>{service.shortName} in{' '}<br />{emirate.name}</>}
+        title={<>{service.name} in{' '}<br />{emirate.name}</>}
         answer={local.localNote[0]}
         image={heroImage}
         badge={{ label: 'Licensed by', value: emirate.regulator.name }}
@@ -75,7 +75,7 @@ export function ServiceEmirateGuide({
           />
         </section>
 
-        <Section id="local" eyebrow={`${emirate.name} specifics`} title={`Getting ${service.shortName.toLowerCase()} in ${emirate.name}`}>
+        <Section id="local" eyebrow={`${emirate.name} specifics`} title={`What to know about ${service.name.toLowerCase()} in ${emirate.name}`}>
           <div className="prose-guide max-w-3xl">
             {local.localNote.slice(1).map((p) => <p key={p}>{p}</p>)}
             <p>{emirate.gettingThere}</p>

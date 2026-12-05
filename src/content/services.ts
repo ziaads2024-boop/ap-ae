@@ -532,7 +532,7 @@ export const services: ServiceContent[] = [
   {
     slug: 'pediatric-dentistry',
     name: 'Children\'s Dentistry',
-    shortName: 'Kids',
+    shortName: 'Pediatric Dentistry',
     summary:
       'Pediatric dentistry is dental care for babies, children and teens, focused on prevention, gentle treatment and keeping young patients comfortable.',
     metaTitle: 'Children\'s Dentist in the UAE: First Visits, Prevention & Costs',
