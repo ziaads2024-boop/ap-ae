@@ -2,7 +2,7 @@ import type { AreaServiceNote } from './types';
 
 // Area + treatment notes for pages that already had search demand without a
 // note: Motor City (extraction, sedation, crowns), Al Warqa (fillings, wisdom
-// teeth) and Mirdif (wisdom teeth). Treatment confirmations from clinics were
+// teeth), Mirdif (wisdom teeth) and DIFC (teeth whitening). Treatment confirmations from clinics were
 // not available when these were written, so each note tells the reader to ask
 // the clinic whether it does the treatment in house.
 export const notesE: AreaServiceNote[] = [
@@ -26,7 +26,7 @@ export const notesE: AreaServiceNote[] = [
       "Do not drink through a straw or smoke for the first few days.",
     ],
     faqs: [
-      { q: 'What does a tooth extraction cost in Motor City?', a: 'Expect roughly AED 300 to 1,000 for a simple extraction and AED 1,000 to 2,500 for a surgical one, per tooth, in line with Dubai private-clinic ranges. Sedation and grafting are extra.' },
+      { q: 'Will I have to leave Motor City for a surgical extraction?', a: 'Only if the clinic refers surgical cases out. Ask before you book whether a broken-down or buried tooth is removed on site, and if not, where the oral surgeon works and whether the quote covers that visit.' },
       { q: 'Can I have a tooth pulled the same day?', a: 'Often, if the tooth is straightforward and the clinic has a slot. Call in the morning and say you are in pain. Surgical cases may need a separate booking.' },
       { q: 'How long until I can eat normally after an extraction?', a: 'Soft, cool food for the first day or two, then most people eat normally within a week. Chew on the other side until the socket settles.' },
       { q: 'Does insurance cover tooth extraction in Dubai?', a: 'If your policy includes dental cover, a clinically needed extraction is normally included, sometimes after pre-approval for surgical cases. Ask the clinic to check before the appointment.' },
@@ -51,7 +51,7 @@ export const notesE: AreaServiceNote[] = [
       "Group treatments into fewer sedated visits where the dentist agrees.",
     ],
     faqs: [
-      { q: 'Is IV sedation available in Motor City?', a: 'It depends on the clinic. Ask when booking whether IV sedation is given on site, by whom, or whether you would be referred to a facility licensed for it.' },
+      { q: 'Is IV sedation available in Motor City?', a: 'It depends on the clinic. Ask when booking whether IV sedation is given on site and by whom, or whether you would be referred elsewhere, and how far that is from Motor City.' },
       { q: 'Can I drive after laughing gas?', a: 'Laughing gas wears off quickly, and many people can drive once the dentist is happy they have recovered. Ask the clinic first. After a tablet or IV sedation, you cannot drive that day.' },
       { q: 'What does dental sedation cost in Dubai?', a: 'Roughly AED 300 to 800 for laughing gas, AED 300 to 1,000 for oral sedation and AED 1,000 to 3,000 for IV, on top of the treatment. General anaesthetic in a hospital costs AED 4,000 to 15,000.' },
     ],
@@ -87,9 +87,9 @@ export const notesE: AreaServiceNote[] = [
     service: 'dental-fillings',
     metaTitle: 'Tooth Filling in Al Warqa: White Fillings & Cost',
     metaDescription: 'Tooth fillings in Al Warqa, Dubai: white composite and glass ionomer prices, comparing low quotes fairly, children\'s fillings, and pain after a filling.',
-    answer: "A filling repairs a tooth after decay or a small break by cleaning out the damaged part and sealing it with a tooth-coloured material. At Dubai private clinics a small white composite filling usually costs AED 300 to 600, a large one on a back tooth AED 500 to 900, and a glass ionomer filling AED 250 to 500. Al Warqa clinics can usually fit you in within a few days.",
+    answer: "A filling repairs a tooth after decay or a small break by cleaning out the damaged part and sealing it with a tooth-coloured material. At Dubai private clinics a small white composite filling usually costs AED 300 to 600, a large one on a back tooth AED 500 to 900, and a glass ionomer filling AED 250 to 500. In Al Warqa, ask what each quote covers.",
     local: [
-      "Price is often the first thing Al Warqa residents ask about, and fillings are where quotes vary most for the same job. A low price is fine if the work is right, but check what it covers. Is the X-ray included? Is the price per tooth or per surface? Is it composite, or glass ionomer, which is cheaper and useful near the gum or in children but wears faster on a biting surface?",
+      "Price is often the first thing Al Warqa residents ask about, and two quotes for the same filling can describe different work. A low price is fine if the work is right, but check what it covers. Is the X-ray included? Is the price per tooth or per surface? Is it composite, or glass ionomer, which is cheaper and useful near the gum or in children but wears faster on a biting surface?",
       "For a large cavity on a back tooth, the dentist may suggest a lab-made inlay or onlay (AED 1,500 to 3,500) instead of a big filling, or a crown if the walls are thin. Ask why, and what the cheaper option would risk. Sometimes a large composite is perfectly reasonable for a few years.",
       "Children make up a big share of fillings in a family area like this one. A filling on a baby tooth costs AED 300 to 900, and it is worth doing because an untreated cavity can lead to pain and infection before the adult tooth is ready. Fissure sealants on the first adult molars, around age six, help prevent the next one.",
       "Expect the tooth to feel sensitive to cold for a few days. If it hurts when you bite, the filling may be slightly high; a short return visit to adjust it is normally free. Plans with a dental benefit usually cover fillings with a co-payment. Al Warqa's small clinics have few chairs, so weekday mornings are easier to book than weekends.",
@@ -101,7 +101,7 @@ export const notesE: AreaServiceNote[] = [
       "Ask about sealants for children's new adult molars.",
     ],
     faqs: [
-      { q: 'How much is a tooth filling in Al Warqa?', a: 'Typical Dubai private-clinic prices are AED 300 to 600 for a small white filling, AED 500 to 900 for a large one on a back tooth and AED 250 to 500 for glass ionomer.' },
+      { q: 'Why is one Al Warqa filling quote much lower than another?', a: 'Check whether it is per tooth or per surface, composite or glass ionomer, and whether the X-ray is included. Once the quotes describe the same work, the gap is usually smaller.' },
       { q: 'Is it normal for a filled tooth to hurt?', a: 'Mild cold sensitivity for a few days is common. Pain on biting, or throbbing that keeps you awake, needs a check with the dentist.' },
       { q: 'Are white fillings as strong as silver ones?', a: 'Modern composites work well for most cavities. Very large fillings on back teeth may be better as an onlay or crown. Ask your dentist about your tooth.' },
     ],
@@ -153,7 +153,32 @@ export const notesE: AreaServiceNote[] = [
       { q: 'What does wisdom tooth extraction cost in Mirdif?', a: 'Expect around AED 500 to 1,500 when the tooth is fully through, AED 1,200 to 3,000 if it is partly erupted or under the gum, and AED 2,000 to 4,500 when it sits in bone, plus sedation if used.' },
       { q: 'Do wisdom teeth make teeth crooked after braces?', a: 'There is little good evidence for that. Teeth can drift after braces at any age, which is why retainers matter. Remove wisdom teeth only when there is a clinical reason.' },
       { q: 'How many days off will I need?', a: 'Usually one to three days after surgical removal. Swelling peaks around day two or three, then settles over a week.' },
-      { q: 'Is there an oral surgeon in Mirdif?', a: 'Ask the clinic when you book. Some practices have an oral surgeon on set days and others refer out, so check who does the surgery and look up their DHA title.' },
+      { q: 'Is there an oral surgeon in Mirdif?', a: 'Ask the clinic when you book. Some practices have an oral surgeon on set days and others refer out, so check who does the surgery and where.' },
+    ],
+  },
+  // ---------------------------------------------------------------- DIFC
+  {
+    area: 'difc',
+    service: 'teeth-whitening',
+    metaTitle: 'Teeth Whitening in DIFC, Dubai: Cost & Timing',
+    metaDescription: 'Teeth whitening near DIFC and Gate Village: in-clinic and take-home costs in AED, fitting a session around office hours, and what to check first.',
+    answer: 'Teeth whitening in DIFC is offered by clinics in and around Gate Village and the office towers, mostly to people who work in the district. Across Dubai, custom take-home trays usually cost AED 700 to 1,800 and an in-clinic session AED 1,200 to 3,000. Book a check-up and clean first, and ask how many shades of change are realistic for your teeth.',
+    local: [
+      'DIFC is a weekday business district, and its dental clinics are built around the working day. That shapes how whitening works here. An in-clinic session takes about an hour to an hour and a half, including the gum protection and the gel cycles, so it rarely fits into a lunch break. People who work in the district usually book it as the first slot of the morning, the last of the day, or on a Saturday if the clinic opens.',
+      'The two routes suit office life differently. A chairside session, often with a light-activated system such as Philips Zoom, gives a visible change in one visit, which is why people book one a week or two before a wedding or a big presentation. Take-home trays take two to three weeks of wear, usually in the evening or overnight, but need only a short visit for the impressions or scan and another to collect the trays. The trays can be kept for top-ups later, with top-up gel at about AED 150 to 400 a pack.',
+      'Whitening only works on natural enamel. Crowns, veneers and fillings stay the colour they are, so a front crown can look darker once the teeth around it are lighter. If you have one, ask before you start what it would take to match it. Sensitivity for a day or two is common after a session; a dentist can lower the gel strength or space out the tray wear if it bothers you.',
+      'Most people here have employer insurance, but plans treat whitening as cosmetic and do not pay for it. A scale and polish beforehand, which costs AED 250 to 800 on its own, may be covered if your plan has a dental benefit, so ask the clinic to bill that part separately. For a second quote, Business Bay and Downtown are a few minutes away, and Karama is a short ride north on the Red Line.',
+    ],
+    tips: [
+      'Book an in-clinic session as the first or last appointment of the day, not a lunch break.',
+      'Ask for the clean before whitening to be itemised, so your insurer can consider it.',
+      'Avoid coffee, tea and red wine for a day or two after a session; client dinners can wait.',
+      'If you use the metro, Financial Centre and Emirates Towers stations both link to the district by footbridge.',
+    ],
+    faqs: [
+      { q: 'Can I get my teeth whitened in DIFC during a lunch break?', a: 'A consultation or a tray fitting can fit into a lunch hour, but an in-clinic whitening session usually takes 60 to 90 minutes. Most people who work in DIFC book it first thing in the morning, at the end of the day, or on a Saturday if the clinic opens.' },
+      { q: 'Is Zoom whitening different from laser whitening?', a: 'Both are in-clinic systems where a light is used alongside a peroxide gel; the peroxide does the bleaching. Results are broadly similar between chairside systems, so compare the total price, the number of gel cycles and whether take-home trays are included.' },
+      { q: 'Will whitening change the colour of my crown or veneers?', a: 'No. Whitening only lightens natural enamel. If you have a crown or veneer on a front tooth, ask the dentist before you start whether it would need replacing to match the new shade, and what that would cost.' },
     ],
   },
 ];

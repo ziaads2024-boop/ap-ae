@@ -13,7 +13,7 @@ export const notesB: AreaServiceNote[] = [
       "Most people asking about veneers in JLT either work in the DMCC free zone towers or rent a flat in one of the lettered clusters. That shapes how treatment runs. Porcelain veneers need a preparation visit, a wait while the lab makes the shells, then a fitting, so a clinic in your own cluster or the next one along turns each appointment into a short walk instead of a loop around the lakes.",
       "Clinics here usually occupy a unit in the retail podium at the foot of a tower, sometimes on a mezzanine above the shops. Ask whether the veneers are made by an outside lab and how long it normally takes. Some practices mill ceramic restorations in the clinic, which shortens the wait, though the finish differs from a hand-layered lab veneer and is worth discussing.",
       "Material and the number of teeth drive the bill far more than the postcode. Six upper porcelain or E.max veneers commonly land somewhere between AED 12,000 and 30,000 in Dubai. A written quote should list the mock-up, temporary veneers and any whitening of the lower teeth, because those add-ons are where two similar headline prices drift apart.",
-      "Look the dentist up on Sheryan, the DHA licensing portal, before agreeing to a plan. A general dentist can place veneers, while a large case is often led by a prosthodontist, and the licence title shows which you are seeing. Cosmetic veneers are rarely covered by insurance, so ask about instalments if you need to spread the cost.",
+      "A general dentist can place two or four veneers; a full upper arch is often led by a prosthodontist, so ask who will prepare the teeth. Shade is easy to misjudge under a treatment light, so look at the shade tab by a window and again in ordinary indoor light, the way colleagues will see it across a meeting table in a DMCC office. Cosmetic veneers are rarely covered by insurance, so ask about instalments if you need to spread the cost.",
     ],
     tips: [
       "Take the Red Line to DMCC station and cross by footbridge rather than hunting for paid visitor parking under the towers.",
@@ -22,7 +22,7 @@ export const notesB: AreaServiceNote[] = [
       "Confirm who makes the veneers and how many working days the lab needs.",
     ],
     faqs: [
-      { q: "How much do veneers cost in JLT?", a: "Expect roughly the Dubai range: AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. These are typical ranges, not quotes. Your price depends on the material, the number of teeth and what the clinic includes." },
+      { q: "Is there a veneers clinic near DMCC metro station?", a: "Clinics in JLT sit in the podiums of the lettered clusters, and the clusters nearest the DMCC and DAMAC Properties stations are linked to Sheikh Zayed Road by footbridges. Check the cluster letter and tower name on the clinic's listing, then walk from whichever station is closer." },
       { q: "Can I get veneers in one visit in JLT?", a: "Composite veneers are built up in the chair, usually in a single long appointment. Porcelain veneers need at least two visits because a lab makes them between the preparation and the fitting." },
       { q: "Does insurance pay for veneers in Dubai?", a: "Usually not, because veneers are treated as cosmetic. If a veneer repairs a broken tooth, ask the clinic to request pre-approval from your insurer, but plan on paying yourself." },
     ],
@@ -36,7 +36,7 @@ export const notesB: AreaServiceNote[] = [
     local: [
       "Aligners suit JLT's daily rhythm better than most treatments. After the first scan and the fitting of attachments, much of the course is just changing trays at home, with short reviews at the clinic every six to ten weeks. A clinic in the cluster where you work means those reviews take twenty minutes, not half a day of driving.",
       "There is a catch for desk workers. Trays come out to eat and drink anything other than water, and they need to go back in quickly to reach the wear time. People who graze at their desks or take long client lunches often find this harder than expected, so be honest with the dentist about your routine at the consultation.",
-      "Ask who will plan your case. In Dubai, Invisalign is offered by both specialist orthodontists and general dentists who have completed the provider training. Search the name on the DHA Sheryan register: a licence reading Specialist Orthodontist means orthodontic training beyond general dentistry. For crowding with a bite problem, that difference matters more than which tower the clinic is in.",
+      "Ask who will plan your case. In Dubai, Invisalign is offered by both specialist orthodontists and general dentists who have completed the provider training. A licence reading Specialist Orthodontist, shown on the DHA's public register, means orthodontic training beyond general dentistry. For crowding with a bite problem, that difference matters more than which tower the clinic is in.",
       "Some JLT clinics offer a free first assessment with a scan; others charge a consultation fee and X-rays. Check whether the quote covers refinement trays and the first set of retainers, which can cost AED 800 to 2,500 when charged separately. A few dental plans include an orthodontic benefit, usually capped, so ask your HR team before paying in full.",
     ],
     tips: [
@@ -46,9 +46,9 @@ export const notesB: AreaServiceNote[] = [
       "Check the clinic's hours around Ramadan and public holidays if your course overlaps them.",
     ],
     faqs: [
-      { q: "What is the Invisalign price in JLT?", a: "Typical Dubai ranges apply: about AED 6,000 to 12,000 for a short course and AED 14,000 to 25,000 for a comprehensive case. A clinic can only quote properly after a scan and examination." },
+      { q: "Should I choose a clinic near home or near my JLT office?", a: "Near wherever you spend weekdays. Review visits are short and usually fall in working hours, so a podium clinic in the cluster where you work tends to mean fewer missed appointments than one across Sheikh Zayed Road in the Marina." },
       { q: "How often do I need to visit the clinic during Invisalign?", a: "Usually every six to ten weeks after the start, depending on the case. Many reviews are short, which is why lunchtime appointments in JLT work for most people." },
-      { q: "Is a general dentist allowed to do Invisalign in Dubai?", a: "Yes, if they are DHA licensed and trained as a provider. For complex bites many people prefer a specialist orthodontist, whose title you can confirm on Sheryan." },
+      { q: "Can a general dentist do Invisalign in Dubai?", a: "General dentists who have completed the provider training can offer it, and simple spacing or mild crowding is often within their scope. For a bite problem, ask for an orthodontist's opinion before you start." },
     ],
   },
   {
@@ -60,7 +60,7 @@ export const notesB: AreaServiceNote[] = [
     local: [
       "Implant treatment is mostly waiting. The post goes in during a single appointment of an hour or two, then the bone needs roughly two to six months to bond to it before the crown can be fitted. For someone in JLT, the surgical day is the one to plan around: most people go back to desk work the next day, but swelling for two to four days is normal, so avoid scheduling it before a big presentation.",
       "Ask early whether the clinic has its own CBCT scanner. A 3D scan is needed to check bone height and nerve position, and podium clinics with limited floor space sometimes refer patients to a radiology centre for it. That adds a trip and sometimes AED 300 to 1,000 to the cost.",
-      "Implant work in Dubai may be done by an oral surgeon, a periodontist, a prosthodontist or a general dentist with implant training. Checking the name on Sheryan tells you the licence category. If bone grafting or a sinus lift is likely, a specialist-led plan is reasonable to ask for, since those steps add AED 1,500 to 8,000.",
+      "Implant work in Dubai may be done by an oral surgeon, a periodontist, a prosthodontist or a general dentist with implant training, and the licence category on the DHA register tells you which. If bone grafting or a sinus lift is likely, a specialist-led plan is reasonable to ask for, since those steps add AED 1,500 to 8,000.",
       "Basic insurance plans tied to Dubai residence visas rarely cover implants. Enhanced plans sometimes contribute up to an annual dental limit, and pre-approval is needed before surgery. Get the full treatment plan in writing, with the implant brand named, so you can compare a JLT quote with one from Dubai Marina or Al Barsha on equal terms.",
     ],
     tips: [
@@ -70,7 +70,7 @@ export const notesB: AreaServiceNote[] = [
       "Drive in for surgery only if someone else can drive you home; otherwise take the metro or a taxi.",
     ],
     faqs: [
-      { q: "How much is a dental implant in JLT?", a: "A single implant with abutment and crown typically costs AED 5,000 to 12,000 in Dubai. Scans, grafts and sinus lifts are usually extra. Treat these as ranges, not quotes." },
+      { q: "Is it better to have an implant in JLT or in Dubai Marina?", a: "Neither side of Sheikh Zayed Road is better in itself. Compare the surgeon, the implant brand, whether the CBCT scan is done on site and what the written quote includes, then choose the clinic you can reach most easily for the four to six visits." },
       { q: "Can I go back to work in JLT the day after an implant?", a: "Most people return to office work the next day. Expect some swelling and tenderness for a few days and stick to soft food for about a week." },
       { q: "How many visits does an implant take?", a: "Usually four to six over three to nine months: consultation and scan, placement, a check after healing, and one or two visits for the abutment and crown." },
     ],
@@ -83,7 +83,7 @@ export const notesB: AreaServiceNote[] = [
     answer: "A children's dentist checks growing teeth, applies fluoride and sealants, and treats decay in a way young patients can cope with. A routine child's check-up at a Dubai clinic is usually AED 200 to 500. JLT has more families than its office image suggests, and a podium clinic in your own cluster makes a short after-school visit realistic.",
     local: [
       "JLT is known for offices, but many of its residential towers house families, particularly in clusters close to the lakes and the parks between them. For parents here, the practical question is whether a nearby clinic sees children routinely or only occasionally. A clinic that treats children every day will usually have shorter appointments, a calmer approach to a nervous first visit and staff used to explaining things to a four-year-old.",
-      "Ask whether a specialist paediatric dentist works at the clinic and on which days. Many JLT practices are general clinics where a paediatric specialist visits part of the week, so the day you book matters. The DHA register on Sheryan lists the licence title, which is the quickest way to confirm it.",
+      "Ask whether a specialist paediatric dentist works at the clinic and on which days. In some general practices a specialist is in only part of the week, so the day you book can matter. The licence title on the DHA register is the quickest way to confirm whether the dentist is a paediatric specialist or a general dentist who sees children.",
       "Timing is the other issue. School pick-up traffic on the internal JLT roads is heavy in the mid-afternoon, and podium car parks fill up. Families living in the clusters often find it easier to walk to an appointment around 4 pm than to drive. For toddlers, a morning slot when they are fresh tends to go better than one at the end of a long day.",
       "Fees for children's preventive care are modest compared with adult treatment: fluoride varnish typically AED 100 to 300 and a fissure sealant AED 150 to 400 per tooth. Many Dubai family insurance plans cover check-ups for children, though some only include dental on enhanced tiers. Ask the clinic to check your network before the visit.",
     ],
@@ -94,9 +94,9 @@ export const notesB: AreaServiceNote[] = [
       "Bring the insurance card and Emirates ID of the parent who holds the policy.",
     ],
     faqs: [
-      { q: "Is there a pediatric dentist in JLT?", a: "Ask the clinic whether it sees children and on which days. Whether a specialist is present varies by clinic and day, so check the dentist's licence title on Sheryan and ask when booking." },
-      { q: "How much does a child's dental check-up cost in JLT?", a: "Typically AED 200 to 500 in Dubai for the check-up. Fluoride, sealants and fillings are priced separately." },
-      { q: "When should my child first see a dentist?", a: "When the first tooth comes through or by age one. Early visits are mostly a quick look and advice, which helps children get used to the clinic." },
+      { q: "Is there a pediatric dentist in JLT?", a: "Each JLT clinic below says whether it lists children's dentistry. Whether a specialist is present can vary by day, so ask when booking which dentist your child will see." },
+      { q: "Can we walk to a children's dentist from our JLT cluster?", a: "Often, because clinics sit in the cluster podiums and the lakeside paths connect the clusters. Check the cluster letter on the clinic's address; a clinic two clusters away can still be a short walk, while one across a lake may mean going round." },
+      { q: "What happens at a toddler's first dental visit?", a: "Usually a quick look in the mouth, often on a parent's lap, and advice on brushing, bottles and snacks. Book it when the first tooth appears or by the first birthday." },
     ],
   },
   {
@@ -108,7 +108,7 @@ export const notesB: AreaServiceNote[] = [
     local: [
       "Braces mean a clinic visit roughly every four to eight weeks for one to two years, so the commute matters more than with almost any other treatment. In JLT, teenagers who live in the clusters can often walk to a podium clinic after school, and working adults can fit an adjustment into a lunch hour. That convenience adds up over twenty or so appointments.",
       "Adults working in DMCC offices often ask about ceramic or lingual braces because they are less visible in meetings. Ceramic brackets sit at AED 9,000 to 16,000; lingual braces, fixed behind the teeth, run from about AED 18,000 to 35,000 and are offered by fewer practices. If a JLT clinic does not offer lingual work, it may refer you to a specialist elsewhere in Dubai.",
-      "The person adjusting your wire should ideally be the person who planned the case. Ask whether a specialist orthodontist is at the clinic every week or visits on fixed days, and confirm their title on Sheryan. A missed adjustment because the orthodontist is only in on Tuesdays is a common frustration with shared clinics.",
+      "The person adjusting your wire should ideally be the person who planned the case. Ask whether a specialist orthodontist is at the clinic every week or visits on fixed days, and confirm their title on Sheryan. If the orthodontist is only in on one day, a missed slot can push your next adjustment back by a week or more.",
       "The consultation usually includes a panoramic X-ray and sometimes a side-view skull X-ray (cephalometric), which may be charged separately. Insurance rarely pays for adult braces in Dubai; some family plans contribute for children with a clear functional need, after pre-approval.",
     ],
     tips: [
@@ -118,7 +118,7 @@ export const notesB: AreaServiceNote[] = [
       "Students living in JLT can often walk to the appointment, which avoids the school-run traffic.",
     ],
     faqs: [
-      { q: "How much do braces cost in JLT?", a: "Metal braces are typically AED 6,000 to 12,000 in Dubai and ceramic AED 9,000 to 16,000. Lingual braces cost more. These are ranges; the clinic quotes after an assessment and X-rays." },
+      { q: "Can my teenager get to braces adjustments in JLT without a car?", a: "Usually. Clinics sit in the cluster podiums, linked by lakeside paths, and DMCC and DAMAC Properties metro stations connect JLT to the Marina and Al Barsha. Pick a clinic in or next to your own cluster so an adjustment fits after school." },
       { q: "How often are adjustment visits?", a: "Usually every four to eight weeks. Each visit is short, often 20 to 30 minutes." },
       { q: "Are ceramic braces a good choice for working adults?", a: "They are less visible than metal and work in the same way. They can stain if you drink a lot of coffee or tea, and they cost more, so ask the orthodontist whether aligners might suit your case instead." },
     ],
@@ -128,11 +128,11 @@ export const notesB: AreaServiceNote[] = [
     service: "root-canal",
     metaTitle: "Root Canal Treatment in JLT: Cost & Access",
     metaDescription: "Root canal treatment in JLT, Dubai: typical costs for front teeth and molars, the crown afterwards, and getting seen quickly in a cluster clinic.",
-    answer: "Root canal treatment removes infected pulp from inside a tooth and seals the canals so the tooth can be saved. In Dubai it typically costs AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, with the crown extra. In JLT, people with a throbbing tooth can often find a same-week slot within walking distance of their tower.",
+    answer: "Root canal treatment removes infected pulp from inside a tooth and seals the canals so the tooth can be saved. Dubai clinics usually charge AED 1,000 to 2,500 on a single-canal front tooth and AED 1,800 to 4,500 on a molar, with the crown billed separately. In JLT, people with a throbbing tooth can often find a same-week slot within walking distance of their tower.",
     local: [
       "A tooth that needs a root canal rarely waits politely for the weekend. Pain at night, sensitivity to hot drinks that lingers, or a gum swelling near one tooth are common triggers. JLT has a dense spread of clinics across its clusters, which makes it realistic to call two or three in a morning and find one that can see you the same or next day.",
       "Root canal work takes one or two visits of about an hour to ninety minutes each. For someone working in a DMCC tower, the first appointment is usually about relieving pain: opening the tooth, cleaning out the infected pulp and placing a dressing. The canals are then shaped and sealed, sometimes at a second visit a week or two later. A temporary filling holds until a crown is made.",
-      "Molar root canals and retreatments of old fillings are more technical. If you are told the canals are curved, calcified or previously treated, ask whether an endodontist (a root canal specialist) works at the clinic or nearby. You can check the title on the DHA register through Sheryan. Retreatment usually costs AED 2,500 to 6,000.",
+      "Molar root canals and retreatments of old fillings are more technical. If you are told the canals are curved, calcified or previously treated, ask whether an endodontist (a root canal specialist) works at the clinic or nearby; the title appears on the dentist's DHA licence. Retreatment usually costs AED 2,500 to 6,000.",
       "The crown is the part people forget to budget for. Back teeth treated with a root canal usually need one, at AED 1,200 to 4,500. Many Dubai insurance plans cover root canals as necessary treatment but need pre-approval with an X-ray, which the clinic submits; allow a day or two for the answer.",
     ],
     tips: [
@@ -142,7 +142,7 @@ export const notesB: AreaServiceNote[] = [
       "If swelling spreads towards your eye or neck, go to a hospital emergency department instead.",
     ],
     faqs: [
-      { q: "How much is root canal treatment in JLT?", a: "Typical Dubai ranges are AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar. The crown is charged separately. The exact fee depends on the tooth and the number of canals." },
+      { q: "Can I have a root canal at lunchtime and go back to my JLT office?", a: "A first visit to relieve pain often takes about an hour, and most people return to work afterwards with a numb lip for a few hours. Book a longer molar appointment at the end of the day if you have meetings or calls." },
       { q: "Can a root canal be done in one visit?", a: "Sometimes, if the infection is limited. Teeth with an abscess or curved canals often need two visits." },
       { q: "Does insurance cover root canal treatment in Dubai?", a: "Many plans do, subject to the annual dental limit and pre-approval. The clinic sends your X-ray and treatment code to the insurer before starting the full treatment." },
     ],
@@ -152,12 +152,12 @@ export const notesB: AreaServiceNote[] = [
     service: "teeth-whitening",
     metaTitle: "Teeth Whitening in JLT: Prices & Options",
     metaDescription: "Teeth whitening in JLT, Dubai: in-clinic and take-home prices, which suits an office schedule, sensitivity, and what to check with clinics in the clusters.",
-    answer: "Professional whitening lightens natural teeth with a peroxide gel, either in a 60 to 90 minute clinic session or with custom trays at home. Dubai clinics usually charge AED 700 to 1,800 for a take-home tray course and AED 1,200 to 3,000 for a session in the chair. JLT clinics often book whitening for early evenings, which suits people coming straight from the office.",
+    answer: "Professional whitening lightens natural teeth with a peroxide gel, either in a 60 to 90 minute clinic session or with custom trays at home. Dubai clinics usually charge AED 700 to 1,800 for a take-home tray course and AED 1,200 to 3,000 for a session in the chair. A clinic session fits an early evening after work, and tray courses are done at home.",
     local: [
       "Coffee is a fact of life in JLT's office towers, and so is the yellowing it leaves behind. For many people here, the first useful step is a scale and polish, which removes surface stain and often brightens teeth enough on its own. Whitening only changes the colour of the tooth itself, so it makes sense to clean first and then decide.",
       "The choice is usually between one in-clinic session and a course of home trays. An in-clinic session gives a quick, visible change and suits people who want results before an event. Trays take one to two weeks of wear, usually in the evening or overnight, and give the clinic and patient more control over sensitivity. Many JLT residents choose trays because they can be done in the flat after work.",
       "Whitening does not change crowns, fillings or veneers. If you have restorations on front teeth, they may look darker afterwards, and replacing them adds cost. A good clinic will point this out at the consultation, so ask directly.",
-      "The gels used in clinics are stronger than the strips sold in pharmacies, which is why the dentist checks your gums and existing fillings first. Confirm the dentist is DHA licensed on Sheryan before agreeing to an in-clinic session, and treat very cheap offers with caution. Insurance does not cover whitening.",
+      "The gels used in clinics are stronger than the strips sold in pharmacies, which is why the dentist checks your gums and existing fillings first. A very cheap offer that skips that examination is worth walking past. Insurance does not cover whitening, so the price you agree is the price you pay.",
     ],
     tips: [
       "Book a cleaning first; it may be all you need.",
@@ -166,7 +166,7 @@ export const notesB: AreaServiceNote[] = [
       "Tell the dentist about any sensitivity before starting.",
     ],
     faqs: [
-      { q: "How much is teeth whitening in JLT?", a: "Typical Dubai prices are AED 700 to 1,800 for take-home trays and AED 1,200 to 3,000 for a clinic session. A combination costs more. These are ranges rather than quotes." },
+      { q: "Can I have whitening after work in JLT?", a: "An in-clinic session takes 60 to 90 minutes, so an early-evening slot in a cluster clinic is realistic. Opening hours for JLT clinics are summarised near the top of this page; call to check that whitening is booked in that slot." },
       { q: "How long does teeth whitening last?", a: "Often one to three years, depending on diet and smoking. Occasional top-ups with your trays help it last." },
       { q: "Will whitening make my teeth sensitive?", a: "Some sensitivity for a day or two is common. Dentists can lower the gel strength or add desensitising gel if you are prone to it." },
     ],
@@ -180,8 +180,8 @@ export const notesB: AreaServiceNote[] = [
     local: [
       "A full smile makeover is a bigger commitment than a few veneers, and the visit pattern reflects it. Expect a planning stage with photos, scans and usually a digital design, then a long preparation appointment that can take three hours or more, followed by temporary veneers for one to three weeks while the lab works. For people working in JLT, that long preparation day is best booked as leave rather than squeezed into a lunch break.",
       "The term Hollywood smile covers very different work. Some clinics mean composite veneers on 16 to 20 teeth, which can be done faster and with little drilling. Others mean porcelain or zirconia on both arches. Ask exactly how many teeth, which material and how much enamel will be removed, because two quotes with the same name may describe different treatments.",
-      "A plan for this many teeth benefits from someone with advanced restorative training, often a prosthodontist. Search the dentist on Sheryan and look at the licence category. It is also reasonable to ask to see the clinic's own before-and-after cases and to ask who will treat you on each visit, not only who runs the consultation.",
-      "Clinics in JLT and neighbouring Dubai Marina compete for this work, so it is worth getting two written plans. Payment plans are common for makeovers of this size. Insurance will not contribute to a cosmetic makeover.",
+      "A plan for this many teeth benefits from someone with advanced restorative training, often a prosthodontist; the licence category on Sheryan shows whether you are seeing one. It is also reasonable to ask to see the clinic's own before-and-after cases and to ask who will treat you on each visit, not only who runs the consultation.",
+      "With clinics on both sides of Sheikh Zayed Road, it is easy to get a second written plan from a practice in Dubai Marina without much travel. Ask about payment plans if you need to spread the cost; insurance will not contribute to a cosmetic makeover.",
     ],
     tips: [
       "Take a day off for the preparation appointment.",
@@ -190,8 +190,8 @@ export const notesB: AreaServiceNote[] = [
       "Ask what the warranty covers if a veneer chips in the first years.",
     ],
     faqs: [
-      { q: "How much does a Hollywood smile cost in JLT?", a: "In Dubai, porcelain or E.max on 16 to 20 teeth typically costs AED 32,000 to 100,000, and composite AED 12,000 to 40,000. A plan for only the upper teeth costs less." },
-      { q: "How long does a Hollywood smile take?", a: "About two to four weeks after planning for porcelain, with a few visits. Composite makeovers can sometimes be finished in one or two long sessions." },
+      { q: "Does a Hollywood smile have to cover both arches?", a: "No. Many people treat only the ten upper teeth that show when they smile, which in Dubai typically costs AED 20,000 to 50,000 in porcelain or E.max. Ask the dentist whether your lower teeth need anything beyond whitening." },
+      { q: "How much time off work should I plan in JLT?", a: "Plan a full day for the long preparation appointment and expect two to four weeks of temporaries while the lab works. The fitting and review visits are shorter and can usually be booked around office hours." },
       { q: "Is a Hollywood smile reversible?", a: "Porcelain veneers and crowns are not, because enamel is removed. Composite needs less preparation, but it still needs maintenance and replacement over time." },
     ],
   },
@@ -214,8 +214,8 @@ export const notesB: AreaServiceNote[] = [
       "Expect a little gum tenderness afterwards if it has been a while.",
     ],
     faqs: [
-      { q: "How much is a teeth cleaning in JLT?", a: "A plain scale and polish in a JLT podium clinic usually falls within the Dubai range of AED 250 to 800. Adding the dentist's check-up and X-rays takes it to roughly AED 350 to 1,000." },
-      { q: "How often should I get my teeth cleaned?", a: "Most adults need a cleaning every six to twelve months. People with gum problems may need it more often, on the dentist's advice." },
+      { q: "Can I fit a hygiene appointment into a JLT lunch break?", a: "Usually. A scale and polish takes 30 to 60 minutes, and a clinic in your own cluster or the next one is a short walk along the podium level. Lunchtime slots go first, so book a week or two ahead." },
+      { q: "Is coffee staining a reason to book a cleaning before whitening?", a: "Yes. A scale and polish removes surface stain from coffee and tea, and for some people that is enough. Whitening only changes the colour of the tooth itself, so clean first and decide afterwards." },
       { q: "Does insurance cover cleaning in Dubai?", a: "Enhanced plans often do, once or twice a year. Basic plans usually do not. The clinic can check your cover before the appointment." },
     ],
   },
@@ -224,7 +224,7 @@ export const notesB: AreaServiceNote[] = [
     service: "emergency-dentist",
     metaTitle: "Emergency Dentist in JLT: Same-Day Care",
     metaDescription: "Emergency dentist in JLT, Dubai: what counts as urgent, typical emergency fees, reaching a cluster clinic fast, and when to go to hospital or call 998.",
-    answer: "An emergency dentist treats severe toothache, swelling, a broken or knocked-out tooth, or bleeding that will not stop. In Dubai an emergency consultation with an X-ray typically costs AED 200 to 800, with treatment extra. In JLT, start by calling clinics in your own cluster or the next one. Swelling spreading to the eye or neck, or trouble breathing, needs 998 or a hospital.",
+    answer: "An emergency dentist treats severe toothache, swelling, a broken or knocked-out tooth, or bleeding that will not stop. The first emergency visit with an X-ray is usually AED 200 to 800 in Dubai, and treatment is added on top. In JLT, start by calling clinics in your own cluster or the next one. Swelling spreading to the eye or neck, or trouble breathing, needs 998 or a hospital.",
     local: [
       "JLT's layout helps in a dental emergency. With clinics scattered across the cluster podiums, there is often one within a few minutes' walk of your tower, and walking avoids the slow internal roads and the search for paid parking. Phone first, because clinics in the clusters vary in how late they stay open, and say clearly that you are in pain or have broken a tooth.",
       "For a knocked-out adult tooth, time matters. Hold it by the crown, not the root, rinse it briefly if dirty, and try to put it back in the socket or keep it in milk. Then get to a clinic as quickly as you can. For a broken tooth, bring any pieces in a clean container.",
@@ -239,7 +239,7 @@ export const notesB: AreaServiceNote[] = [
     ],
     faqs: [
       { q: "Is there an emergency dentist open now in JLT?", a: "Opening times and same-day capacity vary from clinic to clinic, so call ahead and say it is urgent. For severe swelling or breathing problems, go to a hospital." },
-      { q: "How much is an emergency dentist visit in JLT?", a: "A consultation with an X-ray typically costs AED 200 to 800 in Dubai. Pain relief treatment, temporary fillings or extractions are extra." },
+      { q: "Where can I go at night if no JLT clinic answers?", a: "Try clinics across Sheikh Zayed Road in Dubai Marina, and check the late-night list on this page. If there is facial swelling, a fever or trouble swallowing, go to a hospital emergency department or call 998 instead." },
       { q: "What should I do with a broken tooth until I get to the clinic?", a: "Rinse with warm water, keep any pieces, and use a cold compress on your cheek if it is swollen. Avoid chewing on that side." },
     ],
   },
@@ -254,7 +254,7 @@ export const notesB: AreaServiceNote[] = [
       "Al Barsha is one of the better parts of Dubai to shop around for veneers, simply because of its range. You will find clinics inside medical centres near Mall of the Emirates, small practices on the ground floor of apartment blocks in Al Barsha 1, and converted villas on the quieter streets of Al Barsha 2 and 3. Their prices and approaches differ, and getting more than one written plan is normal here.",
       "When comparing, line up the same things: material (composite, porcelain or E.max), number of teeth, whether a mock-up or digital smile design is included, and how many visits are planned. A clinic quoting for eight veneers and another quoting for four are not offering cheaper and dearer versions of the same thing; one of them may be recommending more work than you need.",
       "Getting around matters more than it looks on a map. Al Barsha 1 is walkable from the Mall of the Emirates metro station, but clinics in Al Barsha 3 or near Al Barsha Pond Park are a taxi or drive away, and Umm Suqeim Street backs up at rush hour. Villa clinics often have their own small car park, which is easier than mall parking on a weekend.",
-      "Before any tooth is prepared, confirm the dentist's DHA licence on Sheryan. Ask whether they are a general dentist or a prosthodontist, and how many veneer cases they do. Veneers are cosmetic, so insurance will not normally help, but many clinics in the area offer instalment plans.",
+      "Ask whether the dentist preparing the teeth is a general dentist or a prosthodontist, and how many veneer cases they do in a typical month. Barsha Heights, across Sheikh Zayed Road, is a separate cluster of towers with its own clinics; if you work there, compare one of them with a clinic in Al Barsha 1 rather than assuming the mall side is nearer. Veneers are cosmetic, so insurance will not normally help; ask whether the clinic offers instalments.",
     ],
     tips: [
       "Ask each clinic for a written plan listing material, tooth count and visits.",
@@ -263,7 +263,7 @@ export const notesB: AreaServiceNote[] = [
       "Consider whitening first if you want lighter veneers to match your other teeth.",
     ],
     faqs: [
-      { q: "How much are veneers in Al Barsha?", a: "Typical Dubai ranges apply: AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. The clinic confirms after an examination." },
+      { q: "Is Barsha Heights the same as Al Barsha?", a: "No. Barsha Heights, once called Tecom, is a cluster of towers on the other side of Sheikh Zayed Road. Al Barsha 1, 2, 3 and Al Barsha South sit around and behind the Mall of the Emirates. Check which side a clinic is on before you book." },
       { q: "Are composite or porcelain veneers better?", a: "Porcelain lasts longer and resists staining but costs more and needs a lab. Composite is cheaper and quicker but needs polishing and repairs over time. The right choice depends on your teeth and budget." },
       { q: "How long do veneers last?", a: "Composite veneers often last around five to seven years, and porcelain longer with good care. Grinding and biting hard objects shorten their life." },
     ],
@@ -273,11 +273,11 @@ export const notesB: AreaServiceNote[] = [
     service: "invisalign",
     metaTitle: "Invisalign in Al Barsha: Price & Clinics",
     metaDescription: "Invisalign in Al Barsha, Dubai: typical aligner prices, mall and villa clinics near Mall of the Emirates, check-ins, and what to ask before you start.",
-    answer: "Invisalign uses a series of clear, removable aligners worn about 22 hours a day to move teeth gradually. In Dubai a short course usually costs AED 6,000 to 12,000 and a full case AED 14,000 to 25,000, over 6 to 18 months. Al Barsha offers a mix of mall-based and villa clinics, many open into the evening, which helps with regular reviews.",
+    answer: "Invisalign uses a series of clear, removable aligners worn about 22 hours a day to move teeth gradually. In Dubai a short course usually costs AED 6,000 to 12,000 and a full case AED 14,000 to 25,000, over 6 to 18 months. Al Barsha offers a mix of clinics near the mall and quieter villa practices, so you can pick one on your route for regular reviews.",
     local: [
       "Al Barsha attracts aligner patients from well beyond its boundaries because it sits between the Marina and Downtown and has a metro station at Mall of the Emirates. Many patients are residents of Al Barsha's apartment blocks and family villas; others work in Dubai Internet City or Media City and find a clinic near the mall easy to reach after work.",
-      "Clinics near the mall tend to keep longer hours, often into the evening, while villa clinics in Al Barsha 2 and 3 are quieter and easier to park at. Either can be a good choice. What matters more is the plan: how many aligners, whether refinements are included, and who is supervising the case.",
-      "Check the dentist's licence on Sheryan. A specialist orthodontist has more training in bite correction, while a general dentist may be well suited to simple spacing or crowding. Ask to see the 3D simulation (ClinCheck) and how many stages it shows before paying a deposit.",
+      "Clinics near the mall and villa clinics in Al Barsha 2 and 3 suit different routines: the first are reachable by metro, the second are quieter and easier to park at. Listed evening and weekend opening for Al Barsha clinics is summarised on this page. What matters more is the plan: how many aligners, whether refinements are included, and who is supervising the case.",
+      "A specialist orthodontist has more training in bite correction, while a general dentist may be well suited to simple spacing or crowding, so ask which you will see. Ask to see the 3D simulation (ClinCheck) and how many stages it shows before paying a deposit.",
       "Families in Al Barsha sometimes consider aligners for teenagers as well. Invisalign has a teen version, but compliance is the real question: if a teenager will not wear trays all day, fixed braces may be more reliable. Insurance rarely covers adult aligners, though some plans with an orthodontic benefit help for children after pre-approval.",
     ],
     tips: [
@@ -289,7 +289,7 @@ export const notesB: AreaServiceNote[] = [
     faqs: [
       { q: "What does Invisalign cost in Al Barsha?", a: "Al Barsha quotes generally follow the Dubai pattern: about AED 6,000 to 12,000 for a limited case and AED 14,000 to 25,000 when both arches and the bite are treated. Other aligner brands can cost AED 5,000 to 15,000." },
       { q: "How long does Invisalign take?", a: "Most adult cases take 6 to 18 months, depending on the movement needed and how consistently the trays are worn." },
-      { q: "Can teenagers in Al Barsha have Invisalign?", a: "Yes, there is a teen version. It works well for teenagers who wear the trays consistently; otherwise braces may be more reliable." },
+      { q: "Is there an Invisalign clinic near Mall of the Emirates metro?", a: "Al Barsha 1, the grid of buildings behind the mall, is the part of Al Barsha within walking distance of Mall of the Emirates station. The clinic list on this page gives each address; clinics in Al Barsha 2, 3 or South are a short taxi ride from the station." },
     ],
   },
   {
@@ -297,21 +297,21 @@ export const notesB: AreaServiceNote[] = [
     service: "dental-implants",
     metaTitle: "Dental Implants Al Barsha: Cost & Planning",
     metaDescription: "Dental implants in Al Barsha, Dubai: price per tooth, CBCT scans, grafts and specialist planning, plus how to compare implant quotes across the area.",
-    answer: "A dental implant replaces a missing tooth root with a titanium or zirconia post that later carries a crown. At Dubai private clinics a single implant with abutment and crown typically costs AED 5,000 to 12,000, with scans and grafts often extra. Al Barsha has large medical centres as well as small practices; ask which centre does the CBCT scan and who places the implant.",
+    answer: "A dental implant replaces a missing tooth root with a titanium or zirconia post that later carries a crown. At Dubai private clinics a single implant with abutment and crown typically costs AED 5,000 to 12,000, with scans and grafts often extra. Al Barsha has multi-specialty medical centres as well as small practices; ask where the CBCT scan is done and who places the implant.",
     local: [
-      "Implants are a planned treatment, and Al Barsha's larger medical centres suit that planning. Some combine a general dentist, an oral surgeon or periodontist and a prosthodontist under one roof, with a CBCT scanner in the building. That means fewer referrals and fewer trips across the city, which counts when you need four to six visits over several months.",
-      "Smaller clinics in Al Barsha can also do implants well, often with a visiting surgeon. Ask who places the implant, who makes the crown and whether the same team follows you through. If the scan has to be done at a radiology centre, ask where and how much it costs.",
+      "Implants are a planned treatment of four to six visits over several months. Al Barsha has both multi-specialty medical centres, where a dental department sits next to a GP and a pharmacy, and small single-dentist practices. Ask any of them whether the surgeon, the dentist who makes the crown and the 3D scanner are all in the same building, because each referral elsewhere adds a trip.",
+      "Ask who places the implant, who makes the crown and whether the same team follows you through. Implant work may be done by an oral surgeon, a periodontist, a prosthodontist or a general dentist with implant training. If the scan has to be done at a radiology centre, ask where and how much it costs.",
       "Implant quotes vary across the area, and the headline price is not always the full price. Ask whether the figure covers the implant post only or the post, abutment and crown together. Check the implant brand: well-known systems with long track records cost more than value systems. Bone grafting, at AED 1,500 to 5,000 per site, or a sinus lift can change the total considerably.",
       "Getting to an Al Barsha clinic is usually a drive or taxi via Sheikh Zayed Road, Al Khail Road or Umm Suqeim Street. On the surgery day, arrange a lift home. Insurance rarely pays for implants in Dubai unless you have an enhanced dental plan, and pre-approval is needed.",
     ],
     tips: [
       "Ask whether the quote covers the post, abutment and crown together.",
-      "Choose a clinic with an on-site CBCT scanner to avoid an extra trip.",
-      "Confirm the surgeon's specialty on Sheryan.",
+      "Ask whether the CBCT scan is done in the building or at an outside centre.",
+      "Ask for the surgeon's name and specialty in writing with the plan.",
       "Arrange a lift home after placement; do not drive yourself if you have had sedation.",
     ],
     faqs: [
-      { q: "How much is one dental implant in Al Barsha?", a: "For a single tooth with post, abutment and crown, Dubai clinics commonly quote AED 5,000 to 12,000, and Al Barsha is no exception. Grafts and scans can be extra. These are ranges, not quotes." },
+      { q: "What does an Al Barsha implant quote need to include?", a: "The implant post, abutment and crown together, the implant brand, the 3D scan, any bone graft (AED 1,500 to 5,000 per site in Dubai) and the review visits. A low headline price sometimes covers the post only." },
       { q: "Do implants hurt?", a: "The placement is done under local anaesthetic. Afterwards, most people manage the soreness with paracetamol or ibuprofen for a few days." },
       { q: "Is everyone suitable for implants?", a: "Not always. Active gum disease, uncontrolled diabetes or heavy smoking can affect healing. The dentist checks this at the consultation." },
     ],
@@ -324,7 +324,7 @@ export const notesB: AreaServiceNote[] = [
     answer: "A pediatric dentist looks after children's teeth from the first tooth to the teenage years, with the focus on preventing decay. In Dubai a child's check-up typically costs AED 200 to 500. Al Barsha has many families in its villa streets and apartment blocks, and clinics close to schools and to Mall of the Emirates, which helps with after-school appointments.",
     local: [
       "Al Barsha is a family area with schools spread through all three of its sub-districts, and parents here usually want a dentist close to home or to the school gate. A clinic that sees children every week tends to handle a first visit better: short appointments, an explanation before every step and no rush to treat at the first sign of nervousness.",
-      "Ask whether the clinic has a specialist paediatric dentist or a general dentist who sees children. Both can do check-ups. For a child with several cavities, strong anxiety or additional needs, a specialist is a better fit. The DHA licence lookup on Sheryan shows the title.",
+      "Ask whether the clinic has a specialist paediatric dentist or a general dentist who sees children. Both can do check-ups. For a child with several cavities, strong anxiety or additional needs, a specialist is a better fit, and the paediatric title appears on the dentist's DHA licence.",
       "Preventive work is relatively inexpensive: fluoride varnish around AED 100 to 300 and fissure sealants around AED 150 to 400 per tooth. Sealants on the first permanent molars, usually from around age six, are one of the most useful things a clinic can do for a child. If a child needs extensive treatment under general anaesthetic, which is uncommon, costs rise sharply and the work is done in a hospital or day surgery setting.",
       "Parking varies across Al Barsha. Villa clinics usually have space at the door, while clinics near the mall share busy car parks. If you have small children with you, that can make a big difference to how the visit goes. Most family insurance plans in Dubai cover children's check-ups, but confirm the network before booking.",
     ],
@@ -335,8 +335,8 @@ export const notesB: AreaServiceNote[] = [
       "Bring the child's insurance card and any previous X-rays.",
     ],
     faqs: [
-      { q: "Where can I find a pediatric dentist in Al Barsha?", a: "Ask each clinic whether a specialist paediatric dentist sees children there and on which days. Compare the clinics listed here, then check the dentist's title on Sheryan." },
-      { q: "How much is a child's dental check-up in Al Barsha?", a: "Most Al Barsha clinics charge within Dubai's usual AED 200 to 500 for a child's check-up. Fluoride, sealants and fillings are added separately." },
+      { q: "Where can I find a pediatric dentist in Al Barsha?", a: "Al Barsha clinics that list children's dentistry are marked in the clinic list above. Ask each one whether a specialist paediatric dentist sees children there and on which days." },
+      { q: "Is a villa clinic or a clinic near the mall easier with small children?", a: "Villa clinics in Al Barsha 2 and 3 usually have parking at the door, which helps with a pushchair or two children. Clinics near Mall of the Emirates share busy car parks but are reachable by metro. Choose by how you will travel." },
       { q: "My child is scared of the dentist. What can I do?", a: "Ask for a short first visit with no treatment, just a look and a chat. Paediatric dentists are trained to work with anxious children." },
     ],
   },
@@ -345,12 +345,12 @@ export const notesB: AreaServiceNote[] = [
     service: "braces",
     metaTitle: "Braces in Al Barsha: Costs for Teens & Adults",
     metaDescription: "Braces in Al Barsha, Dubai: metal, ceramic and lingual price ranges, adjustment visits near home or school, and how to check your orthodontist's licence.",
-    answer: "Braces use brackets and a wire to move teeth and correct the bite over 12 to 24 months. In Dubai, metal braces typically cost AED 6,000 to 12,000 and ceramic AED 9,000 to 16,000 for the full course. Al Barsha's mix of family homes and schools means many local clinics see teenagers regularly, with adjustments every four to eight weeks.",
+    answer: "Braces use brackets and a wire to move teeth and correct the bite over 12 to 24 months. In Dubai, metal braces typically cost AED 6,000 to 12,000 and ceramic AED 9,000 to 16,000 for the full course. With schools across Al Barsha 1, 2 and 3, a clinic near home or school makes the adjustments every four to eight weeks much easier to keep.",
     local: [
       "For a teenager in Al Barsha, braces mean about two years of regular adjustments, so the location of the clinic is something parents live with. A clinic within a short drive of home or school can turn an adjustment into a quick after-school visit rather than an evening trip across Sheikh Zayed Road.",
       "Orthodontic assessments are commonly suggested from around age seven, and many children start braces between 11 and 14. A specialist orthodontist will look at jaw growth, crowding and the bite, usually with a panoramic X-ray and sometimes a side-view skull X-ray. Ask how long the plan lasts and what happens if the case takes longer than expected.",
       "Adults in Al Barsha also choose braces, especially when aligners are not suitable for their bite. Ceramic brackets are less visible; lingual braces fixed behind the teeth cost from about AED 18,000 to 35,000. Not every clinic offers lingual treatment, so ask before booking a consultation.",
-      "Confirm on Sheryan that the person planning the treatment is a specialist orthodontist if the case is complex. Ask whether the price includes all adjustments, emergency visits for broken brackets and retainers. Some family insurance plans offer orthodontic cover for children with a clear functional need, but they require pre-approval and often cap the amount.",
+      "For a complex case, confirm on Sheryan that the person planning the treatment holds the specialist orthodontist title. Ask whether the price includes all adjustments, emergency visits for broken brackets and retainers. Some family insurance plans offer orthodontic cover for children with a clear functional need, but they require pre-approval and often cap the amount.",
     ],
     tips: [
       "Pick a clinic close to school if your teenager will go after classes.",
@@ -359,8 +359,8 @@ export const notesB: AreaServiceNote[] = [
       "Ask about retainers and their cost before you sign.",
     ],
     faqs: [
-      { q: "How much do braces cost in Al Barsha?", a: "A full course usually costs AED 6,000 to 12,000 with metal brackets or AED 9,000 to 16,000 with ceramic, as elsewhere in Dubai. Lingual braces behind the teeth cost more." },
-      { q: "What age should my child see an orthodontist?", a: "An assessment around age seven is commonly suggested. Many children start treatment between 11 and 14." },
+      { q: "What should a braces quote in Al Barsha include?", a: "The brackets and all adjustment visits, repairs for broken brackets, the X-rays and the retainers at the end, which cost AED 800 to 2,500 when charged separately. Ask what happens to the price if treatment runs longer than planned." },
+      { q: "At what age should an Al Barsha child have an orthodontic check?", a: "Around age seven is commonly suggested, while the jaw is still growing. Many children then start braces between 11 and 14, so a clinic near school saves a lot of travel." },
       { q: "Can adults get braces in Al Barsha?", a: "Yes. Many adults have braces, including ceramic or lingual types. The orthodontist will check your gums and bone first." },
     ],
   },
@@ -369,10 +369,10 @@ export const notesB: AreaServiceNote[] = [
     service: "root-canal",
     metaTitle: "Root Canal Treatment Al Barsha: Fees & Access",
     metaDescription: "Root canal treatment in Al Barsha, Dubai: typical costs by tooth, endodontist referrals, insurance pre-approval and getting seen quickly when in pain.",
-    answer: "Root canal treatment cleans infected or inflamed pulp out of a tooth and seals it, so the tooth can stay instead of being pulled. Dubai prices typically run AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, plus a crown. Al Barsha's medical centres often have an endodontist or can refer to one nearby.",
+    answer: "Root canal treatment cleans infected or inflamed pulp out of a tooth and seals it, so the tooth can stay. Expect roughly AED 1,000 to 2,500 for an incisor or canine and AED 1,800 to 4,500 for a molar at Dubai private clinics, plus a crown. For a curved molar or an old root canal that has failed, ask whether an endodontist works at the clinic or nearby.",
     local: [
       "Al Barsha's size works in your favour when a tooth starts throbbing. Between the medical centres near Mall of the Emirates and the smaller practices in Al Barsha 1, 2 and 3, there is usually somewhere able to see you the same or next day. Call ahead, describe the pain and ask whether the dentist can start treatment at the first visit or only assess it.",
-      "Larger centres in Al Barsha sometimes have an endodontist, a dentist with specialist training in root canals. That helps with molars that have curved canals, teeth that have already had a root canal and failed, or cases where a general dentist is unsure the tooth can be saved. Redoing an old root canal usually costs AED 2,500 to 6,000. You can confirm a specialist title on Sheryan.",
+      "An endodontist is a dentist with specialist training in root canals, and some medical centres include one in their dental department. That helps with molars that have curved canals, teeth that have already had a root canal and failed, or cases where a general dentist is unsure the tooth can be saved. Redoing an old root canal usually costs AED 2,500 to 6,000. If you are referred, ask whether the specialist is in Al Barsha or across the city, so you can plan the trip.",
       "Most root canals take one or two visits of about an hour or so. After the canals are sealed, back teeth usually need a crown, at AED 1,200 to 4,500, to protect them from cracking. Ask whether the clinic quotes the crown with the root canal so you know the full cost.",
       "Many Dubai insurance plans cover root canal treatment as necessary care, within an annual dental limit. The clinic sends an X-ray and a treatment code for pre-approval, which can take a day or two. If the pain is severe, the dentist can usually relieve it first while the approval comes through.",
     ],
@@ -383,9 +383,9 @@ export const notesB: AreaServiceNote[] = [
       "Ask for an endodontist if the tooth has had a root canal before.",
     ],
     faqs: [
-      { q: "How much is a root canal in Al Barsha?", a: "Al Barsha clinics typically quote AED 1,000 to 2,500 for a single-canal front tooth and AED 1,800 to 4,500 for a molar. Add the crown on top for most back teeth." },
+      { q: "Can I be seen the same day for a painful tooth in Al Barsha?", a: "Often, if you call in the morning. Ask whether the dentist can start the root canal at that visit or only assess it. The hours panel on this page shows how many Al Barsha clinics list evening opening." },
       { q: "Is root canal treatment painful?", a: "It is done under local anaesthetic and usually feels similar to a filling. Mild soreness for a few days afterwards is normal." },
-      { q: "Do I need a crown after a root canal?", a: "Back teeth usually do, because they take chewing forces. Front teeth sometimes manage with a filling." },
+      { q: "Will a back tooth need a crown afterwards?", a: "Usually, because molars take most of the chewing force and a root-treated tooth is more brittle. In Dubai a crown typically costs AED 1,200 to 4,500 on top, so ask for both to be quoted together." },
     ],
   },
   {
@@ -393,12 +393,12 @@ export const notesB: AreaServiceNote[] = [
     service: "teeth-whitening",
     metaTitle: "Teeth Whitening Al Barsha: Prices & Choices",
     metaDescription: "Teeth whitening in Al Barsha, Dubai: in-clinic and home tray prices, combining whitening with a mall trip, and checks on gel strength and sensitivity.",
-    answer: "Professional teeth whitening uses peroxide gel to lighten the natural colour of teeth, in the chair or with custom trays at home. In Dubai, home trays typically cost AED 700 to 1,800 and a clinic session AED 1,200 to 3,000. Al Barsha's clinics near Mall of the Emirates often open late, so a session can follow a weekday or weekend errand.",
+    answer: "Professional teeth whitening uses peroxide gel to lighten the natural colour of teeth, in the chair or with custom trays at home. In Dubai, home trays typically cost AED 700 to 1,800 and a clinic session AED 1,200 to 3,000. Clinics within reach of Mall of the Emirates metro station make it possible to fit a session around a weekday or weekend errand.",
     local: [
       "Whitening is a common cosmetic request in Al Barsha, partly because of where the clinics are. A clinic in or near Mall of the Emirates is easy to reach by metro or car, and evening sessions suit people who work during the day. Visitors staying in Al Barsha hotels also ask about it, though anyone with sensitive teeth should allow time for a check-up first.",
       "A dentist should look at your teeth before whitening, not just book you in. Decay, worn enamel or receding gums can make whitening painful, and existing fillings or crowns will not change colour. A clinic that wants to clean and examine first is doing its job properly.",
       "In-clinic whitening gives a faster result in about 60 to 90 minutes. Home trays are cheaper, gentler and easy to top up later. A combination of the two costs AED 1,800 to 4,000 and is popular for people who want both a quick change and a way to maintain it.",
-      "Al Barsha has a wide price range for whitening, and offers are common. Ask exactly what is included: one session or two, trays or not, cleaning first or not. Confirm the dentist is DHA licensed on Sheryan; whitening is not something to have done by unlicensed staff. Insurance does not pay for it.",
+      "Whitening offers are easy to find around Al Barsha, and they bundle different things. Ask exactly what is included: one session or two, trays or not, a cleaning first or not. Hotel guests on a short stay should know that sensitivity can last a day or two, so avoid booking it the evening before a flight. Insurance does not pay for whitening.",
     ],
     tips: [
       "Ask for an examination and cleaning before whitening.",
@@ -407,8 +407,8 @@ export const notesB: AreaServiceNote[] = [
       "Expect fillings and crowns to stay the same colour.",
     ],
     faqs: [
-      { q: "How much does teeth whitening cost in Al Barsha?", a: "Home trays usually cost AED 700 to 1,800 and a chair-side session AED 1,200 to 3,000 in Dubai; Al Barsha mall clinics often bundle the two at a higher price." },
-      { q: "Is laser teeth whitening better?", a: "Light- or laser-activated systems are a type of in-clinic whitening. The gel does the work; results are similar to other in-clinic methods." },
+      { q: "Can I get my teeth whitened while staying at an Al Barsha hotel?", a: "Yes, if a dentist examines you first. An in-clinic session takes 60 to 90 minutes, but allow a day for any sensitivity to settle, and ask whether trays can be made in time if you want to keep whitening at home." },
+      { q: "Is a whitening offer with trays included better value?", a: "It can be. The combined in-clinic session and take-home trays typically costs AED 1,800 to 4,000 in Dubai, and the trays let you top up later with gel at AED 150 to 400 a pack." },
       { q: "Can I whiten my teeth if I have crowns?", a: "Whitening will not change the colour of crowns, veneers or fillings. Your dentist will explain whether they would need replacing to match." },
     ],
   },
@@ -421,7 +421,7 @@ export const notesB: AreaServiceNote[] = [
     local: [
       "Al Barsha's cosmetic clinics range from small, design-focused practices in villas to dental departments in larger medical centres. That spread is useful for a Hollywood smile, because the plans you receive will differ in more than price. One clinic may suggest ten upper veneers, another twenty across both arches, and a third may recommend straightening first.",
       "The planning stage should involve photos, a digital or physical design, and a mock-up so you can see the result on your own face. Ask how much enamel will be removed for each tooth and whether any teeth need crowns rather than veneers. Crowns remove more tooth structure and are harder to undo.",
-      "For extensive work, look for a prosthodontist or a dentist with substantial cosmetic experience, and verify their DHA licence on Sheryan. Ask to see cases the dentist has done personally and who will be present at the long preparation appointment.",
+      "For extensive work, look for a prosthodontist or a dentist with substantial cosmetic experience; a prosthodontist holds that specialist title on their DHA licence. Ask to see cases the dentist has done personally and who will be present at the long preparation appointment.",
       "Allow two to four weeks between preparation and fitting, with temporary veneers in between. Clinics in Al Barsha are mostly reached by car or taxi; if you are travelling from outside Dubai, plan where you will stay for the full period. Many clinics spread the cost over instalments, but no insurer will contribute to cosmetic work.",
     ],
     tips: [
@@ -431,9 +431,9 @@ export const notesB: AreaServiceNote[] = [
       "Book the fitting at least a week before any event you are planning for.",
     ],
     faqs: [
-      { q: "How much is a Hollywood smile in Al Barsha?", a: "Dubai ranges are typically AED 32,000 to 100,000 for porcelain or E.max on 16 to 20 teeth, and AED 12,000 to 40,000 for composite. Fewer teeth cost less." },
-      { q: "How many teeth are included in a Hollywood smile?", a: "Usually 16 to 20, covering every tooth visible when smiling. Some people only need 8 to 10 upper teeth." },
-      { q: "Is a Hollywood smile safe?", a: "It is an established treatment, but it permanently changes the teeth. Choose a licensed dentist, ask questions and make sure the plan suits your teeth and gums." },
+      { q: "Why do Al Barsha clinics suggest different numbers of teeth?", a: "Because a Hollywood smile has no fixed size. One plan may cover the 10 upper teeth that show, another 16 to 20 across both arches, and some suggest straightening first. Ask each clinic why it recommends that number." },
+      { q: "I am visiting Dubai. Can I have a Hollywood smile during my stay?", a: "Porcelain needs two to four weeks between preparation and fitting, plus a review. Plan where you will stay in or near Al Barsha for that whole period, and ask what happens if a veneer needs adjusting after you fly home." },
+      { q: "Can a Hollywood smile be undone?", a: "Porcelain veneers and crowns cannot, because enamel is removed for good. Composite needs less preparation, but still needs maintenance and replacement over the years." },
     ],
   },
   {
@@ -445,7 +445,7 @@ export const notesB: AreaServiceNote[] = [
     local: [
       "Cleaning is the routine visit, and Al Barsha's many family households tend to treat it that way: parents and children booked back to back at the same clinic, every six months or so. If you want to do that, ask for consecutive slots with the hygienist and a paediatric dentist on the same afternoon.",
       "Clinics here vary in how they price the visit. Some list the cleaning alone; others include the examination and bitewing X-rays. Find out exactly what the fee covers and whether the dentist will also examine your teeth. A cleaning without an examination may miss early decay.",
-      "AirFlow or guided biofilm therapy, typically AED 400 to 1,000, is offered by some Al Barsha clinics. It uses a fine powder spray and suits people with stains from coffee or tea, sensitive gums, or braces and implants. A standard scale and polish works well for most people.",
+      "If you have heavy staining, ask about AirFlow or guided biofilm therapy, which Dubai clinics typically price at AED 400 to 1,000. It uses a fine powder spray and suits people with stains from coffee or tea, sensitive gums, or braces and implants. A standard scale and polish works well for most people.",
       "Enhanced Dubai health insurance plans usually include one or two cleanings a year; basic plans often do not. If your gums bleed or the hygienist finds deep pockets, you may need deep cleaning, priced per quarter of the mouth. Al Barsha clinics within walking distance of the Mall of the Emirates metro station suit people coming from other areas.",
     ],
     tips: [
@@ -455,7 +455,7 @@ export const notesB: AreaServiceNote[] = [
       "Mention any bleeding gums when booking.",
     ],
     faqs: [
-      { q: "How much is teeth cleaning in Al Barsha?", a: "Clinics around Al Barsha mostly charge AED 250 to 800 for the cleaning alone, and AED 350 to 1,000 if the examination and X-rays are booked in the same visit." },
+      { q: "Can I book the whole family's cleanings in one Al Barsha visit?", a: "Ask for back-to-back slots with the hygienist and, for younger children, a dentist who sees children on the same afternoon. School holidays and Saturday mornings book up first, so reserve a few weeks ahead." },
       { q: "Does a scale and polish damage enamel?", a: "No. Done properly it removes tartar and stain without harming enamel. Some sensitivity for a day or two is possible." },
       { q: "What is AirFlow cleaning?", a: "A cleaning method that uses a fine powder, air and water to remove stain and plaque. It is usually priced a little higher than a standard clean." },
     ],
@@ -465,12 +465,12 @@ export const notesB: AreaServiceNote[] = [
     service: "emergency-dentist",
     metaTitle: "Emergency Dentist Al Barsha: What to Do Now",
     metaDescription: "Emergency dentist in Al Barsha, Dubai: urgent toothache and broken teeth, typical emergency fees, late-opening clinics and when to go to hospital instead.",
-    answer: "An emergency dentist deals with severe toothache, broken or knocked-out teeth, swelling and bleeding, ideally the same day. In Dubai an emergency visit with an X-ray typically costs AED 200 to 800, plus any treatment. Al Barsha has clinics near Mall of the Emirates that open late. For swelling near the eye or neck, or breathing trouble, call 998 or go to hospital.",
+    answer: "An emergency dentist deals with severe toothache, broken or knocked-out teeth, swelling and bleeding, ideally the same day. Expect AED 200 to 800 for the emergency consultation and X-ray at a Dubai private clinic, plus any treatment. Check the late-opening list on this page and call first. For swelling near the eye or neck, or breathing trouble, call 998 or go to a hospital emergency department.",
     local: [
-      "Al Barsha gets dental emergencies from residents and from the visitors staying in its many hotels. If you are new to the area, start with the clinics near Mall of the Emirates and along the main streets of Al Barsha 1, which tend to keep longer hours. Phone ahead and say what happened; a clinic that cannot see you may know one that can.",
+      "Al Barsha gets dental emergencies from residents and from the visitors staying in its many hotels. If you are new to the area, start with the clinics in Al Barsha 1, the grid behind Mall of the Emirates, because it has the most addresses close together, and check each one's listed hours. Phone ahead and say what happened; a clinic that cannot see you may know one that can.",
       "Most dental emergencies are pain from infection, a cracked or broken tooth, a lost filling or crown, or a knocked-out tooth after a fall. For a knocked-out adult tooth, handle it by the crown, keep it in milk or put it back in its socket, and get to a dentist within the hour if possible. Baby teeth should not be put back.",
       "Emergency consultations in Dubai typically cost AED 200 to 800, and late-evening visits may carry an extra charge of AED 100 to 500. Pain relief by opening the tooth or draining an abscess is extra. If you have insurance, bring the card; emergency treatment is often covered, subject to the plan.",
-      "Not every emergency is for a dental clinic. Facial swelling that is spreading, swelling under the tongue, difficulty breathing or swallowing, a high temperature or a jaw injury after an accident need a hospital emergency department or a call to 998. Do not wait for a dental appointment in those cases.",
+      "Not every emergency is for a dental clinic. Facial swelling that is spreading, swelling under the tongue, difficulty breathing or swallowing, a high temperature or a jaw injury after an accident need a hospital emergency department or a call to 998. Saudi German Hospital in Al Barsha 3 and Mediclinic Parkview in Al Barsha South both have emergency departments.",
     ],
     tips: [
       "Call before you go; opening hours vary across Al Barsha.",
@@ -480,7 +480,7 @@ export const notesB: AreaServiceNote[] = [
     ],
     faqs: [
       { q: "Where can I find an emergency dentist in Al Barsha?", a: "Check the opening hours listed for each clinic on this page, then call to confirm a dentist can see you before travelling." },
-      { q: "How much does an emergency dentist cost in Al Barsha?", a: "Typically AED 200 to 800 in Dubai for the consultation and X-ray, with treatment charged on top." },
+      { q: "I am near Mall of the Emirates with toothache. Where do I start?", a: "Call a clinic in Al Barsha 1 first; the area is dense, so the nearest one is often a few streets from the mall and close to Mall of the Emirates metro station. Describe the pain and any swelling, and ask for the first slot that day. A hospital is for swelling that spreads or a jaw injury." },
       { q: "What should I do about a toothache at night?", a: "Take over-the-counter pain relief as directed, use a cold compress and call a clinic in the morning. Go to hospital if swelling spreads or you have trouble breathing." },
     ],
   },
@@ -493,9 +493,9 @@ export const notesB: AreaServiceNote[] = [
     answer: "Veneers are custom shells, made from composite or porcelain, fixed to the front surface of teeth to change their shape or colour. Typical Dubai prices are AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. Motor City residents can usually find a clinic in the community, which saves repeated drives for fittings.",
     local: [
       "Motor City is a community where nearly everyone drives, and veneers involve several visits: a consultation, often a mock-up, a preparation appointment, and a fitting a week or more later when the lab work comes back. A clinic within the community, or in neighbouring Arabian Ranches or Dubai Sports City, keeps each of those trips short and avoids a run up Sheikh Mohammed Bin Zayed Road or Hessa Street.",
-      "Clinics in Motor City sit mostly in the retail areas around First Avenue and the ground floors of the Uptown Motor City buildings, with easy surface or basement parking. They are usually general family practices. Many offer composite veneers in house and send porcelain work to an outside lab. Ask who will do the preparation and whether the clinic has done similar cases.",
+      "Clinics in Motor City sit mostly in the retail areas around First Avenue and the ground floors of the Uptown Motor City buildings, with surface or basement parking close by. Ask whether composite veneers are built in house and whether porcelain goes to an outside lab, who will do the preparation, and how many similar cases the dentist has done.",
       "Composite veneers suit people who want a lower-cost, reversible change, such as closing a small gap or covering a chipped edge. Porcelain or E.max suits larger colour changes and lasts longer. A family dentist who knows your teeth well may suggest whitening or bonding instead; that is worth considering before agreeing to veneers.",
-      "Confirm the dentist's DHA licence on Sheryan. For a large case involving many teeth, ask whether a prosthodontist is available or whether you would be referred. Veneers are cosmetic, so plan on paying privately; many clinics offer instalment plans.",
+      "For a large case involving many teeth, ask whether a prosthodontist is available in the community or whether you would be referred to Al Barsha or central Dubai, and whether the fitting would then happen there too. Veneers are cosmetic, so plan on paying privately; ask about instalments if the case is large.",
     ],
     tips: [
       "Ask whether porcelain veneers are made by an outside lab and how long it takes.",
@@ -504,8 +504,8 @@ export const notesB: AreaServiceNote[] = [
       "Check clinic hours around school holidays, when family appointments fill up.",
     ],
     faqs: [
-      { q: "How much do veneers cost in Motor City?", a: "Family clinics in Motor City generally quote composite at AED 800 to 2,000 a tooth and porcelain or E.max at AED 2,000 to 5,000, as across Dubai. The figure is confirmed after an examination." },
-      { q: "Can I get porcelain veneers at a family clinic?", a: "Yes, many general dentists place porcelain veneers. For many teeth or complex bites, a prosthodontist may be better." },
+      { q: "Should I compare a Motor City quote with one from Arabian Ranches or Sports City?", a: "For more than two or three teeth, yes. The communities are a few minutes apart by car, so a second written quote naming the material, the lab and the number of teeth costs little extra driving." },
+      { q: "Can a family dentist place porcelain veneers?", a: "General dentists can place porcelain veneers, and a dentist who already knows your teeth is a sensible first opinion. For many teeth or a bite problem, ask about a prosthodontist." },
       { q: "How long does the veneer process take?", a: "Composite: often one visit. Porcelain: two or three visits over one to three weeks." },
     ],
   },
@@ -516,9 +516,9 @@ export const notesB: AreaServiceNote[] = [
     metaDescription: "Invisalign in Motor City, Dubai: aligner prices, teen and adult options, family clinics near First Avenue, and what to ask about the treatment plan.",
     answer: "Invisalign moves teeth with a series of clear, removable aligners changed every week or two and worn most of the day. At Dubai private clinics a minor case usually runs AED 6,000 to 12,000, and a comprehensive one AED 14,000 to 25,000. In Motor City, parents and teenagers often start aligners at the same local clinic and share review appointments.",
     local: [
-      "In a family community like Motor City, aligner questions often come in pairs: a parent who has wanted straighter teeth for years and a teenager who needs orthodontic treatment. Local clinics near First Avenue and the Uptown Motor City buildings are used to booking both on the same afternoon, which saves a second drive.",
+      "In a family community like Motor City, aligner questions often come in pairs: a parent who has wanted straighter teeth for years and a teenager who needs orthodontic treatment. Ask a clinic near First Avenue or in the Uptown Motor City buildings whether both consultations can be booked on the same afternoon, which saves a second drive.",
       "For teenagers, the real issue is wear time. Aligners only work if they are worn 20 to 22 hours a day. Some teens manage that well; others lose trays or leave them out at school. Invisalign Teen includes indicators that show whether the trays are being worn. If you are not sure your child will cope, ask the orthodontist about fixed braces as well.",
-      "Check who is planning the case. Specialist orthodontists have the most training in tooth movement and bite correction. A general dentist trained in aligners may handle mild crowding. Their DHA licence titles are listed on Sheryan.",
+      "Check who is planning the case. Specialist orthodontists have the most training in tooth movement and bite correction. A general dentist trained in aligners may handle mild crowding. For a teenager whose jaw is still growing, an orthodontist's view is worth having before you choose aligners over braces.",
       "Motor City clinics are mostly reached by car, with parking close to the door. Reviews every six to ten weeks are short, but they add up over a year or more. Ask whether refinement aligners and retainers are included; retainers can cost AED 800 to 2,500. Some family insurance plans include orthodontic benefits for children, with pre-approval and a cap.",
     ],
     tips: [
@@ -528,8 +528,8 @@ export const notesB: AreaServiceNote[] = [
       "Keep spare cases in the car and school bag.",
     ],
     faqs: [
-      { q: "How much is Invisalign in Motor City?", a: "Motor City clinics usually price aligners within the Dubai norm: a light case around AED 6,000 to 12,000 and a full two-arch case around AED 14,000 to 25,000." },
-      { q: "Is Invisalign suitable for teenagers?", a: "Often, if they wear the trays consistently. The orthodontist will advise whether aligners or braces suit the case better." },
+      { q: "Can a parent and teenager share Invisalign reviews in Motor City?", a: "Ask the clinic to book both reviews back to back. Reviews every six to ten weeks are short, so one drive to First Avenue or Uptown Motor City can cover both." },
+      { q: "Will my teenager actually wear aligners at school?", a: "That is the real question. Aligners need 20 to 22 hours a day, and trays left in a lunchbox do nothing. If you doubt it, ask the orthodontist about fixed braces, which do not depend on wear time." },
       { q: "How often are check-ups during aligner treatment?", a: "Usually every six to ten weeks, depending on the plan." },
     ],
   },
@@ -541,9 +541,9 @@ export const notesB: AreaServiceNote[] = [
     answer: "Implants replace missing teeth with a post fixed in the jawbone and a crown on top, spread over several visits. A single implant with abutment and crown in Dubai typically costs AED 5,000 to 12,000, excluding most grafts. For Motor City residents, a clinic close to home shortens the four to six visits; ask early whether surgery happens there or is referred.",
     local: [
       "Motor City's position, inland beside Dubai Autodrome, means most residents drive to anything outside the community. For a multi-visit treatment like implants, the number of trips matters. A clinic in Motor City or in nearby Arabian Ranches, Dubai Sports City or Dubai Studio City can make the four to six visits much easier than travelling into central Dubai each time.",
-      "Many Motor City clinics are general family practices. Some place implants in house; others work with a visiting oral surgeon or periodontist, or refer to a specialist centre. Neither is wrong. Ask who places the implant, who makes the crown and where the CBCT scan is done. If the answers involve three locations, factor in the driving.",
+      "A community clinic may place implants in house, work with a visiting oral surgeon or periodontist, or refer you to a specialist centre. Neither is wrong. Ask who places the implant, who makes the crown and where the CBCT scan is done. If the answers involve three locations, factor in the driving.",
       "Implant prices in Dubai depend on the implant system, the crown material and any additional work. Bone grafts cost AED 1,500 to 5,000 per site and sinus lifts AED 3,000 to 8,000 per side. Ask for a written plan that names the implant brand and lists every stage.",
-      "The DHA licence title on Sheryan will tell you whether the surgeon is a specialist. Insurance cover for implants is limited in Dubai; enhanced plans sometimes contribute within the annual dental limit after pre-approval. On the day of placement, arrange for someone to drive you home if sedation is used.",
+      "Ask whether the surgeon is an oral surgeon, a periodontist or a general dentist with implant training; the title is on their DHA licence. Insurance cover for implants is limited in Dubai; enhanced plans sometimes contribute within the annual dental limit after pre-approval. On the day of placement, arrange for someone to drive you home if sedation is used.",
     ],
     tips: [
       "Ask where the CBCT scan is taken and whether it is included.",
@@ -552,7 +552,7 @@ export const notesB: AreaServiceNote[] = [
       "Keep soft food ready at home for the first week.",
     ],
     faqs: [
-      { q: "How much do dental implants cost in Motor City?", a: "Typically AED 5,000 to 12,000 per tooth in Dubai, including abutment and crown. Bone grafting, sinus lifts and scans are usually extra." },
+      { q: "Will I have to leave Motor City for any part of implant treatment?", a: "Possibly. If the clinic has no 3D scanner or the surgeon is based elsewhere, the scan or the surgery may happen in another part of Dubai. Ask at the consultation where each stage happens so you can plan the drives." },
       { q: "How long does implant treatment take?", a: "Three to nine months in total, mostly waiting for the bone to heal around the implant." },
       { q: "Can I replace several teeth with implants?", a: "Yes. Options range from single implants to implant bridges or full-arch treatment such as All-on-4. The dentist will advise after a scan." },
     ],
@@ -565,7 +565,7 @@ export const notesB: AreaServiceNote[] = [
     answer: "Children's dentistry covers check-ups, cleaning, fluoride, sealants and fillings for babies through to teenagers, with a focus on stopping decay early. Check-ups for children usually cost AED 200 to 500 at Dubai clinics. Motor City is full of young families, and its community clinics, with parking near the door, make visits with small children much less stressful.",
     local: [
       "Motor City is one of Dubai's family communities, with villas and townhouses in Green Community Motor City and apartments in Uptown Motor City. Parents here want a dentist who is good with children and close by. Clinics in the community's retail areas mostly have parking near the entrance, which matters when you are juggling a toddler and a baby.",
-      "Ask whether a specialist paediatric dentist sees children at the clinic, or a general dentist. For routine check-ups either is fine. A specialist is better for a very anxious child, a child with many cavities, or a child with additional needs. Their DHA licence title is listed on Sheryan.",
+      "Ask whether a specialist paediatric dentist sees children at the clinic, or a general dentist. For routine check-ups either is fine. A specialist is better for a very anxious child, a child with many cavities, or a child with additional needs, and the paediatric title appears on their DHA licence.",
       "Sedation dentistry is something Motor City parents sometimes search for. For children, most dentists try to treat without sedation first. Laughing gas (nitrous oxide) is used in some clinics for mild anxiety. Treatment under general anaesthetic, which costs AED 4,000 to 15,000 including facility fees, is only for extensive treatment or very young children, and is done in a hospital or day surgery setting.",
       "After-school slots fill quickly in family areas, so book ahead, especially in the weeks before term starts. Most Dubai family insurance plans include children's check-ups; confirm your network with the clinic. Fluoride varnish and sealants on permanent molars are worth asking about at each visit.",
     ],
@@ -576,8 +576,8 @@ export const notesB: AreaServiceNote[] = [
       "Confirm your insurance network covers children's dental care.",
     ],
     faqs: [
-      { q: "Is there a pediatric dentist in Motor City?", a: "Some Motor City clinics see children regularly, and some have specialist paediatric dentists. Check the dentist's title on Sheryan when booking." },
-      { q: "How much is a child's dental check-up in Motor City?", a: "Community clinics here generally charge in line with the rest of Dubai, roughly AED 200 to 500 per check-up, with fluoride, sealants and fillings priced on top." },
+      { q: "Is there a children's dentist in Motor City?", a: "Check the clinics above for those in Motor City that list children's dentistry. Ask whether the dentist who sees children is in every day, and if not, which days." },
+      { q: "Should we use a clinic in Motor City or Arabian Ranches for our children?", a: "The two communities are a few minutes apart by car and share many patients. Choose by after-school availability and how your child gets on with the dentist rather than by a few minutes of driving." },
       { q: "Do children need sedation for dental treatment?", a: "Most do not. Paediatric dentists use gentle techniques first; sedation or general anaesthetic is for specific situations only." },
     ],
   },
@@ -586,11 +586,11 @@ export const notesB: AreaServiceNote[] = [
     service: "braces",
     metaTitle: "Orthodontic Braces in Motor City: Cost",
     metaDescription: "Braces in Motor City, Dubai: metal and ceramic brace costs, orthodontic assessments for children, adjustment visits and what to ask the orthodontist.",
-    answer: "Braces are fixed brackets joined by a wire that moves teeth into place over 12 to 24 months. In Dubai, metal braces typically cost AED 6,000 to 12,000 and ceramic braces AED 9,000 to 16,000. With many school-age children living in Motor City, local clinics regularly assess for braces, and a short drive matters for adjustments every four to eight weeks.",
+    answer: "Braces are fixed brackets joined by a wire that moves teeth into place over 12 to 24 months. In Dubai, metal braces typically cost AED 6,000 to 12,000 and ceramic braces AED 9,000 to 16,000. For Motor City families with school-age children, a clinic in the community or next door keeps adjustments every four to eight weeks to a short drive.",
     local: [
       "Orthodontic treatment is one of the most common reasons Motor City families visit a dentist after routine check-ups. An assessment is often suggested around age seven, when an orthodontist can spot jaw or bite problems early. Most children who need braces start between 11 and 14, once more adult teeth are in.",
       "Braces mean regular adjustments over one to two years, so it helps to have the orthodontist close by. Clinics in Motor City, Arabian Ranches and Dubai Sports City are a few minutes apart, so families often choose based on which orthodontist they like and when they are available rather than distance alone.",
-      "Ask whether the orthodontist is at the clinic every week or visits on fixed days. Many family clinics share a specialist with other branches. Missed adjustments add time to treatment, so a schedule that suits your school run is important. Confirm the Specialist Orthodontist title on Sheryan.",
+      "Ask whether the orthodontist is at the clinic every week or visits on fixed days, since some practices share a specialist between branches. Missed adjustments add time to treatment, so a schedule that suits your school run is important. Confirm the Specialist Orthodontist title on Sheryan.",
       "Ask what is included: adjustments, repairs to broken brackets, X-rays and retainers. Retainers alone can cost AED 800 to 2,500. Some family insurance plans have an orthodontic benefit for children under a certain age with a clear functional need, after pre-approval. Adult braces are rarely covered.",
     ],
     tips: [
@@ -600,8 +600,8 @@ export const notesB: AreaServiceNote[] = [
       "Plan adjustments around exams and travel.",
     ],
     faqs: [
-      { q: "How much do braces cost in Motor City?", a: "Parents in Motor City can expect quotes of about AED 6,000 to 12,000 for metal brackets and AED 9,000 to 16,000 for ceramic, the standard Dubai bands. Ask whether retainers are included." },
-      { q: "When should my child get braces?", a: "Most start between 11 and 14, but an assessment around seven helps catch problems early." },
+      { q: "What if a bracket breaks during the school holidays?", a: "Ask before you start whether the clinic opens during holidays and whether repair visits are in the price. If your family travels for the summer, ask the orthodontist to time adjustments around the trip." },
+      { q: "At what age should a Motor City child see an orthodontist?", a: "An assessment around age seven helps catch jaw and bite problems early. Most children who need braces start between 11 and 14." },
       { q: "Can braces be covered by insurance?", a: "Some plans cover children's orthodontics with a clear functional need, after pre-approval. Check your policy." },
     ],
   },
@@ -610,11 +610,11 @@ export const notesB: AreaServiceNote[] = [
     service: "root-canal",
     metaTitle: "Root Canal in Motor City, Dubai: Costs",
     metaDescription: "Root canal treatment in Motor City, Dubai: typical costs for front teeth and molars, getting seen quickly, crowns, insurance and specialist referrals.",
-    answer: "A root canal treats a tooth whose nerve is infected or dying by cleaning and sealing the canals inside it, avoiding an extraction. Dubai clinics generally charge AED 1,000 to 2,500 on a front tooth and AED 1,800 to 4,500 on a molar, plus the crown. Motor City clinics can usually see an aching tooth quickly, saving a drive into the city.",
+    answer: "A root canal treats a tooth whose nerve is infected or dying by cleaning and sealing the canals inside it, avoiding an extraction. Dubai clinics generally charge AED 1,000 to 2,500 on a front tooth and AED 1,800 to 4,500 on a molar, plus the crown. Calling a clinic inside Motor City first can save a drive into the city with an aching tooth.",
     local: [
-      "A sore tooth is miserable anywhere, but in Motor City the drive adds to it. Most residents would rather be treated in the community than cross Sheikh Mohammed Bin Zayed Road to a clinic they do not know. Local clinics often have same-day or next-day slots, and if they cannot fit you in, one in Arabian Ranches or Dubai Sports City is usually ten to fifteen minutes away.",
+      "A sore tooth is miserable anywhere, but in Motor City the drive adds to it. Most residents would rather be treated in the community than cross Sheikh Mohammed Bin Zayed Road to a clinic they do not know. Call in the morning and ask for the first gap that day; if the community clinics are full, Arabian Ranches and Dubai Sports City are a short drive away.",
       "At the first visit, the dentist takes an X-ray and decides whether the tooth can be saved. If it can, they may start the root canal immediately to relieve pain, then complete it at a second visit. Molars have three or four canals and take longer; front teeth are usually simpler.",
-      "For difficult cases, such as a previous root canal that has failed or canals that are blocked, a general dentist may refer you to an endodontist. Some Motor City clinics have a visiting specialist; others refer to clinics in Al Barsha or central Dubai. Ask early so you know where you will go. Specialist titles appear on Sheryan.",
+      "For difficult cases, such as a previous root canal that has failed or canals that are blocked, a general dentist may refer you to an endodontist. Ask early whether that specialist visits the clinic or practises in Al Barsha or central Dubai, so you know where you will go and how long the drive is.",
       "A back tooth usually needs a crown after a root canal, typically AED 1,200 to 4,500. Many insurance plans in Dubai cover root canals after pre-approval, within the annual limit. Ask the clinic to submit the X-ray and treatment code as soon as possible.",
     ],
     tips: [
@@ -624,7 +624,7 @@ export const notesB: AreaServiceNote[] = [
       "Set money aside for the crown a treated molar will usually need.",
     ],
     faqs: [
-      { q: "How much is a root canal in Motor City?", a: "Front teeth usually cost AED 1,000 to 2,500 and molars AED 1,800 to 4,500 at Dubai clinics, and community practices here price similarly. The crown is extra." },
+      { q: "Is there a root canal specialist near Motor City?", a: "Ask the clinic whether an endodontist visits on set days or where it refers. Retreatment of an old root canal, the case most often referred, typically costs AED 2,500 to 6,000 in Dubai." },
       { q: "How long does a root canal take?", a: "One or two visits of about an hour to 90 minutes each." },
       { q: "Is it better to remove the tooth?", a: "Saving the tooth is usually preferable, because replacing it with an implant or bridge costs more. The dentist will advise if the tooth cannot be saved." },
     ],
@@ -634,12 +634,12 @@ export const notesB: AreaServiceNote[] = [
     service: "teeth-whitening",
     metaTitle: "Teeth Whitening in Motor City: Costs",
     metaDescription: "Teeth whitening in Motor City, Dubai: home tray and in-clinic prices, what suits busy parents, sensitivity, and checks before choosing a local clinic.",
-    answer: "Teeth whitening lightens natural teeth with a peroxide gel applied in the clinic or at home through custom-made trays. Dubai clinics typically charge AED 700 to 1,800 for trays and AED 1,200 to 3,000 for an in-clinic session. Motor City clinics are mostly family practices, and home trays suit parents who cannot spare a long appointment.",
+    answer: "Teeth whitening lightens natural teeth with a peroxide gel applied in the clinic or at home through custom-made trays. Dubai clinics typically charge AED 700 to 1,800 for trays and AED 1,200 to 3,000 for an in-clinic session. For Motor City parents who cannot spare a long appointment, home trays worn in the evening are often the easier route.",
     local: [
       "For a busy household in Motor City, home whitening often fits better than a long clinic session. The clinic takes impressions or a scan, makes custom trays, and you wear them with gel for an hour or overnight over one to two weeks. You can do it after the children are in bed and top up later with more gel.",
       "In-clinic whitening gives a faster change in about 60 to 90 minutes and suits people who want results before a specific date. People in Motor City often search for laser whitening specifically. Light- and laser-activated systems are simply one kind of in-clinic whitening: the peroxide gel does most of the work, and results are broadly similar to other chair-side methods, so do not pay a large premium for the word laser alone.",
       "Before whitening, a dentist should check for decay, gum problems and worn enamel. A cleaning first, typically AED 250 to 800, removes surface stain and gives a better base for whitening. Remember that crowns, veneers and fillings will not change colour.",
-      "Confirm the dentist is DHA licensed on Sheryan. Whitening is not covered by insurance. Ask what is included in a package: trays, gel, follow-up and top-up gel. Teenagers in the family who want whiter teeth should be assessed separately; dentists are usually cautious about whitening young teeth and may suggest a cleaning instead.",
+      "Whitening is not covered by insurance. Ask what is included in a package: trays, gel, follow-up and top-up gel. Teenagers in the family who want whiter teeth should be assessed separately; dentists are usually cautious about whitening young teeth and may suggest a cleaning instead.",
     ],
     tips: [
       "Choose home trays if you cannot spare 90 minutes in the chair.",
@@ -648,7 +648,7 @@ export const notesB: AreaServiceNote[] = [
       "Keep the trays for top-ups.",
     ],
     faqs: [
-      { q: "How much is teeth whitening in Motor City?", a: "Typical Dubai prices are AED 700 to 1,800 for home trays and AED 1,200 to 3,000 for an in-clinic session." },
+      { q: "Is laser whitening in Motor City worth paying extra for?", a: "Not for the word laser alone. The light helps activate the gel, but the peroxide does the bleaching, so results are similar to other in-clinic sessions. Compare what each offer includes instead: trays, top-up gel and a cleaning first." },
       { q: "Which is better, home or in-clinic whitening?", a: "Both work. In-clinic is faster; home trays are gentler and easier to top up. Many people combine them." },
       { q: "Is whitening safe during pregnancy?", a: "Dentists usually advise waiting until after pregnancy and breastfeeding. Ask your dentist." },
     ],
@@ -658,11 +658,11 @@ export const notesB: AreaServiceNote[] = [
     service: "hollywood-smile",
     metaTitle: "Hollywood Smile Motor City: Cost & Steps",
     metaDescription: "Hollywood smile in Motor City, Dubai: typical prices, visits involved, local clinics versus specialist referral, and what to ask before committing.",
-    answer: "A Hollywood smile is a full cosmetic makeover with veneers or crowns on the 16 to 20 teeth that show. In Dubai, porcelain or E.max typically costs AED 32,000 to 100,000 and composite AED 12,000 to 40,000. Motor City clinics are mostly family practices, so ask whether the work is done locally or referred to a cosmetic specialist.",
+    answer: "A Hollywood smile is a full cosmetic makeover with veneers or crowns on the 16 to 20 teeth that show. In Dubai, porcelain or E.max typically costs AED 32,000 to 100,000 and composite AED 12,000 to 40,000. In Motor City, ask early whether the work is done in the community or referred to a cosmetic specialist elsewhere.",
     local: [
-      "A full makeover is a big, irreversible decision, and Motor City residents sometimes start with the family dentist they already trust. That is a reasonable first step: your dentist knows your gums, bite and history, and can tell you honestly whether whitening, bonding or a handful of veneers would get you most of the way for far less. Some Motor City clinics handle Hollywood smile cases in house; others refer to a prosthodontist or cosmetic clinic elsewhere in Dubai.",
+      "A full makeover is a big, irreversible decision, and Motor City residents sometimes start with the family dentist they already trust. That is a reasonable first step: your dentist knows your gums, bite and history, and can tell you honestly whether whitening, bonding or a handful of veneers would get you most of the way for far less. Ask whether they would carry out a full makeover themselves or refer you to a prosthodontist or cosmetic clinic elsewhere in Dubai.",
       "The planning stage matters more than the price. Expect photos, scans, a digital design and a mock-up. Ask how many teeth will be treated, whether veneers or crowns, and how much enamel will be removed. Composite makeovers need less drilling and can sometimes be done in one or two long sessions; porcelain takes two to four weeks.",
-      "Check the dentist's DHA licence on Sheryan and ask to see their own before-and-after cases. For a case with many teeth or a bite problem, a prosthodontist is usually the most qualified. Ask what the warranty covers if a veneer chips or debonds.",
+      "Ask to see the dentist's own before-and-after cases. For a case with many teeth or a bite problem, a prosthodontist is usually the most qualified, and that specialist title appears on their DHA licence. Ask what the warranty covers if a veneer chips or debonds.",
       "If you are referred out, the specialist may be in Al Barsha, Dubai Hills or central Dubai, and porcelain cases need several visits there, so factor the drive along Al Khail Road or Sheikh Mohammed Bin Zayed Road into your choice. Locally, parking is rarely a problem, which helps on a long preparation day; set aside a full morning or afternoon. Ask about instalments, since insurers will not pay for a cosmetic makeover.",
     ],
     tips: [
@@ -672,8 +672,8 @@ export const notesB: AreaServiceNote[] = [
       "Plan a full day for the preparation appointment.",
     ],
     faqs: [
-      { q: "How much does a Hollywood smile cost in Motor City?", a: "Typical Dubai prices are AED 32,000 to 100,000 for porcelain or E.max on 16 to 20 teeth and AED 12,000 to 40,000 for composite." },
-      { q: "Can I get a Hollywood smile at a family clinic?", a: "Some family clinics offer it; others refer to a specialist. Check the dentist's experience and licence." },
+      { q: "Is zirconia an option instead of veneers?", a: "Zirconia crowns on 16 to 20 teeth typically cost AED 24,000 to 90,000 in Dubai, but crowns remove more tooth than veneers. Ask why the dentist suggests crowns before agreeing." },
+      { q: "Can my family dentist in Motor City do a Hollywood smile?", a: "Some family dentists take on smile makeovers; others refer to a specialist. Ask how many full cases they have done and to see the results." },
       { q: "How long does it last?", a: "Porcelain veneers can last many years with good care; composite needs more maintenance and replacement sooner." },
     ],
   },
@@ -682,7 +682,7 @@ export const notesB: AreaServiceNote[] = [
     service: "teeth-cleaning",
     metaTitle: "Teeth Cleaning & Dental Hygiene in Motor City",
     metaDescription: "Dental hygiene and teeth cleaning in Motor City, Dubai: scale and polish prices, AirFlow, family booking tips and what insurance usually covers.",
-    answer: "A scale and polish is a professional clean that removes hardened tartar and stain and checks the health of your gums. In Dubai the clean alone usually costs AED 250 to 800, and AED 350 to 1,000 with a check-up and X-rays. Motor City residents often search for dental hygiene close to home, and local clinics usually have hygiene slots most days.",
+    answer: "A scale and polish is a professional clean that removes hardened tartar and stain and checks the health of your gums. In Dubai the clean alone usually costs AED 250 to 800, and AED 350 to 1,000 with a check-up and X-rays. For Motor City residents, a hygiene visit at a community clinic avoids a drive into town for a routine 30 to 60 minute appointment.",
     local: [
       "Plenty of Motor City residents search for dental hygiene close to home rather than a clinic in town, and it makes sense. A cleaning takes 30 to 60 minutes, the clinics around First Avenue and Uptown Motor City have parking near the door, and the whole visit fits between a school drop-off and the start of a working-from-home morning. There is no need to join the traffic on Sheikh Mohammed Bin Zayed Road for something this routine.",
       "Ask whether the clinic has a dental hygienist or whether the dentist does the cleaning. Hygienist appointments often allow more time for detailed work. Some clinics offer AirFlow or guided biofilm therapy, typically AED 400 to 1,000, which uses a powder spray and suits people with heavy staining, braces or implants.",
@@ -696,8 +696,8 @@ export const notesB: AreaServiceNote[] = [
       "Check insurance cover in advance.",
     ],
     faqs: [
-      { q: "How much is teeth cleaning in Motor City?", a: "Typically AED 250 to 800 in Dubai for a scale and polish, or AED 350 to 1,000 with a check-up and X-rays." },
-      { q: "How often should I have my teeth cleaned?", a: "Every six to twelve months for most adults." },
+      { q: "Is there a dental hygienist in Motor City?", a: "Ask the clinic whether a dedicated hygienist does cleanings or whether the dentist does them. Both are fine; hygienist appointments often allow more time. The clinic list on this page shows which Motor City clinics list cleaning." },
+      { q: "Can I book a cleaning around the school run?", a: "Yes. A mid-morning slot after drop-off is usually easy to reach, with parking near the clinic door around First Avenue and Uptown Motor City. After-school slots go first, so book those ahead." },
       { q: "Is laser dentistry used for cleaning?", a: "Some clinics use lasers for gum treatment, but routine cleaning is done with ultrasonic and hand instruments or powder systems." },
     ],
   },
@@ -706,11 +706,11 @@ export const notesB: AreaServiceNote[] = [
     service: "emergency-dentist",
     metaTitle: "Emergency Dentist Motor City: Urgent Help",
     metaDescription: "Emergency dentist in Motor City, Dubai: toothache, broken teeth and children's injuries, typical emergency fees, nearby options and when to call 998.",
-    answer: "An emergency dentist sees urgent problems such as severe toothache, a knocked-out tooth, facial swelling or a broken tooth on the day. In Dubai an emergency consultation with an X-ray typically costs AED 200 to 800, before treatment. Motor City families should know which local clinic takes emergencies. Swelling spreading to the eye or neck, or breathing trouble, needs 998 or a hospital.",
+    answer: "An emergency dentist sees urgent problems such as severe toothache, a knocked-out tooth, facial swelling or a broken tooth on the day. Dubai clinics usually charge AED 200 to 800 to examine and X-ray an urgent problem, before any treatment. Motor City families should know which local clinic takes emergencies. Swelling spreading to the eye or neck, or breathing trouble, needs 998 or a hospital.",
     local: [
       "In a family community, dental emergencies often involve children: a fall on a scooter, a knock during football, a tooth chipped on a playground. Motor City's parks and cycle paths see plenty of these. Know which clinic in the community or nearby Arabian Ranches or Dubai Sports City will see a child the same day before you need it.",
       "When a permanent tooth is knocked clean out, hold it by the biting end, rinse off dirt with milk or water and push it gently back into the gap, or carry it in milk. Aim to reach a dentist within the hour. Do not put a baby tooth back; take the child to the dentist to check for damage.",
-      "Motor City clinics mostly keep standard hours, with some opening into the evening. Out-of-hours care may mean travelling to a clinic in Al Barsha or central Dubai, where late opening is more common. An out-of-hours charge of AED 100 to 500 may apply.",
+      "This page counts the Motor City clinics whose listed hours include Friday or late evenings. Outside those hours, you may need to drive to a clinic in Al Barsha or another busier area; check the clinic's listed hours and call before you set off. An out-of-hours charge of AED 100 to 500 may apply.",
       "Head injuries, jaw fractures, spreading facial swelling, swelling under the tongue or difficulty breathing or swallowing need a hospital emergency department or a 998 call. Emergency dental visits are often covered by insurance; ask the clinic to check.",
     ],
     tips: [
@@ -720,8 +720,8 @@ export const notesB: AreaServiceNote[] = [
       "Call 998 for jaw injuries or spreading swelling.",
     ],
     faqs: [
-      { q: "Is there an emergency dentist in Motor City?", a: "Some Motor City clinics take same-day emergencies during opening hours. Call first; out of hours, you may need a clinic elsewhere in Dubai." },
-      { q: "How much is an emergency dental visit in Motor City?", a: "Typically AED 200 to 800 in Dubai for the consultation and X-ray, plus treatment." },
+      { q: "Is there an emergency dentist in Motor City?", a: "Call the community clinics first and ask for a same-day slot during opening hours. Out of hours, you may need a clinic elsewhere in Dubai; the late-night list on this page is a starting point." },
+      { q: "My child hit a tooth at the Motor City park. Which is urgent?", a: "A knocked-out adult tooth needs a dentist within the hour. A chipped or loose tooth without heavy bleeding can usually be seen the same or next day. A head injury, a possible jaw fracture or trouble breathing needs a hospital or 998." },
       { q: "My child knocked out a baby tooth. What should I do?", a: "Do not put it back. Stop the bleeding with gentle pressure and see a dentist to check the area." },
     ],
   },
@@ -731,11 +731,11 @@ export const notesB: AreaServiceNote[] = [
     service: "veneers",
     metaTitle: "Veneers in JVC, Dubai: Costs & Tips",
     metaDescription: "Veneers in JVC, Dubai: composite and porcelain price ranges, neighbourhood clinics on building ground floors, and what newcomers should check first.",
-    answer: "Veneers cover the front of teeth with a thin layer of composite resin or porcelain to improve shape, colour or small gaps. Dubai prices are typically AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. JVC clinics are mostly neighbourhood practices, so composite veneers done in one visit are a common starting point.",
+    answer: "Veneers cover the front of teeth with a thin layer of composite resin or porcelain to improve shape, colour or small gaps. Dubai prices are typically AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. In JVC's ground-floor neighbourhood clinics, composite veneers built in one visit are a common starting point.",
     local: [
       "JVC is home to a lot of young professionals and people new to Dubai, many renting in the mid-rise buildings around the circle. Veneers come up often here, frequently from people who have seen offers on social media. The first thing worth knowing is that a cheap headline price usually refers to composite, not porcelain, and to a single tooth.",
-      "Clinics in JVC tend to be on the ground floor of residential buildings or in small retail strips, with parking out front or on the street. They are usually general practices. Many do composite veneers well, built up by hand in the chair in one visit. For porcelain, they send impressions or scans to a lab, and you return for fitting a week or two later.",
-      "Because the circle roads crawl at rush hour, choose a clinic in your own district if you can. Ask the clinic how many veneer cases it does and request to see examples by the dentist who will treat you. Check that dentist's DHA licence on Sheryan; for larger porcelain cases, ask whether a prosthodontist is involved.",
+      "Clinics in JVC tend to be on the ground floor of residential buildings or in small retail strips, with parking out front or on the street, and a few around Circle Mall. Composite veneers are built up by hand in the chair in one visit. For porcelain, the clinic sends impressions or scans to a lab, and you return for fitting a week or two later, so ask how long that lab normally takes.",
+      "Because the circle roads crawl at rush hour, choose a clinic in your own district if you can. Ask the clinic how many veneer cases it does and request to see examples by the dentist who will treat you. For larger porcelain cases, ask whether a prosthodontist is involved.",
       "If you are new to Dubai, note that cosmetic treatment is not covered by the basic insurance plans tied to residence visas. Ask about instalment plans, and get the plan and price in writing before any teeth are prepared.",
     ],
     tips: [
@@ -745,7 +745,7 @@ export const notesB: AreaServiceNote[] = [
       "Get the full plan in writing before preparation.",
     ],
     faqs: [
-      { q: "How much do veneers cost in JVC?", a: "JVC clinics generally quote inside the normal Dubai bands: around AED 800 to 2,000 a tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. Offers well below that are usually for one composite tooth." },
+      { q: "Is a JVC veneers offer on social media a fair price?", a: "Check what it covers. Offers well below the Dubai range of AED 800 to 2,000 per composite tooth are usually for a single tooth, or leave out the examination and mock-up. Ask for the material, tooth count and visits in writing." },
       { q: "Are composite veneers worth it?", a: "They cost less and need little or no drilling, but stain and chip more easily than porcelain and need maintenance. They suit small changes." },
       { q: "Does my Dubai insurance cover veneers?", a: "Usually not, as they are cosmetic. Basic visa-linked plans rarely include cosmetic dental work." },
     ],
@@ -758,8 +758,8 @@ export const notesB: AreaServiceNote[] = [
     answer: "Invisalign is a clear aligner system that gradually moves teeth using a series of removable trays worn about 22 hours a day. In Dubai a short course usually costs AED 6,000 to 12,000 and comprehensive treatment AED 14,000 to 25,000. JVC clinics offer aligners close to home, so short reviews every six to ten weeks don't need a trip out of the community.",
     local: [
       "Aligners are popular in JVC with renters in their twenties and thirties who want straighter teeth without metal braces. Most of the treatment happens at home, with reviews every six to ten weeks. A neighbourhood clinic means those check-ins are a short walk or drive, with no need to join the queues onto Al Khail Road or Hessa Street.",
-      "Many JVC clinics offer Invisalign alongside other aligner brands, which can cost AED 5,000 to 15,000. Ask which system you are being quoted for, how many aligners the plan includes and whether refinements are covered. Two quotes for clear aligners can describe very different treatments, and a cheaper brand with no refinements may end up costing more if your teeth do not finish where planned.",
-      "Ask who is planning your case: a specialist orthodontist or a general dentist trained in aligners. The DHA licence on Sheryan shows which. For crowding combined with a bite problem, a specialist is the safer choice. Ask to see the 3D simulation of how your teeth will move before you pay a deposit.",
+      "Some clinics quote Invisalign and others quote different aligner brands, which typically cost AED 5,000 to 15,000 in Dubai. Ask which system you are being quoted for, how many aligners the plan includes and whether refinements are covered. Two quotes for clear aligners can describe very different treatments, and a cheaper brand with no refinements may end up costing more if your teeth do not finish where planned.",
+      "Ask who is planning your case: a specialist orthodontist or a general dentist trained in aligners; the dentist's DHA licence title shows which. For crowding combined with a bite problem, a specialist is the safer choice. Ask to see the 3D simulation of how your teeth will move before you pay a deposit.",
       "JVC has a mobile population, and people often move within Dubai or leave the country mid-contract. Before starting, ask what happens to your aligners and records if you move. Invisalign cases can sometimes be transferred to another provider, but fees and arrangements vary. Insurance rarely covers adult aligners.",
     ],
     tips: [
@@ -769,8 +769,8 @@ export const notesB: AreaServiceNote[] = [
       "Book reviews outside rush hour to avoid circle traffic.",
     ],
     faqs: [
-      { q: "How much is Invisalign in JVC?", a: "Expect the usual Dubai spread: roughly AED 6,000 to 12,000 if only minor crowding needs fixing, and AED 14,000 to 25,000 for a full case. Other aligner brands can come in lower." },
-      { q: "Are cheaper aligner brands as good as Invisalign?", a: "Some work well for mild cases. The dentist's planning matters as much as the brand. Ask about the plan and refinements." },
+      { q: "Is there an aligner clinic I can walk to in JVC?", a: "Often, because most JVC clinics sit on the ground floors of residential buildings in the districts, with a few around Circle Mall. Check the district on each clinic's address; walking beats the loop roads at school and office times." },
+      { q: "Do other aligner brands work as well as Invisalign?", a: "For mild cases some do. The dentist's planning matters as much as the brand, so compare how many trays, refinements and retainers each plan includes." },
       { q: "Can I continue treatment if I move abroad?", a: "Often, with a provider in your new country, but check with the clinic before starting." },
     ],
   },
@@ -781,10 +781,10 @@ export const notesB: AreaServiceNote[] = [
     metaDescription: "Dental implants in JVC, Dubai: typical price per tooth, scans and grafts, neighbourhood clinics versus specialist centres, and insurance tips for renters.",
     answer: "A dental implant is a screw-like post fixed in the jaw that supports a crown once the bone has healed around it. Dubai private clinics typically charge AED 5,000 to 12,000 for one implant with abutment and crown, with grafts and scans extra. Ask whether the implant is placed by a dentist on the clinic's own team or by a visiting surgeon.",
     local: [
-      "Implants in JVC are usually done in one of two ways: in a neighbourhood clinic with a visiting surgeon, or by referral to a larger centre in Al Barsha or elsewhere. Either can work. Ask who places the implant, who makes the crown, and where the CBCT scan is taken. If the scan is done at an outside centre, it may cost AED 300 to 1,000 extra.",
+      "A neighbourhood clinic in JVC may place implants with its own dentist, bring in a visiting surgeon, or refer you to a larger centre in Al Barsha or elsewhere. Any of these can work. Ask who places the implant, who makes the crown, and where the CBCT scan is taken. If the scan is done at an outside centre, it may cost AED 300 to 1,000 extra.",
       "Because JVC is car-dependent and its circle roads get congested, the number of visits matters. Implants take four to six visits over three to nine months. A clinic in your own district, with parking in front of the building, makes that much easier.",
-      "Ask for a written plan naming the implant brand, the crown material and every stage. Bone grafting costs AED 1,500 to 5,000 per site. Some JVC clinics advertise low implant prices that cover the post only, so check what is included before comparing.",
-      "Confirm the surgeon's DHA licence on Sheryan. If you are on a basic visa-linked insurance plan, implants will almost certainly not be covered. Enhanced plans sometimes contribute after pre-approval. Many clinics offer instalments.",
+      "Ask for a written plan naming the implant brand, the crown material and every stage. Bone grafting costs AED 1,500 to 5,000 per site. A low advertised implant price may cover the post only, so check what is included before comparing.",
+      "Ask whether the surgeon is an oral surgeon, a periodontist or a general dentist with implant training. If you are on a basic visa-linked insurance plan, implants will almost certainly not be covered. Enhanced plans sometimes contribute after pre-approval. If you rent and might leave Dubai within a year, ask whether the crown can be fitted before you go, because the gap between surgery and crown can be several months.",
     ],
     tips: [
       "Ask whether the price includes the abutment and crown.",
@@ -793,8 +793,8 @@ export const notesB: AreaServiceNote[] = [
       "Book visits outside rush hour.",
     ],
     faqs: [
-      { q: "How much is a dental implant in JVC?", a: "Budget roughly AED 5,000 to 12,000 per tooth if the quote bundles post, abutment and crown, which is the normal Dubai range. A much lower JVC offer is often for the post alone." },
-      { q: "Why do implant prices vary so much?", a: "Implant brand, crown material, grafting needs and what the quote includes all affect the price." },
+      { q: "What if I move out of Dubai before my implant is finished?", a: "Ask before surgery how long the healing stage will take and whether the crown can be fitted before you leave. Another dentist can restore an implant abroad only if they know the brand and can get the parts, so keep the implant details in writing." },
+      { q: "Why is one JVC implant offer so much lower than another?", a: "Usually because it covers the post only, uses a value implant system or leaves out the scan and crown. The post and abutment alone typically cost AED 3,000 to 8,000 in Dubai, before the crown." },
       { q: "Can I get implants on a basic insurance plan?", a: "Basic plans rarely cover implants. Check your policy and ask the clinic about payment plans." },
     ],
   },
@@ -806,8 +806,8 @@ export const notesB: AreaServiceNote[] = [
     answer: "Pediatric dentistry is dental care for children, from a baby's first tooth to the teenage years, focused on prevention and gentle treatment. Dubai clinics typically charge AED 200 to 500 for a child's check-up. JVC has many young families in its townhouses and apartments, and a neighbourhood clinic close to home helps with short, regular visits.",
     local: [
       "JVC has a large population of young families, many of them new to Dubai. Parents here usually want to know two things: does the clinic downstairs see children regularly, and does it accept their insurance? Ask both when you call. Networks vary widely between plans, and the clinic in your own building may not be on yours.",
-      "Find out whether a specialist paediatric dentist works at the clinic and which days they attend. Some JVC practices have one part-time; others rely on general dentists who see children. Both can handle check-ups and simple fillings. For a very anxious child or a mouth needing a lot of work, a specialist is the better fit, and Sheryan will confirm the title.",
-      "Preventive care is affordable compared with repair. Fluoride varnish typically costs AED 100 to 300 and a fissure sealant AED 150 to 400 per tooth. Sealing the first permanent molars when they come through, usually around six, protects the teeth most likely to decay in a child who loves juice and snacks.",
+      "Find out whether a specialist paediatric dentist works at the clinic and which days they attend. A specialist may be at the practice part-time, or the clinic may rely on general dentists who see children. Both can handle check-ups and simple fillings. For a very anxious child or a mouth needing a lot of work, a specialist is the better fit, and Sheryan will confirm the title.",
+      "Preventive care is affordable compared with repair. A fissure sealant typically costs AED 150 to 400 per tooth and fluoride varnish AED 100 to 300. Sealing the first permanent molars when they come through, usually around six, protects the teeth most likely to decay in a child who loves juice and snacks.",
       "JVC's traffic peaks around school drop-off and pick-up, when the roundabouts back up. Booking in the late afternoon after the rush, or choosing a clinic you can walk to with a pushchair, makes visits with small children far easier. A morning slot in school holidays works well for toddlers.",
     ],
     tips: [
@@ -817,8 +817,8 @@ export const notesB: AreaServiceNote[] = [
       "Avoid booking at school pick-up time.",
     ],
     faqs: [
-      { q: "Where can I find a pediatric dentist in JVC?", a: "Ask how often children are booked in and whether a paediatric specialist is ever on the rota. Check the dentist's title on Sheryan and ask about insurance when booking." },
-      { q: "How much is a child's dental check-up in JVC?", a: "A routine check-up for a child usually falls between AED 200 and 500 across Dubai, and JVC clinics follow that pattern. Fluoride and sealants are added per item." },
+      { q: "Where can I find a pediatric dentist in JVC?", a: "Start with the JVC clinics above that list children's dentistry. Ask how often children are booked in and whether a paediatric specialist is on the rota." },
+      { q: "We have just moved to JVC. What should we check first?", a: "Whether the clinic is in your insurance network, since the clinic in your own building may not be. Then ask whether the check-up price includes fluoride varnish, and when the dentist who sees children is in." },
       { q: "Are children's dental visits covered by insurance in Dubai?", a: "Many family plans cover check-ups. Some basic plans do not. Ask the clinic to check before the visit." },
     ],
   },
@@ -830,7 +830,7 @@ export const notesB: AreaServiceNote[] = [
     answer: "Braces straighten teeth and correct the bite using brackets and wires adjusted every four to eight weeks over 12 to 24 months. In Dubai, metal braces usually cost AED 6,000 to 12,000 and ceramic AED 9,000 to 16,000. JVC families benefit from a clinic in their own district, because adjustments continue for a year or two.",
     local: [
       "In JVC, braces are mostly for teenagers from the families living in its townhouses and apartments, though plenty of adults ask too. Treatment means twenty or so adjustment visits, so a clinic close to home or school saves a lot of time on the slow circle roads over two years.",
-      "Ask whether a specialist orthodontist works at the clinic and how often. Many neighbourhood clinics share an orthodontist who visits on fixed days of the week. If those days clash with your child's school timetable or after-school activities, a different clinic may be more practical. Confirm the Specialist Orthodontist title on Sheryan before signing up.",
+      "Ask whether a specialist orthodontist works at the clinic every day or visits on fixed days of the week. If those days clash with your child's school timetable or after-school activities, a different clinic may be more practical. Confirm the Specialist Orthodontist title on Sheryan before signing up.",
       "Get clear on what the price includes: the initial X-rays, all adjustments, repairs to broken brackets and the retainers at the end. Retainers bought separately can cost AED 800 to 2,500. Ceramic braces are less visible but cost more, and lingual braces fixed behind the teeth start at about AED 18,000.",
       "Families in JVC often move, within Dubai or abroad. If that could happen within two years, ask how the clinic would transfer records and what happens to the fee already paid. Some family insurance plans include orthodontic benefits for children with a clear functional need, after pre-approval and up to a cap; adult braces are rarely covered.",
     ],
@@ -841,7 +841,7 @@ export const notesB: AreaServiceNote[] = [
       "Ask about transferring treatment if you may move.",
     ],
     faqs: [
-      { q: "How much do braces cost in JVC?", a: "Metal braces in JVC are likely to be quoted at about AED 6,000 to 12,000 for the full course and ceramic at about AED 9,000 to 16,000, in line with the rest of Dubai." },
+      { q: "What happens to braces if we move from JVC mid-treatment?", a: "Ask before starting how the clinic transfers records and X-rays, and whether any of the fee is refunded or carried over. A new orthodontist may charge to take over a case, so plan for that if a move is likely." },
       { q: "How long will my child wear braces?", a: "Usually 12 to 24 months, followed by retainers." },
       { q: "Can adults in JVC get braces?", a: "Yes. Adults can have braces at any age if their gums and bone are healthy." },
     ],
@@ -851,11 +851,11 @@ export const notesB: AreaServiceNote[] = [
     service: "root-canal",
     metaTitle: "Root Canal in JVC, Dubai: Price & Care",
     metaDescription: "Root canal treatment in JVC, Dubai: typical costs by tooth, getting seen quickly at a neighbourhood clinic, crowns afterwards and insurance pre-approval.",
-    answer: "A root canal removes infected or inflamed pulp from a tooth, cleans the canals and seals them so the tooth can be kept. In Dubai it typically costs AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, plus a crown. JVC's neighbourhood clinics can often start pain relief the same day.",
+    answer: "A root canal removes infected pulp, cleans the canals and seals them so the tooth can be kept. Molars cost most because of their three or four canals: typically AED 1,800 to 4,500 in Dubai, against AED 1,000 to 2,500 for a front tooth, plus a crown. In JVC, call a clinic in your own district first and ask whether pain relief can start the same day.",
     local: [
-      "When a tooth flares up in JVC, the clinic on the ground floor of a nearby building is the natural first call. Many neighbourhood practices keep a little space in the day for people in pain. Phone rather than turning up, because a small clinic may have only one or two dentists working and they may be in the middle of long appointments.",
+      "When a tooth flares up in JVC, the clinic on the ground floor of a nearby building is the natural first call. Ask whether they keep space in the day for people in pain. Phone rather than turning up, because a small clinic may have only one or two dentists working and they may be in the middle of long appointments.",
       "Expect an X-ray at the first visit and a frank answer about whether the tooth can be saved. If it can, the dentist often opens it straight away to release pressure, places a medicated dressing and books you back to finish. That second appointment cleans, shapes and seals the canals. Molars, with three or four canals, take longer than front teeth.",
-      "Some teeth are harder: a molar with curved or narrow canals, a tooth that already had a root canal years ago, or one with a crack. A general dentist may refer you to an endodontist, possibly a visiting one or at a clinic in Al Barsha or central Dubai. Ask where before you need to go, and look up the title on Sheryan.",
+      "Some teeth are harder: a molar with curved or narrow canals, a tooth that already had a root canal years ago, or one with a crack. A general dentist may refer you to an endodontist, possibly a visiting one or at a clinic in Al Barsha or central Dubai. Ask where before you need to go, and look up the endodontist title on Sheryan.",
       "Plenty of JVC residents hold the basic insurance that comes with a residence visa. Those plans can limit dental cover, so ask the clinic to check yours and send the X-ray for pre-approval. Remember the crown afterwards for a back tooth, typically AED 1,200 to 4,500, which some plans treat as a separate claim.",
     ],
     tips: [
@@ -865,7 +865,7 @@ export const notesB: AreaServiceNote[] = [
       "Ask where you would be referred if a specialist is needed.",
     ],
     faqs: [
-      { q: "How much is a root canal in JVC?", a: "A front tooth usually runs AED 1,000 to 2,500 and a molar AED 1,800 to 4,500 at Dubai private clinics, JVC included. The crown is a separate bill." },
+      { q: "Can a small JVC clinic finish a molar root canal?", a: "Often, yes. If the canals are curved, blocked or were treated before, the dentist may refer you to an endodontist. Retreatment typically costs AED 2,500 to 6,000 in Dubai, so ask early whether yours is a straightforward case." },
       { q: "Will my basic insurance cover a root canal?", a: "It depends on the plan. Some basic policies include limited dental cover; others exclude it. The clinic can check before treatment." },
       { q: "What happens if I leave an infected tooth?", a: "The infection can spread to the bone and face, and the tooth may need removing. Pain that stops suddenly does not mean the problem has gone." },
     ],
@@ -875,12 +875,12 @@ export const notesB: AreaServiceNote[] = [
     service: "teeth-whitening",
     metaTitle: "Teeth Whitening in JVC: Prices & Options",
     metaDescription: "Teeth whitening in JVC, Dubai: take-home and in-clinic prices, judging whitening offers, sensitivity, and checks before booking at a local clinic.",
-    answer: "Professional whitening uses peroxide gel, applied in the clinic or through custom trays at home, to lighten the natural shade of teeth. Dubai prices typically run AED 700 to 1,800 for home trays and AED 1,200 to 3,000 for a session in the chair. JVC clinics frequently promote whitening offers, so check what each one actually includes.",
+    answer: "Professional whitening uses peroxide gel, applied in the clinic or through custom trays at home, to lighten the natural shade of teeth. Dubai prices typically run AED 700 to 1,800 for home trays and AED 1,200 to 3,000 for a session in the chair. Whitening offers circulate widely around JVC, so check what each one actually includes.",
     local: [
       "Whitening deals are a regular sight on JVC community groups and social feeds, aimed at the young professionals who rent in the area. Some are fair value. Others drop the examination, skip the cleaning or leave out the trays you need for top-ups, then add them back as extras. Ask for the full list of what the price covers before booking.",
-      "A licensed dentist should look at your mouth before any gel goes on. Untreated decay, receding gums or thin enamel can make whitening painful, and the dentist may want to fix those first. A scale and polish, at AED 250 to 800, sometimes lifts the colour enough that you decide whitening is not needed.",
+      "A dentist should look at your mouth before any gel goes on. Untreated decay, receding gums or thin enamel can make whitening painful, and the dentist may want to fix those first. A scale and polish, at AED 250 to 800, sometimes lifts the colour enough that you decide whitening is not needed.",
       "For people living in JVC flats, home trays are often the practical choice: you wear them in the evening for one to two weeks and keep them for occasional top-ups. An in-clinic session takes 60 to 90 minutes and gives a faster change, useful before a wedding or a trip home. Many clinics sell both together for AED 1,800 to 4,000.",
-      "Teeth that are grey from an old injury, or stained by certain medicines, may not respond well, and existing fillings or crowns will stay the same shade. Look up the dentist on Sheryan to confirm a DHA licence. No insurance plan will pay for whitening.",
+      "Teeth that are grey from an old injury, or stained by certain medicines, may not respond well, and existing fillings or crowns will stay the same shade. If you plan to whiten before a trip home, book at least a week ahead so any sensitivity has settled. No insurance plan will pay for whitening.",
     ],
     tips: [
       "Ask whether an offer includes the examination, cleaning and trays.",
@@ -889,8 +889,8 @@ export const notesB: AreaServiceNote[] = [
       "Tell the dentist if your teeth are already sensitive.",
     ],
     faqs: [
-      { q: "How much is teeth whitening in JVC?", a: "Home tray kits usually cost AED 700 to 1,800 and chair-side sessions AED 1,200 to 3,000 in Dubai. A JVC offer below that may leave out the trays or the examination." },
-      { q: "Are whitening offers in JVC worth it?", a: "They can be, if a licensed dentist examines you first and the price includes everything you need. Read the small print before paying." },
+      { q: "Are whitening offers in JVC worth it?", a: "Some are fair value. Check that a dentist examines you first and that the price covers the cleaning and the trays for top-ups; an offer below AED 700 for home trays or AED 1,200 for a session usually leaves something out." },
+      { q: "Home trays or a clinic session if I live in a JVC flat?", a: "Home trays are often easier: you wear them in the evening for one to two weeks and keep them for top-ups. A 60 to 90 minute clinic session gives a faster change before an event." },
       { q: "How white will my teeth get?", a: "It varies. Most people notice a clear change, but the result depends on your starting shade and the type of stain." },
     ],
   },
@@ -899,12 +899,12 @@ export const notesB: AreaServiceNote[] = [
     service: "hollywood-smile",
     metaTitle: "Hollywood Smile in JVC: Price & Planning",
     metaDescription: "Hollywood smile in JVC, Dubai: composite and porcelain makeover prices, reading package offers, and what to check before a full cosmetic plan.",
-    answer: "A Hollywood smile is a cosmetic makeover with veneers or crowns on the teeth visible when you smile, often 16 to 20 teeth. In Dubai, composite makeovers typically cost AED 12,000 to 40,000 and porcelain or E.max AED 32,000 to 100,000. JVC clinics often advertise fixed packages, so compare exactly what each one covers.",
+    answer: "A Hollywood smile is a cosmetic makeover with veneers or crowns on the teeth visible when you smile, often 16 to 20 teeth. In Dubai, composite makeovers typically cost AED 12,000 to 40,000 and porcelain or E.max AED 32,000 to 100,000. Fixed-price packages are widely advertised in JVC, so compare exactly what each one covers.",
     local: [
       "Package prices for a Hollywood smile are advertised heavily to JVC residents, often with a single eye-catching figure. Before responding, find out three things: the material, the number of teeth and whether both upper and lower arches are included. A low price nearly always means composite on the upper teeth only, which may be all you need, but it is a different treatment from twenty porcelain veneers.",
       "A careful clinic will not start with drilling. Expect photographs, a scan, a digital design and a mock-up you can wear for a few minutes to judge the shape and shade. Ask how much enamel each tooth will lose and whether any will need full crowns, which remove far more of the tooth.",
-      "Most JVC clinics are general practices. Some complete makeovers themselves; others bring in or refer to a prosthodontist. That is not a bad sign. Ask to see before-and-after photos of the dentist's own work, check their DHA licence on Sheryan, and ask who will be in the room on the long preparation day.",
-      "A full makeover is a large cost, and JVC clinics commonly offer instalments. Ask what the warranty covers if a veneer chips or comes off in the first years, and whether a night guard is included if you grind your teeth. Insurance does not cover cosmetic makeovers.",
+      "A neighbourhood clinic may complete a makeover itself or bring in or refer to a prosthodontist, a specialist title shown on the dentist's DHA licence. Referral is not a bad sign. Ask to see before-and-after photos of the dentist's own work, and ask who will be in the room on the long preparation day.",
+      "A full makeover is a large cost, so ask whether instalments are available. Ask what the warranty covers if a veneer chips or comes off in the first years, and whether a night guard is included if you grind your teeth. Insurance does not cover cosmetic makeovers.",
     ],
     tips: [
       "Ask what a package includes: material, tooth count, arches.",
@@ -913,7 +913,7 @@ export const notesB: AreaServiceNote[] = [
       "Compare two written plans side by side.",
     ],
     faqs: [
-      { q: "How much is a Hollywood smile in JVC?", a: "Composite makeovers in Dubai usually run AED 12,000 to 40,000 and porcelain or E.max on 16 to 20 teeth AED 32,000 to 100,000. JVC packages near the bottom of those figures are typically upper-arch composite." },
+      { q: "Why is a JVC Hollywood smile package so cheap?", a: "A package near the bottom of the Dubai range is usually composite on the upper teeth only. That may be all you need, but it is a different treatment from porcelain on both arches, so compare material, tooth count and arches." },
       { q: "What is included in a Hollywood smile package?", a: "It varies by clinic. Ask about material, number of teeth, mock-up, temporaries, follow-up visits and warranty." },
       { q: "Can a Hollywood smile be reversed?", a: "Porcelain veneers cannot, because enamel is removed. Composite usually needs less preparation, but it still has to be maintained and replaced." },
     ],
@@ -925,10 +925,10 @@ export const notesB: AreaServiceNote[] = [
     metaDescription: "Teeth cleaning in JVC, Dubai: scale and polish prices, AirFlow, checking your insurance network, and booking around JVC traffic.",
     answer: "A professional scale and polish removes hardened tartar and surface stain, helping keep gums healthy and breath fresh. Dubai clinics usually charge AED 250 to 800 for the cleaning, or AED 350 to 1,000 with an examination and X-rays. JVC's neighbourhood clinics make it simple to book one close to home, often within walking distance.",
     local: [
-      "A cleaning is the kind of visit that suits JVC's neighbourhood clinics best. It takes 30 to 60 minutes, needs no recovery, and many practices sit on the ground floor of residential buildings with parking right outside. For a lot of residents, the nearest one is a five-minute walk, which beats driving round the circle at 6 pm.",
+      "A cleaning is the kind of visit a neighbourhood clinic in JVC handles easily. It takes 30 to 60 minutes, needs no recovery, and most practices here sit on the ground floor of residential buildings with parking right outside. For a lot of residents, the nearest one is a five-minute walk, which beats driving round the circle at 6 pm.",
       "If you have recently arrived in Dubai, the first question is cover. Basic visa-linked health plans often leave out routine dental care altogether, while enhanced or employer plans commonly include one or two cleanings a year, sometimes with a co-payment. Give the clinic your card details when booking so it can check your network before you arrive.",
       "Compare like with like when looking at prices. A JVC clinic advertising a cheap cleaning may not include the dentist's examination or bitewing X-rays, while another bundles all three. If it has been more than a year since your last check-up, the bundled visit is usually the better buy because decay and gum problems are caught at the same time.",
-      "Some JVC clinics offer AirFlow or guided biofilm therapy, typically AED 400 to 1,000, which uses a powder and water spray and is popular with coffee drinkers and people wearing aligners or braces. If your gums bleed when you brush, mention it: deep cleaning is priced per quarter of the mouth and is a separate treatment.",
+      "Ask whether the clinic offers AirFlow, a powder-spray clean usually priced at AED 400 to 1,000 in Dubai, which uses a powder and water spray and is popular with coffee drinkers and people wearing aligners or braces. If your gums bleed when you brush, mention it: deep cleaning is priced per quarter of the mouth and is a separate treatment.",
     ],
     tips: [
       "Give the clinic your insurance details when booking.",
@@ -937,8 +937,8 @@ export const notesB: AreaServiceNote[] = [
       "Mention bleeding gums so enough time is booked.",
     ],
     faqs: [
-      { q: "How much is teeth cleaning in JVC?", a: "A scale and polish on its own is usually AED 250 to 800 in Dubai, and a visit that adds the check-up and X-rays AED 350 to 1,000. JVC prices sit within that spread." },
-      { q: "How often should I have a cleaning?", a: "Every six to twelve months suits most adults. People with gum disease, braces or implants may need it more often." },
+      { q: "Is the clinic in my JVC building on my insurance network?", a: "Not necessarily. Networks differ from plan to plan, so give the clinic your card details when booking and ask it to check before you go down. If it is not on the network, ask your insurer for the nearest one that is." },
+      { q: "How often should someone with aligners or braces have a cleaning?", a: "Often every three to six months, because plaque collects around attachments and brackets. Most other adults are fine every six to twelve months, on the dentist's advice." },
       { q: "Does basic insurance cover teeth cleaning?", a: "Often not. Enhanced and employer plans usually include it once or twice a year. The clinic can check your plan." },
     ],
   },
@@ -947,10 +947,10 @@ export const notesB: AreaServiceNote[] = [
     service: "emergency-dentist",
     metaTitle: "Emergency Dentist in JVC: Same-Day Help",
     metaDescription: "Emergency dentist in JVC, Dubai: what counts as urgent, typical emergency fees, finding a clinic open now, and when to go to hospital or call 998.",
-    answer: "An emergency dentist treats urgent problems such as severe toothache, a swollen face, a broken or knocked-out tooth, or bleeding after an extraction. In Dubai an emergency visit with an X-ray typically costs AED 200 to 800, before treatment. JVC's neighbourhood clinics often take same-day cases. Spreading swelling or trouble breathing needs 998 or a hospital.",
+    answer: "An emergency dentist treats urgent problems such as severe toothache, a swollen face, a broken or knocked-out tooth, or bleeding after an extraction. In Dubai an emergency visit with an X-ray typically costs AED 200 to 800, before treatment. Ring two or three clinics in nearby districts and say it is urgent. Spreading swelling or trouble breathing needs 998 or a hospital.",
     local: [
       "With clinics scattered through JVC's districts, the nearest one is often closer than you think, but that does not mean it can see you. Small practices may have one dentist on shift and a full diary. Ring two or three nearby, describe the problem clearly and ask whether they can see you within the next few hours. If not, ask who they would suggest.",
-      "Late at night, JVC's options thin out. Some clinics on the busier streets stay open into the evening, but for a midnight toothache you may need a clinic in Al Barsha or the Marina that advertises extended hours, or simply pain relief from a pharmacy and the first appointment of the morning. An out-of-hours charge of AED 100 to 500 is common where clinics do open late.",
+      "Late at night, options thin out. The late-night list on this page shows which JVC clinics list hours past 9 pm; for a midnight toothache you may need a clinic in Al Barsha or the Marina that lists extended hours, or simply pain relief from a pharmacy and the first appointment of the morning. An out-of-hours charge of AED 100 to 500 is common where clinics do open late.",
       "Children ride scooters and bikes around JVC's parks and paths, and chipped or knocked-out front teeth are a familiar result. For an adult tooth that comes out, hold it by the crown, rinse briefly, and put it back in the socket or keep it in milk, then get to a dentist fast. Baby teeth are not replanted.",
       "Some situations need a hospital, not a dental chair: swelling spreading to the eye, neck or under the tongue, difficulty swallowing or breathing, high fever, or a jaw injury from a fall or car accident. Call 998. Emergency dental care is often covered by insurance, but ask the clinic to confirm.",
     ],
@@ -962,7 +962,7 @@ export const notesB: AreaServiceNote[] = [
     ],
     faqs: [
       { q: "Is there an emergency dentist in JVC?", a: "Call a clinic first and say it is urgent; same-day slots depend on the day. Late at night you may need a clinic elsewhere in Dubai or a hospital." },
-      { q: "How much does an emergency dentist cost in JVC?", a: "The first emergency consultation with an X-ray is usually AED 200 to 800 in Dubai. Draining an abscess, a temporary filling or an extraction is charged on top." },
+      { q: "Should I drive round JVC looking for an open clinic?", a: "No. The loop roads are slow and a clinic with its lights on may have no free dentist. Phone two or three nearby, describe the problem, and ask who they would suggest if they cannot see you." },
       { q: "When should I go to hospital instead of a dentist?", a: "For swelling spreading to the eye, neck or under the tongue, difficulty breathing or swallowing, high fever, or a jaw injury. Call 998." },
     ],
   },
@@ -972,12 +972,12 @@ export const notesB: AreaServiceNote[] = [
     service: "veneers",
     metaTitle: "Veneers in Business Bay: Prices & Visits",
     metaDescription: "Veneers in Business Bay, Dubai: composite and porcelain costs, fitting lab visits around office hours in tower clinics, and what to verify first.",
-    answer: "Veneers are wafer-thin facings of composite or porcelain bonded to visible teeth to correct chips, gaps, wear or colour. In Dubai, composite usually costs AED 800 to 2,000 per tooth and porcelain or E.max AED 2,000 to 5,000. Business Bay's tower clinics often keep evening hours, which helps professionals fit the two or three porcelain appointments around work.",
+    answer: "Veneers are wafer-thin facings of composite or porcelain bonded to visible teeth to correct chips, gaps, wear or colour. In Dubai, composite usually costs AED 800 to 2,000 per tooth and porcelain or E.max AED 2,000 to 5,000. In Business Bay, a clinic in or near your own tower makes the two or three porcelain appointments easier to fit around work.",
     local: [
       "A good share of the people enquiring about veneers in Business Bay are professionals who meet clients face to face, in the district's offices or across the canal in Downtown and DIFC. They tend to want a natural result rather than a very white one, and they want the temporary stage to look presentable. Ask how the clinic makes temporaries and whether you can see them on your teeth before leaving the chair.",
       "Many clinics here are on upper floors of mixed-use towers or in the Bay Avenue podium at Executive Towers. Write down the tower and floor before you go, since Business Bay's buildings look alike from the road and several share names with their developer. Basement parking is usually paid; the Business Bay metro station on Sheikh Zayed Road works for towers near that side, while canal-side buildings are a longer walk.",
-      "Porcelain veneers normally take two or three visits over one to three weeks. The preparation appointment is the long one, often two hours or more for six to eight teeth, so an end-of-day slot avoids returning to the office numb. Six upper porcelain or E.max veneers commonly cost AED 12,000 to 30,000 in Dubai, and prices in central business districts are rarely at the cheap end.",
-      "Confirm on Sheryan that the dentist holds a DHA licence, and note whether they are a general dentist or a prosthodontist. Ask whether a digital smile design or mock-up is included, and how the clinic handles a veneer that chips or comes loose. Insurance will not fund cosmetic veneers.",
+      "Porcelain veneers normally take two or three visits over one to three weeks. The preparation appointment is the long one, often two hours or more for six to eight teeth, so an end-of-day slot avoids returning to the office numb. Six upper porcelain or E.max veneers commonly cost AED 12,000 to 30,000 in Dubai; clinics set their own prices, so a second written quote from Downtown or DIFC is a short trip away.",
+      "Note whether the dentist is a general dentist or a prosthodontist. Ask whether a digital smile design or mock-up is included, and how the clinic handles a veneer that chips or comes loose. Insurance will not fund cosmetic veneers.",
     ],
     tips: [
       "Note the tower name and floor; many Business Bay towers look alike from the street.",
@@ -986,9 +986,9 @@ export const notesB: AreaServiceNote[] = [
       "Check whether the mock-up and follow-up visits are in the price.",
     ],
     faqs: [
-      { q: "What do veneers cost in Business Bay?", a: "Typical Dubai ranges are AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max." },
+      { q: "How do I find a Business Bay clinic in a tower I do not know?", a: "Write down the tower name and floor from the listing. Bay Avenue, Bay Square, Marasi Drive and the Executive Towers are the landmarks taxi drivers know, and checking which side of the canal the tower is on saves a long detour." },
       { q: "Will people at work notice the temporary veneers?", a: "Well-made temporaries look reasonably natural, though they are bulkier than the final veneers. Ask the clinic to show you before you leave." },
-      { q: "Can I have veneers fitted in the evening?", a: "Plenty of clinics in the district work late. Ask whether the long preparation visit can be booked at the end of the day." },
+      { q: "Can I have veneers fitted in the evening?", a: "Business Bay clinics that list late opening appear in the evenings and weekends list on this page. Ask whether the long preparation visit can be booked at the end of the day." },
     ],
   },
   {
@@ -998,9 +998,9 @@ export const notesB: AreaServiceNote[] = [
     metaDescription: "Invisalign in Business Bay, Dubai: aligner price ranges, short check-ins near the office, working lunches with trays, and how to check who plans your case.",
     answer: "Invisalign is a course of clear plastic aligners, swapped every one to two weeks and kept in for most of the day and night. Dubai pricing typically runs AED 6,000 to 12,000 for short courses and AED 14,000 to 25,000 for comprehensive cases. Business Bay clinics suit office workers, because reviews every six to ten weeks fit into a lunch hour or after work.",
     local: [
-      "Business Bay is full of people who would like straighter teeth but cannot see themselves in metal braces at client meetings. Aligners suit that, and the clinics in the district's towers are set up for it: short review appointments, digital scanners instead of impression trays, and opening hours that stretch into the evening.",
+      "Business Bay is full of people who would like straighter teeth but cannot see themselves in metal braces at client meetings. Aligners suit that: review appointments are short, and with clinics spread through the towers along the canal there is often one within a few minutes of your desk. Ask whether the clinic takes a digital scan rather than impressions, and how late it books reviews.",
       "The hard part for office workers is not the clinic visits but the daily routine. Trays come out for every meal and every drink except water, and teeth should be brushed before they go back in. Long business lunches and constant coffee make it easy to drop below the wear time. Keep a case, a toothbrush and a small toothpaste at your desk.",
-      "Before paying, ask who plans and supervises the case. Search the dentist on Sheryan; a Specialist Orthodontist licence indicates postgraduate orthodontic training. Ask to see the 3D simulation, how many aligners it uses and whether refinements and retainers are in the price. Retainers bought separately usually cost AED 800 to 2,500.",
+      "Before paying, ask who plans and supervises the case; a Specialist Orthodontist licence indicates postgraduate orthodontic training. Ask to see the 3D simulation, how many aligners it uses and whether refinements and retainers are in the price. Retainers bought separately usually cost AED 800 to 2,500.",
       "Some corporate health plans in Dubai include an orthodontic benefit, though it is often capped or limited to children. Ask your HR department and the clinic before starting. If you travel a lot for work, ask whether the clinic can give you several sets of trays at once.",
     ],
     tips: [
@@ -1010,7 +1010,7 @@ export const notesB: AreaServiceNote[] = [
       "Check if your corporate plan has an orthodontic benefit.",
     ],
     faqs: [
-      { q: "How much does Invisalign cost in Business Bay?", a: "Typical Dubai ranges are AED 6,000 to 12,000 for a short course and AED 14,000 to 25,000 for comprehensive treatment." },
+      { q: "Can I get Invisalign near Business Bay metro station?", a: "The station is on Sheikh Zayed Road at the western edge of the district, and many towers are a 10 to 20-minute walk from it. Check the clinic's tower and which side of the canal it is on; for regular reviews, a clinic near your office matters more than one near the metro." },
       { q: "Can I drink coffee with Invisalign?", a: "Take the trays out for coffee and anything other than water, then rinse or brush before putting them back." },
       { q: "How long are Invisalign review appointments?", a: "Often 15 to 30 minutes, every six to ten weeks." },
     ],
@@ -1020,11 +1020,11 @@ export const notesB: AreaServiceNote[] = [
     service: "dental-implants",
     metaTitle: "Dental Implants Business Bay: Cost Guide",
     metaDescription: "Dental implants in Business Bay, Dubai: typical prices per tooth, scans and grafts, planning surgery around work, and what to ask tower-based clinics.",
-    answer: "A dental implant uses a titanium or zirconia post in the jawbone as an artificial root for a crown. In Dubai one implant with abutment and crown typically costs AED 5,000 to 12,000, and treatment takes three to nine months. For Business Bay professionals, the main planning point is the surgery day: most return to work next day, but swelling lasts a few days.",
+    answer: "A dental implant uses a titanium or zirconia post in the jawbone as an artificial root for a crown. Budget AED 5,000 to 12,000 per tooth in Dubai for the implant, abutment and crown together, and treatment takes three to nine months. For Business Bay professionals, the main planning point is the surgery day: most return to work next day, but swelling lasts a few days.",
     local: [
       "Implant treatment for someone working in Business Bay is mostly about scheduling. The consultation and CBCT scan, the placement surgery, a healing check and the crown visits add up to four to six appointments over several months. Only the surgery needs real downtime: book it for the end of the week so the worst of the swelling falls over the weekend.",
-      "Business Bay's clinics are mostly in towers, and space varies. Some have a CBCT scanner and a surgical room; others refer patients to a radiology centre or bring in a visiting surgeon. Ask who places the implant and confirm their title on Sheryan. Oral surgeons, periodontists and prosthodontists all place implants, as do trained general dentists.",
-      "Ask for a written quote naming the implant system and the crown material. Check whether the CBCT scan, temporary tooth, abutment and follow-ups are included. Bone grafting at AED 1,500 to 5,000 per site can change the total. Business Bay prices are rarely the cheapest in Dubai, so comparing with a clinic in Al Barsha or Al Quoz may be worthwhile.",
+      "Business Bay's clinics are mostly in towers, and floor space varies. Ask whether the clinic has its own CBCT scanner and surgical room, or refers you to a radiology centre or brings in a visiting surgeon. Ask who places the implant and confirm their title on Sheryan. Oral surgeons, periodontists and prosthodontists all place implants, as do trained general dentists.",
+      "Ask for a written quote naming the implant system and the crown material. Check whether the CBCT scan, temporary tooth, abutment and follow-ups are included. Bone grafting at AED 1,500 to 5,000 per site can change the total. Clinics set their own prices, so a second itemised quote from Downtown, Al Quoz or Al Barsha is a useful check.",
       "Insurance rarely covers implants on basic plans. Corporate plans with enhanced dental cover sometimes contribute after pre-approval. If you are sedated for surgery, you cannot drive afterwards, so plan a taxi from the tower.",
     ],
     tips: [
@@ -1034,7 +1034,7 @@ export const notesB: AreaServiceNote[] = [
       "Check your corporate dental cover.",
     ],
     faqs: [
-      { q: "How much is a dental implant in Business Bay?", a: "The Dubai range is AED 5,000 to 12,000 per tooth; get two itemised quotes before you choose. Scans and grafts are commonly extra." },
+      { q: "Can I have implant surgery near my Business Bay office and get home safely?", a: "Yes, but if you are sedated you cannot drive, so arrange a taxi from the tower or someone to collect you. Without sedation most people go home by themselves; book the surgery late in the week so the swelling peaks over the weekend." },
       { q: "Will I need time off work for an implant?", a: "Usually only the surgery day itself. Plan for two to four days of swelling and soreness, which most people manage at their desk." },
       { q: "How long does an implant last?", a: "With good care and regular check-ups, implants can last many years. Smoking and gum disease increase the risk of problems." },
     ],
@@ -1046,8 +1046,8 @@ export const notesB: AreaServiceNote[] = [
     metaDescription: "Children's dentistry in Business Bay, Dubai: check-up fees, sealants, fitting a child's visit into a working day, and finding a child-friendly clinic.",
     answer: "A children's dentist provides check-ups, cleaning, fluoride, sealants and gentle treatment from the first tooth to the teenage years. Dubai clinics usually charge AED 200 to 500 for a child's check-up. Business Bay has a growing number of families in its canal-side towers, and parents who work in the district often book a child's visit near the office.",
     local: [
-      "Business Bay is better known for offices than for families, yet its residential towers along the Dubai Canal house plenty of children, and many parents who live in Downtown or Al Quoz work here. That creates a particular pattern: a parent collects a child from school, drives to a clinic near the office for a 5 pm check-up, then heads home. Clinics with evening slots suit this well.",
-      "Not every Business Bay clinic is set up for children. Some are adult cosmetic practices that see the occasional child, while others run a family list with a paediatric dentist on certain days. Ask directly how many young children the clinic sees in a typical week and whether a specialist paediatric dentist is available, then confirm the title on Sheryan.",
+      "Business Bay is better known for offices than for families, yet its residential towers along the Dubai Canal house plenty of children, and many parents who live in Downtown or Al Quoz work here. That creates a particular pattern: a parent collects a child from school, drives to a clinic near the office for a 5 pm check-up, then heads home. Clinics with evening slots suit this well; the hours panel on this page shows how many list them.",
+      "Not every clinic in an office tower is set up for children. Some mainly treat adults and see the occasional child, while others run a family list with a paediatric dentist on certain days. Ask directly how many young children the clinic sees in a typical week and whether a specialist paediatric dentist is available, a title shown on the dentist's DHA licence.",
       "Tower clinics have a practical quirk worth planning for with small children: basement car parks, lifts and security desks. Leave a few extra minutes, bring the pushchair if your child is young, and check whether the clinic validates parking. A tired toddler at the end of a long building trek rarely sits happily in the chair.",
       "Prevention costs relatively little. Fluoride varnish is typically AED 100 to 300 and a fissure sealant AED 150 to 400 per tooth in Dubai. Most family health plans include children's check-ups, though some corporate plans cap the dental benefit; check yours before booking treatment beyond the routine visit.",
     ],
@@ -1058,9 +1058,9 @@ export const notesB: AreaServiceNote[] = [
       "Ask whether parking is validated.",
     ],
     faqs: [
-      { q: "Is there a pediatric dentist in Business Bay?", a: "Some Business Bay clinics have a paediatric dentist on set days, and others see children as part of a family practice. Check the title on Sheryan and ask which days they attend." },
-      { q: "How much is a child's check-up in Business Bay?", a: "Children's check-ups across Dubai usually cost between AED 200 and 500, and Business Bay clinics tend to quote within that band, with fluoride or sealants added." },
-      { q: "Can I book my child's dental visit after work?", a: "Many Business Bay clinics open into the evening. Very young children often cope better earlier in the day, so weigh convenience against your child's routine." },
+      { q: "Is there a pediatric dentist in Business Bay?", a: "Business Bay clinics that list children's dentistry appear in the clinic list on this page. Ask whether a paediatric dentist works there and on which days." },
+      { q: "Should we use a Business Bay clinic or one in Downtown or Al Safa?", a: "If you work in Business Bay, a clinic near the office makes a 5 pm visit easy. If the child is very young or anxious, a family clinic in Al Safa or Jumeirah with a children's dentist and parking at the door may suit better." },
+      { q: "Can I book my child's dental visit after work?", a: "Some clinics book children into the early evening; check the listed hours and ask. Very young children often cope better earlier in the day, so weigh convenience against your child's routine." },
     ],
   },
   {
@@ -1068,7 +1068,7 @@ export const notesB: AreaServiceNote[] = [
     service: "braces",
     metaTitle: "Braces in Business Bay: Adult Options",
     metaDescription: "Braces in Business Bay, Dubai: metal, ceramic and lingual brace costs, discreet options for professionals, adjustment visits and what to ask first.",
-    answer: "Braces move teeth with brackets and an archwire over 12 to 24 months, with adjustments every four to eight weeks. Dubai private clinics typically charge AED 6,000 to 12,000 for metal, AED 9,000 to 16,000 for ceramic and AED 18,000 to 35,000 for lingual braces. Business Bay clinics see many working adults who want a less visible option.",
+    answer: "Braces move teeth with brackets and an archwire over 12 to 24 months, with adjustments every four to eight weeks. Dubai private clinics typically charge AED 6,000 to 12,000 for metal, AED 9,000 to 16,000 for ceramic and AED 18,000 to 35,000 for lingual braces. For working adults in Business Bay, ceramic and lingual braces are the less visible options to ask about.",
     local: [
       "A lot of orthodontic enquiries in Business Bay come from adults in their late twenties to forties who never had treatment as teenagers, or whose teeth moved after it. Many first ask about aligners. Braces come back into the discussion when the bite needs significant correction, teeth need rotating a long way, or the person knows they would not keep trays in for 22 hours a day.",
       "For someone presenting to clients, the visible options matter. Ceramic brackets are tooth-coloured and much less obvious than metal, though the wire still shows and the ties can pick up coffee stains. Lingual braces sit behind the teeth and cannot be seen from the front; they take a couple of weeks for speech to adapt and are offered by fewer orthodontists, so ask before booking.",
@@ -1082,8 +1082,8 @@ export const notesB: AreaServiceNote[] = [
       "Avoid staining drinks in the first days after ceramic ties are changed.",
     ],
     faqs: [
-      { q: "How much do braces cost in Business Bay?", a: "In Dubai a full course of metal braces usually costs AED 6,000 to 12,000 and ceramic AED 9,000 to 16,000. Lingual braces, offered by fewer Business Bay clinics, cost more." },
-      { q: "Are lingual braces available in Business Bay?", a: "Some orthodontists in the area offer them. Ask when booking, because not every clinic does." },
+      { q: "Can I fit braces adjustments into a Business Bay lunch hour?", a: "Usually. Adjustments take 20 to 30 minutes, so a clinic in your tower or the next one works. Crossing the canal at lunchtime can take longer than the map suggests, so pick a clinic on your side of the water." },
+      { q: "Are lingual braces available in Business Bay?", a: "Fewer orthodontists offer lingual braces than metal or ceramic, so ask when booking. They typically cost AED 18,000 to 35,000 in Dubai." },
       { q: "Should I choose braces or Invisalign?", a: "Braces handle complex movements and do not depend on wear time; aligners suit mild to moderate cases. An orthodontist can tell you which fits your teeth." },
     ],
   },
@@ -1092,11 +1092,11 @@ export const notesB: AreaServiceNote[] = [
     service: "root-canal",
     metaTitle: "Root Canal Business Bay: Cost & Timing",
     metaDescription: "Root canal treatment in Business Bay, Dubai: typical costs by tooth, fitting appointments around work, endodontist referrals, crowns and pre-approval.",
-    answer: "A root canal saves an infected or inflamed tooth by cleaning out the pulp and sealing the canals inside it. Dubai private clinics usually charge AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, with the crown on top. Business Bay clinics often hold back same-day slots for people in pain.",
+    answer: "A root canal saves an infected or inflamed tooth by cleaning out the pulp and sealing the canals inside it. Dubai private clinics usually charge AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, with the crown on top. In Business Bay, call early and ask whether the dentist can relieve the pain at the first visit.",
     local: [
-      "Toothache rarely picks a convenient week. For people working in Business Bay, the advantage is that there are clinics in many of the towers along Marasi Drive and around Bay Avenue, and several hold back slots for urgent cases. Ring early in the morning, explain the pain and ask whether the dentist can relieve it at the first visit rather than only examining.",
+      "Toothache rarely picks a convenient week. For people working in Business Bay, the advantage is that there are clinics in many of the towers along Marasi Drive and around Bay Avenue, so there is usually more than one to call. Ring early in the morning, explain the pain and ask whether the dentist can relieve it at the first visit rather than only examining.",
       "A typical pattern is two appointments. The first opens the tooth, removes the infected pulp and leaves a dressing; the second, a week or two later, finishes the cleaning and seals the canals. Book that second visit for the end of the working day if you can, since it may run to 90 minutes and leave your jaw tired and numb.",
-      "Ask whether an endodontist practises at the clinic or nearby. They take on the harder cases: retreatment of an old root canal, blocked or curved canals, or a tooth where saving it is in doubt. Expect AED 2,500 to 6,000 for a retreatment. Sheryan shows whether a dentist is licensed as a specialist.",
+      "Ask whether an endodontist practises at the clinic or nearby. They take on the harder cases: retreatment of an old root canal, blocked or curved canals, or a tooth where saving it is in doubt. Expect AED 2,500 to 6,000 for a retreatment, and ask whether the endodontist is in the same tower or across the canal.",
       "Corporate health plans held by many Business Bay employees often cover root canal treatment within an annual dental limit, after pre-approval. The clinic submits the X-ray and procedure code. Ask whether the crown is covered as well, since a molar usually needs one at AED 1,200 to 4,500, and some policies treat it differently.",
     ],
     tips: [
@@ -1106,8 +1106,8 @@ export const notesB: AreaServiceNote[] = [
       "Go to hospital if swelling spreads towards the eye or neck.",
     ],
     faqs: [
-      { q: "How much is a root canal in Business Bay?", a: "Central Dubai clinics, Business Bay included, generally quote AED 1,000 to 2,500 for an incisor or canine and AED 1,800 to 4,500 for a molar, before the crown." },
-      { q: "Can I go back to work after a root canal?", a: "Usually yes, once the numbness wears off. Mild soreness for a few days is common and settles with standard pain relief." },
+      { q: "Is there an endodontist in Business Bay?", a: "Ask the clinic whether an endodontist practises there or which one it refers to, and check the title on the dentist's DHA licence. Specialist care is most useful for retreatments and curved or blocked canals." },
+      { q: "Will I be fit for a meeting after a root canal?", a: "Most people are, once the numbness wears off after a few hours. Book the longer sealing visit at the end of the day if you have calls or client meetings." },
       { q: "Does corporate insurance cover root canal treatment?", a: "Many corporate plans do, within the dental limit and after pre-approval. The clinic can check before starting." },
     ],
   },
@@ -1116,12 +1116,12 @@ export const notesB: AreaServiceNote[] = [
     service: "teeth-whitening",
     metaTitle: "Teeth Whitening Business Bay: Prices",
     metaDescription: "Teeth whitening in Business Bay, Dubai: in-clinic and take-home prices, evening sessions after work, sensitivity, and what to check before booking.",
-    answer: "Whitening lightens the natural colour of teeth with a peroxide gel, either in one clinic session or over one to two weeks with custom trays. Dubai prices are typically AED 1,200 to 3,000 for an in-clinic session and AED 700 to 1,800 for home trays. Many Business Bay clinics run whitening in the evening, after office hours.",
+    answer: "Whitening lightens the natural colour of teeth with a peroxide gel, either in one clinic session or over one to two weeks with custom trays. Dubai prices are typically AED 1,200 to 3,000 for an in-clinic session and AED 700 to 1,800 for home trays. In Business Bay, a session after office hours is the usual way to fit it in.",
     local: [
-      "Business Bay's office crowd tends to want whitening for a reason with a date attached: a wedding, a work event, new professional photos. That pushes people towards in-clinic whitening, which shows a change in a single 60 to 90 minute session. Clinics in the district's towers commonly book these from late afternoon onwards so you can come straight from work.",
+      "Business Bay's office crowd tends to want whitening for a reason with a date attached: a wedding, a work event, new professional photos. That pushes people towards in-clinic whitening, which shows a change in a single 60 to 90 minute session. Ask for a late-afternoon slot so you can come straight from work.",
       "Plan backwards from the date. Teeth can look patchy or feel sensitive for a day or two after a session, and colour settles over the following week. A session about two weeks before the event, with trays to top up, gives the most reliable result. Leaving it to the day before is a gamble.",
       "A proper clinic will examine you and usually suggest a scale and polish first, AED 250 to 800 in Dubai, because tartar and surface stain block the gel. It should also warn you that crowns, veneers and white fillings keep their current shade, which matters if you have restorations on your front teeth.",
-      "Search the dentist on Sheryan before booking, and be cautious about whitening done by anyone who is not a licensed dental professional. Ask what the price includes: one session or two, trays, top-up gel and desensitising products. Insurance treats whitening as cosmetic and will not pay.",
+      "Be cautious about whitening offered outside a dental clinic, such as at a salon. Ask what the price includes: one session or two, trays, top-up gel and desensitising products. Insurance treats whitening as cosmetic and will not pay.",
     ],
     tips: [
       "Book about two weeks before the event, not the day before.",
@@ -1130,7 +1130,7 @@ export const notesB: AreaServiceNote[] = [
       "Ask whether trays for top-ups are included.",
     ],
     faqs: [
-      { q: "How much is teeth whitening in Business Bay?", a: "An in-clinic session in Dubai is typically AED 1,200 to 3,000 and a take-home tray course AED 700 to 1,800. Packages combining both cost more." },
+      { q: "How far ahead of a work event should I book whitening?", a: "About two weeks. Teeth can look patchy or feel sensitive for a day or two after a session, and the colour settles over the following week. Trays let you top up just before the date." },
       { q: "Can I go back to the office after whitening?", a: "Yes. There is no numbness. Some people feel brief twinges of sensitivity for a day or two." },
       { q: "How long will whitening last?", a: "Often one to three years, longer if you limit coffee and tea and use your trays for occasional top-ups." },
     ],
@@ -1142,10 +1142,10 @@ export const notesB: AreaServiceNote[] = [
     metaDescription: "Hollywood smile in Business Bay, Dubai: makeover prices for composite and porcelain, planning around work, and the questions to ask before committing.",
     answer: "A Hollywood smile reshapes and whitens the teeth on show using veneers or crowns, usually on 16 to 20 teeth. At Dubai private clinics, porcelain or E.max typically costs AED 32,000 to 100,000 and composite AED 12,000 to 40,000. For Business Bay professionals, the long preparation day and two to four weeks of temporaries need planning around work.",
     local: [
-      "Business Bay's cosmetic clinics market heavily to the people who work in and around the district, and Hollywood smile is one of their headline treatments. The name is vague. Ask every clinic for a written plan stating how many teeth, upper only or both arches, veneers or crowns, and composite or porcelain. Only then are two prices comparable.",
+      "Hollywood smile offers are aimed squarely at people who work in and around Business Bay, but the name is vague. Ask every clinic for a written plan stating how many teeth, upper only or both arches, veneers or crowns, and composite or porcelain. Only then are two prices comparable.",
       "Expect the process to start with photographs, a scan and a digital design, then a mock-up so you can see the result on your face. The preparation appointment for porcelain is long, often a half day, and leaves you in temporary veneers while the lab works. Many professionals take that day off. Plan the fitting at least a week before any important meeting or event, in case adjustments are needed.",
-      "For work on this scale, ask whether a prosthodontist leads the case and check their DHA licence on Sheryan. Ask to see before-and-after cases treated by that dentist, not stock images, and ask how they protect the veneers if you grind your teeth at night, which is common under stress.",
-      "Clinics close to Downtown and DIFC tend not to sit at the cheap end of Dubai's price range. Instalment plans are widely offered, but insurance will not pay towards a cosmetic makeover. Ask what the warranty covers and for how long.",
+      "For work on this scale, ask whether a prosthodontist leads the case and check that title on Sheryan. Ask to see before-and-after cases treated by that dentist, not stock images, and ask how they protect the veneers if you grind your teeth at night, which is common under stress.",
+      "Clinics set their own prices, and Downtown and DIFC are close enough for a second written plan. Ask whether instalments are available, since insurance will not pay towards a cosmetic makeover, and what the warranty covers and for how long.",
     ],
     tips: [
       "Get the number of teeth and material in writing.",
@@ -1154,7 +1154,7 @@ export const notesB: AreaServiceNote[] = [
       "Book the fitting at least a week before any big event.",
     ],
     faqs: [
-      { q: "How much is a Hollywood smile in Business Bay?", a: "Across Dubai, composite makeovers usually cost AED 12,000 to 40,000 and porcelain or E.max on 16 to 20 teeth AED 32,000 to 100,000." },
+      { q: "Is it worth comparing a Business Bay plan with one from Downtown or DIFC?", a: "Yes. The districts are minutes apart, and plans for the same smile can differ in tooth count, material and whether both arches are included. Compare those line items, not the package name." },
       { q: "How much time off work do I need?", a: "Usually one long preparation day. Other visits are shorter. Temporary veneers are worn for one to three weeks in between." },
       { q: "Does a Hollywood smile need upkeep?", a: "Yes. Regular check-ups, cleaning and sometimes a night guard help the veneers last. Composite needs polishing and repairs more often than porcelain." },
     ],
@@ -1166,9 +1166,9 @@ export const notesB: AreaServiceNote[] = [
     metaDescription: "Teeth cleaning in Business Bay, Dubai: scale and polish prices, AirFlow, lunchtime hygiene appointments in tower clinics, and corporate insurance cover.",
     answer: "A scale and polish removes tartar and stain from above and just below the gumline, which brushing cannot reach. Most Dubai clinics price it at AED 250 to 800, or around AED 350 to 1,000 when an examination and X-rays are included. In Business Bay, hygiene appointments are a popular lunchtime booking because they take under an hour.",
     local: [
-      "If you work in Business Bay, a cleaning is the easiest dental appointment to fit in. It takes 30 to 60 minutes, involves no anaesthetic for most people, and you can go straight back to your desk. Clinics in the towers along the canal and around Bay Avenue fill their lunchtime hygiene slots quickly, so book a week or two ahead.",
+      "If you work in Business Bay, a cleaning is the easiest dental appointment to fit in. It takes 30 to 60 minutes, involves no anaesthetic for most people, and you can go straight back to your desk. Lunchtime hygiene slots in the towers along the canal and around Bay Avenue are the first to go, so book a week or two ahead.",
       "Corporate health plans often include one or two cleanings a year, sometimes with a co-payment, and many people forget to use them. Before booking, check your plan or ask HR. Give the clinic your insurance card details in advance; it can confirm cover so there are no surprises at the desk.",
-      "Ask whether a dental hygienist or a dentist will do the cleaning, and whether the price includes the examination and bitewing X-rays. Some Business Bay clinics offer AirFlow or guided biofilm therapy, typically AED 400 to 1,000, which many coffee drinkers and aligner wearers like because it lifts stain with a fine powder spray.",
+      "Ask whether a dental hygienist or a dentist will do the cleaning, and whether the price includes the examination and bitewing X-rays. Ask too about AirFlow or guided biofilm therapy, typically AED 400 to 1,000, which many coffee drinkers and aligner wearers like because it lifts stain with a fine powder spray.",
       "If the hygienist finds bleeding gums or deeper pockets, you may be advised to have deep cleaning in stages, priced per quarter of the mouth. That usually needs a longer appointment, so an evening slot works better than lunch.",
     ],
     tips: [
@@ -1178,8 +1178,8 @@ export const notesB: AreaServiceNote[] = [
       "Use an evening slot if you need deep cleaning.",
     ],
     faqs: [
-      { q: "How much is teeth cleaning in Business Bay?", a: "Expect around AED 250 to 800 for a scale and polish in Dubai, or about AED 350 to 1,000 when the check-up and X-rays are part of the same visit." },
-      { q: "Can I have a cleaning in my lunch break?", a: "Yes. Most cleanings take 30 to 60 minutes. Choose a clinic in or near your tower." },
+      { q: "Does my corporate plan pay for a cleaning in Business Bay?", a: "Many employer plans include one or two cleanings a year, sometimes with a co-payment, while basic plans often exclude routine dental care. Give the clinic your card details before the visit so it can confirm cover." },
+      { q: "Can I have a cleaning in my lunch break?", a: "Yes. Most cleanings take 30 to 60 minutes. Choose a clinic in or near your tower, on the same side of the canal." },
       { q: "Is AirFlow better than a standard cleaning?", a: "It is gentler for some people and good at removing stain, but a standard scale and polish works well for most. Ask the hygienist which suits you." },
     ],
   },
@@ -1188,10 +1188,10 @@ export const notesB: AreaServiceNote[] = [
     service: "emergency-dentist",
     metaTitle: "Emergency Dentist Business Bay: Help Now",
     metaDescription: "Emergency dentist in Business Bay, Dubai: urgent toothache and broken teeth, typical emergency fees, evening clinics nearby and when to call 998.",
-    answer: "An emergency dentist handles problems that cannot wait: severe toothache, a knocked-out or cracked tooth, facial swelling, or a lost crown on a front tooth. In Dubai an emergency consultation with an X-ray typically costs AED 200 to 800, plus treatment. Business Bay clinics often see urgent cases the same day. Spreading swelling or breathing difficulty needs 998.",
+    answer: "An emergency dentist handles problems that cannot wait: severe toothache, a knocked-out or cracked tooth, facial swelling, or a lost crown on a front tooth. In Dubai an emergency consultation with an X-ray typically costs AED 200 to 800, plus treatment. Call the nearest Business Bay clinic and ask for a same-day slot. Spreading swelling or breathing difficulty needs 998.",
     local: [
-      "Business Bay has a high concentration of clinics within a short walk of most towers, which helps when something goes wrong in the middle of the working day. A crown that falls off before a presentation or a tooth that cracks at lunch is a common emergency here. Call the nearest clinic, say what happened, and ask if they can see you within the hour.",
-      "Many clinics in Business Bay and neighbouring Downtown open into the evening, so after-work emergencies are often manageable. Late at night, options shrink. Some clinics advertise extended hours and charge an out-of-hours fee of AED 100 to 500. If it is only pain and no swelling, a pharmacist can recommend pain relief until morning.",
+      "Business Bay's clinics are spread through its towers, so there is often one within a short walk, which helps when something goes wrong in the middle of the working day. A crown that falls off before a presentation or a tooth that cracks at lunch is a common emergency here. Call the nearest clinic, say what happened, and ask if they can see you within the hour.",
+      "The late-night list on this page shows which Business Bay clinics list hours past 9 pm; Downtown and DIFC are next door if none suits. Late at night, options shrink. Clinics that open late may charge an out-of-hours fee of AED 100 to 500. If it is only pain and no swelling, a pharmacist can recommend pain relief until morning.",
       "If an adult tooth is knocked out at work, handle only the white crown end, give it a quick rinse, and either ease it back into place or drop it into a cup of milk from the office kitchen. Minutes count, so take a taxi rather than hunting for parking. Keep a lost crown safe; it can often be re-cemented if it is intact.",
       "Go to a hospital emergency department or call 998 if you have swelling spreading to the eye or neck, swelling under the tongue, difficulty swallowing or breathing, a high temperature, or an injury to the jaw. Emergency dental treatment is often covered by corporate insurance, but ask the clinic to check.",
     ],
@@ -1203,7 +1203,7 @@ export const notesB: AreaServiceNote[] = [
     ],
     faqs: [
       { q: "Is there an emergency dentist in Business Bay?", a: "Call first and say it is urgent; opening hours for each clinic are listed above." },
-      { q: "How much is an emergency dental visit in Business Bay?", a: "In Dubai, the urgent consultation and X-ray usually cost AED 200 to 800, and any treatment, such as re-cementing a crown or draining an abscess, is extra." },
+      { q: "Which hospital should I go to from Business Bay for facial swelling?", a: "Any hospital emergency department, or call 998, if swelling spreads towards the eye or neck or you struggle to breathe or swallow. Rashid Hospital in Oud Metha runs one of Dubai's main trauma and emergency departments, a short drive across Al Khail Road." },
       { q: "My crown fell off. Is that an emergency?", a: "Not usually, unless it hurts or is a front tooth you need for work. Keep the crown and book the next available appointment." },
     ],
   },

@@ -104,6 +104,11 @@ export const dubaiAreas: DubaiArea[] = [
     ],
     gettingThere: 'The Burj Khalifa/Dubai Mall Red Line station connects to the mall by a long air-conditioned walkway. Business Bay station serves the southern side of the district.',
     costNote: 'Compare an itemised Downtown quote with one from Business Bay or DIFC; package names differ, so compare the line items.',
+    kidsNote: 'Mall and tower clinics in Downtown are often set up mainly for adults. Ask how often the dentist treats children under six, or compare a family clinic in Business Bay or Al Safa.',
+    faqs: [
+      { q: 'Is there a dentist inside Dubai Mall?', a: 'Dental clinics in Downtown include practices inside Dubai Mall, and the clinic list on this page shows each one\'s address. For a quick visit, allow time for the mall car parks, which are slow in the evening, at weekends and in the winter season, or use the Burj Khalifa/Dubai Mall metro station and its walkway.' },
+      { q: 'Is a Downtown dentist close to Business Bay and DIFC?', a: 'Yes. Business Bay is just south of Downtown, and DIFC is a few minutes north along Sheikh Zayed Road. Many Downtown residents compare clinics in all three; each area has its own page.' },
+    ],
     nearby: ['business-bay', 'difc', 'al-quoz'],
   },
   {
@@ -131,6 +136,13 @@ export const dubaiAreas: DubaiArea[] = [
       'For larger work, ask for an itemised quote and compare it with one from a clinic in Business Bay or Karama, so you know what you are paying for.',
     ],
     gettingThere: 'Financial Centre and Emirates Towers stations on the Red Line connect to DIFC by covered footbridges. Paid parking under Gate Village is the main option for drivers.',
+    costNote: 'DIFC clinics work mostly with employer insurance. Ask whether the clinic bills your insurer directly, what your plan\'s co-payment is, and for an itemised quote you can compare with one from Business Bay or Karama.',
+    kidsNote: 'DIFC is a weekday office district, and few of its clinics are set up around children. Families who live in Downtown or Business Bay usually find a children\'s dentist closer to home.',
+    faqs: [
+      { q: 'Are DIFC dental clinics licensed by the DHA or by DIFC?', a: 'DIFC has its own courts and commercial laws, but it does not license dentists. Dental clinics in DIFC hold Dubai Health Authority (DHA) licences like most of Dubai. Dubai Healthcare City is the free zone with its own health regulator, not DIFC.' },
+      { q: 'Where do I park for a dental appointment in DIFC?', a: 'The car parks under Gate Village and the main office towers are paid, and some towers run valet parking at the entrance. Ask the clinic whether it validates parking. If you are coming by metro, Financial Centre and Emirates Towers stations link to the district by covered footbridges.' },
+      { q: 'Can I see a dentist in DIFC before or after work?', a: 'Clinics here are built around office hours, so the first slot of the morning, lunchtime and the early evening go first. Book those a week or so ahead. For pain, phone as the clinic opens and ask for its earliest free slot.' },
+    ],
     nearby: ['downtown-dubai', 'business-bay', 'healthcare-city'],
   },
   {
@@ -144,9 +156,11 @@ export const dubaiAreas: DubaiArea[] = [
     ],
     gettingThere: 'Jumeirah is easiest by car, and most villa clinics have parking. The Red Line runs parallel along Sheikh Zayed Road, a taxi ride inland from the beach road. Buses run along Jumeirah Beach Road and Al Wasl Road.',
     costNote: 'Villa clinics and specialist centres in Jumeirah cover the whole Dubai price range, so for anything over a few thousand dirhams a second written quote is worth the extra visit.',
-    kidsNote: 'Jumeirah has several family and children\'s practices. For a first visit, ask whether the clinic has a paediatric dentist or a general dentist who sees young children often.',
+    kidsNote: 'Jumeirah has family practices as well as clinics run around children\'s dentistry. For a first visit, ask whether the clinic has a paediatric dentist or a general dentist who sees young children often.',
     faqs: [
       { q: 'Which part of Jumeirah is the dental clinic in?', a: 'Jumeirah 1, 2 and 3 run in that order from La Mer south-west towards Umm Suqeim. Addresses usually give the number. If you live at one end, a clinic at the other can be a 15 to 20-minute drive at busy times.' },
+      { q: 'Is Jumeirah Park or Jumeirah Village part of Jumeirah?', a: 'No. Jumeirah Park is a villa community inland near JLT and Jumeirah Islands, and Jumeirah Village Circle and Triangle are further inland off Al Khail Road. This page covers the coastal district from Jumeirah 1 to Jumeirah 3. Residents of those communities usually find clinics in JLT, JVC or JVT closer.' },
+      { q: 'Is Jumeirah Beach Road the same as Jumeirah Street?', a: 'Yes. The coast road was renamed Jumeirah Street, but most people and many clinic addresses still call it Jumeirah Beach Road. Al Wasl Road runs parallel to it, a few blocks inland.' },
     ],
     nearby: ['umm-suqeim', 'al-quoz', 'downtown-dubai'],
   },
@@ -161,6 +175,10 @@ export const dubaiAreas: DubaiArea[] = [
     gettingThere: 'Most patients drive; Al Wasl Road and Jumeirah Beach Road run the length of the area and villa clinics usually have parking. The nearest Red Line stations are on Sheikh Zayed Road, a short taxi ride inland.',
     costNote: 'Ask Umm Suqeim clinics for itemised quotes for cosmetic work: laser whitening and veneers are the treatments where prices vary most between practices.',
     kidsNote: 'Umm Suqeim is one of the areas where families most often look for a children\'s dentist. Book after-school slots a few weeks ahead in term time.',
+    faqs: [
+      { q: 'Which Umm Suqeim is which?', a: 'Umm Suqeim 1 is the north-east end near Kite Beach and the Jumeirah 3 border, Umm Suqeim 3 is the south-west end near Madinat Jumeirah and the Burj Al Arab, and Umm Suqeim 2 is in between. Clinic addresses usually give the number, which tells you how far the drive along Al Wasl Road will be.' },
+      { q: 'Do Umm Suqeim residents use clinics in Al Barsha?', a: 'Often. Umm Suqeim Street runs inland from the coast to the Mall of the Emirates and Al Barsha, which has one of the widest choices of clinics in Dubai. For a specialist or an evening appointment, residents on the inland side often compare both.' },
+    ],
     nearby: ['jumeirah', 'al-barsha', 'palm-jumeirah'],
   },
   {
@@ -172,6 +190,13 @@ export const dubaiAreas: DubaiArea[] = [
       'Veneers searches come up for Al Safa more than for most residential areas. As with any cosmetic plan, ask which teeth will be prepared, how much enamel will be removed and whether a mock-up comes first.',
     ],
     gettingThere: 'Reach Al Safa via Al Wasl Road or Sheikh Zayed Road; the Red Line runs along its eastern edge, though the villa streets are a long walk from the stations.',
+    costNote: 'Al Safa villa clinics set their own prices. For veneers or other cosmetic work, ask for a written quote that names the material and the number of teeth, and compare it with one from Jumeirah or Al Wasl.',
+    kidsNote: 'Al Safa is a family villa area with schools close by. After-school appointments are the first to go, so book a child\'s check-up a few weeks ahead in term time.',
+    emergencyNote: 'Medcare Hospital, opposite Al Safa Park, has a hospital emergency department for a facial injury or swelling that is spreading.',
+    faqs: [
+      { q: 'Is Al Safa part of Jumeirah?', a: 'No. Al Safa 1 and 2 are inland, between Al Wasl Road and Sheikh Zayed Road, while Jumeirah runs along the coast. They are a few minutes apart, so many residents compare clinics in both. Al Safa has its own page and Jumeirah has another.' },
+      { q: 'Is it easy to park at a dental clinic in Al Safa?', a: 'Usually. Most clinics here are in converted villas or small centres on the Al Wasl Road strip, with spaces at the door or on the side street. It is easier than in Downtown or Business Bay, a short drive away across Sheikh Zayed Road.' },
+    ],
     nearby: ['jumeirah', 'al-quoz', 'downtown-dubai'],
   },
   {
@@ -184,7 +209,7 @@ export const dubaiAreas: DubaiArea[] = [
     ],
     gettingThere: 'Mall of the Emirates station on the Red Line is the main metro stop for Al Barsha 1; other parts need a short taxi ride. Umm Suqeim Street and Hessa Street cross the area, and Al Khail Road runs along its eastern side.',
     costNote: 'Al Barsha has enough clinics to compare like for like. Ask two or three for written prices for the same treatment, and check whether the X-ray and follow-up visit are included.',
-    kidsNote: 'Several Al Barsha medical centres have a children\'s dentist on some days of the week; ask which days when you book.',
+    kidsNote: 'In Al Barsha\'s multi-specialty medical centres, a children\'s dentist may work only on some days of the week; ask which days when you book.',
     emergencyNote: 'Saudi German Hospital in Al Barsha 3 and Mediclinic Parkview in Al Barsha South have hospital emergency departments for swelling or injuries to the face.',
     nearby: ['jlt', 'al-quoz', 'umm-suqeim'],
   },
@@ -193,10 +218,17 @@ export const dubaiAreas: DubaiArea[] = [
     summary: 'A mixed industrial and residential area between Sheikh Zayed Road and Al Khail Road, with clinics that serve workers, nearby residents and visitors to Alserkal Avenue.',
     notes: [
       'Al Quoz splits into the industrial areas, Al Quoz Industrial 1 to 4, and the residential parts of Al Quoz 1 to 4. Warehouses, workshops and galleries such as those at Alserkal Avenue sit close to staff accommodation and villa streets. Dental clinics here include small practices in the residential pockets and medical centres that look after people who work in the industrial zones.',
-      'Clinics in Al Quoz often keep long hours for shift workers, opening early or staying open late. If you work odd hours, ask about them when you book. If you compare an Al Quoz quote with one from Jumeirah or Downtown next door, compare like with like: the same filling material, the same X-rays and the same follow-up.',
-      'Residents of Al Safa, Al Barsha and Jumeirah sometimes use Al Quoz clinics because the roads in are quieter than on the coast.',
+      'Medical centres that look after shift workers sometimes open early or stay open late, but hours vary a lot from one to the next. If you work odd hours, check the hours listed on this page and ask when you book. If you compare an Al Quoz quote with one from Jumeirah or Downtown, compare like with like: the same filling material, the same X-rays and the same follow-up.',
+      'The residential side is easier to picture by its landmarks. Al Khail Gate, a large group of apartment buildings, sits in Al Quoz near Al Khail Road, and the villa streets of Al Quoz 1 and 3 run back from Sheikh Zayed Road towards Al Wasl and Al Safa. Times Square Center and the furniture showrooms line Sheikh Zayed Road on the Al Quoz side, and Alserkal Avenue is in Al Quoz Industrial 1. A clinic address that names one of these is a quicker way to judge the drive than "Al Quoz" alone, which covers a wide area.',
+      'Residents of Al Safa, Al Barsha and Jumeirah sometimes use Al Quoz clinics because the roads in are quieter than on the coast, and parking outside a medical centre in the industrial zones is rarely a problem during the day.',
     ],
     gettingThere: 'Al Quoz is spread out and mostly reached by car or taxi via Al Khail Road, Sheikh Zayed Road and Umm Suqeim Street. Red Line stations along Sheikh Zayed Road serve its western edge.',
+    costNote: 'Many Al Quoz patients pay for themselves or use a basic employer plan, which usually covers only emergency dental care. Get the cash price for the visit, X-ray included, on paper before treatment starts.',
+    kidsNote: 'Families in the villa parts of Al Quoz often use children\'s dentists in Al Barsha, Al Safa or Jumeirah, a short drive away. Ask a local clinic whether the dentist regularly sees young children.',
+    faqs: [
+      { q: 'Is Al Quoz Industrial the same as Al Quoz?', a: 'They share a name and a district. Al Quoz Industrial 1 to 4 are the warehouse and workshop zones, including Alserkal Avenue; Al Quoz 1 to 4 are the residential parts nearer Sheikh Zayed Road and Al Wasl. Check which one a clinic is in before you drive.' },
+      { q: 'My employer plan is basic. Will it cover a dentist in Al Quoz?', a: 'Basic plans issued for lower-income workers in Dubai generally cover emergency dental care, such as pain relief, and little else. Check your insurance card or ask your HR team, and ask the clinic for the self-pay price before routine work.' },
+    ],
     nearby: ['al-barsha', 'jumeirah', 'business-bay'],
   },
   {
@@ -222,6 +254,13 @@ export const dubaiAreas: DubaiArea[] = [
       'Most households here juggle a school run, so mid-morning suits adults and the first slot after school suits children. Ask whether the clinic can see siblings one after the other; it saves a second trip. Community-centre clinics often close earlier than mall clinics, so for a problem in the evening, phone before you set off.',
     ],
     gettingThere: 'You need a car: the community is entered from Al Qudra Road and Sheikh Mohammed Bin Zayed Road, and no metro line comes near.',
+    costNote: 'With few clinics inside the Ranches, it is easy to get one quote locally and a second from Motor City or Al Barsha. For braces or an implant, compare what each quote includes, not only the total.',
+    kidsNote: 'The Ranches is a family community, and children\'s check-ups are a common reason to book. Ask whether the clinic can book siblings back to back after school, and whether a paediatric dentist works there or the children see a family dentist.',
+    emergencyNote: 'Mediclinic Parkview Hospital in Al Barsha South and King\'s College Hospital in Dubai Hills both have hospital emergency departments, each a drive away from the Ranches.',
+    faqs: [
+      { q: 'Does this page cover Arabian Ranches 2 and 3?', a: 'Yes. Arabian Ranches, Arabian Ranches 2 and Arabian Ranches 3 are separate phases of the same villa community, and clinics in any of them are listed here. The drive out of the community differs by phase, so check it from your own gate.' },
+      { q: 'Where do Arabian Ranches families go for a dentist in the evening?', a: 'Community-centre clinics tend to close earlier than mall clinics. If yours has no evening slot, Motor City and Dubai Sports City are the nearest alternatives, and Al Barsha South is a short drive up Umm Suqeim Street. Call before you set off.' },
+    ],
     nearby: ['motor-city', 'dubai-sports-city', 'dubai-hills'],
   },
   {
@@ -229,11 +268,18 @@ export const dubaiAreas: DubaiArea[] = [
     summary: 'Dubai Hills Estate, a newer community between Al Khail Road and Umm Suqeim Street, with clinics in Dubai Hills Mall and the community centres.',
     notes: [
       'Dubai Hills Estate is one of the newer large communities, a mix of villas and apartment buildings around the Dubai Hills golf course and park. Dubai Hills Mall is the main shopping centre, and most residents use it or a nearby community centre for everyday services.',
-      'Clinics in new communities are often freshly fitted out. That says nothing about the dentist, so ask who will treat you and check their DHA licence. Mall clinics usually stay open into the evening and at weekends, which suits working parents.',
+      'Clinics in new communities are often freshly fitted out. That says nothing about the dentist, so ask who will treat you and what their training is. Mall clinics tend to keep longer hours than community-centre ones, but check the listed hours before you rely on an evening slot.',
       'Few clinics are listed here so far, so residents often compare Al Barsha, Al Quoz and Arabian Ranches as well.',
       'The estate is large. Depending on which end you live at, a clinic on Umm Suqeim Street or in Al Barsha South can be closer than the mall. If you are new to the community and your insurer has a network list, check it before choosing, because mall clinics and community clinics are not always on the same networks.',
     ],
     gettingThere: 'Mostly reached by car via Al Khail Road and Umm Suqeim Street; Dubai Hills Mall has large car parks.',
+    costNote: 'Dubai Hills clinics set their own prices. With few listed so far, a second written quote from Al Barsha or Al Quoz is an easy way to check a figure for larger work.',
+    kidsNote: 'Dubai Hills has many young families and several schools nearby. Ask whether the clinic sees toddlers for a first visit, and book after-school slots well ahead.',
+    emergencyNote: 'King\'s College Hospital in Dubai Hills runs a 24-hour emergency department for injuries to the face or a dental infection that is spreading.',
+    faqs: [
+      { q: 'Is Dubai Hills the same as Dubai Hills Estate?', a: 'Yes. People search for both names. Dubai Hills Estate is the full name of the community between Al Khail Road and Umm Suqeim Street, with Dubai Hills Mall, the golf course and the park at its centre.' },
+      { q: 'Which nearby areas have more dental clinics than Dubai Hills?', a: 'Al Barsha, a short drive west along Umm Suqeim Street, has a much larger choice of clinics. Al Quoz is a short drive north along Al Khail Road, and Arabian Ranches and Motor City are further inland. Each has its own page with live clinic counts.' },
+    ],
     nearby: ['al-barsha', 'arabian-ranches', 'al-quoz'],
   },
   {
@@ -246,7 +292,7 @@ export const dubaiAreas: DubaiArea[] = [
     ],
     gettingThere: 'JVC has no metro. Most people drive or take a taxi via Al Khail Road, Hessa Street or Sheikh Mohammed Bin Zayed Road. Parking outside ground-floor clinics is usually on the street.',
     costNote: 'Prices in JVC clinics are set by each practice; ask what is included in a check-up price, as some include a cleaning and X-rays and some do not.',
-    kidsNote: 'With so many young families in JVC, many clinics see children. Ask whether the clinic offers fluoride varnish and fissure sealants as part of a child\'s check-up.',
+    kidsNote: 'JVC has many young families. Ask whether the clinic offers fluoride varnish and fissure sealants as part of a child\'s check-up.',
     faqs: [
       { q: 'Is JVC the same as JVT?', a: 'No. Jumeirah Village Circle (JVC) and Jumeirah Village Triangle (JVT) are neighbouring communities with separate pages. JVC is denser and has more clinics; many JVT residents use JVC clinics.' },
     ],
@@ -262,6 +308,13 @@ export const dubaiAreas: DubaiArea[] = [
       'Many residents rent on one or two-year leases. If you might move, keep that in mind before starting braces or aligners with a local clinic, and ask whether your records and X-rays can be sent on to another dentist.',
     ],
     gettingThere: 'Most residents drive, using Hessa Street; no metro station is close. Parking outside the towers is usually easier than in the Marina or JLT.',
+    costNote: 'With only a few clinics in Sports City, compare a local quote with one from Motor City or JVC for braces, aligners or an implant, and ask whether follow-up visits are included.',
+    kidsNote: 'Families in Victory Heights and the Sports City towers usually choose between the few local clinics and the larger choice in Motor City and Arabian Ranches. Ask whether the dentist is used to treating small children.',
+    emergencyNote: 'Mediclinic Parkview Hospital in Al Barsha South, a short drive away, has a hospital emergency department.',
+    faqs: [
+      { q: 'Is Dubai Sports City the same as Motor City?', a: 'No. They are neighbouring communities with separate pages. Sports City is built around the cricket stadium and The Els Club; Motor City is built around the Dubai Autodrome. Residents of both often use the same clinics.' },
+      { q: 'Does this page include Victory Heights?', a: 'Victory Heights, the villa community beside the golf course, is part of Dubai Sports City, so clinics there are listed on this page. Residents there often find Motor City and Arabian Ranches just as close.' },
+    ],
     nearby: ['motor-city', 'arabian-ranches', 'jvc'],
   },
   {
@@ -274,6 +327,12 @@ export const dubaiAreas: DubaiArea[] = [
       'Many JVT homes are townhouses with young children, and check-ups for children are a common reason to book. For braces or aligners, which mean a visit every few weeks, a clinic you can reach in a few minutes saves hours over the course of treatment. The roads out of the community queue at peak times, so mid-morning or early afternoon is the easiest time to go.',
     ],
     gettingThere: 'Drive in from Al Khail Road or Sheikh Mohammed Bin Zayed Road; the nearest metro station is a long taxi ride away.',
+    costNote: 'JVT clinics set their own prices. Because JVC is so close, getting a second written quote there for braces, aligners or an implant takes little extra time.',
+    kidsNote: 'Check-ups for young children are one of the main reasons JVT families book. Ask whether the clinic applies fluoride varnish at the check-up and whether it is in the price.',
+    emergencyNote: 'Mediclinic Parkview Hospital, in Al Barsha South just north of JVT, takes a knock to the face or swelling that keeps growing in its emergency department.',
+    faqs: [
+      { q: 'Should JVT residents look at JVC clinics too?', a: 'Usually, yes. JVC is a few minutes away and has many more clinics, mostly on the ground floors of its apartment buildings. JVT villa-area clinics tend to be easier to park at. The JVC page lists its clinics with live counts.' },
+    ],
     nearby: ['jvc', 'dubai-sports-city', 'motor-city'],
   },
   {
@@ -281,11 +340,17 @@ export const dubaiAreas: DubaiArea[] = [
     summary: 'A large mixed industrial and residential district off Sheikh Mohammed Bin Zayed Road, near Expo City, with clinics serving residents, families and shift workers.',
     notes: [
       'Dubai Investment Park, often shortened to DIP, has two parts: DIP 1 and DIP 2. It mixes factories and warehouses with residential areas such as Green Community and apartment buildings. A clinic\'s address matters here, because driving from the residential side to the industrial side can take longer than you expect.',
-      'Many clinics see shift workers as well as families, so early or late appointments are more common than in purely residential areas. If you need one, ask when you book.',
+      'Some clinics here look after shift workers as well as families, so it is worth asking about early or late appointments. The hours listed on this page show which clinics open on Friday and after 9 pm.',
       'Residents also use clinics in Discovery Gardens, Al Furjan and around Ibn Battuta Mall, all within a short drive.',
       'The residential side has many families with school-age children, so community clinics see a lot of routine check-ups. For an orthodontist or an oral surgeon, people often travel to Al Barsha or Healthcare City. Before you do, ask the local clinic whether a specialist is available there.',
     ],
     gettingThere: 'Most people drive. The Red Line\'s Route 2020 branch has a Dubai Investment Park station on the way to Expo City, but many addresses are a taxi ride from it.',
+    costNote: 'Many DIP residents have employer plans, and many industrial-side workers have basic plans that cover only emergency dental care. Check your plan, and ask for a written self-pay price before routine treatment.',
+    kidsNote: 'Families in Green Community and the DIP apartment buildings often book children\'s check-ups locally. Ask whether the clinic has a dentist who regularly treats young children.',
+    emergencyNote: 'NMC Royal Hospital in DIP 1, opposite Green Community, has a round-the-clock emergency department if a face injury or a swollen jaw cannot wait.',
+    faqs: [
+      { q: 'Is DIP the same as Dubai Investments Park?', a: 'Yes. The official name is Dubai Investments Park, usually shortened to DIP, and the metro station is called Dubai Investment Park. It has two parts, DIP 1 and DIP 2, so give the part and the building when you call a clinic.' },
+    ],
     nearby: ['discovery-gardens', 'jvc', 'motor-city'],
   },
   {
@@ -297,7 +362,13 @@ export const dubaiAreas: DubaiArea[] = [
       'Check that the clinic you pick is open at the times you are free, as some smaller practices close on one weekend day.',
       'Price is a common question here. Ask for a written quote, and ask what happens if a filling or crown fails in the first few months. Al Furjan, next door, has newer clinics in its retail strips if the community itself has nothing that suits you.',
     ],
-    gettingThere: 'The Red Line has a Discovery Gardens station on its Route 2020 branch, and Ibn Battuta station is nearby on the main line. Sheikh Zayed Road is the main road in.',
+    gettingThere: 'Discovery Gardens and The Gardens stations on the Red Line\'s Route 2020 branch serve the community, and Ibn Battuta station is nearby on the main line. Sheikh Zayed Road is the main road in.',
+    costNote: 'Ask Discovery Gardens clinics for a written quote that covers the X-ray and the review appointment, and compare it with one from Al Furjan or a clinic near Ibn Battuta Mall.',
+    kidsNote: 'Few clinics are listed inside the community, so families often book children\'s check-ups in Al Furjan or near Ibn Battuta Mall. Check that the dentist treats young children routinely.',
+    faqs: [
+      { q: 'Is Discovery Gardens the same as Al Furjan or The Gardens?', a: 'No. Discovery Gardens is the community of themed low-rise clusters; Al Furjan is the newer villa and apartment area across the road; The Gardens is the older neighbouring community by Ibn Battuta Mall. Each has its own metro station on Route 2020.' },
+      { q: 'Can I reach a dentist from Discovery Gardens by metro?', a: 'Yes. Discovery Gardens station on Route 2020 connects with the main Red Line at Jebel Ali, which runs on to Ibn Battuta, the JLT stations and Dubai Marina. That puts clinics in JLT and the Marina within a short ride.' },
+    ],
     nearby: ['dubai-investment-park', 'jlt', 'dubai-marina'],
   },
   {
@@ -309,10 +380,13 @@ export const dubaiAreas: DubaiArea[] = [
       'Patients in Bur Dubai often come for restorative work: veneers, crowns, root canals, gum treatment and braces. For anything structural, the dentist\'s training matters more than the price. Ask whether a specialist endodontist or prosthodontist will do the work, which lab makes the crown or veneer, and what happens if it chips in the first year.',
       'Streets in the old town are narrow and parking is scarce, especially in the evening. The metro is usually the better option.',
     ],
-    gettingThere: 'Al Fahidi and Al Ghubaiba stations on the Green Line serve the old town, and BurJuman is an interchange for the Red and Green lines. Abras cross the Creek to Deira from the Bur Dubai abra station.',
+    gettingThere: 'Sharaf DG station (called Al Fahidi until 2020) and Al Ghubaiba station on the Green Line serve the old town, and BurJuman is an interchange for the Red and Green lines. Abras cross the Creek to Deira from the Bur Dubai abra station.',
     costNote: 'Clinics in Bur Dubai set their own prices. For crowns and veneers, ask the clinic to name the material and the lab in the written quote.',
-    kidsNote: 'Many Bur Dubai family clinics see children alongside parents. If your child is very young or anxious, ask whether a paediatric dentist is available.',
+    kidsNote: 'Bur Dubai family clinics often see children alongside their parents. If your child is very young or anxious, ask whether a paediatric dentist is available.',
     emergencyNote: 'For a facial injury or spreading swelling, Rashid Hospital\'s emergency department is a short drive from Bur Dubai.',
+    faqs: [
+      { q: 'Is BurJuman in Bur Dubai or Karama?', a: 'BurJuman mall stands on Khalid Bin Al Waleed Road (Bank Street) where Bur Dubai meets Karama, and its metro station is the interchange between the Red and Green lines. Clinics in the surrounding streets are listed on either the Bur Dubai or the Karama page, depending on which side they are on, so check both.' },
+    ],
     nearby: ['karama', 'oud-metha', 'deira'],
   },
   {
@@ -328,6 +402,9 @@ export const dubaiAreas: DubaiArea[] = [
     costNote: 'Many Karama patients compare on price. Ask for the total in writing, including X-rays and follow-up visits, before you agree to treatment.',
     kidsNote: 'Family clinics in Karama commonly see children for check-ups and fillings. Ask whether fluoride varnish is included in the child\'s check-up price.',
     emergencyNote: 'Rashid Hospital, a few minutes\' drive from Karama, runs one of Dubai\'s main trauma and emergency departments.',
+    faqs: [
+      { q: 'Which metro station is closest to a dentist in Karama?', a: 'It depends on the side of Karama. ADCB station on the Red Line serves the western side, BurJuman station on the Red and Green lines the northern edge, and Oud Metha station on the Green Line the eastern side. Walking from the metro is often quicker than finding parking in the evening.' },
+    ],
     nearby: ['bur-dubai', 'oud-metha', 'healthcare-city'],
   },
   {
@@ -340,7 +417,7 @@ export const dubaiAreas: DubaiArea[] = [
     ],
     gettingThere: 'Oud Metha station on the Green Line serves the area, and Dubai Healthcare City station is one stop away. Lamcy Plaza and Wafi have large car parks.',
     costNote: 'Oud Metha medical centres usually work with the main insurers. Ask whether your plan has a dental benefit and whether pre-approval is needed for larger work.',
-    kidsNote: 'Oud Metha has many schools nearby, and several clinics see children. Ask about after-school slots.',
+    kidsNote: 'Oud Metha has many schools nearby, so after-school slots go quickly. Ask whether the dentist sees young children regularly and book a few weeks ahead in term time.',
     emergencyNote: 'For a facial injury or swelling that is spreading, go to the trauma and emergency department at Rashid Hospital, right beside Oud Metha.',
     faqs: [
       { q: 'Is Oud Metha part of Dubai Healthcare City?', a: 'No. They are neighbouring areas. Oud Metha falls under the Dubai Health Authority (DHA); Healthcare City has its own regulator, so dentists there are checked on a different register.' },
@@ -374,7 +451,7 @@ export const dubaiAreas: DubaiArea[] = [
     ],
     gettingThere: 'Deira is one of the best-connected areas: the Red Line runs through Union, Al Rigga and Deira City Centre stations, and the Green Line through Union, Salah Al Din and the old souk area. Abras cross to Bur Dubai.',
     costNote: 'Deira has a wide spread of prices for routine treatment. Ask two clinics for written quotes for the same work, and compare what each includes.',
-    kidsNote: 'Most Deira medical centres see children with their parents; a paediatric specialist is worth asking for if your child is under five or nervous.',
+    kidsNote: 'Deira medical centres often see children with their parents; a paediatric specialist is worth asking for if your child is under five or nervous.',
     emergencyNote: 'Dubai Hospital in Al Baraha, Deira, has a hospital emergency department for facial injuries or swelling that spreads.',
     nearby: ['al-qusais', 'bur-dubai', 'mirdif'],
   },
@@ -401,7 +478,7 @@ export const dubaiAreas: DubaiArea[] = [
     ],
     gettingThere: 'Most people drive or take a taxi. The Green Line runs through neighbouring Al Qusais, and the main roads include Amman Street and Al Ittihad Road towards Sharjah.',
     costNote: 'Dubai and Sharjah clinics a few streets apart can have different prices and insurance networks. Check both before deciding.',
-    kidsNote: 'Several family clinics in Al Nahda see children. If your child needs sedation, ask which clinic can provide it, as not all do.',
+    kidsNote: 'Ask an Al Nahda family clinic how often its dentist treats young children. If your child needs sedation, ask which clinic can provide it, as not all do.',
     faqs: [
       { q: 'Is Al Nahda Dubai the same as Al Nahda Sharjah?', a: 'No. They are neighbouring areas in different emirates: one side is regulated by the DHA, the other by MOHAP, and insurance networks can differ. Check the clinic\'s full address before you book.' },
     ],
@@ -418,6 +495,9 @@ export const dubaiAreas: DubaiArea[] = [
     gettingThere: 'Mirdif is mostly reached by car via Airport Road, Algeria Street and Sheikh Mohammed Bin Zayed Road. Centrepoint, the last stop on the Red Line, is in neighbouring Al Rashidiya, a short taxi ride away.',
     costNote: 'For Invisalign and implants, Mirdif clinics often quote packages. Ask for the line items: scans, aligners, refinements and retainers, or implant, abutment, crown and any bone graft.',
     kidsNote: 'Children\'s dentistry is a common need in Mirdif, with its many families. Find out whether a paediatric dentist works at the clinic, and on which days.',
+    faqs: [
+      { q: 'Are clinics in City Centre Mirdif and Uptown Mirdif on this page?', a: 'Yes, when they are listed on AppointPanda. City Centre Mirdif, Uptown Mirdif and Mirdif 35 are all in Mirdif, so clinics there appear in the list above with their address. Villa clinics on the residential streets are listed too.' },
+    ],
     nearby: ['al-warqa', 'deira', 'al-qusais'],
   },
   {
@@ -430,7 +510,7 @@ export const dubaiAreas: DubaiArea[] = [
     ],
     gettingThere: 'Al Warqa is car-dependent. Tripoli Street and Sheikh Mohammed Bin Zayed Road are the main routes, and clinic parking is usually on the street or in small lots. There is no metro station in the area.',
     costNote: 'Al Warqa searches are often about price. Ask for a written quote that lists each part of the treatment, including X-rays and follow-up visits.',
-    kidsNote: 'Many Al Warqa clinics see children. Ask whether a fluoride varnish or fissure sealants are part of the check-up.',
+    kidsNote: 'Al Warqa is a family area. Ask whether a fluoride varnish or fissure sealants are part of the check-up.',
     nearby: ['mirdif', 'dubai-silicon-oasis', 'international-city'],
   },
   {
@@ -443,7 +523,7 @@ export const dubaiAreas: DubaiArea[] = [
     ],
     gettingThere: 'DSO is reached by car via the Dubai–Al Ain Road (E66) and Sheikh Mohammed Bin Zayed Road. There is no metro station; buses link the community with the Red and Green lines.',
     costNote: 'DSO clinics set their own prices; ask whether your employer\'s insurance has a direct-billing agreement with the clinic.',
-    kidsNote: 'Several DSO clinics see children. Ask whether the clinic has a children\'s dentist on weekends, when most parents are free.',
+    kidsNote: 'Ask whether the clinic has a children\'s dentist on weekends, when most parents are free.',
     nearby: ['international-city', 'al-warqa', 'mirdif'],
   },
   {
@@ -456,6 +536,12 @@ export const dubaiAreas: DubaiArea[] = [
       'Phase 2 and the Warsan side have newer buildings and a few more shops and clinics. The community is very mixed, so if you would like a dentist who speaks your language, ask when you phone. Many people here pay for dental care themselves, so ask for the self-pay price first.',
     ],
     gettingThere: 'Most people come by car or bus; there is no metro station. Drivers come in on Al Awir Road or Sheikh Mohammed Bin Zayed Road.',
+    costNote: 'Many International City residents pay for dental care themselves or have a basic plan that covers only emergencies. Ask for the self-pay price in writing, including the X-ray and any follow-up visit, before treatment starts.',
+    kidsNote: 'Families in the clusters usually book children\'s check-ups close to home. Ask if a dentist there treats young children most days, and whether fluoride varnish is in the price.',
+    faqs: [
+      { q: 'Can I get braces or a root canal in International City?', a: 'Clinics in the clusters mainly do routine care, but some list orthodontics or root canal treatment; the treatment links on this page show which have confirmed it. For braces, ask whether an orthodontist plans and supervises the case. Al Warqa, Mirdif and Silicon Oasis are close if you want a second opinion.' },
+      { q: 'How do I find a clinic in International City?', a: 'Give the cluster name, the building number and the nearest landmark, such as Dragon Mart, when you call or take a taxi. The clusters are large and many buildings look alike, so the clinic\'s own directions save time.' },
+    ],
     nearby: ['dubai-silicon-oasis', 'al-warqa', 'mirdif'],
   },
   {
@@ -468,6 +554,11 @@ export const dubaiAreas: DubaiArea[] = [
       'The area is quiet on weekdays, but traffic for the beach park can back up the roads on Fridays and weekends, so allow extra time for a weekend appointment. For a child\'s first visit or a routine clean, a local practice is enough; for implants or orthodontics, compare quotes with clinics in Deira. Most households here have a car, so a ten-minute drive to a clinic with Friday or evening hours is often worth it.',
     ],
     gettingThere: 'Reached via Al Mamzar and Al Ittihad roads. The Green Line serves nearby parts of Deira, a short taxi ride away.',
+    costNote: 'Al Mamzar has few clinics, so for larger work get a second written quote from Deira or Al Qusais, and check that each clinic is in your insurance network.',
+    kidsNote: 'For a child\'s check-up, a local practice is usually enough. For a very young or anxious child, ask whether a paediatric dentist is available, or compare clinics in Deira and Al Qusais.',
+    faqs: [
+      { q: 'Are clinics near Al Mamzar in Dubai or Sharjah?', a: 'Both. Al Mamzar sits on the Dubai side of the lagoon, and Al Khan and Al Nahda across the border are in Sharjah. Dubai clinics are licensed by the DHA and Sharjah clinics by the federal Ministry of Health and Prevention, and insurance networks can differ, so check the clinic\'s full address.' },
+    ],
     nearby: ['deira', 'al-qusais', 'al-nahda-dubai'],
   },
   {
@@ -480,6 +571,11 @@ export const dubaiAreas: DubaiArea[] = [
       'Many residents work at or near the airport on shifts, so early and late appointments matter. Ask the clinic about its first and last slots of the day, and whether it opens on Friday. Children\'s check-ups and cleaning are the usual reasons to book locally; for orthodontics or implants, most people compare Mirdif clinics as well.',
     ],
     gettingThere: 'Centrepoint station (formerly Rashidiya) at the end of the Red Line serves the area. The main roads are Airport Road and Sheikh Mohammed Bin Zayed Road.',
+    costNote: 'With few clinics listed in Al Rashidiya, compare a local written quote with one from Mirdif for larger work, and check what the check-up price includes.',
+    kidsNote: 'Families here often use the wider choice of children\'s dentists in Mirdif. Before a first visit, ask a local clinic whether its dentist often treats toddlers.',
+    faqs: [
+      { q: 'Is Centrepoint metro station in Al Rashidiya?', a: 'Yes. Centrepoint is the Red Line terminus formerly called Rashidiya station. Its park-and-ride car park makes it a practical start point for a clinic elsewhere on the Red Line, and Mirdif is a short taxi ride away.' },
+    ],
     nearby: ['mirdif', 'al-warqa', 'deira'],
   },
   {
@@ -492,6 +588,7 @@ export const dubaiAreas: DubaiArea[] = [
       'Festival City Mall has large car parks, which makes clinics there practical for an appointment after work. While the listings are being corrected, we hide the area figures we show elsewhere, so treat the clinic list below as a starting point and confirm each address.',
     ],
     gettingThere: 'Reached by car via the Business Bay Crossing, Al Garhoud Bridge or Al Rebat Street. There is no metro stop inside the district; buses and taxis link it to the Red and Green lines.',
+    emergencyNote: 'Mediclinic Welcare Hospital in neighbouring Al Garhoud has a hospital emergency department.',
     nearby: ['deira', 'mirdif', 'healthcare-city'],
   },
 ];
