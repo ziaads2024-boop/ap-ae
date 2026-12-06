@@ -13,6 +13,7 @@ import { emirates, services, urls, formatAed, serviceBySlug, isLiveEmirate } fro
 import { faqSchema, organizationSchema, websiteSchema } from '@/content/schema';
 import { dubaiAreas, DUBAI_AREA_GROUPS, visitReasons } from '@/content/dubai';
 import type { HomePageData } from '../../pages/index';
+import { DubaiMap } from '@/components/map/DubaiMap';
 
 const HOME_FAQS = [
   {
@@ -103,6 +104,10 @@ export default function IndexPage({ pageData }: IndexPageProps) {
   const clinicCount = pageData?.clinicCount || 0;
   const reviewCount = pageData?.reviewCount || 0;
   const topClinics = (pageData?.topDentalClinics || []).slice(0, 6);
+  // Per-area counts for the Dubai map (areas whose listings are mixed show no figure;
+  // the total counts every listed clinic, as on the Dubai hub)
+  const areaCounts = pageData?.dubaiAreaCounts;
+  const areaTotal = dubaiAreas.reduce((n, a) => n + (areaCounts?.[a.slug] || 0), 0);
 
   const featured = FEATURED_TREATMENTS.map((slug) => services.find((s) => s.slug === slug)).filter((s): s is (typeof services)[number] => Boolean(s));
   const moreTreatments = services.filter((s) => !FEATURED_TREATMENTS.includes(s.slug));
@@ -298,21 +303,49 @@ export default function IndexPage({ pageData }: IndexPageProps) {
       <section className="px-3 lg:px-6">
         <div className="glass-card mx-auto max-w-[1320px] px-5 py-12 md:py-14 lg:px-12">
           <ModuleHead label="Areas" title="Dentists across Dubai" action={{ href: urls.emirate('dubai'), text: 'Dubai guide' }} />
-          <div className="mt-10 grid gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:divide-x lg:divide-navy-100">
-            {DUBAI_AREA_GROUPS.map((group, gi) => (
-              <div key={group} className={gi % 3 === 0 ? 'lg:pr-8' : 'lg:px-8'}>
-                <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
-                  <MapPin className="h-4 w-4 text-navy-500" aria-hidden="true" /> {group}
-                </h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {dubaiAreas.filter((a) => a.group === group).map((a) => (
-                    <li key={a.slug}>
-                      <Link prefetch={false} href={urls.dubaiArea(a.slug)} className="chip !bg-white hover:!bg-mist">{a.name}</Link>
-                    </li>
-                  ))}
-                </ul>
+          <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-8">
+            <div className="rounded-[26px] border border-white/80 bg-white/60 p-2.5 shadow-card lg:sticky lg:top-24">
+              <DubaiMap
+                size="full"
+                areas={dubaiAreas.map((a) => ({ slug: a.slug, name: a.name, shortName: a.shortName, group: a.group, count: a.mixedAssignments ? null : areaCounts?.[a.slug] ?? null }))}
+                label="Map of Dubai areas with dental clinic counts"
+              />
+            </div>
+            <div>
+              {areaTotal > 0 && (
+                <p className="mb-5 flex items-end gap-3">
+                  <span className="kpi text-[3rem] tabular-nums text-ink">{areaTotal.toLocaleString('en-GB')}</span>
+                  <span className="pb-1 text-sm leading-snug text-navy-700">dental clinics listed<br />across {dubaiAreas.length} Dubai areas</span>
+                </p>
+              )}
+              <div className="divide-y divide-navy-100 overflow-hidden rounded-[24px] border border-navy-100 bg-white">
+                {DUBAI_AREA_GROUPS.map((group) => {
+                  const inGroup = dubaiAreas.filter((a) => a.group === group);
+                  const groupCount = inGroup.reduce((n, a) => n + (a.mixedAssignments ? 0 : areaCounts?.[a.slug] || 0), 0);
+                  return (
+                    <div key={group} className="p-4 sm:px-5">
+                      <h3 className="flex items-center justify-between gap-3 text-sm font-semibold text-ink">
+                        <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-navy-500" aria-hidden="true" /> {group}</span>
+                        {groupCount > 0 && <span className="text-[13px] font-medium tabular-nums text-navy-700">{groupCount} clinics</span>}
+                      </h3>
+                      <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                        {inGroup.map((a) => {
+                          const n = a.mixedAssignments ? undefined : areaCounts?.[a.slug];
+                          return (
+                            <li key={a.slug}>
+                              <Link prefetch={false} href={urls.dubaiArea(a.slug)} className="chip !min-h-11 !px-3.5 !py-1.5 hover:!bg-ink hover:!text-white">
+                                {a.name}
+                                {n ? <span className="text-[12px] tabular-nums opacity-70">{n}</span> : null}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  );
+                })}
               </div>
-            ))}
+            </div>
           </div>
 
           <div className="mt-12 rounded-[24px] border border-navy-100 bg-white p-5 md:p-7">

@@ -1,7 +1,10 @@
 import Link from 'next/link';
-import { ArrowRight, LocateFixed, ShieldCheck, Car } from 'lucide-react';
+import { ArrowRight, Building2, LocateFixed, MapPin, MapPinned, ShieldCheck, Car } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { DubaiMap } from '@/components/map/DubaiMap';
+import { LocationHero } from '@/components/location/LocationHero';
+import { StatTiles } from '@/components/location/StatTiles';
 import { emirateBySlug, hasLocalGuide, services, urls, type EmirateContent, SITE_URL } from '@/content';
 import { breadcrumbSchema, clinicListSchema, emiratePageSchema, faqSchema } from '@/content/schema';
 import {
@@ -81,23 +84,61 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
         ]}
       />
 
-      <GuideHero
-        tone={emirate.tone}
-        crumbs={crumbs}
-        label={`${emirate.nameAr} · ${emirate.regulator.short}`}
-        title={isDubai ? <>Dentists and dental clinics{' '}<br />in Dubai</> : <>Dentists in{' '}<br />{emirate.name}</>}
-        answer={answer}
-        image={heroImage}
-        badge={{ label: 'Licensing', value: emirate.regulator.name }}
-      >
-        <Link prefetch={false} href={`/find-clinics/?emirate=${emirate.slug}`} className="btn-ink">Browse clinics in {emirate.name} <ArrowRight className="h-4 w-4" /></Link>
-        <Link prefetch={false} href={`/find-clinics/?emirate=${emirate.slug}&near=me`} className="btn-ghost"><LocateFixed className="h-4 w-4" /> Near me</Link>
-      </GuideHero>
+      {isDubai ? (
+        <LocationHero
+          crumbs={crumbs}
+          label={`${emirate.nameAr} · ${emirate.regulator.short}`}
+          title={<>Dentists and dental clinics{' '}<br />in Dubai</>}
+          answer={answer}
+          actions={(
+            <>
+              <Link prefetch={false} href={`/find-clinics/?emirate=${emirate.slug}&near=me`} className="btn-ink"><LocateFixed className="h-4 w-4" aria-hidden="true" /> Find a dentist near me</Link>
+              <a href={localGuides.length ? '#treatments' : urls.services} className="btn-ghost">Browse by treatment <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+              <Link prefetch={false} href={`/find-clinics/?emirate=${emirate.slug}`} className="btn-ghost">Browse clinics in {emirate.name}</Link>
+            </>
+          )}
+          wideVisual
+          visualLabel={total ? `${total} clinics · ${dubaiAreas.length} areas` : `${dubaiAreas.length} Dubai areas`}
+          visual={(
+            <DubaiMap
+              size="full"
+              areas={dubaiAreas.map((a) => ({ slug: a.slug, name: a.name, shortName: a.shortName, group: a.group, count: a.mixedAssignments ? null : areaCounts?.[a.slug] ?? null }))}
+              label="Map of Dubai areas with dental clinic counts"
+            />
+          )}
+          stats={(
+            <StatTiles
+              items={[
+                ...(total ? [{ label: 'Dental clinics listed', value: total.toLocaleString('en-GB'), note: 'across Dubai', feature: true, icon: <Building2 className="h-4 w-4" /> }] : []),
+                { label: 'Dubai areas covered', value: String(dubaiAreas.length), note: `in ${DUBAI_AREA_GROUPS.length} districts`, icon: <MapPinned className="h-4 w-4" /> },
+                ...(topAreas[0] ? [{ label: 'Most clinics in one area', value: String(areaCounts![topAreas[0].slug]), note: topAreas[0].name, share: { n: areaCounts![topAreas[0].slug], of: total }, icon: <MapPin className="h-4 w-4" /> }] : []),
+                { label: 'Licensing', value: emirate.regulator.short, note: emirate.regulator.name, icon: <ShieldCheck className="h-4 w-4" /> },
+              ]}
+              footnote={total ? 'Live counts of the dental clinics listed on AppointPanda in each area.' : undefined}
+            />
+          )}
+        />
+      ) : (
+        <GuideHero
+          tone={emirate.tone}
+          crumbs={crumbs}
+          label={`${emirate.nameAr} · ${emirate.regulator.short}`}
+          title={<>Dentists in{' '}<br />{emirate.name}</>}
+          answer={answer}
+          image={heroImage}
+          badge={{ label: 'Licensing', value: emirate.regulator.name }}
+        >
+          <Link prefetch={false} href={`/find-clinics/?emirate=${emirate.slug}`} className="btn-ink">Browse clinics in {emirate.name} <ArrowRight className="h-4 w-4" /></Link>
+          <Link prefetch={false} href={`/find-clinics/?emirate=${emirate.slug}&near=me`} className="btn-ghost"><LocateFixed className="h-4 w-4" /> Near me</Link>
+        </GuideHero>
+      )}
 
-      <div className="mx-auto max-w-5xl px-5">
+      <div className={isDubai ? 'mx-auto max-w-[1320px] px-5 lg:px-9' : 'mx-auto max-w-5xl px-5'}>
         <Section id="overview" eyebrow="Overview" title={`Finding a dentist in ${emirate.name}`}>
-          <div className="prose-guide max-w-3xl">
-            {(isDubai ? dubaiHub.intro : emirate.intro).map((p) => <p key={p}>{p}</p>)}
+          <div className={isDubai ? 'glass-card p-6 sm:p-8' : undefined}>
+            <div className="prose-guide max-w-3xl">
+              {(isDubai ? dubaiHub.intro : emirate.intro).map((p) => <p key={p}>{p}</p>)}
+            </div>
           </div>
         </Section>
 
@@ -105,38 +146,51 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
           <>
             <Section id="dubai-areas" eyebrow="Dubai areas" title="Find a dentist by area">
               {areaCounts && Object.keys(areaCounts).length > 0 && (
-                <p className="mb-5 max-w-3xl text-[15px] leading-relaxed text-zinc-700">
+                <p className="mb-6 max-w-3xl text-[15px] leading-relaxed text-navy-700">
                   All {dubaiAreas.length} Dubai areas we cover, grouped by district. Figures are the dental clinics currently listed in each area. You can also see{' '}
                   <Link prefetch={false} href="/clinics/" className="font-semibold text-ink underline">all dental clinics in Dubai, A–Z</Link>.
                 </p>
               )}
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {DUBAI_AREA_GROUPS.map((group) => (
-                  <div key={group}>
-                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                      {group}{areaCounts && groupTotal(group) > 0 ? ` · ${groupTotal(group)} clinics` : ''}
-                    </h3>
-                    <ul className="space-y-1.5">
-                      {dubaiAreas.filter((a) => a.group === group).map((a) => (
-                        <li key={a.slug}>
-                          <Link prefetch={false} href={urls.dubaiArea(a.slug)} className="group flex items-center justify-between rounded-xl bg-white px-4 py-2.5 text-sm font-medium text-ink ring-1 ring-black/5 hover:ring-ink">
-                            <span>{a.name}</span>
-                            <span className="flex items-center gap-2 text-xs font-normal text-zinc-500">
-                              {areaCounts && !a.mixedAssignments && areaCounts[a.slug] !== undefined && `${areaCounts[a.slug]} clinic${areaCounts[a.slug] === 1 ? '' : 's'}`}
-                              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+                {DUBAI_AREA_GROUPS.map((group) => {
+                  const inGroup = dubaiAreas.filter((a) => a.group === group);
+                  const maxInGroup = Math.max(1, ...inGroup.map((a) => (a.mixedAssignments ? 0 : areaCounts?.[a.slug] || 0)));
+                  return (
+                    <div key={group} className="block-card-static p-5">
+                      <h3 className="flex items-baseline justify-between gap-3 border-b border-navy-100 pb-3">
+                        <span className="text-[15px] font-medium text-ink">{group}</span>
+                        {areaCounts && groupTotal(group) > 0 && <span className="text-[13px] font-medium tabular-nums text-navy-700">{groupTotal(group)} clinics</span>}
+                      </h3>
+                      <ul className="mt-2">
+                        {inGroup.map((a) => {
+                          const n = areaCounts && !a.mixedAssignments ? areaCounts[a.slug] : undefined;
+                          return (
+                            <li key={a.slug}>
+                              <Link prefetch={false} href={urls.dubaiArea(a.slug)} className="group flex min-h-11 items-center gap-3 rounded-xl px-2 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-mist">
+                                <span className="min-w-0 flex-1">{a.name}</span>
+                                {n !== undefined && (
+                                  <span className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-navy-100 sm:block" aria-hidden="true">
+                                    <span className="block h-full rounded-full bg-ember" style={{ width: `${Math.round((n / maxInGroup) * 100)}%` }} />
+                                  </span>
+                                )}
+                                <span className="flex w-20 items-center justify-end gap-2 text-xs font-normal tabular-nums text-navy-700">
+                                  {n !== undefined && `${n} clinic${n === 1 ? '' : 's'}`}
+                                  <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  );
+                })}
               </div>
             </Section>
             <Section id="reasons" eyebrow="Why are you visiting?" title="Start with your reason">
               <div className="flex flex-wrap gap-2">
                 {visitReasons.map((r) => (
-                  <Link prefetch={false} key={r.slug} href={urls.dubaiReason(r.slug)} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink hover:border-ink">{r.label}</Link>
+                  <Link prefetch={false} key={r.slug} href={urls.dubaiReason(r.slug)} className="chip !bg-white hover:!bg-mist">{r.label}</Link>
                 ))}
               </div>
             </Section>
@@ -145,18 +199,18 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
 
         <Section id="licensing" eyebrow="Licensing" title="Who licenses dentists here">
           <div className="grid gap-4 md:grid-cols-[1fr_1.2fr]">
-            <div className="rounded-3xl bg-ink p-7 text-white">
-              <ShieldCheck className="h-7 w-7 text-tone-lemon" />
+            <div className="rounded-[24px] bg-ink p-7 text-white">
+              <span className="grid size-11 place-items-center rounded-full bg-white/10" aria-hidden="true"><ShieldCheck className="h-5 w-5 text-ember" /></span>
               <p className="display mt-4 text-5xl">{emirate.regulator.short}</p>
-              <p className="mt-1 text-sm text-zinc-300">{emirate.regulator.name}</p>
+              <p className="mt-1 text-sm text-navy-200">{emirate.regulator.name}</p>
             </div>
-            <div className="rounded-3xl border border-black/10 bg-white p-7">
-              <p className="text-[15px] leading-relaxed text-zinc-700">{emirate.regulator.note}</p>
+            <div className="block-card-static p-7">
+              <p className="text-[15px] leading-relaxed text-navy-800">{emirate.regulator.note}</p>
               <p className="mt-3 text-[15px] font-medium leading-relaxed text-ink">{emirate.regulator.checkLicence}</p>
               {isDubai && (
                 <>
                   <h3 className="mt-5 font-semibold text-ink">How to check a dentist&apos;s licence in Dubai</h3>
-                  <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-zinc-700">
+                  <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-navy-800">
                     {dubaiHub.licenceSteps.map((step) => <li key={step}>{step}</li>)}
                   </ol>
                 </>
@@ -169,9 +223,9 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
         </Section>
 
         <Section id="insurance" eyebrow="Insurance" title="What insurance usually covers">
-          <div className="rounded-3xl border border-black/10 bg-white p-7">
+          <div className="block-card-static p-7">
             <BulletList items={emirate.insurance} tone={emirate.tone} />
-            <p className="mt-4 text-sm text-zinc-500">Policies differ. Ask the clinic to confirm cover with your insurer before treatment.</p>
+            <p className="mt-4 text-sm text-navy-700">Policies differ. Ask the clinic to confirm cover with your insurer before treatment.</p>
           </div>
         </Section>
 
@@ -184,8 +238,8 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
               </div>
             ))}
           </div>
-          <div className={`${isDubai ? '' : 'mt-4 '}flex gap-3 rounded-2xl bg-tone-sand p-5 text-[15px] leading-relaxed text-ink`}>
-            <Car className="mt-0.5 h-5 w-5 shrink-0" /> {emirate.gettingThere}
+          <div className={`${isDubai ? '' : 'mt-4 '}flex gap-4 rounded-[24px] border border-white/80 bg-tone-sand p-6 text-[15px] leading-relaxed text-ink`}>
+            <span className="icon-btn shrink-0 !bg-white" aria-hidden="true"><Car className="h-5 w-5" /></span> <span className="self-center">{emirate.gettingThere}</span>
           </div>
           {cities.length > 0 && emirate.slug !== 'dubai' && (
             <div className="mt-6">
@@ -224,9 +278,9 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
         <Section id="tips" eyebrow="Practical tips" title="Before you book">
           <ol className="grid gap-3 md:grid-cols-3">
             {emirate.tips.map((tip, i) => (
-              <li key={tip} className="rounded-3xl bg-white p-6 ring-1 ring-black/10">
-                <span className="display text-3xl text-primary">{String(i + 1).padStart(2, '0')}</span>
-                <p className="mt-2 text-[15px] leading-relaxed text-zinc-700">{tip}</p>
+              <li key={tip} className="block-card-static p-6">
+                <span className="kpi text-[2.25rem] text-navy-300">{String(i + 1).padStart(2, '0')}</span>
+                <p className="mt-3 text-[15px] leading-relaxed text-navy-800">{tip}</p>
               </li>
             ))}
           </ol>

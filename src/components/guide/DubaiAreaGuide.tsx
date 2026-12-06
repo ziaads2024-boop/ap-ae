@@ -1,14 +1,17 @@
 import Link from 'next/link';
-import { ArrowRight, LocateFixed, ShieldCheck, TrainFront } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Building2, CalendarCheck2, CalendarDays, Clock3, LocateFixed, Moon, ShieldCheck, Star, TrainFront } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
-import { ClinicResults } from '@/components/search/ClinicResults';
+import { DubaiMap, type MapArea } from '@/components/map/DubaiMap';
+import { LocationHero } from '@/components/location/LocationHero';
+import { StatTiles, type StatTile } from '@/components/location/StatTiles';
+import { ClinicShowcase } from '@/components/location/ClinicShowcase';
 import { emirateBySlug, formatAed, hasLocalGuide, serviceBySlug, services, SITE_URL, urls } from '@/content';
-import { MIN_AREA_CLINICS_TO_INDEX, neighboursOf, visitReasons, type DubaiArea } from '@/content/dubai';
+import { dubaiAreas, MIN_AREA_CLINICS_TO_INDEX, neighboursOf, visitReasons, type DubaiArea } from '@/content/dubai';
 import { breadcrumbSchema, faqSchema } from '@/content/schema';
 import { imageForService } from '@/content/images';
 import type { AreaData, AreaStats, LateClinic } from '@/lib/dubaiData';
-import { FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, Section } from './GuideBlocks';
+import { FaqList, GuideCta, JsonLd, LinkTiles, Section } from './GuideBlocks';
 import { clip, fitTitle } from '@/lib/metaText';
 import { areaServiceNote } from '@/content/areaService';
 
@@ -76,13 +79,13 @@ export function AreaFacts({ areaName, stats, scope }: { areaName: string; stats:
     <div>
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {facts.map((f) => (
-          <div key={f.label} className="rounded-2xl border border-black/10 bg-white p-4">
-            <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500">{f.label}</dt>
-            <dd className="mt-1 text-2xl font-semibold text-ink">{f.value}</dd>
+          <div key={f.label} className="block-card-static flex min-h-[112px] flex-col justify-between p-4 sm:p-5">
+            <dt className="flex items-center gap-2 text-[13px] font-medium text-navy-700"><span className="dot" aria-hidden="true" />{f.label}</dt>
+            <dd className="kpi mt-3 text-[2.25rem] tabular-nums text-ink">{f.value}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs leading-relaxed text-zinc-500">
+      <p className="mt-3 text-xs leading-relaxed text-navy-700">
         {scope || `All dental clinics listed in ${areaName}`} on AppointPanda, as of {formatAsOf(stats.asOf)}. Hours figures are based on listed hours
         {hours ? ` (${stats.withHours} of ${stats.clinicCount} clinics list them)` : ''}; confirm with the clinic before you go. Ratings are from Google.
       </p>
@@ -92,13 +95,17 @@ export function AreaFacts({ areaName, stats, scope }: { areaName: string; stats:
 
 export function LateWeekendList({ clinics }: { clinics: LateClinic[] }) {
   return (
-    <ul className="grid gap-2 sm:grid-cols-2">
+    <ul className="grid gap-2.5 sm:grid-cols-2">
       {clinics.map((c) => (
         <li key={c.slug}>
-          <Link prefetch={false} href={`/clinic/${c.slug}/`} className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 text-sm ring-1 ring-black/10 hover:ring-ink">
-            <span className="font-medium text-ink">{c.name}</span>
-            <span className="shrink-0 text-xs text-zinc-600">
-              {c.latestClose === '24 hours' ? '24 hours' : `Until ${c.latestClose}`} · {[c.friday && 'Fri', c.saturday && 'Sat'].filter(Boolean).join(' & ')}
+          <Link prefetch={false} href={`/clinic/${c.slug}/`} className="group flex min-h-14 items-center justify-between gap-3 rounded-[18px] border border-navy-100 bg-white px-4 py-3 text-sm transition-colors hover:border-navy-300">
+            <span className="flex min-w-0 items-center gap-3">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-tone-blush text-ink" aria-hidden="true"><Clock3 className="h-4 w-4" /></span>
+              <span className="font-medium text-ink">{c.name}</span>
+            </span>
+            <span className="flex shrink-0 flex-col items-end gap-1 text-right text-xs text-navy-700 sm:flex-row sm:items-center">
+              <span className="rounded-full bg-ink px-2.5 py-1 font-medium text-white">{c.latestClose === '24 hours' ? '24 hours' : `Until ${c.latestClose}`}</span>
+              <span className="rounded-full bg-mist px-2.5 py-1 font-medium text-ink">{[c.friday && 'Fri', c.saturday && 'Sat'].filter(Boolean).join(' & ')}</span>
             </span>
           </Link>
         </li>
@@ -198,82 +205,140 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
 
   const answer = stats ? `${areaFactSentence(area.name, stats)} ${area.summary}` : area.summary;
 
+  // Hero map: this area, its neighbours as links, every other area as a context dot
+  const mapAreas: MapArea[] = dubaiAreas.map((a) => ({
+    slug: a.slug,
+    name: a.name,
+    shortName: a.shortName,
+    group: a.group,
+    count: a.slug === area.slug ? stats?.clinicCount ?? null : null,
+    openFriday: a.slug === area.slug && stats && stats.withHours >= 3 ? stats.openFriday : null,
+  }));
+  const hoursBySlug = Object.fromEntries(data.lateWeekend.map((c) => [c.slug, { latestClose: c.latestClose, friday: c.friday, saturday: c.saturday }]));
+  const showHours = !!stats && stats.withHours >= 3;
+  const showRating = !!stats && stats.medianRating !== null && stats.ratedCount >= 3;
+  const heroStats: StatTile[] = stats
+    ? [
+        { label: 'Dental clinics listed', value: stats.clinicCount.toLocaleString('en-GB'), note: `in ${area.name}`, feature: true, icon: <Building2 className="h-4 w-4" /> },
+        ...(showHours
+          ? [
+              { label: 'Open on Friday', value: String(stats.openFriday), note: `of ${stats.withHours} that list hours`, share: { n: stats.openFriday, of: stats.withHours }, icon: <CalendarDays className="h-4 w-4" /> },
+              { label: 'Open after 9 pm', value: String(stats.openLate), note: `of ${stats.withHours}, on at least one day`, share: { n: stats.openLate, of: stats.withHours }, icon: <Moon className="h-4 w-4" /> },
+            ]
+          : []),
+        ...(showRating
+          ? [{ label: 'Median Google rating', value: stats.medianRating!.toFixed(1), note: `across ${stats.totalReviews.toLocaleString('en-GB')} reviews`, icon: <Star className="h-4 w-4" /> }]
+          : []),
+      ]
+    : [];
+
   return (
     <PageLayout>
       <SEOHead title={title} description={description} canonical={path} noindex={thin} ogImage={`${SITE_URL}/og-image.png`} />
       <JsonLd data={[pageSchema, breadcrumbSchema(crumbs), faqSchema(faqs)]} />
 
-      <GuideHero
-        tone={area.tone}
+      <LocationHero
         crumbs={crumbs}
         label={`Dubai · ${area.group}`}
         title={<>Dentists and dental clinics in{' '}<br />{area.h1Name || area.name}</>}
         answer={answer}
-      >
-        <a href="#clinics" className="btn-ink">See clinics in {area.name} <ArrowRight className="h-4 w-4" /></a>
-        <Link prefetch={false} href="/find-clinics/?near=me" className="btn-ghost"><LocateFixed className="h-4 w-4" /> Near me</Link>
-      </GuideHero>
-
-      <div className="mx-auto max-w-5xl px-5">
-        {stats && (
-          <Section id="at-a-glance" eyebrow="At a glance" title={`${area.name} in numbers`}>
-            <AreaFacts areaName={area.name} stats={stats} />
-          </Section>
+        actions={(
+          <>
+            <a href="#clinics" className="btn-ink">See clinics in {area.name} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+            <Link prefetch={false} href={`/find-clinics/?area=${area.slug}`} className="btn-ghost"><CalendarCheck2 className="h-4 w-4" aria-hidden="true" /> Request an appointment</Link>
+            <Link prefetch={false} href="/find-clinics/?near=me" className="btn-ghost"><LocateFixed className="h-4 w-4" aria-hidden="true" /> Near me</Link>
+          </>
         )}
+        visualLabel={`${area.shortName || area.name} and nearby areas`}
+        visual={(
+          <DubaiMap
+            size="compact"
+            areas={mapAreas}
+            highlight={area.slug}
+            linked={nearby.map((n) => n.slug)}
+            label={`Map of ${area.name} and neighbouring Dubai areas`}
+          />
+        )}
+        stats={heroStats.length > 0 ? (
+          <StatTiles
+            items={heroStats}
+            footnote={`Live figures from the clinics listed on AppointPanda${stats ? `, as of ${formatAsOf(stats.asOf)}` : ''}. Hours are as listed by clinics; ratings are from Google.`}
+          />
+        ) : undefined}
+      />
 
-        <section className="grid gap-3 pt-6 md:grid-cols-2" aria-label="Key facts">
-          <div className="rounded-2xl border border-black/10 bg-white p-5">
-            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-500"><ShieldCheck className="h-3.5 w-3.5" /> Licensing</p>
-            <p className="mt-2 text-lg font-semibold text-ink">{regulator}</p>
+      <div className="mx-auto max-w-[1320px] px-5 lg:px-9">
+        <section className="grid gap-3 md:grid-cols-2" aria-label="Key facts">
+          <div className="block-card-static flex gap-4 p-5 sm:p-6">
+            <span className="icon-btn shrink-0" aria-hidden="true"><ShieldCheck className="h-5 w-5" /></span>
+            <div>
+              <p className="text-[13px] font-medium text-navy-700">Licensing</p>
+              <p className="mt-1 text-lg font-medium tracking-[-0.01em] text-ink">{regulator}</p>
+            </div>
           </div>
-          <div className="rounded-2xl border border-black/10 bg-white p-5">
-            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-500"><TrainFront className="h-3.5 w-3.5" /> Getting there</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink">{area.gettingThere}</p>
+          <div className="block-card-static flex gap-4 p-5 sm:p-6">
+            <span className="icon-btn shrink-0" aria-hidden="true"><TrainFront className="h-5 w-5" /></span>
+            <div>
+              <p className="text-[13px] font-medium text-navy-700">Getting there</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-ink">{area.gettingThere}</p>
+            </div>
           </div>
         </section>
 
         {area.mixedAssignments && (
-          <p className="mt-6 rounded-2xl bg-tone-lemon p-4 text-sm leading-relaxed text-ink" role="note">
-            Some clinics below are located elsewhere in Dubai and are filed under {area.name} in our listings. We are correcting their areas from their map positions; check each clinic&apos;s address before you go.
+          <p className="mt-6 flex gap-3 rounded-[20px] border border-white/80 bg-tone-sand p-5 text-sm leading-relaxed text-ink" role="note">
+            <span className="dot mt-1.5" aria-hidden="true" />
+            <span>Some clinics below are located elsewhere in Dubai and are filed under {area.name} in our listings. We are correcting their areas from their map positions; check each clinic&apos;s address before you go.</span>
           </p>
         )}
 
         <Section id="clinics" eyebrow="Clinics" title={`Dental clinics in ${area.name}`}>
           {data.clinics.length ? (
             <>
-              <ClinicResults clinics={data.clinics} />
-              <p className="mt-3 text-xs text-zinc-500">Sorted by number of Google reviews. Ratings come from Google; listing is not a recommendation.</p>
+              <ClinicShowcase clinics={data.clinics} areaName={area.name} hours={hoursBySlug} />
+              <p className="mt-3 text-xs text-navy-700">Sorted by number of Google reviews. Ratings come from Google; listing is not a recommendation.</p>
               {data.moreClinics.length > 0 && (
-                <div className="mt-8">
-                  <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-500">More dental clinics in {area.name}</h3>
-                  <ul className="grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                <div className="glass-card mt-8 p-5 sm:p-7">
+                  <h3 className="mb-4 flex items-center gap-2 text-[15px] font-medium text-ink"><span className="dot" aria-hidden="true" />More dental clinics in {area.name}</h3>
+                  <ul className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
                     {data.moreClinics.map((c) => (
-                      <li key={c.slug}><Link prefetch={false} href={`/clinic/${c.slug}/`} className="text-ink underline decoration-black/20 underline-offset-2 hover:decoration-ink">{c.name}</Link></li>
+                      <li key={c.slug}>
+                        <Link prefetch={false} href={`/clinic/${c.slug}/`} className="group flex min-h-10 items-center justify-between gap-2 border-b border-navy-100 py-2 text-ink hover:text-brand-700">
+                          <span>{c.name}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-navy-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                        </Link>
+                      </li>
                     ))}
                   </ul>
                 </div>
               )}
               <div className="mt-5 flex flex-wrap gap-3">
                 {data.clinicCount > allListed.length && (
-                  <Link prefetch={false} href={`/find-clinics/?area=${area.slug}`} className="btn-ghost">Search all {data.clinicCount} with filters <ArrowRight className="h-4 w-4" /></Link>
+                  <Link prefetch={false} href={`/find-clinics/?area=${area.slug}`} className="btn-ink">Search all {data.clinicCount} with filters <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                 )}
-                <Link prefetch={false} href={`/clinics/#${area.slug}`} className="btn-ghost">All dental clinics in Dubai, A–Z <ArrowRight className="h-4 w-4" /></Link>
+                <Link prefetch={false} href={`/clinics/#${area.slug}`} className="btn-ghost">All dental clinics in Dubai, A–Z <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               </div>
             </>
           ) : (
-            <p className="rounded-3xl border border-dashed border-black/20 bg-white p-6 text-sm text-zinc-600">
+            <p className="rounded-[24px] border border-dashed border-navy-200 bg-white/70 p-6 text-sm text-navy-700">
               No dental clinics are listed in {area.name} yet.
               {nearby.length > 0 && <> Try {nearby.slice(0, 3).map((n, i) => (
-                <span key={n.slug}>{i > 0 && ', '}<Link prefetch={false} href={urls.dubaiArea(n.slug)} className="font-semibold underline">{n.name}</Link></span>
+                <span key={n.slug}>{i > 0 && ', '}<Link prefetch={false} href={urls.dubaiArea(n.slug)} className="font-semibold text-ink underline">{n.name}</Link></span>
               ))}.</>}{' '}
-              Or see <Link prefetch={false} href="/clinics/" className="font-semibold underline">all dental clinics in Dubai, A–Z</Link>.
+              Or see <Link prefetch={false} href="/clinics/" className="font-semibold text-ink underline">all dental clinics in Dubai, A–Z</Link>.
             </p>
           )}
         </Section>
 
+        {stats && (
+          <Section id="at-a-glance" eyebrow="At a glance" title={`${area.name} in numbers`}>
+            <AreaFacts areaName={area.name} stats={stats} />
+          </Section>
+        )}
+
         {stats && data.lateWeekend.length > 0 && (
           <Section id="late-weekend" eyebrow="Evenings and weekends" title={`Late-night and weekend dentists in ${area.name}`}>
-            <p className="mb-4 max-w-3xl text-[15px] leading-relaxed text-zinc-700">
+            <p className="mb-5 max-w-3xl text-[15px] leading-relaxed text-navy-700">
               Clinics in {area.name} whose listed hours run past 9 pm and include Friday or Saturday, most-reviewed first. Based on listed hours; call ahead.
             </p>
             <LateWeekendList clinics={data.lateWeekend} />
@@ -281,7 +346,14 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
         )}
 
         <Section id="local" eyebrow="Local know-how" title={`Choosing a dentist in ${area.name}`}>
-          <div className="prose-guide max-w-3xl">{area.notes.map((n) => <p key={n}>{n}</p>)}</div>
+          <div className="grid gap-3 lg:grid-cols-2">
+            {area.notes.map((n, i) => (
+              <div key={n} className="block-card-static flex gap-4 p-5 sm:p-6">
+                <span className="kpi shrink-0 text-[2rem] text-navy-300" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <p className="text-[15px] leading-relaxed text-navy-800">{n}</p>
+              </div>
+            ))}
+          </div>
         </Section>
 
         <Section id="treatments" eyebrow="Treatments" title={`Treatments in ${area.name}`}>
@@ -295,24 +367,26 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
               image: imageForService(s.slug),
             }))}
           />
-          <p className="mt-4 text-sm text-zinc-600">
-            Dubai prices and clinics by treatment:{' '}
-            {dubaiGuides.map((s, i) => (
-              <span key={s.slug}>{i > 0 && ', '}<Link prefetch={false} href={urls.serviceEmirate('dubai', s.slug)} className="font-medium text-ink underline">{s.name.toLowerCase()} in Dubai</Link></span>
-            ))}.
-          </p>
-          <p className="mt-2 text-sm text-zinc-600">
-            How each treatment works:{' '}
-            {services.map((s, i) => (
-              <span key={s.slug}>{i > 0 && ', '}<Link prefetch={false} href={urls.service(s.slug)} className="font-medium text-ink underline">{s.name.toLowerCase()}</Link></span>
-            ))}.
-          </p>
+          <div className="glass-card mt-5 space-y-3 p-5 text-sm leading-relaxed text-navy-700 sm:p-6">
+            <p>
+              Dubai prices and clinics by treatment:{' '}
+              {dubaiGuides.map((s, i) => (
+                <span key={s.slug}>{i > 0 && ', '}<Link prefetch={false} href={urls.serviceEmirate('dubai', s.slug)} className="font-medium text-ink underline decoration-navy-300 underline-offset-2 hover:decoration-ink">{s.name.toLowerCase()} in Dubai</Link></span>
+              ))}.
+            </p>
+            <p>
+              How each treatment works:{' '}
+              {services.map((s, i) => (
+                <span key={s.slug}>{i > 0 && ', '}<Link prefetch={false} href={urls.service(s.slug)} className="font-medium text-ink underline decoration-navy-300 underline-offset-2 hover:decoration-ink">{s.name.toLowerCase()}</Link></span>
+              ))}.
+            </p>
+          </div>
         </Section>
 
         <Section id="reasons" eyebrow="Why are you visiting?" title="Find care by reason">
           <div className="flex flex-wrap gap-2">
             {visitReasons.map((r) => (
-              <Link prefetch={false} key={r.slug} href={urls.dubaiReason(r.slug)} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink hover:border-ink">
+              <Link prefetch={false} key={r.slug} href={urls.dubaiReason(r.slug)} className="chip !bg-white hover:!bg-mist">
                 {r.label}
               </Link>
             ))}
@@ -328,13 +402,11 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
             <LinkTiles links={nearby.map((n) => ({ href: urls.dubaiArea(n.slug), title: `Dentists in ${n.name}`, text: n.summary, tone: n.tone }))} />
           </Section>
         )}
-        <p className="mt-6 text-sm text-zinc-600">
-          <Link prefetch={false} href={urls.emirate('dubai')} className="font-semibold text-ink underline">All Dubai areas, with clinic counts</Link>
-          {' · '}
-          <Link prefetch={false} href={urls.dubaiReasons} className="font-semibold text-ink underline">Find a dentist by reason for visit</Link>
-          {' · '}
-          <Link prefetch={false} href="/clinics/" className="font-semibold text-ink underline">All dental clinics in Dubai, A–Z</Link>
-        </p>
+        <nav aria-label="More Dubai guides" className="mt-2 flex flex-wrap gap-2 pb-4">
+          <Link prefetch={false} href={urls.emirate('dubai')} className="chip !bg-white hover:!bg-mist">All Dubai areas, with clinic counts <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link prefetch={false} href={urls.dubaiReasons} className="chip !bg-white hover:!bg-mist">Find a dentist by reason for visit <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link prefetch={false} href="/clinics/" className="chip !bg-white hover:!bg-mist">All dental clinics in Dubai, A–Z <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
+        </nav>
 
       </div>
 

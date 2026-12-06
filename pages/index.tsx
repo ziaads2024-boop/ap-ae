@@ -3,6 +3,7 @@ import IndexPage from '@/pages/Index';
 import { createServerSupabaseAdmin } from '@/lib/supabaseServer';
 import { liveImage } from '@/lib/liveImage';
 import { isListable } from '@/lib/clinicQuality';
+import { fetchDubaiAreaCounts } from '@/lib/dubaiData';
 
 export interface HomePageData {
   clinicCount: number;
@@ -22,6 +23,8 @@ export interface HomePageData {
   statesData: { id: string; name: string; slug: string; clinicCount: number }[];
   treatmentsData: { name: string; slug: string; count: number }[];
   citiesData: { id: string; name: string; slug: string; stateId: string }[];
+  /** Dental clinics listed per Dubai area (same rules as the Dubai hub and area pages) */
+  dubaiAreaCounts?: Record<string, number>;
 }
 
 export default function IndexPageWithSEO({ pageData }: { pageData: HomePageData }) {
@@ -42,6 +45,7 @@ export const getStaticProps: GetStaticProps = async () => {
       { data: states },
       { data: treatments },
       { data: cities },
+      dubaiAreaCounts,
     ] = await Promise.all([
       supabase.from('clinics').select('*', { count: 'exact', head: true }).eq('is_active', true),
       supabase.from('google_reviews').select('*', { count: 'exact', head: true }),
@@ -50,6 +54,8 @@ export const getStaticProps: GetStaticProps = async () => {
       supabase.from('states').select('id, name, slug').eq('is_active', true).order('display_order'),
       supabase.from('treatments').select('id, name, slug').eq('is_active', true).order('display_order'),
       supabase.from('cities').select('id, name, slug, state_id').eq('is_active', true),
+      // Per-area counts for the home map; the same function the Dubai hub uses
+      fetchDubaiAreaCounts(),
     ]);
 
     // Get dental clinics with best data for featured section
@@ -141,6 +147,7 @@ export const getStaticProps: GetStaticProps = async () => {
       statesData,
       treatmentsData,
       citiesData,
+      dubaiAreaCounts,
     };
 
     return {

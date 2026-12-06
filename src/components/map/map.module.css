@@ -1,0 +1,48 @@
+/* Motion for the Dubai map. Everything here is decorative and switched off
+   when the visitor prefers reduced motion. The map is fully visible without
+   JavaScript: these are CSS animations, not script-driven reveals. */
+
+@keyframes marker-in {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Opacity only: labels are positioned with transforms */
+@keyframes label-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+.markerIn {
+  /* backwards, not both: after the entrance the hover scale must apply */
+  animation: marker-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.labelIn {
+  animation: label-in 0.45s ease-out backwards;
+}
+
+/* Paths use pathLength="1" so the dash runs the full length of any line */
+.draw {
+  stroke-dasharray: 1;
+  animation: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.pulse {
+  animation: pulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markerIn, .labelIn, .draw, .pulse { animation: none; }
+  .pulse { display: none; }
+}

@@ -51,6 +51,25 @@ function toResult(c: any, priceFrom?: number | null): ClinicResult {
     insurances: (c.clinic_insurances || []).map((x: any) => x.insurance?.name).filter(Boolean),
     priceFrom: priceFrom ?? null,
     claimed: c.claim_status === 'claimed',
+    // Coordinates and listed hours (already selected for area rows) for the tile mini-map and hours badges
+    latitude: Number(c.latitude) || null,
+    longitude: Number(c.longitude) || null,
+    openingHours: hoursToPeriods(c.clinic_hours),
+  };
+}
+
+/** clinic_hours rows (day_of_week 0 = Sunday) in the Google "periods" shape that clinicHours.ts reads. */
+function hoursToPeriods(rows: any[] | null | undefined): { periods: { open: { day: number; hour: number; minute: number }; close?: { day: number; hour: number; minute: number } }[] } | null {
+  const open = (rows || []).filter((h) => !h.is_closed && h.open_time && h.close_time);
+  if (open.length === 0) return null;
+  const hm = (t: string) => { const [h, m] = String(t).split(':').map(Number); return { hour: h || 0, minute: m || 0 }; };
+  return {
+    periods: open.map((h) => {
+      const o = hm(h.open_time);
+      const c = hm(h.close_time);
+      const overnight = c.hour * 60 + c.minute <= o.hour * 60 + o.minute;
+      return { open: { day: h.day_of_week, ...o }, close: { day: overnight ? (h.day_of_week + 1) % 7 : h.day_of_week, ...c } };
+    }),
   };
 }
 
