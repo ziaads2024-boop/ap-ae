@@ -72,7 +72,7 @@ function buildGuideUrls(content, areaCounts = null) {
 
 // llms.txt (https://llmstxt.org) and llms-full.txt are generated from the same
 // content as the pages, so AI assistants see exactly what visitors see.
-function buildLlmsTxt(content) {
+function buildLlmsTxt(content, areaCounts) {
   const abs = (p) => `${BASE_URL}${p}`;
   const lines = [
     '# AppointPanda',
@@ -81,10 +81,20 @@ function buildLlmsTxt(content) {
     '',
     `Content last reviewed: ${content.CONTENT_REVIEWED}. Editorial policy: ${abs('/editorial-policy/')}`,
     '',
+    `## Key facts (as of ${new Date().toISOString().slice(0, 10)})`,
+    ...(areaCounts ? [`- Dental clinics listed in Dubai: ${Object.values(areaCounts).reduce((n, c) => n + c, 0)} across ${Object.values(areaCounts).filter((c) => c > 0).length} areas.`] : []),
+    '- Dentists in Dubai are licensed by the Dubai Health Authority (DHA); clinics inside Dubai Healthcare City are licensed by the Dubai Healthcare City Authority (DHCC). Patients can check a dentist on the DHA Sheryan medical directory.',
+    '- Clinic ratings on AppointPanda are Google ratings shown as reported. AppointPanda does not rank clinics by quality and clinics cannot pay to rank.',
+    '- Requests are not bookings: the clinic (or the AppointPanda team for clinics not on the platform) calls the patient to agree a time.',
+    '- In a dental emergency with swelling spreading to the eye or neck, or difficulty breathing or swallowing, call 998.',
+    '',
     '## Dubai (primary market)',
     `- [Dentists in Dubai](${abs(content.urls.emirate('dubai'))}): licensing (DHA, or the Dubai Healthcare City Authority inside Healthcare City), insurance and areas.`,
     `- [Find a dentist in Dubai](${abs('/find-clinics/')}): search by area, reason for visit, treatment or insurance; patients request an appointment and the clinic confirms the time.`,
-    ...content.dubai.dubaiAreas.map((a) => `- [Dentists in ${a.name}](${abs(content.urls.dubaiArea(a.slug))}): ${a.summary}`),
+    `- [All dental clinics in Dubai, A-Z](${abs('/clinics/')}): every listed Dubai clinic grouped by area.`,
+    ...content.dubai.dubaiAreas
+      .filter((a) => !areaCounts || (areaCounts[a.slug] || 0) >= content.dubai.MIN_AREA_CLINICS_TO_INDEX)
+      .map((a) => `- [Dentists in ${a.name}](${abs(content.urls.dubaiArea(a.slug))})${areaCounts ? ` (${areaCounts[a.slug]} dental clinics listed)` : ''}: ${a.summary}`),
     '',
     '## Reasons for a dental visit (Dubai)',
     ...content.dubai.visitReasons.map((r) => `- [${r.label}](${abs(content.urls.dubaiReason(r.slug))}): ${r.advice}`),
@@ -96,14 +106,33 @@ function buildLlmsTxt(content) {
     ...content.emirates.filter((e) => content.isLiveEmirate(e.slug)).map((e) => `- [Dentists in ${e.name}](${abs(content.urls.emirate(e.slug))}): ${e.summary} Licensing: ${e.regulator.name} (${e.regulator.short}).`),
     `- Coming soon (not live yet; information only, no appointment requests): ${content.emirates.filter((e) => !content.isLiveEmirate(e.slug)).map((e) => e.name).join(', ')}.`,
     '',
-    '## Local treatment guides',
+    '## Treatment prices and clinics in Dubai',
   ];
   for (const e of content.emirates.filter((x) => content.isLiveEmirate(x.slug))) {
     for (const s of content.services) {
       if (content.hasLocalGuide(s.slug, e.slug)) {
-        lines.push(`- [${s.name} in ${e.name}](${abs(content.urls.serviceEmirate(e.slug, s.slug))})`);
+        const local = content.serviceEmirateContent(s.slug, e.slug);
+        const answer = (local && (local.answer || local.description)) || '';
+        lines.push(`- [${s.name} in ${e.name}](${abs(content.urls.serviceEmirate(e.slug, s.slug))})${answer ? `: ${answer}` : ''}`);
       }
     }
+  }
+  // Area + treatment pages with a written local note (indexable)
+  const jitiLocal = require('jiti')(__filename);
+  const notes = jitiLocal(path.join(process.cwd(), 'src/content/areaService/index.ts')).areaServiceNotes
+    .filter((n) => !areaCounts || (areaCounts[n.area] || 0) >= content.dubai.MIN_AREA_CLINICS_TO_INDEX);
+  if (notes.length) {
+    lines.push('', '## Treatments by Dubai area');
+    for (const n of notes) {
+      const area = content.dubai.dubaiAreaBySlug(n.area);
+      const service = content.serviceBySlug(n.service);
+      if (area && service) lines.push(`- [${service.name} in ${area.name}](${abs(content.urls.dubaiAreaService(n.area, n.service))})`);
+    }
+  }
+  const posts = Object.values(jitiLocal(path.join(process.cwd(), 'src/content/blog/index.ts')).blogRewrites);
+  if (posts.length) {
+    lines.push('', '## Articles');
+    for (const p of posts) lines.push(`- [${p.title}](${abs(`/blog/${p.slug}/`)}): ${p.excerpt}`);
   }
   lines.push(
     '',
@@ -511,9 +540,14 @@ async function main() {
   const content = loadContent();
   // Emirates that are not live yet are kept out of sitemaps (LIVE_EMIRATES).
   const live = (url) => content.INDEX_COMING_SOON || !content.isComingSoonPath(new URL(url.loc).pathname);
-  await fs.writeFile(path.join(PUBLIC_DIR, 'llms.txt'), buildLlmsTxt(content), 'utf8');
   await fs.writeFile(path.join(PUBLIC_DIR, 'llms-full.txt'), buildLlmsFullTxt(content), 'utf8');
 
+  // A production build without the database would publish sitemaps without
+  // any clinic profiles; stop the deploy instead.
+  const isProductionBuild = process.env.VERCEL_ENV === 'production';
+  if (!supabase && isProductionBuild) {
+    throw new Error('Supabase environment variables are missing in a production build; refusing to publish sitemaps without clinic profiles.');
+  }
   if (!supabase) {
     await writeAll({
       'sitemap-static.xml': buildStaticUrls().filter(live),
@@ -526,6 +560,7 @@ async function main() {
       'sitemap-posts.xml': [],
       'sitemap-insurance.xml': [],
     });
+    await fs.writeFile(path.join(PUBLIC_DIR, 'llms.txt'), buildLlmsTxt(content, null), 'utf8');
     console.warn('[generate-sitemaps] Supabase env is unavailable during build. Generated static-only sitemaps.');
     return;
   }
@@ -553,9 +588,11 @@ async function main() {
     ]);
     areaCounts = areas.counts;
   } catch (error) {
+    if (isProductionBuild) throw error;
     console.warn('[generate-sitemaps] Dynamic sitemap generation failed, falling back to static-only output:', error);
   }
 
+  await fs.writeFile(path.join(PUBLIC_DIR, 'llms.txt'), buildLlmsTxt(content, areaCounts), 'utf8');
   const guideUrls = buildGuideUrls(content, areaCounts);
   const guideLocs = new Set(guideUrls.map((url) => url.loc));
   const notAGuide = (url) => !guideLocs.has(url.loc);
