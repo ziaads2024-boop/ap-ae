@@ -62,7 +62,9 @@ export const SEOHead = ({
   // Ensure we have at least some title
   const safeTitle = title || 'Dental Clinics in UAE';
   // Avoid double branding: if title already contains the site name, use it as-is
-  const fullTitle = safeTitle.includes(SITE_NAME) ? safeTitle : `${safeTitle} | ${SITE_NAME}`;
+  // Add the brand only when the whole title still fits in a search result (~60 chars)
+  const branded = `${safeTitle} | ${SITE_NAME}`;
+  const fullTitle = safeTitle.includes(SITE_NAME) || branded.length > 60 ? safeTitle : branded;
   
   // Ensure description is not empty
   // Search results show about 155 characters; longer descriptions are cut at a word
