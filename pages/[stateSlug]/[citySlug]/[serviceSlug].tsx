@@ -195,7 +195,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 // Static Site Generation with SSR FAQ data for Googlebot
 export const getStaticProps: GetStaticProps = async (ctx) => {
-    const stateParam = normalizeDubaiState(ctx.params?.stateSlug as string);
+    const rawStateSlug = ctx.params?.stateSlug as string;
+    const stateParam = normalizeDubaiState(rawStateSlug);
     const cityParam = ctx.params?.citySlug as string;
     const serviceParam = ctx.params?.serviceSlug as string;
     if (!emirateBySlug(stateParam) || ![cityParam, serviceParam].every((x) => /^[a-z0-9-]{1,80}$/.test(x || ''))) return { notFound: true, revalidate: 86400 };
@@ -204,7 +205,7 @@ export const getStaticProps: GetStaticProps = async (ctx) => {
         const canonicalService = canonicalTreatment(serviceParam);
         const service = serviceBySlug(canonicalService);
         if (area && service) {
-            if (area.slug !== cityParam || canonicalService !== serviceParam) {
+            if (rawStateSlug !== stateParam || area.slug !== cityParam || canonicalService !== serviceParam) {
                 return { redirect: { destination: urls.dubaiAreaService(area.slug, service.slug), permanent: true } };
             }
             const areaServiceData = await fetchAreaServiceData(area.slug, service.slug);

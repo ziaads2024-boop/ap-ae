@@ -88,12 +88,12 @@ export const serviceEmirates: ServiceEmirateContent[] = [
   {
     service: 'invisalign', emirate: 'dubai',
     localNote: [
-      'Clear aligners are widely offered in Dubai by both general dentists and specialist orthodontists. Ask who will plan your case and whether they review the digital plan themselves or rely on the manufacturer\'s automated set-up.',
-      'Because aligner reviews are every 6 to 10 weeks, a clinic near work or home is easy to keep up with. If you travel a lot, ask about remote monitoring and getting several trays at once.',
+      'Comparing Invisalign in Dubai starts with the total cost of the plan. Ask who will plan and supervise your treatment and which aligner system the clinic is quoting for.',
+      'When you compare quotes, check whether they include the initial scan, progress checks, additional trays and retainers. Pick a clinic you can reach for follow-up visits, and ask how it handles care if you travel.',
     ],
     faqs: [
-      { q: 'Do Dubai clinics offer aligner brands other than Invisalign?', a: 'Yes. Several clinics offer other clear aligner systems, sometimes at lower cost. The clinician\'s planning matters more than the brand.' },
-      { q: 'Can I pay for aligners in instalments in Dubai?', a: 'Many clinics offer payment plans spread over the treatment period. Ask for the total cost in writing.' },
+      { q: 'What should an Invisalign quote include?', a: 'Ask the clinic to itemise the assessment, scan, aligner trays, follow-up visits, additional trays and retainers. Check which of those are included and what you would pay separately.' },
+      { q: 'How do I compare Invisalign with other clear aligners?', a: 'Confirm the brand, who will supervise your treatment and what happens if you need extra trays. An orthodontic assessment can help you compare aligners with fixed braces for your bite.' },
     ],
   },
   {
@@ -167,12 +167,12 @@ export const serviceEmirates: ServiceEmirateContent[] = [
   {
     service: 'braces', emirate: 'dubai',
     localNote: [
-      'Both specialist orthodontists and general dentists fit braces in Dubai. For a child, an orthodontist\'s assessment is the best way to decide between starting early and waiting for more adult teeth to come through.',
-      'Adjustment visits are every 4 to 8 weeks, often after school, so ask how easy it is to book late-afternoon slots.',
+      'When comparing braces in Dubai, ask who will oversee your care and which types of braces are suitable for you or your child. Compare the total cost across the treatment plan, including adjustments and retainers.',
+      'Before committing, ask about the expected appointment schedule, how repairs are handled and whether the clinic has visits that fit around school or work.',
     ],
     faqs: [
-      { q: 'Are ceramic braces popular in Dubai?', a: 'Many adults choose ceramic or lingual braces for a less visible option. They cost more than metal braces.' },
-      { q: 'What happens if a bracket breaks?', a: 'Call the clinic. Most repairs are quick and booked at your next convenient slot unless the wire is causing pain.' },
+      { q: 'Can I compare metal and ceramic braces on price alone?', a: 'Ask what the quote includes, such as the assessment, fitting, adjustment visits, repairs and retainers. Discuss which type suits the planned treatment before comparing totals.' },
+      { q: 'What should I do if a bracket breaks?', a: 'Contact the clinic that fitted your braces and describe what has happened. Ask how quickly they can see you, especially if the bracket or wire is causing pain.' },
     ],
   },
   {
@@ -246,12 +246,12 @@ export const serviceEmirates: ServiceEmirateContent[] = [
   {
     service: 'veneers', emirate: 'dubai',
     localNote: [
-      'Dubai has a large cosmetic dentistry market, and veneer prices vary widely. A low headline price may be for composite rather than porcelain, or may exclude the mock-up and temporaries, so ask exactly what is included.',
-      'Ask to see the dentist\'s own before-and-after cases, ideally of patients with a similar starting point, and take time to decide before any enamel is removed.',
+      'If you are comparing veneers in Dubai, ask whether the quote is for composite or porcelain and whether the price is per tooth. Compare quotes for the same number of teeth and the same material.',
+      'Ask what is included, such as a mock-up or temporary veneers, and what maintenance or replacement may involve. Ask how much enamel the dentist expects to remove and which alternatives are suitable before agreeing to treatment.',
     ],
     faqs: [
-      { q: 'Why do veneer prices in Dubai vary so much?', a: 'Material, the lab used, the dentist\'s experience and whether a mock-up and temporaries are included all change the price.' },
-      { q: 'Can I get veneers in one day in Dubai?', a: 'Composite veneers can be done in a day. Porcelain veneers made by a lab usually take one to three weeks, unless the clinic mills them on site.' },
+      { q: 'What should I compare in a veneer quote?', a: 'Ask for the material, price per tooth and number of teeth in writing. Check whether diagnostics, a mock-up, temporary veneers and follow-up care are included.' },
+      { q: 'Can veneers be completed in one visit?', a: 'Timing depends on the material, how the veneers are made and the work you need. Ask the dentist how many visits are included in your specific plan.' },
     ],
   },
   {
@@ -325,12 +325,12 @@ export const serviceEmirates: ServiceEmirateContent[] = [
   {
     service: 'teeth-whitening', emirate: 'dubai',
     localNote: [
-      'In Dubai, many clinics near offices in Downtown and Business Bay can fit an in-clinic whitening session into a long lunch break. One clinic session followed by custom take-home trays usually gives the most even, lasting result.',
-      'Be wary of very cheap whitening offers that skip a check-up. Whitening over untreated decay or exposed roots can be painful.',
+      'When comparing teeth whitening in Dubai, check whether the quote is for an in-clinic visit, dentist-supervised home trays, or a plan combining both. Ask whether an assessment and any follow-up are included.',
+      'Tell the clinic about sensitivity and any visible fillings, crowns or veneers. A dentist can tell you whether whitening suits you and whether existing dental work may differ in shade afterwards.',
     ],
     faqs: [
-      { q: 'How long does an in-clinic whitening session take in Dubai?', a: 'Usually 60 to 90 minutes, including preparation and protecting the gums.' },
-      { q: 'Are cosmetic whitening offers safe?', a: 'Professional whitening is safe when a dentist checks your teeth first. Avoid offers that skip the check-up.' },
+      { q: 'Does a teeth whitening price include a check-up?', a: 'It depends on the quote. Ask whether it covers the assessment, the whitening session or home trays, and any follow-up. Confirm whether cleaning would be charged separately.' },
+      { q: 'Can I get whitening if I already have crowns or veneers?', a: 'Discuss them with your dentist before whitening. Restorations do not whiten like natural teeth, so the shades may differ afterwards.' },
     ],
   },
   {
@@ -404,12 +404,12 @@ export const serviceEmirates: ServiceEmirateContent[] = [
   {
     service: 'root-canal', emirate: 'dubai',
     localNote: [
-      'Dubai has specialist endodontists as well as general dentists who perform root canals. For molars, retreatments or curved canals, a specialist with a microscope can make a difference.',
-      'If your plan has a dental benefit, root canals are often covered as basic restorative care with a co-payment. The crown afterwards may be covered at a different rate, so check both.',
+      'If you need root canal treatment in Dubai, ask which clinician will do the work and whether the quote includes restoring the tooth afterwards. A general dentist may treat some cases or refer you to an endodontist.',
+      'Ask for separate prices for the assessment, any imaging, the root canal itself and the final filling or crown. If you use insurance, check the cover and pre-approval rules for each part of the plan.',
     ],
     faqs: [
-      { q: 'Should I see an endodontist in Dubai?', a: 'For molars, retreatments or complex anatomy, an endodontist is a good choice. Simple front-tooth root canals are routinely done by general dentists.' },
-      { q: 'Can a root canal be done in one visit?', a: 'Often, yes, if there is no significant infection. Otherwise it may take two visits.' },
+      { q: 'When might a Dubai dentist refer me to an endodontist?', a: 'Ask about referral if the diagnosis or anatomy is complex or if a tooth needs retreatment. The dentist can explain who will carry out the work after examining the tooth.' },
+      { q: 'Does a root canal price include the crown?', a: 'Check the written quote. Root canal treatment and the final restoration may be billed separately, and your insurer may cover them differently.' },
     ],
   },
   {
@@ -562,12 +562,12 @@ export const serviceEmirates: ServiceEmirateContent[] = [
   {
     service: 'pediatric-dentistry', emirate: 'dubai',
     localNote: [
-      'Dubai has dedicated pediatric dental practices as well as family clinics that see children. Specialist pediatric dentists are trained in managing anxious children and in sedation when it is genuinely needed.',
-      'After-school appointments are in high demand; booking your child\'s next check-up as you leave helps secure a convenient time.',
+      'When choosing a pediatric dentist in Dubai, ask whether the clinic sees children your child’s age and who will carry out the assessment. A family dentist can provide routine care, and some children may need a pediatric specialist.',
+      'Tell the clinic about your child’s past dental visits, any access needs and what helps them feel comfortable. Ask what a first visit includes and which parts of the visit are covered by your plan.',
     ],
     faqs: [
-      { q: 'Do I need a specialist pediatric dentist in Dubai?', a: 'For routine check-ups a family dentist is fine. For very young, anxious or medically complex children, a pediatric specialist is helpful.' },
-      { q: 'Do schools in Dubai require dental check-ups?', a: 'Requirements vary by school. Regular check-ups every 6 months are recommended regardless.' },
+      { q: 'What should I ask before my child’s first dental appointment?', a: 'Ask who will see your child, what the first visit includes and how the team handles a nervous child. Bring details of previous dental care and any current medicines or allergies.' },
+      { q: 'Should I choose a family dentist or a pediatric dentist?', a: 'Ask a family dentist about routine care and whether your child would benefit from a pediatric referral. The choice depends on your child’s age, needs and the care being considered.' },
     ],
   },
   {

@@ -1,11 +1,11 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { classifyPath } from '@/config/pageRegistry';
-import { INDEX_COMING_SOON, isComingSoonPath } from '@/content';
+import { INDEX_COMING_SOON, isComingSoonPath, SITE_URL } from '@/content';
 
 export interface SEOHeadProps {
-  title: string;
-  description: string;
+  title: string | null;
+  description: string | null;
   canonical?: string;
   skipCanonical?: boolean;
   noindex?: boolean;
@@ -19,22 +19,21 @@ export interface SEOHeadProps {
 }
 
 const SITE_NAME = 'AppointPanda';
-const BASE_URL = 'https://www.appointpanda.ae';
-const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.png`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
-function buildCanonicalUrl(pathOrUrl: string): string {
-  const normalizedValue = pathOrUrl.trim();
+function canonicalPath(value: string): string | null {
+  try {
+    const url = new URL(value, SITE_URL);
+    if (!['http:', 'https:'].includes(url.protocol) ||
+        !['www.appointpanda.ae', 'appointpanda.ae'].includes(url.hostname) ||
+        url.username || url.password) return null;
 
-  if (/^https?:\/\//i.test(normalizedValue)) {
-    const absoluteUrl = new URL(normalizedValue);
-    absoluteUrl.pathname = absoluteUrl.pathname.replace(/\/+/g, '/');
-    return absoluteUrl.toString();
+    const path = url.pathname.replace(/\/+/g, '/');
+    // Next.js redirects extensionless directory paths to the slash-terminated URL.
+    return /\/[^/]+\.[^/]+$/.test(path) ? path : `${path.replace(/\/$/, '')}/`;
+  } catch {
+    return null;
   }
-
-  const pathname = normalizedValue.startsWith('/') ? normalizedValue : `/${normalizedValue}`;
-  const absoluteUrl = new URL(pathname, BASE_URL);
-  absoluteUrl.pathname = absoluteUrl.pathname.replace(/\/+/g, '/');
-  return absoluteUrl.toString();
 }
 
 export const SEOHead = ({
@@ -45,7 +44,6 @@ export const SEOHead = ({
   noindex = false,
   ogType = 'website',
   ogImage,
-  keywords,
   author,
   publishedAt,
   modifiedAt,
@@ -54,22 +52,11 @@ export const SEOHead = ({
   const router = useRouter();
   const currentPath = currentPathProp ?? router.asPath ?? '/';
 
-  // CRITICAL: Strip query params from path for canonical — otherwise pagination/filter URLs
-  // create duplicate content issues (Google sees ?page=2 as a different canonical page)
-  const pathWithoutQuery = currentPath.split('?')[0].split('#')[0];
-
-  // Ensure we have at least some title
-  const safeTitle = title || 'Dental Clinics in UAE';
-  // Avoid double branding: if title already contains the site name, use it as-is
-  const fullTitle = safeTitle.includes(SITE_NAME) ? safeTitle : `${safeTitle} | ${SITE_NAME}`;
-  
-  // Ensure description is not empty
-  const safeDescription = description || 'Find a dentist in Dubai: compare listed clinics by area, treatment and insurance, and request an appointment.';
-
-  // CRITICAL: Always generate canonical URL - use provided or derive from current path
-  // Don't add trailing slash - Next.js trailingSlash: true handles redirects
-  // This prevents 301 redirect loops and duplicate content issues
-  const normalizedCanonical = buildCanonicalUrl(canonical || pathWithoutQuery || '/');
+  const pathWithoutQuery = canonicalPath(currentPath) || '/';
+  const safeTitle = title?.trim() || 'Dental Clinics in Dubai';
+  const fullTitle = /\bAppointPanda\b/i.test(safeTitle) ? safeTitle : `${safeTitle} | ${SITE_NAME}`;
+  const safeDescription = description?.trim() || 'Find a dentist in Dubai. Compare clinics by area, treatment and insurance, and request an appointment.';
+  const normalizedCanonical = `${SITE_URL}${(canonical?.trim() && canonicalPath(canonical)) || pathWithoutQuery}`;
 
   const imageUrl = ogImage || DEFAULT_OG_IMAGE;
 
@@ -89,14 +76,6 @@ export const SEOHead = ({
       {/* Canonical URL - Prevents duplicate content */}
       {!skipCanonical && <link rel="canonical" href={normalizedCanonical} />}
 
-      {/* Sitemap reference */}
-      <link rel="sitemap" type="application/xml" href={`${BASE_URL}/sitemap.xml`} />
-
-      {/* Keywords */}
-      {keywords && keywords.length > 0 && (
-        <meta name="keywords" content={keywords.join(', ')} />
-      )}
-
       {/* Author */}
       {author && <meta name="author" content={author} />}
 
@@ -109,7 +88,7 @@ export const SEOHead = ({
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:locale" content="en_AE" />
 
-      {/* Hreflang for UAE - primary English, alternate Arabic */}
+      {/* English UAE URL and default fallback */}
       <link rel="alternate" hrefLang="en-AE" href={normalizedCanonical} />
       <link rel="alternate" hrefLang="x-default" href={normalizedCanonical} />
 

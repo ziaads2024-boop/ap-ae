@@ -8,14 +8,14 @@ export const emirates: EmirateContent[] = [
     slug: 'dubai',
     name: 'Dubai',
     nameAr: 'دبي',
-    metaTitle: 'Dentists in Dubai: Find & Compare Licensed Dental Clinics',
+    metaTitle: 'Dentists in Dubai | Compare Dental Clinics',
     metaDescription:
-      'A practical guide to finding a dentist in Dubai: how clinics are licensed (DHA and DHCC), what insurance usually covers, neighbourhood tips and licensed clinics near you.',
+      'Compare dental clinics in Dubai by area and treatment. Learn how to check a dentist’s licence and confirm dental insurance before requesting an appointment.',
     summary:
-      'Dubai has the largest choice of private dental clinics in the UAE, from neighbourhood practices to specialist centres, licensed by the Dubai Health Authority or, inside Dubai Healthcare City, by its own regulator.',
+      'Compare dental clinics near home or work in Dubai. Browse by neighbourhood or treatment, then check the clinic’s location, licensing and insurance before you request an appointment.',
     intro: [
-      'Most dental clinics in Dubai are private, so you can usually book directly without a referral. With so much choice, compare what each price includes, who will treat you and how easy the clinic is to reach at the times you are free.',
-      'Clinics cluster where people live and work: the Marina and JLT, Downtown and Business Bay, Jumeirah, Al Barsha, Deira and Bur Dubai, and the newer communities further inland. Many open into the evening and on weekends.',
+      'For a first visit, ask who will treat you, what the consultation includes and whether the quoted fee covers X-rays or follow-up appointments.',
+      'If you already know which procedure you need, use the treatment guides to compare typical costs, questions to ask and Dubai clinic listings.',
     ],
     regulator: {
       name: 'Dubai Health Authority',
@@ -39,7 +39,7 @@ export const emirates: EmirateContent[] = [
       { name: 'Dubai Hills & Arabian Ranches', note: 'Newer communities with clinics in local malls and town centres.' },
     ],
     gettingThere:
-      'The Red and Green metro lines reach many clinic clusters. At peak hours Sheikh Zayed Road traffic can add 30 minutes or more, so a clinic near home or work is often the practical choice for treatments needing several visits.',
+      'The Red and Green metro lines serve many clinic districts. Check the walk from the nearest station or ask about parking before your visit, especially if the treatment needs several appointments.',
     tips: [
       'Book treatment that needs several visits, such as implants or aligners, close to where you will be for the whole course.',
       'Ask for a written, itemised quote; prices vary a lot between neighbourhoods.',
@@ -48,7 +48,7 @@ export const emirates: EmirateContent[] = [
     faqs: [
       { q: 'How do I check if a dentist in Dubai is licensed?', a: 'Use the professional search on the Dubai Health Authority website. If the clinic is in Dubai Healthcare City, check with the Dubai Healthcare City Authority instead.' },
       { q: 'Can I see a dentist in Dubai without insurance?', a: 'Yes. Almost all private clinics accept self-paying patients. Ask for the price in writing before treatment.' },
-      { q: 'Are there dentists open late in Dubai?', a: 'Many clinics open until 9 or 10 pm and some open on weekends. Call ahead for emergencies to confirm they can see you.' },
+      { q: 'Are there dentists open late in Dubai?', a: 'Some clinics offer evening or weekend appointments. Check the hours on the clinic profile and call to confirm availability, especially if you need urgent care.' },
     ],
     neighbours: ['sharjah', 'abu-dhabi', 'ajman'],
     tone: 'lemon',

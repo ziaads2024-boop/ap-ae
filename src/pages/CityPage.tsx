@@ -9,7 +9,6 @@ import dynamic from 'next/dynamic';
 import { supabase } from "@/integrations/supabase/client";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { MarketplaceHero } from "@/components/marketplace/MarketplaceHero";
-import { generateCityQA } from "@/lib/ai-seo/generateQAContent";
 import { Section } from "@/components/layout/Section";
 import { SearchBox } from "@/components/SearchBox";
 import { BudgetFilterSidebar, useBudgetFilters } from "@/components/filters";
@@ -54,13 +53,6 @@ const ConversationalQABlock = dynamic(
   () => import('@/components/ai-seo/ConversationalQABlock').then(m => ({ default: m.ConversationalQABlock })),
   { ssr: false, loading: () => <div className="animate-pulse bg-muted rounded-xl h-48" /> }
 );
-const AIDiscoveryMeta = dynamic(
-  () => import('@/components/ai-seo/AIDiscoveryMeta').then(m => ({ default: m.AIDiscoveryMeta })),
-  { ssr: false }
-);
-
-// City pages are always indexable - SEO registry handles noindex for private pages
-const MIN_DENTIST_COUNT = 0; // Disabled - all city pages should be indexed
 
 interface CityPageProps {
   citySlugProp?: string;
@@ -115,29 +107,6 @@ const CityPage = ({ citySlugProp, stateSlugProp, stateDataProp, cityDataProp, se
 
   // Get area-specific local content for unique page differentiation
   const areaLocalContent = useAreaLocalContent(citySlug);
-
-  // Fetch TOTAL clinic count for this city (for SEO content - not limited)
-  const { data: totalClinicCount } = useQuery({
-    queryKey: ['city-clinic-count', city?.id],
-    queryFn: async () => {
-      if (!city) return 0;
-      const clinicLocationFilter = buildClinicLocationOrFilter({
-        cityId: city.id,
-        citySlug: city.slug,
-        cityName: city.name,
-        stateName: state?.name,
-      });
-
-      const { count, error } = await supabase
-        .from('clinics')
-        .select('id', { count: 'exact', head: true })
-        .or(clinicLocationFilter)
-        .eq('is_active', true);
-      if (error) return 0;
-      return count || 0;
-    },
-    enabled: !!city,
-  });
 
   // Fetch profiles for this city (limited for display)
   const hasServerProfiles = !!(clinicProfilesProp && clinicProfilesProp.length > 0 && city);
@@ -419,9 +388,6 @@ const CityPage = ({ citySlugProp, stateSlugProp, stateDataProp, cityDataProp, se
   // Note: parseFaqFromContent now returns { q, a }[] format (same as seoContent.faqs after parseFaqs validation)
   const faqs = serverFaqs.length > 0 ? serverFaqs : seoFaqs.length > 0 ? seoFaqs : [];
 
-  // Always false - city pages are always indexable per SEO registry
-const shouldNoIndex = false;
-
   const popularTreatments = (treatments || []).map(t => ({ name: t.name, slug: t.slug }));
   
   // Get ALL cities in the emirate for "Explore Areas" section
@@ -438,6 +404,12 @@ const shouldNoIndex = false;
 
    return (
      <PageLayout>
+       <SEOHead
+         title={pageTitle || `Dentists in ${cityName}, ${stateName}`}
+         description={pageDescription || `Browse dental clinics in ${cityName}, ${stateName}, and check clinic locations, treatments and contact details.`}
+         canonical={seoDataProp?.canonical || `/${seoSlug}/`}
+         currentPath={`/${seoSlug}/`}
+       />
        {/* Synchronous JSON-LD structured data for SEO - avoid duplicating what's in wrapper */}
        <SyncStructuredData
          data={[
@@ -462,12 +434,7 @@ const shouldNoIndex = false;
           { href: '/find-clinics/', label: 'Search All Providers' },
           { href: `/${normalizedStateSlug}/`, label: `Browse ${stateName}`, variant: 'outline' },
         ]}
-        stats={[
-          { label: 'Clinics discovered', value: `${profiles?.length || totalClinicCount || 0}+` },
-          { label: 'Specialists visible', value: `${(profiles?.length || 0) * 5 || 0}+` },
-          { label: 'Average rating signal', value: '4.8' },
-          { label: 'Location context', value: stateAbbr },
-        ]}
+        stats={profiles.length ? [{ label: 'Clinics listed', value: String(profiles.length) }] : undefined}
       >
         <div className="mx-auto max-w-4xl">
           <SearchBox variant="hero" stateSlug={stateSlug} defaultCity={`${citySlug}|${stateSlug}`} />
@@ -724,33 +691,12 @@ const shouldNoIndex = false;
           <ConversationalQABlock
             title={`Dental Care in ${cityName}`}
             subtitle={`Common questions about finding a dentist in ${cityName}, ${stateAbbr}`}
-            items={[
-              ...faqs.map(f => ({ question: f.q || f.question, answer: f.a || f.answer })).filter(f => f.question && f.answer),
-              ...generateCityQA({ name: cityName, stateName, clinicCount: profiles?.length })
-                .filter(cq => !faqs.some(f => ((f.q || f.question) || '').toLowerCase().includes(cq.question.split(' ').slice(0, 4).join(' ').toLowerCase())))
-                .slice(0, 3),
-            ]}
+            items={faqs.map(f => ({ question: f.q || f.question, answer: f.a || f.answer })).filter(f => f.question && f.answer)}
             contextLabel={`city-${citySlug}`}
             defaultOpen={true}
           />
         </div>
       </Section>}
-
-      {/* AI Discovery Meta */}
-      <AIDiscoveryMeta
-        pageTitle={pageTitle}
-        aiSummary={`Find ${profiles?.length || 0}+ verified dental clinics in ${cityName}, ${stateName}, UAE. Compare ratings, read patient reviews, and book appointments online through AppointPanda.`}
-        entityType="location"
-        location={{ city: cityName, country: "UAE" }}
-        url={`/${normalizedStateSlug}/${citySlug}/`}
-        faqs={faqs.map(f => ({ question: f.q || f.question, answer: f.a || f.answer })).filter(f => f.question && f.answer)}
-        keyFacts={[
-          `${profiles?.length || 0}+ dental clinics listed in ${cityName}`,
-          "All clinics verified with DHA/MOHAP licensing",
-          "Online booking with instant confirmation",
-          "Patient reviews and transparent AED pricing",
-        ]}
-      />
     </PageLayout>
   );
 };

@@ -7,6 +7,7 @@ import { AppointmentRequest } from '@/components/booking/AppointmentRequest';
 import { canonicalTreatment, isLiveEmirate, serviceBySlug, SITE_URL, urls, type Faq } from '@/content';
 import { dubaiAreaBySlug } from '@/content/dubai';
 import { breadcrumbSchema, faqSchema } from '@/content/schema';
+import { clip, fitTitle } from '@/lib/metaText';
 
 export interface DentistProfileProps {
   dentist: {
@@ -54,7 +55,7 @@ function faqsFor(p: DentistProfileProps): Faq[] {
   out.push({
     q: `Is ${dentist.name} licensed?`,
     a: clinic?.emirate?.slug === 'dubai'
-      ? `Dentists in Dubai must hold a Dubai Health Authority (DHA) licence, or a DHCC licence in Dubai Healthcare City. You can check a practitioner's licence on the DHA Sheryan portal before your visit.`
+      ? `Dentists in Dubai must hold a Dubai Health Authority (DHA) licence, or a DHCC licence in Dubai Healthcare City. Check the practitioner’s licence with the authority responsible for the clinic before your visit.`
       : `Dentists in the UAE must be licensed by the health authority of their emirate. You can check a practitioner's licence with that authority before your visit.`,
   });
   return out;
@@ -67,16 +68,29 @@ export function DentistProfile(props: DentistProfileProps) {
   const place = clinic?.city?.name;
   const live = !clinic?.emirate || isLiveEmirate(clinic.emirate.slug);
   const area = clinic?.emirate?.slug === 'dubai' && clinic.city ? dubaiAreaBySlug(clinic.city.slug) : undefined;
-  const placeHref = area ? urls.dubaiArea(area.slug) : clinic?.emirate && clinic.city ? `/${clinic.emirate.slug}/${clinic.city.slug}/` : null;
+  const placeHref = area ? urls.dubaiArea(area.slug) : clinic?.emirate ? urls.emirate(clinic.emirate.slug) : null;
 
-  const title = `${dentist.name}, ${role}${clinic ? ` at ${clinic.name}` : ''}${place ? `, ${place}` : ''}`;
-  const description = `${dentist.name}${clinic ? `, ${role.toLowerCase()} at ${clinic.name}${place ? ` in ${place}` : ''}` : ''}. ${
-    dentist.languages.length ? `Speaks ${list(dentist.languages.slice(0, 3))}. ` : ''
-  }See qualifications and treatments${live && clinic ? ', and request an appointment' : ''}.`;
+  const location = place || clinic?.emirate?.name;
+  const title = fitTitle(dentist.name, location ? ` | ${role} in ${location}` : ` | ${role}`, 50);
+  const listing = clinic
+    ? `${dentist.name}, ${role.toLowerCase()} at ${clinic.name}${location ? ` in ${location}` : ''}.`
+    : `View the profile of ${dentist.name}, ${role.toLowerCase()}.`;
+  const description = clip([
+    listing,
+    dentist.specializations.length > 0 && `Areas of practice: ${list(dentist.specializations.slice(0, 3))}.`,
+    dentist.languages.length > 0 && `Languages: ${list(dentist.languages.slice(0, 3))}.`,
+    live && clinic && 'Request an appointment online.',
+  ].filter(Boolean).join(' '));
   const summary = dentist.bio?.trim() || factSummary(props);
   // Thin profiles (no bio, no clinic) stay out of the index until they are filled in
   const indexable = !!clinic && (!!dentist.bio?.trim() || dentist.qualifications.length + dentist.specializations.length > 0);
   const faqs = faqsFor(props);
+  const sections = [
+    { id: 'about', label: 'Overview' },
+    (dentist.qualifications.length > 0 || dentist.specializations.length > 0) && { id: 'credentials', label: 'Qualifications and practice' },
+    treatments.length > 0 && { id: 'treatments', label: 'Clinic treatments' },
+    { id: 'faq', label: 'Common questions' },
+  ];
 
   const crumbs = [
     { name: 'Home', path: '/' },
@@ -108,25 +122,25 @@ export function DentistProfile(props: DentistProfileProps) {
 
   return (
     <PageLayout>
-      <SEOHead title={title} description={description} canonical={path} noindex={!indexable} ogImage={dentist.photoUrl || undefined} />
+      <SEOHead title={title} description={description} canonical={path} ogType="profile" noindex={!indexable} ogImage={dentist.photoUrl || undefined} />
       <JsonLd data={[personSchema, breadcrumbSchema(crumbs), faqSchema(faqs)]} />
 
       <section className="px-3 pt-4 lg:px-6">
-        <div className="mx-auto max-w-[1400px] rounded-[2rem] bg-tone-sky px-6 pb-10 pt-8 lg:px-14">
+        <div className="mx-auto max-w-[1400px] rounded-[2rem] border border-black/10 bg-tone-sky px-5 pb-8 pt-6 sm:px-8 lg:px-14">
           <div className="mx-auto max-w-6xl">
             <Crumbs items={crumbs} />
-            <div className="mt-2 flex flex-col gap-6 sm:flex-row sm:items-center">
+            <div className="mt-2 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
               {dentist.photoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={dentist.photoUrl} alt={`${dentist.name}, ${role}`} className="size-28 shrink-0 rounded-3xl object-cover ring-4 ring-white sm:size-36" />
+                <img src={dentist.photoUrl} alt={`${dentist.name}, ${role}`} width={144} height={144} className="size-20 shrink-0 rounded-3xl object-cover ring-4 ring-white sm:size-36" />
               ) : (
-                <div className="flex size-28 shrink-0 items-center justify-center rounded-3xl bg-white/70 ring-4 ring-white sm:size-36" aria-hidden="true">
+                <div className="flex size-20 shrink-0 items-center justify-center rounded-3xl bg-white/70 ring-4 ring-white sm:size-36" aria-hidden="true">
                   <Stethoscope className="h-12 w-12 text-ink/60" />
                 </div>
               )}
               <div>
                 <span className="chip-label">{role}</span>
-                <h1 className="display mt-3 text-[clamp(2.2rem,5.5vw,4.25rem)] text-ink">{dentist.name}</h1>
+                <h1 className="mt-2 break-words text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">{dentist.name}</h1>
                 {clinic && (
                   <p className="mt-2 flex flex-wrap items-center gap-x-2 text-ink/80">
                     <Link prefetch={false} href={`/clinic/${clinic.slug}/`} className="font-semibold underline">{clinic.name}</Link>
@@ -135,15 +149,29 @@ export function DentistProfile(props: DentistProfileProps) {
                     )}
                   </p>
                 )}
+                {clinic && (live || clinic.phone) && (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {live && <a href="#request" className="btn-ink">Request appointment</a>}
+                    {clinic.phone && <a href={`tel:${clinic.phone.replace(/\s/g, '')}`} className={live ? 'btn-ghost' : 'btn-ink'}><Phone className="h-4 w-4" /> Call clinic</a>}
+                  </div>
+                )}
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      <nav aria-label="Dentist profile sections" className="mx-auto mt-5 max-w-6xl px-5">
+        <ul className="flex flex-wrap gap-x-5 gap-y-3 rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm font-medium text-ink">
+          {sections.map((section) => section && (
+            <li key={section.id}><a href={`#${section.id}`} className="hover:underline">{section.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-10 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0 space-y-10">
-          <section aria-labelledby="about">
+          <section aria-labelledby="about" className="scroll-mt-28">
             <h2 id="about" className="display text-3xl text-ink">About {dentist.name}</h2>
             <p className="mt-4 whitespace-pre-line text-[15px] leading-relaxed text-zinc-700">{summary}</p>
             {facts.length > 0 && (
@@ -162,17 +190,17 @@ export function DentistProfile(props: DentistProfileProps) {
           </section>
 
           {(dentist.qualifications.length > 0 || dentist.specializations.length > 0) && (
-            <section aria-labelledby="credentials" className="grid gap-4 sm:grid-cols-2">
-              <h2 id="credentials" className="sr-only">Qualifications and areas of practice</h2>
+            <section aria-labelledby="credentials" className="grid scroll-mt-28 gap-4 sm:grid-cols-2">
+              <h2 id="credentials" className="display text-3xl text-ink sm:col-span-2">Qualifications and areas of practice</h2>
               {dentist.qualifications.length > 0 && (
                 <div className="rounded-3xl bg-paper p-6">
-                  <p className="flex items-center gap-2 font-semibold text-ink"><GraduationCap className="h-5 w-5" /> Qualifications</p>
+                  <h3 className="flex items-center gap-2 font-semibold text-ink"><GraduationCap className="h-5 w-5" /> Qualifications</h3>
                   <ul className="mt-3 space-y-1.5 text-sm text-zinc-700">{dentist.qualifications.map((q) => <li key={q}>{q}</li>)}</ul>
                 </div>
               )}
               {dentist.specializations.length > 0 && (
                 <div className="rounded-3xl bg-paper p-6">
-                  <p className="flex items-center gap-2 font-semibold text-ink"><Stethoscope className="h-5 w-5" /> Areas of practice</p>
+                  <h3 className="flex items-center gap-2 font-semibold text-ink"><Stethoscope className="h-5 w-5" /> Areas of practice</h3>
                   <ul className="mt-3 space-y-1.5 text-sm text-zinc-700">{dentist.specializations.map((q) => <li key={q}>{q}</li>)}</ul>
                 </div>
               )}
@@ -180,7 +208,7 @@ export function DentistProfile(props: DentistProfileProps) {
           )}
 
           {treatments.length > 0 && (
-            <section aria-labelledby="treatments">
+            <section aria-labelledby="treatments" className="scroll-mt-28">
               <h2 id="treatments" className="display text-3xl text-ink">Treatments at {clinic?.name}</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {treatments.map((t) => {
@@ -225,7 +253,7 @@ export function DentistProfile(props: DentistProfileProps) {
           )}
 
           {faqs.length > 0 && (
-            <section aria-labelledby="faq">
+            <section aria-labelledby="faq" className="scroll-mt-28">
               <h2 id="faq" className="display mb-4 text-3xl text-ink">Common questions</h2>
               <FaqList faqs={faqs} />
             </section>
@@ -260,7 +288,7 @@ export function DentistProfile(props: DentistProfileProps) {
         </aside>
       </div>
 
-      {clinic && (
+      {clinic && (live || clinic.phone) && (
         <>
           <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-black/10 bg-white/95 p-3 backdrop-blur lg:hidden">
             {live && <a href="#request" className="btn-ink flex-1">Request appointment</a>}

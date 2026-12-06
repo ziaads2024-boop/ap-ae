@@ -1,5 +1,8 @@
 import type { Faq, Tone } from './types';
 
+/** Minimum number of clinics before an area and treatment guide can be indexed. */
+export const MIN_CLINICS_TO_INDEX = 3;
+
 // Dubai is AppointPanda's primary market. Area slugs match the live
 // /dubai/[area]/ URLs (taken from Search Console), so these notes attach to
 // pages that already have search visibility. Notes are practical guidance
@@ -72,22 +75,23 @@ export const dubaiAreas: DubaiArea[] = [
   },
   {
     slug: 'business-bay', name: 'Business Bay', group: 'Downtown & central', tone: 'sky',
-    summary: 'An office and residential district along the Dubai Canal, with clinics that keep office-friendly hours.',
+    summary: 'Browse dental clinics in Business Bay, the office and residential district along the Dubai Canal. Confirm the building, entrance and floor before you set off.',
     notes: [
-      'Business Bay is mostly towers, and clinics are often on upper floors. Check the building and floor before you set off; it saves wandering between towers.',
-      'Lunchtime appointments are popular for check-ups and cleaning. Longer treatments are easier to fit in at the end of the day.',
+      'Check which side of the canal the clinic is on and plan around the location rather than the district name alone.',
+      'If you need to return to work after a check-up or cleaning, ask the clinic for the expected appointment time and whether the first visit will include X-rays.',
     ],
     gettingThere: 'The Business Bay Red Line station sits on Sheikh Zayed Road; parts of the district are a long walk or a short taxi ride from it.',
     nearby: ['downtown-dubai', 'difc', 'al-quoz'],
   },
   {
     slug: 'difc', name: 'DIFC', group: 'Downtown & central', tone: 'sand',
-    summary: 'Dubai\'s financial district, where clinics serve a mainly professional, weekday population.',
+    summary: 'Find dental clinics in Dubai International Financial Centre (DIFC) and check how to get to your appointment from Gate Avenue or Financial Centre Metro Station.',
     notes: [
-      'DIFC clinics tend to be busiest before and after office hours. If you work here, ask about early slots so you are back at your desk by 9.',
-      'Expect prices towards the upper end of the Dubai range. Many people working in DIFC have enhanced insurance, so check whether the clinic bills your insurer directly.',
+      'Ask for the building entrance and floor when you book. If you are visiting between meetings, ask how long the appointment takes and whether you need to arrive early for registration.',
+      'If you are comparing teeth whitening, ask whether the quote is for an in-clinic session or a take-home kit, and whether an initial examination or cleaning is included.',
+      'Check whether your plan covers the consultation and whether the clinic offers direct billing. Ask for the self-pay price if your insurer needs pre-approval.',
     ],
-    gettingThere: 'The Financial Centre Red Line station connects to the district by footbridge.',
+    gettingThere: 'Financial Centre Metro Station is on the Red Line. Check your walking route to the clinic’s building or ask which car park entrance to use.',
     nearby: ['downtown-dubai', 'business-bay', 'healthcare-city'],
   },
   {

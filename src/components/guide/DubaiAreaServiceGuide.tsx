@@ -4,19 +4,23 @@ import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { ClinicResults } from '@/components/search/ClinicResults';
 import { emirateBySlug, formatAed, hasLocalGuide, insuranceNote, services, SITE_URL, urls, type ServiceContent } from '@/content';
-import { dubaiAreaBySlug, reasonsForService, type DubaiArea } from '@/content/dubai';
+import { dubaiAreaBySlug, MIN_CLINICS_TO_INDEX, reasonsForService, type DubaiArea } from '@/content/dubai';
 import { breadcrumbSchema, clinicListSchema, faqSchema } from '@/content/schema';
 import { imageForService } from '@/content/images';
-import { MIN_CLINICS_TO_INDEX, type AreaServiceData } from '@/lib/dubaiData';
+import type { AreaServiceData } from '@/lib/dubaiData';
 import { BulletList, FaqList, GuideCta, GuideHero, JsonLd, MedicalNote, PageImageCredits, Section } from './GuideBlocks';
 import { clip, fitTitle } from '@/lib/metaText';
+import { DubaiGuideNav } from './DubaiGuideNav';
 
 export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea; service: ServiceContent; data: AreaServiceData }) {
   const dubai = emirateBySlug('dubai')!;
   const path = urls.dubaiAreaService(area.slug, service.slug);
   const indexable = data.clinicCount >= MIN_CLINICS_TO_INDEX;
-  const title = fitTitle(`${service.shortName} in ${area.name}, Dubai`, ': Clinics & Prices');
-  const description = clip(`${data.clinicCount ? `${data.clinicCount} listed clinics offer ${service.name.toLowerCase()} in ${area.name}. ` : ''}Compare clinic-listed prices, Google ratings and insurance, and request an appointment in ${area.name}, Dubai.`);
+  const clinicSearch = `/find-clinics/?area=${area.slug}&specialty=${service.slug}`;
+  const title = fitTitle(`${service.name} in ${area.name}, Dubai`, ': Clinics & Costs');
+  const description = clip(`Explore ${service.name.toLowerCase()} in ${area.name}, Dubai. ${data.clinics.length
+    ? 'Compare clinics that list the treatment.'
+    : 'Check availability with local clinics.'} See ${data.priceRange ? 'clinic-listed starting prices' : 'indicative UAE costs'} and what to ask before booking.`);
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: 'Dubai', path: urls.emirate('dubai') },
@@ -28,11 +32,9 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
   const nearby = area.nearby.map(dubaiAreaBySlug).filter(Boolean) as DubaiArea[];
   const related = service.related.map((r) => services.find((s) => s.slug === r)).filter(Boolean) as ServiceContent[];
 
-  const answer = data.clinicCount
-    ? `${data.clinicCount} clinic${data.clinicCount === 1 ? '' : 's'} listed on AppointPanda offer ${service.name.toLowerCase()} in ${area.name}${
-        data.priceRange ? `, with clinic-listed prices starting from ${formatAed(data.priceRange.min)} to ${formatAed(data.priceRange.max)}` : ''
-      }. ${service.summary}`
-    : `${service.summary} Use the search below to find clinics in and around ${area.name}.`;
+  const answer = data.clinicCount > 0
+    ? `${data.clinicCount} ${data.clinicCount === 1 ? 'clinic lists' : 'clinics list'} ${service.name.toLowerCase()} in ${area.name}. Compare listings and ask your clinic to confirm the treatment and give you a written quote.`
+    : `See which dental clinics are listed in ${area.name}, what to ask about ${service.name.toLowerCase()} and the indicative cost in the UAE.`;
 
   const faqs = [
     {
@@ -47,9 +49,9 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
     },
     {
       q: `Which clinics in ${area.name} offer ${service.name.toLowerCase()}?`,
-      a: data.clinicCount
-        ? `${data.clinics.slice(0, 3).map((c) => c.name).join(', ')}${data.clinicCount > 3 ? ` and ${data.clinicCount - 3} more` : ''} list ${service.name.toLowerCase()} on AppointPanda. The list is sorted by number of Google reviews, not by quality.`
-        : `No clinic in ${area.name} has confirmed this treatment on AppointPanda yet. You can contact dental clinics in ${area.name} or nearby areas such as ${nearby.map((n) => n.name).join(', ')} and ask.`,
+      a: data.clinics.length
+        ? `AppointPanda listings for ${service.name.toLowerCase()} include ${new Intl.ListFormat('en').format(data.clinics.slice(0, 3).map((clinic) => clinic.name))}. Check with the clinic before booking.`
+        : `Check directly with dental clinics in ${area.name} or nearby areas to confirm whether they offer ${service.name.toLowerCase()}.`,
     },
   ];
 
@@ -62,16 +64,25 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
         tone={service.tone}
         crumbs={crumbs}
         label={`${area.name} · Dubai`}
-        title={<>{service.shortName} in{' '}<br />{area.name}</>}
+        title={`${service.name} in ${area.name}`}
         answer={answer}
         image={image}
         badge={data.priceRange ? { label: `Clinic-listed prices in ${area.name}`, value: `${formatAed(data.priceRange.min)} – ${formatAed(data.priceRange.max)}` } : { label: 'Typical UAE range', value: `${formatAed(service.price.from)} – ${formatAed(service.price.to)}` }}
       >
-        <Link prefetch={false} href={`/find-clinics/?area=${area.slug}&specialty=${service.slug}`} className="btn-ink">Compare clinics <ArrowRight className="h-4 w-4" /></Link>
+        <Link prefetch={false} href={clinicSearch} className="btn-ink">Compare clinics <ArrowRight className="h-4 w-4" /></Link>
       </GuideHero>
 
       <div className="mx-auto max-w-5xl px-5">
-        <Section id="clinics" eyebrow="Clinics" title={`${service.shortName} clinics in ${area.name}`}>
+        <DubaiGuideNav sections={[
+          { id: 'clinics', label: 'Compare clinics' },
+          { id: 'cost', label: 'Costs' },
+          { id: 'insurance', label: 'Insurance and licensing' },
+          { id: 'area', label: 'Getting there' },
+          { id: 'faq', label: 'Questions' },
+        ]} />
+        <Section id="clinics" title={data.clinics.length
+          ? `Clinics listing ${service.name.toLowerCase()} in ${area.name}`
+          : `Dental clinics in ${area.name}`}>
           {data.clinics.length ? (
             <>
               <ClinicResults clinics={data.clinics} priceLabel={`${service.shortName} from`} defaultReason={reasons[0]?.slug} />
@@ -80,8 +91,7 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
           ) : data.areaClinics.length ? (
             <>
               <p className="mb-4 rounded-2xl bg-tone-lemon p-4 text-sm leading-relaxed text-ink" role="note">
-                Clinics in {area.name} have not yet confirmed on AppointPanda which treatments they offer. These are dental clinics in the area;
-                when you request an appointment, ask whether the clinic provides {service.name.toLowerCase()}.
+                These clinics are listed in {area.name}. Ask each clinic whether it offers {service.name.toLowerCase()} before requesting an appointment.
               </p>
               <ClinicResults clinics={data.areaClinics} defaultReason={reasons[0]?.slug} />
             </>
@@ -93,18 +103,18 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
           )}
         </Section>
 
-        <Section id="cost" eyebrow="Cost" title={`What it costs in ${area.name}`}>
+        <Section id="cost" eyebrow="Cost" title={`What to budget for ${service.name.toLowerCase()}`}>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-3xl bg-ink p-7 text-white">
               <Receipt className="h-6 w-6 text-tone-lemon" />
               {data.priceRange ? (
                 <>
-                  <p className="display mt-3 text-5xl">{formatAed(data.priceRange.min)} – {formatAed(data.priceRange.max)}</p>
+                  <p className="mt-3 break-words text-3xl font-semibold leading-tight sm:text-4xl">{formatAed(data.priceRange.min)} – {formatAed(data.priceRange.max)}</p>
                   <p className="mt-2 text-sm text-zinc-300">Starting prices listed by {data.priceRange.n} clinics in {area.name}</p>
                 </>
               ) : (
                 <>
-                  <p className="display mt-3 text-5xl">{formatAed(service.price.from)} – {formatAed(service.price.to)}</p>
+                  <p className="mt-3 break-words text-3xl font-semibold leading-tight sm:text-4xl">{formatAed(service.price.from)} – {formatAed(service.price.to)}</p>
                   <p className="mt-2 text-sm text-zinc-300">Typical private-clinic range in the UAE, {service.price.unit}</p>
                 </>
               )}
@@ -149,10 +159,10 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
               <Link prefetch={false} key={r.slug} href={urls.dubaiReason(r.slug)} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink">{r.label}</Link>
             ))}
             {nearby.map((n) => (
-              <Link prefetch={false} key={n.slug} href={urls.dubaiAreaService(n.slug, service.slug)} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink">{service.shortName} in {n.name}</Link>
+              <Link prefetch={false} key={n.slug} href={`/find-clinics/?area=${n.slug}&specialty=${service.slug}`} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink">{service.shortName} in {n.name}</Link>
             ))}
             {related.map((r) => (
-              <Link prefetch={false} key={r.slug} href={urls.dubaiAreaService(area.slug, r.slug)} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink">{r.shortName} in {area.name}</Link>
+              <Link prefetch={false} key={r.slug} href={`/find-clinics/?area=${area.slug}&specialty=${r.slug}`} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink">{r.shortName} in {area.name}</Link>
             ))}
           </div>
         </Section>
@@ -166,7 +176,7 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
       <GuideCta
         title={`Request ${service.shortName.toLowerCase()} in ${area.name}`}
         text="Choose a clinic and a preferred day; the clinic calls you to confirm a time."
-        href={`/find-clinics/?area=${area.slug}&specialty=${service.slug}`}
+        href={clinicSearch}
         cta="Compare clinics"
       />
     </PageLayout>

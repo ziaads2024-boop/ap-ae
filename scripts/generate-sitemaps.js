@@ -154,8 +154,7 @@ function escapeXml(text) {
 }
 
 function normalizeUrl(routePath) {
-  let cleanPath = routePath.startsWith('/') ? routePath : `/${routePath}`;
-  cleanPath = cleanPath.replace(/\/+/g, '/');
+  let cleanPath = new URL(routePath, BASE_URL).pathname.replace(/\/+/g, '/');
 
   if (cleanPath !== '/' && !cleanPath.endsWith('/')) {
     cleanPath = `${cleanPath}/`;
@@ -196,7 +195,7 @@ async function fetchAll(supabase, table, select, filters = {}) {
   const limit = 1000;
 
   while (true) {
-    let query = supabase.from(table).select(select).range(offset, offset + limit - 1);
+    let query = supabase.from(table).select(select).order('id').range(offset, offset + limit - 1);
 
     for (const [key, value] of Object.entries(filters)) {
       query = query.eq(key, value);
@@ -295,72 +294,61 @@ async function buildServiceUrls(supabase, content) {
 async function buildServiceLocationUrls(supabase, content) {
   const [states, cities, treatments, clinicCombinations] = await Promise.all([
     fetchAll(supabase, 'states', 'id, slug', { is_active: true }),
-    fetchAll(supabase, 'cities', 'id, slug, state_id, updated_at', { is_active: true }),
-    fetchAll(supabase, 'treatments', 'id, slug, updated_at', { is_active: true }),
+    fetchAll(supabase, 'cities', 'id, slug, state_id', { is_active: true }),
+    fetchAll(supabase, 'treatments', 'id, slug', { is_active: true }),
     fetchAll(
       supabase,
       'clinic_treatments',
-      'clinic:clinics!inner(city_id), treatment_id',
+      'clinic_id, clinic:clinics!inner(city_id), treatment_id',
       { 'clinic.is_active': true }
     ),
   ]);
+  const stateSlugs = new Map(states.map((state) => [state.id, state.slug]));
+  const cityPaths = new Map(cities.filter((city) => city.slug && stateSlugs.has(city.state_id)).map((city) => {
+    const state = stateSlugs.get(city.state_id);
+    const area = state === 'dubai' ? content.dubai.dubaiAreaBySlug(city.slug) : null;
+    return [city.id, { state, city: area?.slug || city.slug, curated: Boolean(area) }];
+  }));
+  const treatmentSlugs = new Map(treatments.map((treatment) => [treatment.id, treatment.slug]));
+  const clinicsByLocation = new Map();
 
-  const stateSlugMap = new Map(states.map((state) => [state.id, state.slug]));
-  // Only list area + treatment pages with enough real clinics to be useful
-  // (pages below the threshold are noindexed; see src/lib/dubaiData.ts).
-  const MIN_CLINICS = 3;
-  const comboCounts = new Map();
+  // Use the canonical area and treatment names and count each clinic once, just
+  // as the Dubai area-treatment page does when it merges aliases.
   for (const combo of clinicCombinations) {
-    if (combo.clinic?.city_id && combo.treatment_id) {
-      const key = `${combo.clinic.city_id}-${combo.treatment_id}`;
-      comboCounts.set(key, (comboCounts.get(key) || 0) + 1);
-    }
-  }
-  const validCombos = new Set([...comboCounts].filter(([, n]) => n >= MIN_CLINICS).map(([key]) => key));
-  const aliasCities = new Set(content.dubai.dubaiAreas.flatMap((a) => a.aliases || []));
-  const aliasTreatments = { has: (slug) => content.isRenamedTreatment(slug) };
+    const location = cityPaths.get(combo.clinic?.city_id);
+    const treatment = treatmentSlugs.get(combo.treatment_id);
+    if (!location || !treatment || !combo.clinic_id) continue;
 
-  const urls = [];
-  for (const city of cities) {
-    const stateSlug = stateSlugMap.get(city.state_id);
-    if (!city.slug || !stateSlug) {
-      continue;
-    }
-
-    if (stateSlug === 'dubai' && aliasCities.has(city.slug)) {
-      continue;
-    }
-    for (const treatment of treatments) {
-      if (!treatment.slug || !validCombos.has(`${city.id}-${treatment.id}`) || aliasTreatments.has(treatment.slug)) {
-        continue;
-      }
-
-      urls.push({
-        loc: normalizeUrl(`/${stateSlug}/${city.slug}/${treatment.slug}`),
-        lastmod: (city.updated_at || treatment.updated_at)?.split('T')[0],
-        priority: 0.7,
-        changefreq: 'weekly',
-      });
-    }
+    const guide = content.guideSlugForDb(treatment);
+    const service = location.curated && content.serviceBySlug(guide) ? guide : treatment;
+    const loc = normalizeUrl(`/${location.state}/${location.city}/${service}`);
+    if (!clinicsByLocation.has(loc)) clinicsByLocation.set(loc, new Set());
+    clinicsByLocation.get(loc).add(combo.clinic_id);
   }
 
-  return urls;
+  return Array.from(clinicsByLocation)
+    .filter(([, clinics]) => clinics.size >= content.dubai.MIN_CLINICS_TO_INDEX)
+    .map(([loc]) => ({ loc, priority: 0.7, changefreq: 'weekly' }));
 }
 
 async function buildProfileUrls(supabase) {
-  const clinics = await fetchAll(supabase, 'clinics', 'slug, updated_at', {
-    is_active: true,
-    is_duplicate: false,
-  });
-
-  return clinics
-    .filter((clinic) => clinic.slug)
-    .map((clinic) => ({
-      loc: normalizeUrl(`/clinic/${clinic.slug}`),
-      lastmod: clinic.updated_at?.split('T')[0],
-      priority: 0.9,
-      changefreq: 'weekly',
-    }));
+  const [clinics, dentists] = await Promise.all([
+    fetchAll(supabase, 'clinics', 'id, slug, updated_at, is_duplicate', { is_active: true }),
+    fetchAll(supabase, 'dentists', 'slug, updated_at, clinic_id, bio, qualifications, specializations', { is_active: true }),
+  ]);
+  const activeClinicIds = new Set(clinics.map((clinic) => clinic.id));
+  const activeClinics = clinics.filter((clinic) => clinic.slug && clinic.is_duplicate === false);
+  // Match the public dentist page: an active linked clinic and useful professional details.
+  const eligibleDentists = dentists.filter((dentist) => /^[a-z0-9-]{1,120}$/i.test(dentist.slug || '') &&
+    activeClinicIds.has(dentist.clinic_id) && (dentist.bio?.trim() ||
+      [dentist.qualifications, dentist.specializations].flat().some((value) => typeof value === 'string' && value.trim())));
+  const profileUrls = (profiles, prefix) => profiles.map((profile) => ({
+    loc: normalizeUrl(`/${prefix}/${profile.slug}`),
+    lastmod: profile.updated_at?.split('T')[0],
+    priority: 0.9,
+    changefreq: 'weekly',
+  }));
+  return [...profileUrls(activeClinics, 'clinic'), ...profileUrls(eligibleDentists, 'dentist')];
 }
 
 async function buildPostUrls(supabase) {
@@ -380,7 +368,7 @@ async function buildPostUrls(supabase) {
 async function buildInsuranceUrls(supabase) {
   const [insurances, links] = await Promise.all([
     fetchAll(supabase, 'insurances', 'id, slug, updated_at', { is_active: true }),
-    fetchAll(supabase, 'clinic_insurances', 'insurance_id, clinic_id'),
+    fetchAll(supabase, 'clinic_insurances', 'insurance_id, clinic_id, clinic:clinics!inner(is_active)', { 'clinic.is_active': true }),
   ]);
   const counts = new Map();
   for (const l of links) {
@@ -461,38 +449,29 @@ async function main() {
     return;
   }
 
-  let stateUrls = [];
-  let cityUrls = [];
-  let serviceUrls = [];
-  let serviceLocationUrls = [];
-  let profileUrls = [];
-  let postUrls = [];
-  let insuranceUrls = [];
+  const dynamicSources = {
+    'sitemap-states.xml': async () => (await buildStateUrls(supabase)).filter(notAGuide),
+    'sitemap-cities.xml': async () => (await buildCityUrls(supabase, content)).filter(notAGuide),
+    'sitemap-services.xml': async () => (await buildServiceUrls(supabase, content)).filter(notAGuide),
+    'sitemap-service-locations.xml': () => buildServiceLocationUrls(supabase, content),
+    'sitemap-profiles.xml': () => buildProfileUrls(supabase),
+    'sitemap-posts.xml': () => buildPostUrls(supabase),
+    'sitemap-insurance.xml': () => buildInsuranceUrls(supabase),
+  };
 
-  try {
-    [stateUrls, cityUrls, serviceUrls, serviceLocationUrls, profileUrls, postUrls, insuranceUrls] = await Promise.all([
-      buildStateUrls(supabase),
-      buildCityUrls(supabase, content),
-      buildServiceUrls(supabase, content),
-      buildServiceLocationUrls(supabase, content),
-      buildProfileUrls(supabase),
-      buildPostUrls(supabase),
-      buildInsuranceUrls(supabase),
-    ]);
-  } catch (error) {
-    console.warn('[generate-sitemaps] Dynamic sitemap generation failed, falling back to static-only output:', error);
-  }
+  const dynamicSitemaps = await Promise.all(Object.entries(dynamicSources).map(async ([filename, load]) => {
+    try {
+      return [filename, sm(await load())];
+    } catch (error) {
+      console.warn(`[generate-sitemaps] Could not refresh ${filename}; keeping its checked-in snapshot:`, error);
+      return [filename, (await fs.readFile(path.join(PUBLIC_DIR, filename), 'utf8')).trimEnd()];
+    }
+  }));
 
   const sitemapXmlByFile = {
     'sitemap-static.xml': sm(buildStaticUrls()),
     'sitemap-guides.xml': sm(guideUrls),
-    'sitemap-states.xml': sm(stateUrls.filter(notAGuide)),
-    'sitemap-cities.xml': sm(cityUrls.filter(notAGuide)),
-    'sitemap-services.xml': sm(serviceUrls.filter(notAGuide)),
-    'sitemap-service-locations.xml': sm(serviceLocationUrls),
-    'sitemap-profiles.xml': sm(profileUrls),
-    'sitemap-posts.xml': sm(postUrls),
-    'sitemap-insurance.xml': sm(insuranceUrls),
+    ...Object.fromEntries(dynamicSitemaps),
   };
 
   await writeSitemaps(sitemapXmlByFile);

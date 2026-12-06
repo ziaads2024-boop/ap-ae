@@ -1,75 +1,71 @@
-import Head from 'next/head';
 import Link from 'next/link';
-import { ShieldCheck, Users, Star, Building2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { JsonLd } from '@/components/guide/GuideBlocks';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { PageHero } from '@/components/layout/PageHero';
-import { SITE_NAME, SITE_DOMAIN } from '@/lib/site-data';
+import { SEOHead } from '@/components/seo/SEOHead';
+import { breadcrumbSchema } from '@/content/schema';
 
-const BASE_URL = 'https://www.appointpanda.ae';
+const standards = [
+  {
+    href: '/editorial-policy/',
+    title: 'Editorial policy',
+    description: 'How we write treatment and location guides, use sources and handle corrections.',
+  },
+  {
+    href: '/medical-review-policy/',
+    title: 'Medical review policy',
+    description: 'How we describe clinical review and when to ask a dentist for individual advice.',
+  },
+  {
+    href: '/verification-policy/',
+    title: 'Clinic verification policy',
+    description: 'Where profile information comes from and what the verification label means.',
+  },
+];
 
 export default function AboutPage() {
   return (
     <PageLayout>
-      <Head>
-        <title>About {SITE_NAME}.ae — UAE Dental Directory</title>
-        <meta name="description" content={`${SITE_NAME}.ae is an independent UAE dental directory and guide: plain-language treatment guides and licensed clinics across all seven emirates. Learn more about our mission.`} />
-        <link rel="canonical" href={`${BASE_URL}/about/`} />
-        <meta name="robots" content="index, follow" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${BASE_URL}/about/`} />
-        <meta property="og:image" content={`${BASE_URL}/og-image.png`} />
-        <meta property="og:site_name" content="AppointPanda" />
-        <meta property="og:locale" content="en_AE" />
-        <meta name="twitter:url" content={`${BASE_URL}/about/`} />
-        <meta name="twitter:title" content={`About ${SITE_NAME}.ae — UAE Dental Directory`} />
-        <meta name="twitter:description" content={`${SITE_NAME}.ae is an independent UAE dental directory and guide: plain-language treatment guides and licensed clinics across all seven emirates. Learn more about our mission.`} />
-        <meta name="twitter:image" content={`${BASE_URL}/og-image.png`} />
-        <link rel="alternate" hrefLang="en-AE" href={`${BASE_URL}/about/`} />
-        <link rel="alternate" hrefLang="x-default" href={`${BASE_URL}/about/`} />
-        <link rel="sitemap" type="application/xml" href={`${BASE_URL}/sitemap.xml`} />
-        <meta property="og:title" content={`About ${SITE_NAME}.ae`} />
-        <meta property="og:description" content="Connecting patients with verified dental care across the UAE." />
-        <meta name="twitter:card" content="summary_large_image" />
-      </Head>
+      <SEOHead
+        title="About AppointPanda and the Dubai Dental Directory"
+        description="Learn how AppointPanda lists dental clinics in Dubai, reports Google reviews and publishes dental treatment guides for patients in the UAE."
+        canonical="/about/"
+      />
+      <JsonLd data={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }])]} />
 
       <PageHero
-        kicker="About us"
-        title={`Dental care, explained`}
-        subtitle={`${SITE_NAME}.ae helps people in the UAE understand dental treatment and find licensed clinics near them, without the sales pitch.`}
-      />
+        title="About AppointPanda"
+        subtitle="Compare dental clinics in Dubai and read plain-language guides to treatment, costs and insurance in the UAE."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+        tone="sky"
+      >
+        <Link prefetch={false} href="/find-clinics/" className="btn-ink">Find a dentist in Dubai</Link>
+      </PageHero>
 
-      <div className="max-w-4xl mx-auto px-4 lg:px-6 py-12 lg:py-16">
-        <div className="space-y-8">
-          <section>
-            <h2 className="text-2xl font-semibold text-zinc-900">Our mission</h2>
-            <p className="text-zinc-600 text-sm mt-3 leading-relaxed">
-              Choosing a dentist should not mean guessing. We explain treatments and typical costs in plain
-              language, show where each piece of information comes from, and make it simple to contact a clinic,
-              starting with Dubai.
-            </p>
-            <p className="text-zinc-600 text-sm mt-3 leading-relaxed">
-              Our treatment and emirate guides are written by our editorial team and reviewed regularly; each shows when it was last reviewed.
-              Prices in our guides are indicative ranges, not quotes. Clinic ratings come from Google and are shown as reported.
-              Our verification policy explains exactly what a &ldquo;verified&rdquo; label on a listing means.
-            </p>
-          </section>
+      <div className="mx-auto max-w-5xl space-y-10 px-5 py-10 sm:py-14">
+        <section className="rounded-3xl border border-black/10 bg-white p-6 sm:p-8">
+          <h2 className="display text-3xl text-ink sm:text-4xl">How the directory works</h2>
+          <div className="mt-4 max-w-3xl space-y-3 text-base leading-relaxed text-zinc-700">
+            <p>Browse by area, treatment or insurance. A clinic profile shows the details available for that listing, such as opening hours, location and contact options.</p>
+            <p>Clinic ratings and review counts come from Google. The prices in our guides are estimates in AED. Ask the clinic for a written quote and confirm your cover with your insurer before booking.</p>
+          </div>
+        </section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-zinc-900">Our values</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-              {[
-                { title: 'Transparency', desc: 'We say where information comes from, when it was last reviewed, and what it does not cover.' },
-                { title: 'Trust', desc: 'We never write, buy or edit reviews, and listing a clinic is not a recommendation.' },
-                { title: 'Accessibility', desc: 'Dental care should be easy to find and compare, with prices in AED and no sign-up needed.' },
-              ].map((v) => (
-                <div key={v.title} className="card-hover-amber p-5">
-                  <h3 className="font-semibold text-zinc-900 text-sm">{v.title}</h3>
-                  <p className="text-zinc-500 text-xs mt-2 leading-relaxed">{v.desc}</p>
+        <section aria-labelledby="about-standards">
+          <h2 id="about-standards" className="display mb-5 text-3xl text-ink sm:text-4xl">Our publishing standards</h2>
+          <div className="grid gap-3 md:grid-cols-3">
+            {standards.map((standard) => (
+              <Link key={standard.href} href={standard.href} prefetch={false} className="group flex items-start gap-3 rounded-3xl border border-black/10 bg-white p-5 hover:border-primary/50">
+                <div className="flex-1">
+                  <h3 className="text-base font-bold text-ink group-hover:underline">{standard.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-700">{standard.description}</p>
                 </div>
-              ))}
-            </div>
-          </section>
-        </div>
+                <ArrowUpRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </PageLayout>
   );

@@ -4,9 +4,9 @@
 
 @layer base {
   :root {
-    --background: #F6F5F0;
+    --background: #F4F8F7;
     --foreground: #18181B;
-    --surface: #F6F5F0;
+    --surface: #F4F8F7;
     --surface-elevated: #F4F4F5;
     --surface-muted: #F4F4F5;
     --card: #FFFFFF;
@@ -52,14 +52,13 @@
     --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.06), 0 4px 6px rgba(0, 0, 0, 0.04);
     --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.08), 0 8px 10px rgba(0, 0, 0, 0.04);
 
-    /* Brand refresh: ink + pastel colour blocks */
-    --ink: #121212;
-    --paper: #F6F5F0;
-    --tone-lemon: #F2EF6E;
-    --tone-sky: #C6D2F5;
-    --tone-blush: #F3C5E5;
-    --tone-lime: #D6F07C;
-    --tone-sand: #EFE2C6;
+    --ink: #142D35;
+    --paper: #F4F8F7;
+    --tone-lemon: #D6F0E6;
+    --tone-sky: #DCECF5;
+    --tone-blush: #F6E3EA;
+    --tone-lime: #E2F2EC;
+    --tone-sand: #F4EDE1;
   }
 }
 
@@ -71,6 +70,15 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 
   body {
@@ -195,13 +203,11 @@
 }
 
 @layer components {
-  /* Condensed display headline, used for section and hero titles */
   .display {
-    font-family: var(--font-display), 'Arial Narrow', sans-serif;
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: -0.01em;
-    line-height: 0.92;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.06;
   }
 
   .chip-label {
@@ -230,7 +236,7 @@
     font-size: 0.9rem;
     transition: transform 0.15s ease, background 0.15s ease;
   }
-  .btn-ink:hover { background: #2a2a2a; transform: translateY(-1px); }
+  .btn-ink:hover { background: var(--primary-hover); transform: translateY(-1px); }
 
   .btn-ghost {
     display: inline-flex;
