@@ -4,9 +4,9 @@ import { AlertTriangle, ArrowRight, MessageSquareText } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, MedicalNote, PageImageCredits, Section } from '@/components/guide/GuideBlocks';
-import { CONTENT_REVIEWED, formatAed, serviceBySlug, SITE_URL, urls, type ServiceContent } from '@/content';
+import { CONTENT_REVIEWED, formatAed, hasLocalGuide, serviceBySlug, SITE_URL, urls, type ServiceContent } from '@/content';
 import { clip, fitTitle } from '@/lib/metaText';
-import { dubaiAreas, visitReasons, visitReasonBySlug, type VisitReason } from '@/content/dubai';
+import { DUBAI_BIGGEST_AREAS, dubaiAreaBySlug, visitReasons, visitReasonBySlug, type DubaiArea, type VisitReason } from '@/content/dubai';
 import { breadcrumbSchema, faqSchema } from '@/content/schema';
 import { imageForService } from '@/content/images';
 
@@ -15,8 +15,8 @@ import { imageForService } from '@/content/images';
 
 const URGENCY_LABEL = { emergency: 'See a dentist today', soon: 'See a dentist within a few days', routine: 'Book a routine visit' } as const;
 const URGENCY_TONE = { emergency: 'blush', soon: 'lemon', routine: 'lime' } as const;
-// Areas with the most listed dental clinics, plus the main residential districts
-const POPULAR_AREAS = ['deira', 'jumeirah', 'al-barsha', 'jlt', 'bur-dubai', 'karama', 'healthcare-city', 'dubai-silicon-oasis', 'mirdif', 'business-bay', 'umm-suqeim', 'dubai-marina', 'downtown-dubai', 'jvc'];
+// The six Dubai areas with the most listed dental clinics, then other busy districts
+const POPULAR_AREAS = [...DUBAI_BIGGEST_AREAS, 'business-bay', 'dubai-marina', 'mirdif', 'karama', 'bur-dubai', 'jvc'];
 
 export default function DubaiReasonPage({ reasonSlug }: { reasonSlug: string }) {
   const reason = visitReasonBySlug(reasonSlug) as VisitReason;
@@ -29,8 +29,10 @@ export default function DubaiReasonPage({ reasonSlug }: { reasonSlug: string }) 
   ];
   const treatments = reason.services.map(serviceBySlug).filter(Boolean) as ServiceContent[];
   const image = imageForService(treatments[0]?.slug || 'teeth-cleaning');
-  const title = fitTitle(`${reason.label} in Dubai`, ': When to See a Dentist', 50);
-  const description = clip(`${reason.advice} Practical steps, what to tell the clinic, and dentists in Dubai you can request an appointment with.`);
+  const title = reason.title || fitTitle(`${reason.label} in Dubai`, ': When to See a Dentist', 50);
+  const description = clip(`${reason.advice} What to do now, typical Dubai costs and where to find a dentist.`);
+  const areas = POPULAR_AREAS.map(dubaiAreaBySlug).filter(Boolean) as DubaiArea[];
+  const treatmentHref = (slug: string) => (hasLocalGuide(slug, 'dubai') ? urls.serviceEmirate('dubai', slug) : urls.service(slug));
   const howTo = {
     '@context': 'https://schema.org',
     '@type': 'MedicalWebPage',
@@ -51,7 +53,7 @@ export default function DubaiReasonPage({ reasonSlug }: { reasonSlug: string }) 
         tone={URGENCY_TONE[reason.urgency]}
         crumbs={crumbs}
         label={URGENCY_LABEL[reason.urgency]}
-        title={<>{reason.label} in Dubai:{' '}<br />what to do and when to see a dentist</>}
+        title={reason.h1 || <>{reason.label} in Dubai:{' '}<br />what to do and when to see a dentist</>}
         answer={reason.advice}
         image={image}
         badge={{ label: 'Urgency', value: URGENCY_LABEL[reason.urgency] }}
@@ -85,29 +87,38 @@ export default function DubaiReasonPage({ reasonSlug }: { reasonSlug: string }) 
           </p>
         </Section>
 
+        {reason.detail && reason.detail.length > 0 && (
+          <Section id="explained" eyebrow="What is going on" title={`${reason.label}: what it usually means`}>
+            <div className="prose-guide max-w-3xl">{reason.detail.map((p) => <p key={p}>{p}</p>)}</div>
+          </Section>
+        )}
+
         {treatments.length > 0 && (
           <Section id="treatments" eyebrow="Likely treatments" title="What the dentist may suggest">
             <LinkTiles
-              links={treatments.map((t) => ({ href: urls.service(t.slug), title: t.name, text: `${t.summary} Typically ${formatAed(t.price.from)}–${formatAed(t.price.to)} ${t.price.unit}.`, tone: t.tone, image: imageForService(t.slug) }))}
+              links={treatments.map((t) => ({ href: treatmentHref(t.slug), title: hasLocalGuide(t.slug, 'dubai') ? `${t.name} in Dubai` : t.name, text: `${t.summary} Typically ${formatAed(t.price.from)}–${formatAed(t.price.to)} ${t.price.unit}.`, tone: t.tone, image: imageForService(t.slug) }))}
             />
           </Section>
         )}
 
         <Section id="areas" eyebrow="Where in Dubai?" title="Find a dentist by area">
           <div className="flex flex-wrap gap-2">
-            {POPULAR_AREAS.map((slug) => dubaiAreas.find((a) => a.slug === slug)).filter(Boolean).map((a) => (
-              <Link prefetch={false} key={a!.slug} href={urls.dubaiArea(a!.slug)} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink hover:border-ink">
-                Dentists in {a!.name}
+            {areas.map((a) => (
+              <Link prefetch={false} key={a.slug} href={urls.dubaiArea(a.slug)} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink hover:border-ink">
+                Dentists in {a.name}
               </Link>
             ))}
             <Link prefetch={false} href={urls.emirate('dubai')} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink hover:border-ink">All Dubai areas</Link>
           </div>
-          <p className="mt-4 text-sm text-zinc-600">
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-600">
+            {areas.slice(0, DUBAI_BIGGEST_AREAS.length - 1).map((a) => a.name).join(', ')} and {areas[DUBAI_BIGGEST_AREAS.length - 1]?.name} have the most listed dental clinics in Dubai. Each area page shows how many clinics there open on Friday or after 9 pm.
+          </p>
+          <p className="mt-2 text-sm text-zinc-600">
             Or <Link prefetch={false} href={`/find-clinics/?reason=${reason.slug}&near=me`} className="font-semibold underline">search with filters near you</Link>.
           </p>
         </Section>
 
-        <Section id="faq" eyebrow="FAQ" title="Common questions">
+        <Section id="faq" eyebrow="FAQ" title={`${reason.label} in Dubai: common questions`}>
           <FaqList faqs={reason.faqs} />
         </Section>
 

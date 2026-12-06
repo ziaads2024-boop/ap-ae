@@ -1126,7 +1126,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Braces in Dubai Silicon Oasis: metal, ceramic and lingual prices in AED, orthodontics for children and teens, early checks and family scheduling.',
     answer:
-      'Orthodontics is one of the most requested treatments in Dubai Silicon Oasis because of its many school-age children. Across Dubai a full course costs around AED 6,000 to 12,000 with metal brackets, or AED 9,000 to 16,000 with ceramic. Ask whether a specialist orthodontist supervises treatment and whether adjustments, breakages and retainers are in the fee.',
+      'Orthodontics is a common need in Dubai Silicon Oasis, which has many school-age children. Across Dubai a full course costs around AED 6,000 to 12,000 with metal brackets, or AED 9,000 to 16,000 with ceramic. Ask whether a specialist orthodontist supervises treatment and whether adjustments, breakages and retainers are in the fee.',
     local: [
       'Many Silicon Oasis families end up with more than one child in braces at the same time, so clinics here are used to scheduling siblings back to back and to questions about family pricing. It is fair to ask whether there is a discount for a second child, and how the payment plan works.',
       'Orthodontists generally like to see children for a first look by about age eight. Most children will not need treatment then, but an orthodontist can spot problems such as a crossbite or a narrow upper jaw that are easier to correct while the child is growing. Ask the clinic whether the orthodontist is on site every day or visits on set days, and check their specialist title on Sheryan.',

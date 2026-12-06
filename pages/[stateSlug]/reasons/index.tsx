@@ -25,8 +25,8 @@ export default function DubaiReasonsIndex() {
   return (
     <PageLayout>
       <SEOHead
-        title="Why Are You Seeing a Dentist? Dubai Guide by Reason"
-        description="From toothache and swelling to a check-up or a missing tooth: how urgent it is, what to do now and how to find a dentist in Dubai."
+        title="Dental Problems in Dubai: What to Do and Where to Go"
+        description="Toothache, a swollen face, a broken or missing tooth, bleeding gums or a check-up: how urgent it is, what to do now, typical Dubai costs and where to find a dentist."
         canonical={urls.dubaiReasons}
       />
       <JsonLd
@@ -45,8 +45,8 @@ export default function DubaiReasonsIndex() {
         tone="sky"
         crumbs={crumbs}
         label="Dubai · start here"
-        title={<>Why are you{' '}<br />visiting?</>}
-        answer="Pick the reason that fits best. Each page says how urgent it is, what you can do now and what to tell the clinic, then takes you to dentists in Dubai you can request an appointment with."
+        title={<>Dental problems in Dubai:{' '}<br />what to do and where to go</>}
+        answer="Swelling from a tooth needs a dentist today; toothache, a broken tooth or a painful wisdom tooth within a few days; most other problems can wait for a routine visit. Pick the reason that fits best: each page explains what to do now, what it usually costs in Dubai and what to tell the clinic, then links to dentists by area."
       />
       <div className="mx-auto max-w-5xl px-5">
         {GROUPS.map((g) => {

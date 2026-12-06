@@ -3,7 +3,7 @@ import { ArrowRight, LocateFixed, ShieldCheck, TrainFront } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { ClinicResults } from '@/components/search/ClinicResults';
-import { emirateBySlug, services, SITE_URL, urls } from '@/content';
+import { emirateBySlug, formatAed, hasLocalGuide, serviceBySlug, services, SITE_URL, urls } from '@/content';
 import { MIN_AREA_CLINICS_TO_INDEX, neighboursOf, visitReasons, type DubaiArea } from '@/content/dubai';
 import { breadcrumbSchema, faqSchema } from '@/content/schema';
 import { imageForService } from '@/content/images';
@@ -15,10 +15,25 @@ import { areaServiceNote } from '@/content/areaService';
 /** Area name for titles: drop the ", Dubai" when the name already says Dubai. */
 const withCity = (name: string) => (/dubai/i.test(name) || name.length > 34 ? name : `${name}, Dubai`);
 
-export function areaMeta(area: DubaiArea) {
+/**
+ * Title and description. The live clinic count goes in the title where it fits
+ * (directories that rank for "dentist <area>" lead with a count); the
+ * description adds the Friday figure and the area's own summary.
+ */
+export function areaMeta(area: DubaiArea, stats?: AreaStats | null) {
+  const names = [area.name, ...(area.shortName ? [area.shortName] : [])];
+  const n = stats?.clinicCount || 0;
+  const candidates = [
+    ...(n ? names.map((x) => `Dentists in ${withCity(x)}: ${n} Dental Clinic${n === 1 ? '' : 's'}`) : []),
+    ...names.map((x) => `Dentists & Dental Clinics in ${withCity(x)}`),
+  ];
+  const title = candidates.find((t) => t.length <= 52) || `Dentists in ${area.shortName || area.name}`;
+  const lead = n
+    ? `${n} dental clinic${n === 1 ? '' : 's'} listed in ${withCity(area.name)}${stats && stats.withHours >= 3 ? `, ${stats.openFriday} open on Friday` : ''}.`
+    : `Dentists and dental clinics in ${withCity(area.name)}.`;
   return {
-    title: fitTitle(`Dentists in ${withCity(area.name)}`, ': Compare Clinics', 50),
-    description: clip(`Find a dentist in ${withCity(area.name)}. ${area.summary} Compare clinics and request an appointment.`),
+    title,
+    description: clip(`${lead} Compare Google ratings and hours, and request a time. ${area.summary}`),
   };
 }
 
@@ -95,7 +110,9 @@ export function LateWeekendList({ clinics }: { clinics: LateClinic[] }) {
 export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData }) {
   const dubai = emirateBySlug('dubai')!;
   const path = urls.dubaiArea(area.slug);
-  const { title, description } = areaMeta(area);
+  // Figures are hidden where the database mixes in clinics from elsewhere (see dubai.ts)
+  const stats = area.mixedAssignments ? null : data.stats;
+  const { title, description } = areaMeta(area, stats);
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: 'Dubai', path: urls.emirate('dubai') },
@@ -103,8 +120,6 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
   ];
   const isDhcc = area.slug === 'healthcare-city';
   const regulator = isDhcc ? 'Dubai Healthcare City Authority' : dubai.regulator.name;
-  // Figures are hidden where the database mixes in clinics from elsewhere (see dubai.ts)
-  const stats = area.mixedAssignments ? null : data.stats;
   const thin = data.loaded !== false && data.clinicCount < MIN_AREA_CLINICS_TO_INDEX;
   // Treatments with a written local page for this area come first, then by confirmed clinics
   const treatmentLinks = services
@@ -112,25 +127,47 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
     .sort((a, b) => Number(b.note) - Number(a.note) || b.n - a.n);
   const tileCount = Math.max(6, treatmentLinks.filter((t) => t.note).length);
   const nearby = neighboursOf(area.slug);
+  const dubaiGuides = services.filter((s) => hasLocalGuide(s.slug, 'dubai'));
   const allListed = [...data.clinics, ...data.moreClinics];
+  const cleaning = serviceBySlug('teeth-cleaning');
+  const emergency = serviceBySlug('emergency-dentist');
+  const kidsClinics = data.treatmentCounts['pediatric-dentistry'] || 0;
+  const fridayLate = data.lateWeekend.filter((c) => c.friday).slice(0, 3);
+  const asOf = stats ? ` (as of ${formatAsOf(stats.asOf)})` : '';
   const faqs = [
-    ...(stats && stats.withHours >= 3
-      ? [{
-          q: `Are dentists in ${area.name} open on Friday and Saturday?`,
-          a: `Based on listed hours, ${stats.openFriday} of the ${stats.withHours} clinics in ${area.name} that list hours open on Friday and ${stats.openSaturday} on Saturday; ${stats.openLate} stay open after 9 pm on at least one day. Hours change, so confirm with the clinic before you go.`,
-        }]
-      : []),
+    {
+      q: `How many dental clinics are there in ${area.name}?`,
+      a: stats
+        ? `${plural(stats.clinicCount, 'dental clinic')} ${stats.clinicCount === 1 ? 'is' : 'are'} listed in ${area.name} on AppointPanda${asOf}. They are listed above, most-reviewed first${stats.medianRating !== null && stats.ratedCount >= 3 ? `, and their median Google rating is ${stats.medianRating.toFixed(1)}` : ''}. Listing is not a recommendation; check the dentist's licence before you book.`
+        : `We are still correcting which clinics belong to ${area.name}, so we do not give a count here. Check each clinic's address in the list above before you go.`,
+    },
+    {
+      q: `Is there a dentist open on Friday in ${area.name}?`,
+      a: stats && stats.withHours >= 3
+        ? `Based on listed hours, ${stats.openFriday} of the ${stats.withHours} clinics in ${area.name} that list hours open on Friday and ${stats.openSaturday} on Saturday.${fridayLate.length ? ` Among those that also stay open after 9 pm: ${fridayLate.map((c) => c.name).join(', ')}.` : ''} Hours change, so call before you go.`
+        : `Too few clinics in ${area.name} list their opening hours for us to give a figure. Call the clinic, or look at neighbouring areas such as ${nearby.slice(0, 2).map((n) => n.name).join(' and ')}.`,
+    },
+    {
+      q: `Is there an emergency dentist in ${area.name}?`,
+      a: `${stats && stats.withHours >= 3
+        ? `${stats.open24h > 0 ? `${plural(stats.open24h, 'clinic')} in ${area.name} ${stats.open24h === 1 ? 'lists' : 'list'} 24-hour opening, and ` : `No clinic in ${area.name} lists 24-hour opening, but `}${plural(stats.openLate, 'clinic')} ${stats.openLate === 1 ? 'stays' : 'stay'} open after 9 pm on at least one day. `
+        : ''}For toothache or a broken tooth, call a clinic and ask for a same-day slot${emergency ? `; an emergency consultation with an X-ray typically costs ${formatAed(emergency.price.from)} to ${formatAed(emergency.price.to)} at Dubai private clinics` : ''}. ${area.emergencyNote ? `${area.emergencyNote} ` : ''}If swelling spreads towards your eye or neck, or you have trouble breathing or swallowing, call 998.`,
+    },
+    {
+      q: `Is there a kids dentist in ${area.name}?`,
+      a: `${kidsClinics ? `${plural(kidsClinics, 'clinic')} in ${area.name} ${kidsClinics === 1 ? 'lists' : 'list'} children's dentistry on AppointPanda. ` : 'Many family dentists see children as well as adults. '}${area.kidsNote || 'Ask whether the dentist sees young children regularly when you book.'}`,
+    },
+    {
+      q: `How much does a dentist cost in ${area.name}?`,
+      a: `${cleaning ? `Across Dubai private clinics, a check-up with cleaning typically costs ${formatAed(cleaning.price.from)} to ${formatAed(cleaning.price.to)}; clinics in ${area.name} set their own prices within and around that range. ` : ''}${area.costNote || 'Ask for an itemised quote before treatment.'} Basic mandatory insurance generally excludes routine dental care, so check your plan's dental benefit.`,
+    },
     {
       q: `How do I check a dentist's licence in ${area.name}?`,
       a: isDhcc
-        ? 'Clinics inside Dubai Healthcare City are licensed by the Dubai Healthcare City Authority. Check a dentist there with that authority rather than the DHA.'
-        : `Dentists in ${area.name} are licensed by the Dubai Health Authority (DHA). You can look up an individual dentist's licence on the DHA website before you book.`,
+        ? 'Clinics inside Dubai Healthcare City are licensed by the Dubai Healthcare City Authority. Check a dentist there on its register of licensed professionals rather than with the DHA.'
+        : `Dentists in ${area.name} are licensed by the Dubai Health Authority (DHA). Search the dentist's name in the professional search on the DHA website before you book; it shows whether they are a general dentist or a specialist.`,
     },
-    {
-      q: `Will my insurance cover a dentist in ${area.name}?`,
-      a: 'Dubai\'s mandatory basic health insurance generally excludes routine dental care. If your employer plan has a dental benefit, filter by your insurer and confirm cover with the clinic before treatment.',
-    },
-    { q: `How do I get to a dentist in ${area.name}?`, a: area.gettingThere },
+    ...(area.faqs || []),
   ];
 
   const itemList = allListed.length
@@ -170,7 +207,7 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
         tone={area.tone}
         crumbs={crumbs}
         label={`Dubai · ${area.group}`}
-        title={<>Dentists in{' '}<br />{area.name}</>}
+        title={<>Dentists and dental clinics in{' '}<br />{area.h1Name || area.name}</>}
         answer={answer}
       >
         <a href="#clinics" className="btn-ink">See clinics in {area.name} <ArrowRight className="h-4 w-4" /></a>
@@ -216,16 +253,20 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
                   </ul>
                 </div>
               )}
-              {data.clinicCount > allListed.length && (
-                <Link prefetch={false} href={`/find-clinics/?area=${area.slug}`} className="btn-ghost mt-5">Search all {data.clinicCount} with filters <ArrowRight className="h-4 w-4" /></Link>
-              )}
+              <div className="mt-5 flex flex-wrap gap-3">
+                {data.clinicCount > allListed.length && (
+                  <Link prefetch={false} href={`/find-clinics/?area=${area.slug}`} className="btn-ghost">Search all {data.clinicCount} with filters <ArrowRight className="h-4 w-4" /></Link>
+                )}
+                <Link prefetch={false} href={`/clinics/#${area.slug}`} className="btn-ghost">All dental clinics in Dubai, A–Z <ArrowRight className="h-4 w-4" /></Link>
+              </div>
             </>
           ) : (
             <p className="rounded-3xl border border-dashed border-black/20 bg-white p-6 text-sm text-zinc-600">
               No dental clinics are listed in {area.name} yet.
               {nearby.length > 0 && <> Try {nearby.slice(0, 3).map((n, i) => (
                 <span key={n.slug}>{i > 0 && ', '}<Link prefetch={false} href={urls.dubaiArea(n.slug)} className="font-semibold underline">{n.name}</Link></span>
-              ))}.</>}
+              ))}.</>}{' '}
+              Or see <Link prefetch={false} href="/clinics/" className="font-semibold underline">all dental clinics in Dubai, A–Z</Link>.
             </p>
           )}
         </Section>
@@ -255,7 +296,13 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
             }))}
           />
           <p className="mt-4 text-sm text-zinc-600">
-            Treatment guides:{' '}
+            Dubai prices and clinics by treatment:{' '}
+            {dubaiGuides.map((s, i) => (
+              <span key={s.slug}>{i > 0 && ', '}<Link prefetch={false} href={urls.serviceEmirate('dubai', s.slug)} className="font-medium text-ink underline">{s.name.toLowerCase()} in Dubai</Link></span>
+            ))}.
+          </p>
+          <p className="mt-2 text-sm text-zinc-600">
+            How each treatment works:{' '}
             {services.map((s, i) => (
               <span key={s.slug}>{i > 0 && ', '}<Link prefetch={false} href={urls.service(s.slug)} className="font-medium text-ink underline">{s.name.toLowerCase()}</Link></span>
             ))}.
@@ -281,6 +328,13 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
             <LinkTiles links={nearby.map((n) => ({ href: urls.dubaiArea(n.slug), title: `Dentists in ${n.name}`, text: n.summary, tone: n.tone }))} />
           </Section>
         )}
+        <p className="mt-6 text-sm text-zinc-600">
+          <Link prefetch={false} href={urls.emirate('dubai')} className="font-semibold text-ink underline">All Dubai areas, with clinic counts</Link>
+          {' · '}
+          <Link prefetch={false} href={urls.dubaiReasons} className="font-semibold text-ink underline">Find a dentist by reason for visit</Link>
+          {' · '}
+          <Link prefetch={false} href="/clinics/" className="font-semibold text-ink underline">All dental clinics in Dubai, A–Z</Link>
+        </p>
 
         <PageImageCredits images={Array.from(new Set(treatmentLinks.slice(0, tileCount).map(({ s }) => imageForService(s.slug))))} />
       </div>

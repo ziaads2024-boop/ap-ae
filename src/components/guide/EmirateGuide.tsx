@@ -9,7 +9,7 @@ import {
   type ClinicSummary,
 } from './GuideBlocks';
 import { imageForEmirate, imageForService } from '@/content/images';
-import { dubaiAreas, DUBAI_AREA_GROUPS, visitReasons } from '@/content/dubai';
+import { dubaiAreas, dubaiHub, DUBAI_AREA_GROUPS, visitReasons } from '@/content/dubai';
 
 export interface CityLink {
   name: string;
@@ -35,14 +35,48 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
   const neighbours = emirate.neighbours.map(emirateBySlug).filter(Boolean) as EmirateContent[];
   const heroImage = imageForEmirate(emirate.slug);
 
+  // Dubai is the live market: its hub leads with the live clinic total and
+  // targets "dentist in Dubai" / "dental clinic Dubai". Other emirates keep
+  // their hand-written copy until they launch.
+  const isDubai = emirate.slug === 'dubai';
+  const counted = isDubai && areaCounts ? dubaiAreas.filter((a) => (areaCounts[a.slug] || 0) > 0) : [];
+  const total = counted.reduce((sum, a) => sum + (areaCounts?.[a.slug] || 0), 0);
+  const topAreas = counted
+    .filter((a) => !a.mixedAssignments)
+    .sort((a, b) => (areaCounts![b.slug] || 0) - (areaCounts![a.slug] || 0))
+    .slice(0, 3);
+  const listNames = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names.join(''));
+  const pageTitle = isDubai
+    ? total ? `Dentists in Dubai: ${total} Dental Clinics by Area` : 'Dentists & Dental Clinics in Dubai by Area'
+    : hubTitle(emirate.metaTitle);
+  const pageDescription = isDubai
+    ? `${total ? `${total} dental clinics listed across ${dubaiAreas.length} Dubai areas. ` : ''}Compare Google ratings, Friday and late hours and typical AED prices, check a DHA licence, and request an appointment.`
+    : emirate.metaDescription;
+  const answer = isDubai && total
+    ? `AppointPanda lists ${total} dental clinics across ${dubaiAreas.length} Dubai areas, with the most in ${listNames(topAreas.map((a) => `${a.name} (${areaCounts![a.slug]})`))}. ${emirate.summary}`
+    : emirate.summary;
+  const faqs = isDubai
+    ? [
+        ...(total
+          ? [{
+              q: 'How many dental clinics are there in Dubai?',
+              a: `AppointPanda lists ${total} dental clinics across ${dubaiAreas.length} Dubai areas. ${listNames(topAreas.map((a) => a.name))} have the most. Each area page shows its own count, opening hours and Google ratings.`,
+            }]
+          : []),
+        ...dubaiHub.faqs,
+      ]
+    : emirate.faqs;
+  const groupTotal = (group: string) =>
+    dubaiAreas.filter((a) => a.group === group && !a.mixedAssignments).reduce((sum, a) => sum + (areaCounts?.[a.slug] || 0), 0);
+
   return (
     <PageLayout>
-      <SEOHead title={hubTitle(emirate.metaTitle)} description={emirate.metaDescription} canonical={path} ogImage={`${SITE_URL}${heroImage.src}`} />
+      <SEOHead title={pageTitle} description={pageDescription} canonical={path} ogImage={`${SITE_URL}${heroImage.src}`} />
       <JsonLd
         data={[
           emiratePageSchema(emirate, heroImage),
           breadcrumbSchema(crumbs),
-          faqSchema(emirate.faqs),
+          faqSchema(faqs),
           clinicListSchema(`Dental clinics in ${emirate.name}`, clinics),
         ]}
       />
@@ -51,8 +85,8 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
         tone={emirate.tone}
         crumbs={crumbs}
         label={`${emirate.nameAr} · ${emirate.regulator.short}`}
-        title={<>Dentists in{' '}<br />{emirate.name}</>}
-        answer={emirate.summary}
+        title={isDubai ? <>Dentists and dental clinics{' '}<br />in Dubai</> : <>Dentists in{' '}<br />{emirate.name}</>}
+        answer={answer}
         image={heroImage}
         badge={{ label: 'Licensing', value: emirate.regulator.name }}
       >
@@ -63,7 +97,7 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
       <div className="mx-auto max-w-5xl px-5">
         <Section id="overview" eyebrow="Overview" title={`Finding a dentist in ${emirate.name}`}>
           <div className="prose-guide max-w-3xl">
-            {emirate.intro.map((p) => <p key={p}>{p}</p>)}
+            {(isDubai ? dubaiHub.intro : emirate.intro).map((p) => <p key={p}>{p}</p>)}
           </div>
         </Section>
 
@@ -72,13 +106,16 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
             <Section id="dubai-areas" eyebrow="Dubai areas" title="Find a dentist by area">
               {areaCounts && Object.keys(areaCounts).length > 0 && (
                 <p className="mb-5 max-w-3xl text-[15px] leading-relaxed text-zinc-700">
-                  All {dubaiAreas.length} Dubai areas we cover, grouped by district. Figures are the dental clinics currently listed in each area.
+                  All {dubaiAreas.length} Dubai areas we cover, grouped by district. Figures are the dental clinics currently listed in each area. You can also see{' '}
+                  <Link prefetch={false} href="/clinics/" className="font-semibold text-ink underline">all dental clinics in Dubai, A–Z</Link>.
                 </p>
               )}
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {DUBAI_AREA_GROUPS.map((group) => (
                   <div key={group}>
-                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">{group}</h3>
+                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                      {group}{areaCounts && groupTotal(group) > 0 ? ` · ${groupTotal(group)} clinics` : ''}
+                    </h3>
                     <ul className="space-y-1.5">
                       {dubaiAreas.filter((a) => a.group === group).map((a) => (
                         <li key={a.slug}>
@@ -116,6 +153,14 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
             <div className="rounded-3xl border border-black/10 bg-white p-7">
               <p className="text-[15px] leading-relaxed text-zinc-700">{emirate.regulator.note}</p>
               <p className="mt-3 text-[15px] font-medium leading-relaxed text-ink">{emirate.regulator.checkLicence}</p>
+              {isDubai && (
+                <>
+                  <h3 className="mt-5 font-semibold text-ink">How to check a dentist&apos;s licence in Dubai</h3>
+                  <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-zinc-700">
+                    {dubaiHub.licenceSteps.map((step) => <li key={step}>{step}</li>)}
+                  </ol>
+                </>
+              )}
               <Link prefetch={false} href="/verification-policy/" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-ink underline">
                 How AppointPanda checks listings
               </Link>
@@ -130,16 +175,16 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
           </div>
         </Section>
 
-        <Section id="areas" eyebrow="Neighbourhoods" title={`Where to find clinics in ${emirate.name}`}>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {emirate.areas.map((a) => (
+        <Section id="areas" eyebrow={isDubai ? 'Getting there' : 'Neighbourhoods'} title={isDubai ? 'Getting to a dentist in Dubai' : `Where to find clinics in ${emirate.name}`}>
+          <div className={isDubai ? 'hidden' : 'grid gap-3 sm:grid-cols-2'}>
+            {(isDubai ? [] : emirate.areas).map((a) => (
               <div key={a.name} className="rounded-2xl border border-black/10 bg-white p-5">
                 <h3 className="font-semibold text-ink">{a.name}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-zinc-600">{a.note}</p>
               </div>
             ))}
           </div>
-          <div className="mt-4 flex gap-3 rounded-2xl bg-tone-sand p-5 text-[15px] leading-relaxed text-ink">
+          <div className={`${isDubai ? '' : 'mt-4 '}flex gap-3 rounded-2xl bg-tone-sand p-5 text-[15px] leading-relaxed text-ink`}>
             <Car className="mt-0.5 h-5 w-5 shrink-0" /> {emirate.gettingThere}
           </div>
           {cities.length > 0 && emirate.slug !== 'dubai' && (
@@ -193,10 +238,15 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
             emptyText={`Live listings for ${emirate.name} are not available right now.`}
             moreHref={`/find-clinics/?emirate=${emirate.slug}`}
           />
+          {isDubai && (
+            <p className="mt-4 text-sm text-zinc-600">
+              <Link prefetch={false} href="/clinics/" className="font-semibold text-ink underline">All dental clinics in Dubai, A–Z</Link>, grouped by area.
+            </p>
+          )}
         </Section>
 
-        <Section id="faq" eyebrow="FAQ" title="Common questions">
-          <FaqList faqs={emirate.faqs} />
+        <Section id="faq" eyebrow="FAQ" title={isDubai ? 'Dentists in Dubai: common questions' : 'Common questions'}>
+          <FaqList faqs={faqs} />
         </Section>
 
         {neighbours.length > 0 && (
