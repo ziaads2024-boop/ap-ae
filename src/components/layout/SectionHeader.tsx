@@ -32,15 +32,15 @@ export function SectionHeader({
     <div className={cn('flex flex-col gap-4', center ? 'items-center text-center' : 'md:flex-row md:items-end md:justify-between', className)}>
       <div className={cn(center ? 'max-w-2xl mx-auto' : 'max-w-2xl')}>
         {badgeText && (
-          <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-primary mb-3 block">
+          <span className="chip-label mb-4">
             {badgeText}
           </span>
         )}
-        <h2 className="text-foreground text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">
-          {title}{highlight ? <span className="text-primary"> {highlight}</span> : null}
+        <h2 className="heading-section">
+          {title}{highlight ? <span className="text-navy-500"> {highlight}</span> : null}
         </h2>
         {description && (
-          <p className={cn('mt-3 text-muted-foreground leading-relaxed', center ? 'max-w-2xl' : 'max-w-xl')}>
+          <p className={cn('mt-3 text-[15px] text-navy-700 leading-relaxed', center ? 'max-w-2xl' : 'max-w-xl')}>
             {description}
           </p>
         )}
@@ -49,7 +49,7 @@ export function SectionHeader({
       {action && !center && (
         <Link
           href={action.href}
-          className="hidden lg:inline-flex items-center gap-2 text-sm text-primary hover:text-[#0F766E] font-medium transition-all duration-300 mt-4 lg:mt-0 shrink-0"
+          className="chip hidden lg:inline-flex mt-4 lg:mt-0 shrink-0"
         >
           {action.label}
           <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">

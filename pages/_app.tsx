@@ -1,13 +1,9 @@
 import '@/index.css';
-import '@fontsource/instrument-sans/400.css';
-import '@fontsource/instrument-sans/500.css';
-import '@fontsource/instrument-sans/600.css';
-import '@fontsource/instrument-sans/700.css';
 import type { AppProps } from 'next/app';
 import { QueryClient, QueryClientProvider, HydrationBoundary } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { Noto_Sans_Arabic, Anton } from 'next/font/google';
+import { Noto_Sans_Arabic, Manrope } from 'next/font/google';
 import { AuthProvider } from '@/hooks/useAuth';
 
 const Toaster = dynamic(() => import('@/components/ui/toaster').then(m => m.Toaster));
@@ -23,11 +19,14 @@ const arabicFont = Noto_Sans_Arabic({
   weight: ['400', '500', '600', '700'],
 });
 
-const displayFont = Anton({
+// One light geometric sans for the whole site: 200-300 for large display
+// type, 400-500 for body and UI labels, 600-700 for small emphasis.
+const sansFont = Manrope({
   subsets: ['latin'],
-  variable: '--font-display',
+  variable: '--font-sans',
   display: 'swap',
-  weight: '400',
+  weight: ['200', '300', '400', '500', '600', '700'],
+  fallback: ['system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
 });
 
 const AnalyticsProvider = dynamic(
@@ -55,11 +54,11 @@ const NO_CHAT = ['/clinic/', '/dentist/', '/find-clinics', '/appointment/', '/re
 
 export default function App({ Component, pageProps, router }: AppProps) {
   const showChat = !NO_CHAT.some((p) => router.pathname.startsWith(p));
-  const fontClass = `${arabicFont.variable} ${displayFont.variable}`;
+  const fontClass = `${arabicFont.variable} ${sansFont.variable}`;
   // Dialogs and menus render in portals outside the wrapper below; give <body>
   // the font variables too so they use the site fonts
   useEffect(() => {
-    document.body.classList.add(arabicFont.variable, displayFont.variable);
+    document.body.classList.add(arabicFont.variable, sansFont.variable);
   }, []);
   const [queryClient] = useState(
     () =>
@@ -74,7 +73,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
   );
 
   return (
-    <div className={fontClass} style={{ fontFamily: "'Instrument Sans', system-ui, -apple-system, sans-serif" }}>
+    <div className={`${fontClass} font-sans`}>
       <QueryClientProvider client={queryClient}>
         <HydrationBoundary state={pageProps.dehydratedState}>
           <AuthProvider>

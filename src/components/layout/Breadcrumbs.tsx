@@ -19,18 +19,18 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
     <nav aria-label="Breadcrumb" className={cn('flex items-center gap-1.5 text-sm', className)}>
       <Link
         href="/"
-        className="flex items-center gap-1 text-muted-foreground hover:text-primary transition-all duration-300 text-sm"
+        className="flex items-center gap-1 text-navy-700 hover:text-ink transition-colors text-sm"
       >
         <Home className="h-3.5 w-3.5" />
         <span className="sr-only">Home</span>
       </Link>
       {items.map((item) => (
         <span key={item.label} className="flex items-center gap-1.5">
-          <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
+          <ChevronRight className="h-3.5 w-3.5 text-navy-500" aria-hidden="true" />
           {item.href ? (
             <Link
               href={item.href}
-              className="text-muted-foreground hover:text-primary transition-all duration-300 text-sm"
+              className="text-navy-700 hover:text-ink transition-colors text-sm"
             >
               {item.label}
             </Link>

@@ -20,16 +20,16 @@ const paddings = {
 
 export function Section({ children, variant = 'default', className, id, size = 'lg', center = false }: SectionProps) {
   const variants = {
-    default: 'bg-white',
-    muted: 'bg-[#F9FAFB]',
-    dark: 'bg-[#FAFAFA]',
-    gradient: 'bg-gradient-to-b from-[#F9FAFB] to-white',
-    primary: 'bg-primary text-white',
+    default: 'bg-transparent',
+    muted: 'bg-white/50',
+    dark: 'bg-white/40',
+    gradient: 'bg-transparent',
+    primary: 'bg-ink text-white',
   };
 
   return (
     <section id={id} className={cn(variants[variant], paddings[size], className)}>
-      <div className={cn('max-w-[1440px] mx-auto px-4 lg:px-6', center && 'text-center')}>
+      <div className={cn('max-w-[1320px] mx-auto px-4 lg:px-6', center && 'text-center')}>
         {center ? <div className="max-w-3xl mx-auto">{children}</div> : children}
       </div>
     </section>

@@ -19,10 +19,13 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-display)', 'Arial Narrow', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        // Same family as the body: the portal uses one light geometric sans, set light and large for display
+        display: ['var(--font-sans)', 'system-ui', '-apple-system', 'sans-serif'],
       },
       fontWeight: {
+        extralight: "200",
+        light: "300",
         normal: "400",
         medium: "500",
         semibold: "600",
@@ -66,10 +69,15 @@ const config: Config = {
           lime: "rgb(var(--tone-lime-rgb) / <alpha-value>)",
           sand: "rgb(var(--tone-sand-rgb) / <alpha-value>)",
         },
+        ember: {
+          DEFAULT: "rgb(var(--ember-rgb) / <alpha-value>)",
+          600: "#B6461C",
+        },
+        mist: "#EEF0F3",
         // Legacy names still referenced by older pages; mapped to accessible brand-safe values
         teal: { DEFAULT: "rgb(var(--brand-700-rgb) / <alpha-value>)", foreground: "#FFFFFF" },
-        gold: { DEFAULT: "#8A6100", light: "#F6EBCB", foreground: "#FFFFFF" },
-        coral: { DEFAULT: "#B4235A", light: "#F9DCE8", foreground: "#FFFFFF" },
+        gold: { DEFAULT: "#9A4A22", light: "#FBE7DD", foreground: "#FFFFFF" },
+        coral: { DEFAULT: "#B6461C", light: "#FBE3DA", foreground: "#FFFFFF" },
         border: "var(--border)",
         input: "var(--input)",
         ring: "var(--ring)",
@@ -113,12 +121,19 @@ const config: Config = {
         lg: "var(--radius-lg)",
         md: "var(--radius-md)",
         sm: "var(--radius-sm)",
+        "2xl": "1.25rem",
         "3xl": "1.5rem",
-        "4xl": "2rem",
+        "4xl": "1.75rem",
       },
       boxShadow: {
         card: "var(--shadow-sm)",
         elevated: "var(--shadow-md)",
+        float: "var(--shadow-lg)",
+        portal: "var(--shadow-xl)",
+      },
+      backgroundImage: {
+        "page-wash": "var(--page-wash)",
+        feature: "var(--feature-gradient)",
       },
       keyframes: {
         "accordion-down": {
