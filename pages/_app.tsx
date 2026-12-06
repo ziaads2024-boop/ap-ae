@@ -5,7 +5,7 @@ import '@fontsource/instrument-sans/600.css';
 import '@fontsource/instrument-sans/700.css';
 import type { AppProps } from 'next/app';
 import { QueryClient, QueryClientProvider, HydrationBoundary } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Noto_Sans_Arabic, Anton } from 'next/font/google';
 import { AuthProvider } from '@/hooks/useAuth';
@@ -56,6 +56,11 @@ const NO_CHAT = ['/clinic/', '/dentist/', '/find-clinics', '/appointment/', '/re
 export default function App({ Component, pageProps, router }: AppProps) {
   const showChat = !NO_CHAT.some((p) => router.pathname.startsWith(p));
   const fontClass = `${arabicFont.variable} ${displayFont.variable}`;
+  // Dialogs and menus render in portals outside the wrapper below; give <body>
+  // the font variables too so they use the site fonts
+  useEffect(() => {
+    document.body.classList.add(arabicFont.variable, displayFont.variable);
+  }, []);
   const [queryClient] = useState(
     () =>
       new QueryClient({
