@@ -1,46 +1,47 @@
 # AppointPanda
 
-> Find a dentist in Dubai: a directory of Dubai dental clinics with online appointment requests, plus independent guides to dental treatment in the UAE. Other emirates are coming soon. Guide prices are indicative AED ranges, not quotes. Clinic ratings come from Google and are shown as reported.
+> Find a dentist in Dubai: a directory of Dubai dental clinics with online appointment requests, plus independent guides to dental treatment and prices in Dubai. Other emirates are coming soon. Guide prices are indicative AED ranges, not quotes. Clinic ratings come from Google and are shown as reported.
 
-Content last reviewed: 2026-10-21. Editorial policy: https://www.appointpanda.ae/editorial-policy/
+Content last reviewed: 2026-12-06. Editorial policy: https://www.appointpanda.ae/editorial-policy/
+
+## Key facts (as of 2026-12-06)
+- Dental clinics listed in Dubai: 803 across 31 areas.
+- Dentists in Dubai are licensed by the Dubai Health Authority (DHA); clinics inside Dubai Healthcare City are licensed by the Dubai Healthcare City Authority (DHCC). Patients can check a dentist on the DHA Sheryan medical directory.
+- Clinic ratings on AppointPanda are Google ratings shown as reported. AppointPanda does not rank clinics by quality and clinics cannot pay to rank.
+- Requests are not bookings: the clinic (or the AppointPanda team for clinics not on the platform) calls the patient to agree a time.
+- In a dental emergency with swelling spreading to the eye or neck, or difficulty breathing or swallowing, call 998.
 
 ## Dubai (primary market)
 - [Dentists in Dubai](https://www.appointpanda.ae/dubai/): licensing (DHA, or the Dubai Healthcare City Authority inside Healthcare City), insurance and areas.
 - [Find a dentist in Dubai](https://www.appointpanda.ae/find-clinics/): search by area, reason for visit, treatment or insurance; patients request an appointment and the clinic confirms the time.
-- [Dentists in Dubai Marina](https://www.appointpanda.ae/dubai/dubai-marina/): A dense waterfront district of residential towers where most clinics sit on the ground or podium floors of buildings, many open into the evening.
-- [Dentists in JBR (Jumeirah Beach Residence)](https://www.appointpanda.ae/dubai/jumeirah-beach-residence/): The beachfront strip next to the Marina, with clinics along The Walk and in the residential towers behind it.
-- [Dentists in Jumeirah Lake Towers (JLT)](https://www.appointpanda.ae/dubai/jlt/): Clusters of office and residential towers around artificial lakes, with clinics in the podiums that suit people who work in the area.
-- [Dentists in Palm Jumeirah](https://www.appointpanda.ae/dubai/palm-jumeirah/): The palm-shaped island has clinics in its malls and along the trunk, serving residents and hotel guests.
-- [Dentists in Downtown Dubai](https://www.appointpanda.ae/dubai/downtown-dubai/): The area around the Burj Khalifa and Dubai Mall, where clinics are aimed at residents of the towers and people working nearby.
-- [Dentists in Business Bay](https://www.appointpanda.ae/dubai/business-bay/): An office and residential district along the Dubai Canal, with clinics that keep office-friendly hours.
-- [Dentists in DIFC](https://www.appointpanda.ae/dubai/difc/): Dubai's financial district, where clinics serve a mainly professional, weekday population.
-- [Dentists in Jumeirah](https://www.appointpanda.ae/dubai/jumeirah/): A long coastal residential area of villas, where many clinics are in converted villas along Jumeirah Beach Road and Al Wasl Road.
-- [Dentists in Umm Suqeim](https://www.appointpanda.ae/dubai/umm-suqeim/): A villa neighbourhood south of Jumeirah, near the Burj Al Arab, with family-oriented clinics.
-- [Dentists in Al Barsha](https://www.appointpanda.ae/dubai/al-barsha/): A large mixed area around the Mall of the Emirates, with clinics in medical centres, malls and residential buildings.
-- [Dentists in Al Quoz](https://www.appointpanda.ae/dubai/al-quoz/): A mixed industrial and residential area between Sheikh Zayed Road and Al Khail Road, with clinics serving workers and nearby residents.
-- [Dentists in Motor City](https://www.appointpanda.ae/dubai/motor-city/): A residential community inland, near Dubai Autodrome, with clinics in its local shopping areas.
-- [Dentists in Arabian Ranches](https://www.appointpanda.ae/dubai/arabian-ranches/): A large villa community where clinics sit in the community centres and serve mostly families.
-- [Dentists in Dubai Hills](https://www.appointpanda.ae/dubai/dubai-hills/): A newer community between Al Khail Road and Sheikh Mohammed Bin Zayed Road, with clinics in Dubai Hills Mall and local centres.
-- [Dentists in Jumeirah Village Circle (JVC)](https://www.appointpanda.ae/dubai/jvc/): A busy residential community of mid-rise buildings and townhouses with neighbourhood clinics.
-- [Dentists in Dubai Sports City](https://www.appointpanda.ae/dubai/dubai-sports-city/): A residential area next to Motor City, with clinics in its apartment buildings.
-- [Dentists in Bur Dubai](https://www.appointpanda.ae/dubai/bur-dubai/): One of Dubai's oldest districts, on the western side of the Creek, with many long-established clinics.
-- [Dentists in Karama](https://www.appointpanda.ae/dubai/karama/): A busy residential and shopping district next to Bur Dubai, known for good-value clinics.
-- [Dentists in Oud Metha](https://www.appointpanda.ae/dubai/oud-metha/): A central district between Karama and Dubai Healthcare City, with hospitals and medical centres.
-- [Dentists in Dubai Healthcare City](https://www.appointpanda.ae/dubai/healthcare-city/): A healthcare free zone with hospitals and specialist clinics, regulated by the Dubai Healthcare City Authority rather than the DHA.
-- [Dentists in Deira](https://www.appointpanda.ae/dubai/deira/): The historic commercial district east of the Creek, with a large number of clinics and medical centres.
-- [Dentists in Al Qusais](https://www.appointpanda.ae/dubai/al-qusais/): A residential area near the Sharjah border, with neighbourhood clinics serving families and commuters.
-- [Dentists in Al Nahda (Dubai)](https://www.appointpanda.ae/dubai/al-nahda-dubai/): A residential area on the Dubai side of the Sharjah border, with clinics in its apartment blocks.
-- [Dentists in Mirdif](https://www.appointpanda.ae/dubai/mirdif/): A family suburb near the airport, with clinics in villas, medical centres and Mirdif City Centre.
-- [Dentists in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/): A residential area south of Mirdif, with neighbourhood clinics serving families.
-- [Dentists in Dubai Silicon Oasis](https://www.appointpanda.ae/dubai/dubai-silicon-oasis/): A technology park and residential community on the Al Ain Road, with clinics serving residents and workers.
-- [Dentists in International City](https://www.appointpanda.ae/dubai/international-city/): A large, affordable residential area on the eastern edge of the city, with clinics in its country-themed clusters.
-- [Dentists in Al Safa](https://www.appointpanda.ae/dubai/al-safa/): A residential area between Al Wasl Road and Sheikh Zayed Road, with clinics in villas and small medical centres.
-- [Dentists in Dubai Investment Park](https://www.appointpanda.ae/dubai/dubai-investment-park/): A large mixed industrial and residential district off Sheikh Mohammed Bin Zayed Road, with clinics serving residents and workers.
-- [Dentists in Discovery Gardens](https://www.appointpanda.ae/dubai/discovery-gardens/): A residential community of themed low-rise buildings near Ibn Battuta, with neighbourhood clinics.
-- [Dentists in Jumeirah Village Triangle (JVT)](https://www.appointpanda.ae/dubai/jvt/): A villa and townhouse community next to JVC, with a small number of local clinics.
-- [Dentists in Al Mamzar](https://www.appointpanda.ae/dubai/al-mamzar/): A coastal residential area at the northern tip of Deira, next to the Sharjah border.
-- [Dentists in Al Rashidiya](https://www.appointpanda.ae/dubai/al-rashidiya/): A residential area near Dubai International Airport, at the eastern end of the Red Line.
-- [Dentists in Dubai Festival City](https://www.appointpanda.ae/dubai/dubai-festival-city/): A waterfront mixed-use district on the Creek, near Al Garhoud, with clinics around Festival City Mall.
+- [All dental clinics in Dubai, A-Z](https://www.appointpanda.ae/clinics/): every listed Dubai clinic grouped by area.
+- [Dentists in Dubai Marina](https://www.appointpanda.ae/dubai/dubai-marina/) (16 dental clinics listed): A high-rise waterfront district built around a man-made canal, where dental clinics sit in tower podiums, along Al Marsa Street and near Dubai Marina Mall.
+- [Dentists in JBR (Jumeirah Beach Residence)](https://www.appointpanda.ae/dubai/jumeirah-beach-residence/) (7 dental clinics listed): The beachfront strip of towers between Dubai Marina and the sea, with clinics on and behind The Walk and a mix of residents and holiday visitors as patients.
+- [Dentists in Jumeirah Lake Towers (JLT)](https://www.appointpanda.ae/dubai/jlt/) (47 dental clinics listed): Clusters of office and residential towers around artificial lakes, inside the DMCC free zone, with dental clinics in the cluster podiums that suit people who live and work there.
+- [Dentists in Palm Jumeirah](https://www.appointpanda.ae/dubai/palm-jumeirah/) (7 dental clinics listed): The palm-shaped island off the coast, with a small number of dental clinics in Nakheel Mall, Golden Mile Galleria and the shops along the trunk, serving residents and hotel guests.
+- [Dentists in Downtown Dubai](https://www.appointpanda.ae/dubai/downtown-dubai/) (7 dental clinics listed): The district around the Burj Khalifa and Dubai Mall, with a handful of clinics in the mall, on the Boulevard and in the residential towers.
+- [Dentists in Business Bay](https://www.appointpanda.ae/dubai/business-bay/) (35 dental clinics listed): An office and residential district of towers along the Dubai Water Canal, next to Downtown, with dental clinics on upper floors and in the podiums of mixed-use buildings.
+- [Dentists in DIFC](https://www.appointpanda.ae/dubai/difc/) (10 dental clinics listed): Dubai International Financial Centre, a weekday business district on Sheikh Zayed Road where clinics serve people who work in the Gate Village towers and nearby offices.
+- [Dentists in Jumeirah](https://www.appointpanda.ae/dubai/jumeirah/) (121 dental clinics listed): The long coastal villa district from Jumeirah 1 to Jumeirah 3, where many dental clinics are in converted villas on Jumeirah Beach Road and Al Wasl Road, usually with their own parking.
+- [Dentists in Umm Suqeim](https://www.appointpanda.ae/dubai/umm-suqeim/) (72 dental clinics listed): A villa neighbourhood south of Jumeirah, around the Burj Al Arab and Kite Beach, split into Umm Suqeim 1, 2 and 3, with family dental clinics in villas along Al Wasl Road and Jumeirah Beach Road.
+- [Dentists in Al Safa](https://www.appointpanda.ae/dubai/al-safa/) (27 dental clinics listed): A quiet residential area between Al Wasl Road and Sheikh Zayed Road, around Al Safa Park, with dental clinics in villas and small medical centres.
+- [Dentists in Al Barsha](https://www.appointpanda.ae/dubai/al-barsha/) (56 dental clinics listed): A large mixed area around the Mall of the Emirates, from Al Barsha 1 to Al Barsha South, with dental clinics in medical centres, residential buildings and villa clinics.
+- [Dentists in Al Quoz](https://www.appointpanda.ae/dubai/al-quoz/) (11 dental clinics listed): A mixed industrial and residential area between Sheikh Zayed Road and Al Khail Road, with clinics that serve workers, nearby residents and visitors to Alserkal Avenue.
+- [Dentists in Motor City](https://www.appointpanda.ae/dubai/motor-city/) (13 dental clinics listed): A residential community beside the Dubai Autodrome, with apartments around Uptown Motor City and villas, and dental clinics in its local retail areas and First Avenue Mall.
+- [Dentists in Jumeirah Village Circle (JVC)](https://www.appointpanda.ae/dubai/jvc/) (9 dental clinics listed): A busy residential community of mid-rise apartment buildings and townhouses off Al Khail Road and Hessa Street, with neighbourhood dental clinics on building ground floors and around Circle Mall.
+- [Dentists in Dubai Investment Park](https://www.appointpanda.ae/dubai/dubai-investment-park/) (9 dental clinics listed): A large mixed industrial and residential district off Sheikh Mohammed Bin Zayed Road, near Expo City, with clinics serving residents, families and shift workers.
+- [Dentists in Bur Dubai](https://www.appointpanda.ae/dubai/bur-dubai/) (13 dental clinics listed): One of Dubai's oldest districts, on the western side of the Creek, around Al Fahidi, Meena Bazaar and Al Mankhool, with many long-established clinics and dentists who speak a wide range of languages.
+- [Dentists in Karama](https://www.appointpanda.ae/dubai/karama/) (26 dental clinics listed): A busy residential and shopping district between Bur Dubai and Zabeel Park, around Karama Centre and the Karama market, known for good-value clinics.
+- [Dentists in Oud Metha](https://www.appointpanda.ae/dubai/oud-metha/) (20 dental clinics listed): A central district between Karama and Dubai Healthcare City, home to Lamcy Plaza, Wafi and several hospitals, with clinics licensed by the DHA.
+- [Dentists in Dubai Healthcare City](https://www.appointpanda.ae/dubai/healthcare-city/) (36 dental clinics listed): A healthcare free zone next to Oud Metha, with hospitals and specialist dental centres licensed by the Dubai Healthcare City Authority rather than the DHA.
+- [Dentists in Deira](https://www.appointpanda.ae/dubai/deira/) (80 dental clinics listed): The historic commercial district east of the Creek, from the souks to Al Rigga, Port Saeed and Deira City Centre, with a large number of long-established clinics and medical centres.
+- [Dentists in Al Qusais](https://www.appointpanda.ae/dubai/al-qusais/) (17 dental clinics listed): A residential and light-industrial area in north-east Dubai near the Sharjah border, with neighbourhood clinics and medical centres serving families and commuters.
+- [Dentists in Al Nahda (Dubai)](https://www.appointpanda.ae/dubai/al-nahda-dubai/) (10 dental clinics listed): A residential area of apartment blocks on the Dubai side of the Sharjah border, next to Al Qusais, not to be confused with Al Nahda in Sharjah.
+- [Dentists in Mirdif](https://www.appointpanda.ae/dubai/mirdif/) (28 dental clinics listed): A family suburb of villas near Dubai International Airport, with dental clinics in villas, medical centres, City Centre Mirdif, Uptown Mirdif and Mirdif 35.
+- [Dentists in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/) (7 dental clinics listed): A growing residential area south of Mirdif, in Al Warqa 1 to 4, with neighbourhood clinics serving families and searches focused on affordable care.
+- [Dentists in Dubai Silicon Oasis](https://www.appointpanda.ae/dubai/dubai-silicon-oasis/) (23 dental clinics listed): A technology free zone and residential community on the Dubai–Al Ain Road, known as DSO, where clinics sit in Silicon Central Mall and the ground floors of its apartment buildings.
+- [Dentists in International City](https://www.appointpanda.ae/dubai/international-city/) (16 dental clinics listed): A large, affordable residential area on the eastern edge of Dubai, next to Dragon Mart, with clinics in its country-themed clusters.
+- [Dentists in Al Mamzar](https://www.appointpanda.ae/dubai/al-mamzar/) (6 dental clinics listed): A coastal residential area at the northern tip of Deira, next to Al Mamzar Beach Park and the Sharjah border.
 
 ## Reasons for a dental visit (Dubai)
 - [Toothache](https://www.appointpanda.ae/dubai/reasons/toothache/): Toothache that lasts more than a day or two, keeps you awake or comes with swelling needs a dentist soon, because it often means infection or a deep cavity.
@@ -75,26 +76,257 @@ Content last reviewed: 2026-10-21. Editorial policy: https://www.appointpanda.ae
 - [Dental Fillings](https://www.appointpanda.ae/services/dental-fillings/): A dental filling repairs a tooth damaged by decay or a small fracture, using tooth-coloured composite, silver amalgam or glass ionomer. In Dubai, private clinics typically charge AED 250 to 900 per tooth. Most fillings take a single visit of 20 to 60 minutes. It suits small to medium cavities.
 - [Dentures](https://www.appointpanda.ae/services/dentures/): Dentures are removable replacement teeth: a full denture replaces every tooth in a jaw, a partial fills gaps between natural teeth, and implant-retained dentures clip onto implants. In Dubai, conventional dentures typically cost AED 1,500 to 8,000 each at private clinics, over 4 to 6 visits. They suit people missing several or all teeth.
 - [Dental Bridges](https://www.appointpanda.ae/services/dental-bridges/): A dental bridge is a fixed replacement for one or more missing teeth, made of a false tooth joined to crowns on the neighbouring teeth or on implants. In Dubai, private clinics typically charge AED 1,200 to 4,000 per unit, so a three-unit bridge is around AED 3,600 to 12,000. It takes 2 to 3 visits.
-- [Dental Bonding](https://www.appointpanda.ae/services/dental-bonding/): Dental bonding uses tooth-coloured composite resin, shaped by hand and hardened with a light, to repair chips, close small gaps or reshape teeth. In Dubai, private clinics typically charge AED 400 to 1,500 per tooth. Most cases are done in one visit with little or no drilling. It suits minor cosmetic changes.
-- [Sedation Dentistry](https://www.appointpanda.ae/services/sedation-dentistry/): Sedation dentistry uses medicine to help you relax during treatment: laughing gas (nitrous oxide), oral tablets or intravenous (IV) sedation. In Dubai, private clinics typically charge AED 300 to 4,000 per session on top of the treatment itself. It suits anxious patients, long procedures and people with a strong gag reflex.
+- [Dental Bonding](https://www.appointpanda.ae/services/dental-bonding/): Dental bonding uses tooth-coloured composite resin, shaped by hand and hardened with a light, to repair chips, close small gaps or reshape teeth. In Dubai, private clinics typically charge AED 400 to 2,000 per tooth. Most cases are done in one visit with little or no drilling. It suits minor cosmetic changes.
+- [Sedation Dentistry](https://www.appointpanda.ae/services/sedation-dentistry/): Sedation dentistry uses medicine to help you relax during treatment: laughing gas (nitrous oxide), oral tablets or intravenous (IV) sedation. In Dubai, private clinics typically charge AED 300 to 3,000 per session on top of the treatment itself. It suits anxious patients, long procedures and people with a strong gag reflex.
+- [Dental Sealants](https://www.appointpanda.ae/services/dental-sealants/): Dental sealants (fissure sealants) are a thin protective coating painted into the grooves of back teeth to keep food and bacteria out. In Dubai, private clinics typically charge AED 150 to 400 per tooth. Each tooth takes a few minutes, with no drilling or injection. They suit children's new adult molars and some adults prone to decay.
+- [Dental X-Rays (OPG & CBCT)](https://www.appointpanda.ae/services/dental-x-rays/): Dental X-rays show decay between teeth, roots, bone and teeth still under the gum. In Dubai, private clinics typically charge AED 50 to 200 for a small X-ray, AED 150 to 500 for a panoramic OPG and AED 300 to 1,000 for a 3D CBCT scan. Each takes seconds to a few minutes, at a low radiation dose.
 
 ## Dentists by emirate
 - [Dentists in Dubai](https://www.appointpanda.ae/dubai/): Dubai has the largest choice of private dental clinics in the UAE, from neighbourhood practices to specialist centres, licensed by the Dubai Health Authority or, inside Dubai Healthcare City, by its own regulator. Licensing: Dubai Health Authority (DHA).
 - Coming soon (not live yet; information only, no appointment requests): Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain.
 
-## Local treatment guides
-- [Dental Implants in Dubai](https://www.appointpanda.ae/dubai/services/dental-implants/)
-- [Invisalign & Clear Aligners in Dubai](https://www.appointpanda.ae/dubai/services/invisalign/)
-- [Braces in Dubai](https://www.appointpanda.ae/dubai/services/braces/)
-- [Veneers in Dubai](https://www.appointpanda.ae/dubai/services/veneers/)
-- [Hollywood Smile in Dubai](https://www.appointpanda.ae/dubai/services/hollywood-smile/)
-- [Teeth Whitening in Dubai](https://www.appointpanda.ae/dubai/services/teeth-whitening/)
-- [Root Canal Treatment in Dubai](https://www.appointpanda.ae/dubai/services/root-canal/)
-- [Teeth Cleaning (Scale & Polish) in Dubai](https://www.appointpanda.ae/dubai/services/teeth-cleaning/)
-- [Emergency Dentist in Dubai](https://www.appointpanda.ae/dubai/services/emergency-dentist/)
-- [Children's Dentistry in Dubai](https://www.appointpanda.ae/dubai/services/pediatric-dentistry/)
-- [Wisdom Tooth Removal in Dubai](https://www.appointpanda.ae/dubai/services/wisdom-tooth-removal/)
-- [Dental Crowns in Dubai](https://www.appointpanda.ae/dubai/services/dental-crowns/)
+## Treatment prices and clinics in Dubai
+- [Dental Implants in Dubai](https://www.appointpanda.ae/dubai/services/dental-implants/): Dental implants in Dubai usually cost AED 5,000 to 12,000 per tooth at private clinics, covering the implant post, abutment and crown. Bone grafting (AED 1,500 to 5,000 per site) and the CBCT scan are often charged on top. Expect 4 to 6 visits over 3 to 9 months, longer if the bone needs building up first.
+- [Invisalign & Clear Aligners in Dubai](https://www.appointpanda.ae/dubai/services/invisalign/): Invisalign in Dubai usually costs AED 6,000 to 12,000 for a short Express or Lite course and AED 14,000 to 25,000 for Comprehensive treatment at private clinics. Most adult cases take 6 to 18 months, with a review every 6 to 10 weeks. Retainers (AED 800 to 2,500) are sometimes charged on top.
+- [Braces in Dubai](https://www.appointpanda.ae/dubai/services/braces/): Braces in Dubai usually cost AED 6,000 to 12,000 for metal, AED 9,000 to 16,000 for ceramic or self-ligating and AED 18,000 to 35,000 for lingual braces at private clinics. A full course takes 12 to 24 months, with an adjustment visit every 4 to 8 weeks, followed by retainers.
+- [Veneers in Dubai](https://www.appointpanda.ae/dubai/services/veneers/): Veneers in Dubai usually cost AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 per tooth for porcelain or E.max at private clinics, so six porcelain veneers come to about AED 12,000 to 30,000. Composite is done in one visit; porcelain needs 2 to 3 visits over 1 to 3 weeks.
+- [Hollywood Smile in Dubai](https://www.appointpanda.ae/dubai/services/hollywood-smile/): A Hollywood smile in Dubai usually costs from AED 12,000 (composite) to AED 100,000 (porcelain or E.max on 16 to 20 teeth) at private clinics. Porcelain or E.max veneers on the 10 upper teeth typically come to AED 20,000 to 50,000. Expect 3 to 5 visits over 2 to 4 weeks once the design is agreed.
+- [Teeth Whitening in Dubai](https://www.appointpanda.ae/dubai/services/teeth-whitening/): Teeth whitening in Dubai usually costs AED 700 to 1,800 for custom take-home trays and AED 1,200 to 3,000 for an in-chair session at private clinics, or AED 1,800 to 4,000 for both. An in-chair session takes 60 to 90 minutes; take-home trays are worn daily for 1 to 2 weeks.
+- [Root Canal Treatment in Dubai](https://www.appointpanda.ae/dubai/services/root-canal/): Root canal treatment in Dubai usually costs AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar at private clinics. Retreating an old root canal costs AED 2,500 to 6,000, and the crown afterwards (AED 1,200 to 4,500) is usually extra. Most teeth need 1 to 2 visits of 60 to 90 minutes.
+- [Teeth Cleaning (Scale & Polish) in Dubai](https://www.appointpanda.ae/dubai/services/teeth-cleaning/): Teeth cleaning in Dubai usually costs AED 250 to 800 for a scale and polish at a private clinic, or AED 350 to 1,000 with a check-up and X-rays. AirFlow costs AED 400 to 1,000, and deep cleaning for gum disease AED 200 to 750 per quarter of the mouth. A visit takes 30 to 60 minutes.
+- [Emergency Dentist in Dubai](https://www.appointpanda.ae/dubai/services/emergency-dentist/): An emergency dentist in Dubai usually charges AED 200 to 800 for the consultation and X-ray at a private clinic, with treatment on top: AED 300 to 1,500 to relieve pain or drain an abscess. Most visits take 30 to 90 minutes on the same day. Swelling towards the eye or neck, or trouble breathing, needs hospital or 998.
+- [Children's Dentistry in Dubai](https://www.appointpanda.ae/dubai/services/pediatric-dentistry/): A pediatric dentist in Dubai usually charges AED 200 to 500 for a child's check-up at a private clinic, with fissure sealants at AED 150 to 400 per tooth and fluoride varnish at AED 100 to 300. A check-up takes 20 to 45 minutes every six months, and the first visit is advised by the first birthday.
+- [Wisdom Tooth Removal in Dubai](https://www.appointpanda.ae/dubai/services/wisdom-tooth-removal/): Wisdom tooth removal in Dubai usually costs AED 500 to 1,500 for a simple extraction and AED 1,200 to 4,500 per tooth for surgical removal at private clinics, with IV sedation (AED 1,000 to 3,000) extra. Each tooth takes 20 to 60 minutes. Plan 1 to 3 days of rest after surgical removal.
+- [Dental Crowns in Dubai](https://www.appointpanda.ae/dubai/services/dental-crowns/): A dental crown in Dubai usually costs AED 1,200 to 2,500 for porcelain fused to metal, AED 1,500 to 3,500 for zirconia and AED 1,800 to 4,500 for E.max at private clinics. It takes one visit with same-day milling, or two visits 1 to 2 weeks apart with a lab-made crown.
+
+## Treatments by Dubai area
+- [Veneers in Jumeirah](https://www.appointpanda.ae/dubai/jumeirah/veneers/)
+- [Invisalign & Clear Aligners in Jumeirah](https://www.appointpanda.ae/dubai/jumeirah/invisalign/)
+- [Dental Implants in Jumeirah](https://www.appointpanda.ae/dubai/jumeirah/dental-implants/)
+- [Children's Dentistry in Jumeirah](https://www.appointpanda.ae/dubai/jumeirah/pediatric-dentistry/)
+- [Braces in Jumeirah](https://www.appointpanda.ae/dubai/jumeirah/braces/)
+- [Root Canal Treatment in Jumeirah](https://www.appointpanda.ae/dubai/jumeirah/root-canal/)
+- [Teeth Whitening in Jumeirah](https://www.appointpanda.ae/dubai/jumeirah/teeth-whitening/)
+- [Hollywood Smile in Jumeirah](https://www.appointpanda.ae/dubai/jumeirah/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Jumeirah](https://www.appointpanda.ae/dubai/jumeirah/teeth-cleaning/)
+- [Emergency Dentist in Jumeirah](https://www.appointpanda.ae/dubai/jumeirah/emergency-dentist/)
+- [Veneers in Umm Suqeim](https://www.appointpanda.ae/dubai/umm-suqeim/veneers/)
+- [Invisalign & Clear Aligners in Umm Suqeim](https://www.appointpanda.ae/dubai/umm-suqeim/invisalign/)
+- [Dental Implants in Umm Suqeim](https://www.appointpanda.ae/dubai/umm-suqeim/dental-implants/)
+- [Children's Dentistry in Umm Suqeim](https://www.appointpanda.ae/dubai/umm-suqeim/pediatric-dentistry/)
+- [Braces in Umm Suqeim](https://www.appointpanda.ae/dubai/umm-suqeim/braces/)
+- [Root Canal Treatment in Umm Suqeim](https://www.appointpanda.ae/dubai/umm-suqeim/root-canal/)
+- [Teeth Whitening in Umm Suqeim](https://www.appointpanda.ae/dubai/umm-suqeim/teeth-whitening/)
+- [Hollywood Smile in Umm Suqeim](https://www.appointpanda.ae/dubai/umm-suqeim/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Umm Suqeim](https://www.appointpanda.ae/dubai/umm-suqeim/teeth-cleaning/)
+- [Emergency Dentist in Umm Suqeim](https://www.appointpanda.ae/dubai/umm-suqeim/emergency-dentist/)
+- [Veneers in Palm Jumeirah](https://www.appointpanda.ae/dubai/palm-jumeirah/veneers/)
+- [Invisalign & Clear Aligners in Palm Jumeirah](https://www.appointpanda.ae/dubai/palm-jumeirah/invisalign/)
+- [Dental Implants in Palm Jumeirah](https://www.appointpanda.ae/dubai/palm-jumeirah/dental-implants/)
+- [Children's Dentistry in Palm Jumeirah](https://www.appointpanda.ae/dubai/palm-jumeirah/pediatric-dentistry/)
+- [Braces in Palm Jumeirah](https://www.appointpanda.ae/dubai/palm-jumeirah/braces/)
+- [Root Canal Treatment in Palm Jumeirah](https://www.appointpanda.ae/dubai/palm-jumeirah/root-canal/)
+- [Teeth Whitening in Palm Jumeirah](https://www.appointpanda.ae/dubai/palm-jumeirah/teeth-whitening/)
+- [Hollywood Smile in Palm Jumeirah](https://www.appointpanda.ae/dubai/palm-jumeirah/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Palm Jumeirah](https://www.appointpanda.ae/dubai/palm-jumeirah/teeth-cleaning/)
+- [Emergency Dentist in Palm Jumeirah](https://www.appointpanda.ae/dubai/palm-jumeirah/emergency-dentist/)
+- [Veneers in Dubai Marina](https://www.appointpanda.ae/dubai/dubai-marina/veneers/)
+- [Invisalign & Clear Aligners in Dubai Marina](https://www.appointpanda.ae/dubai/dubai-marina/invisalign/)
+- [Dental Implants in Dubai Marina](https://www.appointpanda.ae/dubai/dubai-marina/dental-implants/)
+- [Children's Dentistry in Dubai Marina](https://www.appointpanda.ae/dubai/dubai-marina/pediatric-dentistry/)
+- [Braces in Dubai Marina](https://www.appointpanda.ae/dubai/dubai-marina/braces/)
+- [Root Canal Treatment in Dubai Marina](https://www.appointpanda.ae/dubai/dubai-marina/root-canal/)
+- [Teeth Whitening in Dubai Marina](https://www.appointpanda.ae/dubai/dubai-marina/teeth-whitening/)
+- [Hollywood Smile in Dubai Marina](https://www.appointpanda.ae/dubai/dubai-marina/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Dubai Marina](https://www.appointpanda.ae/dubai/dubai-marina/teeth-cleaning/)
+- [Emergency Dentist in Dubai Marina](https://www.appointpanda.ae/dubai/dubai-marina/emergency-dentist/)
+- [Veneers in JBR (Jumeirah Beach Residence)](https://www.appointpanda.ae/dubai/jumeirah-beach-residence/veneers/)
+- [Invisalign & Clear Aligners in JBR (Jumeirah Beach Residence)](https://www.appointpanda.ae/dubai/jumeirah-beach-residence/invisalign/)
+- [Dental Implants in JBR (Jumeirah Beach Residence)](https://www.appointpanda.ae/dubai/jumeirah-beach-residence/dental-implants/)
+- [Children's Dentistry in JBR (Jumeirah Beach Residence)](https://www.appointpanda.ae/dubai/jumeirah-beach-residence/pediatric-dentistry/)
+- [Braces in JBR (Jumeirah Beach Residence)](https://www.appointpanda.ae/dubai/jumeirah-beach-residence/braces/)
+- [Root Canal Treatment in JBR (Jumeirah Beach Residence)](https://www.appointpanda.ae/dubai/jumeirah-beach-residence/root-canal/)
+- [Teeth Whitening in JBR (Jumeirah Beach Residence)](https://www.appointpanda.ae/dubai/jumeirah-beach-residence/teeth-whitening/)
+- [Hollywood Smile in JBR (Jumeirah Beach Residence)](https://www.appointpanda.ae/dubai/jumeirah-beach-residence/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in JBR (Jumeirah Beach Residence)](https://www.appointpanda.ae/dubai/jumeirah-beach-residence/teeth-cleaning/)
+- [Emergency Dentist in JBR (Jumeirah Beach Residence)](https://www.appointpanda.ae/dubai/jumeirah-beach-residence/emergency-dentist/)
+- [Veneers in Jumeirah Lake Towers (JLT)](https://www.appointpanda.ae/dubai/jlt/veneers/)
+- [Invisalign & Clear Aligners in Jumeirah Lake Towers (JLT)](https://www.appointpanda.ae/dubai/jlt/invisalign/)
+- [Dental Implants in Jumeirah Lake Towers (JLT)](https://www.appointpanda.ae/dubai/jlt/dental-implants/)
+- [Children's Dentistry in Jumeirah Lake Towers (JLT)](https://www.appointpanda.ae/dubai/jlt/pediatric-dentistry/)
+- [Braces in Jumeirah Lake Towers (JLT)](https://www.appointpanda.ae/dubai/jlt/braces/)
+- [Root Canal Treatment in Jumeirah Lake Towers (JLT)](https://www.appointpanda.ae/dubai/jlt/root-canal/)
+- [Teeth Whitening in Jumeirah Lake Towers (JLT)](https://www.appointpanda.ae/dubai/jlt/teeth-whitening/)
+- [Hollywood Smile in Jumeirah Lake Towers (JLT)](https://www.appointpanda.ae/dubai/jlt/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Jumeirah Lake Towers (JLT)](https://www.appointpanda.ae/dubai/jlt/teeth-cleaning/)
+- [Emergency Dentist in Jumeirah Lake Towers (JLT)](https://www.appointpanda.ae/dubai/jlt/emergency-dentist/)
+- [Veneers in Al Barsha](https://www.appointpanda.ae/dubai/al-barsha/veneers/)
+- [Invisalign & Clear Aligners in Al Barsha](https://www.appointpanda.ae/dubai/al-barsha/invisalign/)
+- [Dental Implants in Al Barsha](https://www.appointpanda.ae/dubai/al-barsha/dental-implants/)
+- [Children's Dentistry in Al Barsha](https://www.appointpanda.ae/dubai/al-barsha/pediatric-dentistry/)
+- [Braces in Al Barsha](https://www.appointpanda.ae/dubai/al-barsha/braces/)
+- [Root Canal Treatment in Al Barsha](https://www.appointpanda.ae/dubai/al-barsha/root-canal/)
+- [Teeth Whitening in Al Barsha](https://www.appointpanda.ae/dubai/al-barsha/teeth-whitening/)
+- [Hollywood Smile in Al Barsha](https://www.appointpanda.ae/dubai/al-barsha/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Al Barsha](https://www.appointpanda.ae/dubai/al-barsha/teeth-cleaning/)
+- [Emergency Dentist in Al Barsha](https://www.appointpanda.ae/dubai/al-barsha/emergency-dentist/)
+- [Veneers in Motor City](https://www.appointpanda.ae/dubai/motor-city/veneers/)
+- [Invisalign & Clear Aligners in Motor City](https://www.appointpanda.ae/dubai/motor-city/invisalign/)
+- [Dental Implants in Motor City](https://www.appointpanda.ae/dubai/motor-city/dental-implants/)
+- [Children's Dentistry in Motor City](https://www.appointpanda.ae/dubai/motor-city/pediatric-dentistry/)
+- [Braces in Motor City](https://www.appointpanda.ae/dubai/motor-city/braces/)
+- [Root Canal Treatment in Motor City](https://www.appointpanda.ae/dubai/motor-city/root-canal/)
+- [Teeth Whitening in Motor City](https://www.appointpanda.ae/dubai/motor-city/teeth-whitening/)
+- [Hollywood Smile in Motor City](https://www.appointpanda.ae/dubai/motor-city/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Motor City](https://www.appointpanda.ae/dubai/motor-city/teeth-cleaning/)
+- [Emergency Dentist in Motor City](https://www.appointpanda.ae/dubai/motor-city/emergency-dentist/)
+- [Veneers in Jumeirah Village Circle (JVC)](https://www.appointpanda.ae/dubai/jvc/veneers/)
+- [Invisalign & Clear Aligners in Jumeirah Village Circle (JVC)](https://www.appointpanda.ae/dubai/jvc/invisalign/)
+- [Dental Implants in Jumeirah Village Circle (JVC)](https://www.appointpanda.ae/dubai/jvc/dental-implants/)
+- [Children's Dentistry in Jumeirah Village Circle (JVC)](https://www.appointpanda.ae/dubai/jvc/pediatric-dentistry/)
+- [Braces in Jumeirah Village Circle (JVC)](https://www.appointpanda.ae/dubai/jvc/braces/)
+- [Root Canal Treatment in Jumeirah Village Circle (JVC)](https://www.appointpanda.ae/dubai/jvc/root-canal/)
+- [Teeth Whitening in Jumeirah Village Circle (JVC)](https://www.appointpanda.ae/dubai/jvc/teeth-whitening/)
+- [Hollywood Smile in Jumeirah Village Circle (JVC)](https://www.appointpanda.ae/dubai/jvc/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Jumeirah Village Circle (JVC)](https://www.appointpanda.ae/dubai/jvc/teeth-cleaning/)
+- [Emergency Dentist in Jumeirah Village Circle (JVC)](https://www.appointpanda.ae/dubai/jvc/emergency-dentist/)
+- [Veneers in Business Bay](https://www.appointpanda.ae/dubai/business-bay/veneers/)
+- [Invisalign & Clear Aligners in Business Bay](https://www.appointpanda.ae/dubai/business-bay/invisalign/)
+- [Dental Implants in Business Bay](https://www.appointpanda.ae/dubai/business-bay/dental-implants/)
+- [Children's Dentistry in Business Bay](https://www.appointpanda.ae/dubai/business-bay/pediatric-dentistry/)
+- [Braces in Business Bay](https://www.appointpanda.ae/dubai/business-bay/braces/)
+- [Root Canal Treatment in Business Bay](https://www.appointpanda.ae/dubai/business-bay/root-canal/)
+- [Teeth Whitening in Business Bay](https://www.appointpanda.ae/dubai/business-bay/teeth-whitening/)
+- [Hollywood Smile in Business Bay](https://www.appointpanda.ae/dubai/business-bay/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Business Bay](https://www.appointpanda.ae/dubai/business-bay/teeth-cleaning/)
+- [Emergency Dentist in Business Bay](https://www.appointpanda.ae/dubai/business-bay/emergency-dentist/)
+- [Veneers in Deira](https://www.appointpanda.ae/dubai/deira/veneers/)
+- [Invisalign & Clear Aligners in Deira](https://www.appointpanda.ae/dubai/deira/invisalign/)
+- [Dental Implants in Deira](https://www.appointpanda.ae/dubai/deira/dental-implants/)
+- [Children's Dentistry in Deira](https://www.appointpanda.ae/dubai/deira/pediatric-dentistry/)
+- [Braces in Deira](https://www.appointpanda.ae/dubai/deira/braces/)
+- [Root Canal Treatment in Deira](https://www.appointpanda.ae/dubai/deira/root-canal/)
+- [Teeth Whitening in Deira](https://www.appointpanda.ae/dubai/deira/teeth-whitening/)
+- [Hollywood Smile in Deira](https://www.appointpanda.ae/dubai/deira/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Deira](https://www.appointpanda.ae/dubai/deira/teeth-cleaning/)
+- [Emergency Dentist in Deira](https://www.appointpanda.ae/dubai/deira/emergency-dentist/)
+- [Veneers in Al Qusais](https://www.appointpanda.ae/dubai/al-qusais/veneers/)
+- [Invisalign & Clear Aligners in Al Qusais](https://www.appointpanda.ae/dubai/al-qusais/invisalign/)
+- [Dental Implants in Al Qusais](https://www.appointpanda.ae/dubai/al-qusais/dental-implants/)
+- [Children's Dentistry in Al Qusais](https://www.appointpanda.ae/dubai/al-qusais/pediatric-dentistry/)
+- [Braces in Al Qusais](https://www.appointpanda.ae/dubai/al-qusais/braces/)
+- [Root Canal Treatment in Al Qusais](https://www.appointpanda.ae/dubai/al-qusais/root-canal/)
+- [Teeth Whitening in Al Qusais](https://www.appointpanda.ae/dubai/al-qusais/teeth-whitening/)
+- [Hollywood Smile in Al Qusais](https://www.appointpanda.ae/dubai/al-qusais/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Al Qusais](https://www.appointpanda.ae/dubai/al-qusais/teeth-cleaning/)
+- [Emergency Dentist in Al Qusais](https://www.appointpanda.ae/dubai/al-qusais/emergency-dentist/)
+- [Veneers in Al Nahda (Dubai)](https://www.appointpanda.ae/dubai/al-nahda-dubai/veneers/)
+- [Invisalign & Clear Aligners in Al Nahda (Dubai)](https://www.appointpanda.ae/dubai/al-nahda-dubai/invisalign/)
+- [Dental Implants in Al Nahda (Dubai)](https://www.appointpanda.ae/dubai/al-nahda-dubai/dental-implants/)
+- [Children's Dentistry in Al Nahda (Dubai)](https://www.appointpanda.ae/dubai/al-nahda-dubai/pediatric-dentistry/)
+- [Braces in Al Nahda (Dubai)](https://www.appointpanda.ae/dubai/al-nahda-dubai/braces/)
+- [Root Canal Treatment in Al Nahda (Dubai)](https://www.appointpanda.ae/dubai/al-nahda-dubai/root-canal/)
+- [Teeth Whitening in Al Nahda (Dubai)](https://www.appointpanda.ae/dubai/al-nahda-dubai/teeth-whitening/)
+- [Hollywood Smile in Al Nahda (Dubai)](https://www.appointpanda.ae/dubai/al-nahda-dubai/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Al Nahda (Dubai)](https://www.appointpanda.ae/dubai/al-nahda-dubai/teeth-cleaning/)
+- [Emergency Dentist in Al Nahda (Dubai)](https://www.appointpanda.ae/dubai/al-nahda-dubai/emergency-dentist/)
+- [Veneers in Mirdif](https://www.appointpanda.ae/dubai/mirdif/veneers/)
+- [Invisalign & Clear Aligners in Mirdif](https://www.appointpanda.ae/dubai/mirdif/invisalign/)
+- [Dental Implants in Mirdif](https://www.appointpanda.ae/dubai/mirdif/dental-implants/)
+- [Children's Dentistry in Mirdif](https://www.appointpanda.ae/dubai/mirdif/pediatric-dentistry/)
+- [Braces in Mirdif](https://www.appointpanda.ae/dubai/mirdif/braces/)
+- [Root Canal Treatment in Mirdif](https://www.appointpanda.ae/dubai/mirdif/root-canal/)
+- [Teeth Whitening in Mirdif](https://www.appointpanda.ae/dubai/mirdif/teeth-whitening/)
+- [Hollywood Smile in Mirdif](https://www.appointpanda.ae/dubai/mirdif/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Mirdif](https://www.appointpanda.ae/dubai/mirdif/teeth-cleaning/)
+- [Emergency Dentist in Mirdif](https://www.appointpanda.ae/dubai/mirdif/emergency-dentist/)
+- [Veneers in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/veneers/)
+- [Invisalign & Clear Aligners in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/invisalign/)
+- [Dental Implants in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/dental-implants/)
+- [Children's Dentistry in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/pediatric-dentistry/)
+- [Braces in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/braces/)
+- [Root Canal Treatment in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/root-canal/)
+- [Teeth Whitening in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/teeth-whitening/)
+- [Hollywood Smile in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/teeth-cleaning/)
+- [Emergency Dentist in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/emergency-dentist/)
+- [Veneers in Karama](https://www.appointpanda.ae/dubai/karama/veneers/)
+- [Invisalign & Clear Aligners in Karama](https://www.appointpanda.ae/dubai/karama/invisalign/)
+- [Dental Implants in Karama](https://www.appointpanda.ae/dubai/karama/dental-implants/)
+- [Children's Dentistry in Karama](https://www.appointpanda.ae/dubai/karama/pediatric-dentistry/)
+- [Braces in Karama](https://www.appointpanda.ae/dubai/karama/braces/)
+- [Root Canal Treatment in Karama](https://www.appointpanda.ae/dubai/karama/root-canal/)
+- [Teeth Whitening in Karama](https://www.appointpanda.ae/dubai/karama/teeth-whitening/)
+- [Hollywood Smile in Karama](https://www.appointpanda.ae/dubai/karama/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Karama](https://www.appointpanda.ae/dubai/karama/teeth-cleaning/)
+- [Emergency Dentist in Karama](https://www.appointpanda.ae/dubai/karama/emergency-dentist/)
+- [Veneers in Oud Metha](https://www.appointpanda.ae/dubai/oud-metha/veneers/)
+- [Invisalign & Clear Aligners in Oud Metha](https://www.appointpanda.ae/dubai/oud-metha/invisalign/)
+- [Dental Implants in Oud Metha](https://www.appointpanda.ae/dubai/oud-metha/dental-implants/)
+- [Children's Dentistry in Oud Metha](https://www.appointpanda.ae/dubai/oud-metha/pediatric-dentistry/)
+- [Braces in Oud Metha](https://www.appointpanda.ae/dubai/oud-metha/braces/)
+- [Root Canal Treatment in Oud Metha](https://www.appointpanda.ae/dubai/oud-metha/root-canal/)
+- [Teeth Whitening in Oud Metha](https://www.appointpanda.ae/dubai/oud-metha/teeth-whitening/)
+- [Hollywood Smile in Oud Metha](https://www.appointpanda.ae/dubai/oud-metha/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Oud Metha](https://www.appointpanda.ae/dubai/oud-metha/teeth-cleaning/)
+- [Emergency Dentist in Oud Metha](https://www.appointpanda.ae/dubai/oud-metha/emergency-dentist/)
+- [Veneers in Bur Dubai](https://www.appointpanda.ae/dubai/bur-dubai/veneers/)
+- [Invisalign & Clear Aligners in Bur Dubai](https://www.appointpanda.ae/dubai/bur-dubai/invisalign/)
+- [Dental Implants in Bur Dubai](https://www.appointpanda.ae/dubai/bur-dubai/dental-implants/)
+- [Children's Dentistry in Bur Dubai](https://www.appointpanda.ae/dubai/bur-dubai/pediatric-dentistry/)
+- [Braces in Bur Dubai](https://www.appointpanda.ae/dubai/bur-dubai/braces/)
+- [Root Canal Treatment in Bur Dubai](https://www.appointpanda.ae/dubai/bur-dubai/root-canal/)
+- [Teeth Whitening in Bur Dubai](https://www.appointpanda.ae/dubai/bur-dubai/teeth-whitening/)
+- [Hollywood Smile in Bur Dubai](https://www.appointpanda.ae/dubai/bur-dubai/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Bur Dubai](https://www.appointpanda.ae/dubai/bur-dubai/teeth-cleaning/)
+- [Emergency Dentist in Bur Dubai](https://www.appointpanda.ae/dubai/bur-dubai/emergency-dentist/)
+- [Veneers in Dubai Healthcare City](https://www.appointpanda.ae/dubai/healthcare-city/veneers/)
+- [Invisalign & Clear Aligners in Dubai Healthcare City](https://www.appointpanda.ae/dubai/healthcare-city/invisalign/)
+- [Dental Implants in Dubai Healthcare City](https://www.appointpanda.ae/dubai/healthcare-city/dental-implants/)
+- [Children's Dentistry in Dubai Healthcare City](https://www.appointpanda.ae/dubai/healthcare-city/pediatric-dentistry/)
+- [Braces in Dubai Healthcare City](https://www.appointpanda.ae/dubai/healthcare-city/braces/)
+- [Root Canal Treatment in Dubai Healthcare City](https://www.appointpanda.ae/dubai/healthcare-city/root-canal/)
+- [Teeth Whitening in Dubai Healthcare City](https://www.appointpanda.ae/dubai/healthcare-city/teeth-whitening/)
+- [Hollywood Smile in Dubai Healthcare City](https://www.appointpanda.ae/dubai/healthcare-city/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Dubai Healthcare City](https://www.appointpanda.ae/dubai/healthcare-city/teeth-cleaning/)
+- [Emergency Dentist in Dubai Healthcare City](https://www.appointpanda.ae/dubai/healthcare-city/emergency-dentist/)
+- [Veneers in Dubai Silicon Oasis](https://www.appointpanda.ae/dubai/dubai-silicon-oasis/veneers/)
+- [Invisalign & Clear Aligners in Dubai Silicon Oasis](https://www.appointpanda.ae/dubai/dubai-silicon-oasis/invisalign/)
+- [Dental Implants in Dubai Silicon Oasis](https://www.appointpanda.ae/dubai/dubai-silicon-oasis/dental-implants/)
+- [Children's Dentistry in Dubai Silicon Oasis](https://www.appointpanda.ae/dubai/dubai-silicon-oasis/pediatric-dentistry/)
+- [Braces in Dubai Silicon Oasis](https://www.appointpanda.ae/dubai/dubai-silicon-oasis/braces/)
+- [Root Canal Treatment in Dubai Silicon Oasis](https://www.appointpanda.ae/dubai/dubai-silicon-oasis/root-canal/)
+- [Teeth Whitening in Dubai Silicon Oasis](https://www.appointpanda.ae/dubai/dubai-silicon-oasis/teeth-whitening/)
+- [Hollywood Smile in Dubai Silicon Oasis](https://www.appointpanda.ae/dubai/dubai-silicon-oasis/hollywood-smile/)
+- [Teeth Cleaning (Scale & Polish) in Dubai Silicon Oasis](https://www.appointpanda.ae/dubai/dubai-silicon-oasis/teeth-cleaning/)
+- [Emergency Dentist in Dubai Silicon Oasis](https://www.appointpanda.ae/dubai/dubai-silicon-oasis/emergency-dentist/)
+- [Tooth Extraction in Motor City](https://www.appointpanda.ae/dubai/motor-city/tooth-extraction/)
+- [Sedation Dentistry in Motor City](https://www.appointpanda.ae/dubai/motor-city/sedation-dentistry/)
+- [Dental Crowns in Motor City](https://www.appointpanda.ae/dubai/motor-city/dental-crowns/)
+- [Dental Fillings in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/dental-fillings/)
+- [Wisdom Tooth Removal in Al Warqa](https://www.appointpanda.ae/dubai/al-warqa/wisdom-tooth-removal/)
+- [Wisdom Tooth Removal in Mirdif](https://www.appointpanda.ae/dubai/mirdif/wisdom-tooth-removal/)
+- [Teeth Whitening in DIFC](https://www.appointpanda.ae/dubai/difc/teeth-whitening/)
+
+## Articles
+- [Why does my jaw hurt on one side? Causes and when to worry](https://www.appointpanda.ae/blog/why-jaw-hurt-one-side/): One-sided jaw pain usually comes from the jaw joint, clenching or a tooth on that side. Here is how to tell the causes apart, what helps at home, and the signs that need a doctor today.
+- [Can a tooth get infected after a filling? Signs and what to do](https://www.appointpanda.ae/blog/can-tooth-get-infected-after-filling/): A filling does not make a tooth immune to infection. Here is how to tell normal post-filling sensitivity from the signs of an infected nerve, why it happens and what treatment usually involves.
+- [What to eat with a toothache: soft foods, drinks and what to avoid](https://www.appointpanda.ae/blog/what-eat-toothache/): With a toothache, eat soft, lukewarm, low-sugar food on the other side of your mouth. Here is a practical list built around what is in a Dubai kitchen, plus what to avoid and when to see a dentist.
+- [10 home remedies for sensitive teeth that are worth trying](https://www.appointpanda.ae/blog/10-easy-home-remedies-relief-sensitive-teeth/): Most tooth sensitivity improves with the right toothpaste and a few changes to how you brush and what you drink. Ten steps that help, the remedies to skip, and signs that point to something else.
+- [How many days should you rest after a dental implant?](https://www.appointpanda.ae/blog/how-many-days-rest-after-dental-implant/): After a single straightforward implant most people rest for a day or two and are back at a desk job the next day. Here is a realistic first-week timeline and the signs that mean you should call the clinic.
+- [Tooth filling fell out: what to do now and what it costs](https://www.appointpanda.ae/blog/tooth-filling-fell-out/): A lost filling is rarely an emergency, but the tooth is exposed and can break or decay further. What to do today, how to protect the tooth until your appointment and what replacement usually involves.
+- [Why does my tooth hurt more at night?](https://www.appointpanda.ae/blog/does-your-tooth-always-hurt-night/): Toothache often feels worse at night because lying down sends more blood to your head and there is nothing to distract you. Night pain that wakes you is also a sign the nerve is in trouble.
+- [Is pain normal after a dental filling? What to expect and when to call](https://www.appointpanda.ae/blog/pain-normal-dental-filling/): Sensitivity to cold and mild tenderness after a filling are common and usually fade within a few days to two weeks. Here is what is normal, what is not, and the quick fix for a filling that feels high.
+- [How to stop a toothache fast: home remedies that actually help](https://www.appointpanda.ae/blog/how-stop-toothache-immediately-home-remedies-work/): No home remedy cures a toothache, but the right painkiller, a cold compress and clearing trapped food can bring relief within the hour. What works, what to skip, and when to get help now.
+- [How to remove plaque from teeth at home (and when you need a dentist)](https://www.appointpanda.ae/blog/best-ways-remove-plaque-teeth-without-dentist/): You can remove soft plaque at home every day. Once it hardens into tartar, only a dental clean removes it. The techniques that work, how to see where you are missing, and the DIY tricks that damage teeth.
+- [Wisdom tooth extraction recovery time: a day-by-day guide](https://www.appointpanda.ae/blog/recovery-time-wisdom-tooth-extraction/): Most people feel close to normal within a week of wisdom tooth removal, but the socket keeps healing for weeks. Here is what each stage feels like and which signs need a call to the clinic.
+- [Dry socket after tooth extraction: symptoms, treatment and prevention](https://www.appointpanda.ae/blog/dry-socket-tooth-extraction/): Dry socket is pain that gets worse, not better, a few days after an extraction. It is treatable in a short visit. Here is how to recognise it and what the dentist does.
+- [Does teething cause a fever? What parents should know](https://www.appointpanda.ae/blog/truth-teething-fever/): Teething may make a baby slightly warm, but a temperature of 38°C or more is a fever with another cause. Here is how to tell the difference and when to get help.
+- [Signs of infection after a root canal, and what to do](https://www.appointpanda.ae/blog/signs-infection-root-canal/): Some tenderness after a root canal is normal for a few days. Swelling, a pimple on the gum or pain that returns weeks later are not. Here is how to tell the difference.
+- [Root canal recovery time: what to expect after treatment](https://www.appointpanda.ae/blog/root-canal-recovery-time/): Most people go back to work the same day or the next morning after a root canal. Tenderness usually settles within a few days. Here is what is normal and what is not.
+- [How long does a same-day crown take?](https://www.appointpanda.ae/blog/how-long-same-day-crown-dental-procedure/): A same-day crown is usually fitted in one appointment of about 2 to 3 hours. Here is where the time goes, what can stretch it and when a lab-made crown is the better choice.
+- [How to treat tooth decay at the gum line](https://www.appointpanda.ae/blog/how-treat-tooth-decay-gum-line/): Early gum-line decay can sometimes be stopped with fluoride; a cavity needs a filling. Here is how dentists treat it at each stage, what it costs and how to stop it coming back.
+- [My permanent tooth is loose: what should I do?](https://www.appointpanda.ae/blog/what-should-i-do-permanent-tooth-loose/): A loose adult tooth always needs a dentist. After a knock, go the same day. Without an injury, gum disease is the most common cause. Here is what to do now and what treatment involves.
 
 ## Tools
 - [Find a dentist](https://www.appointpanda.ae/find-clinics/): search clinics by emirate, treatment or location (add ?near=me to sort by distance).

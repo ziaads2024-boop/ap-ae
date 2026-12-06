@@ -1,6 +1,6 @@
 # AppointPanda: full guide text
 
-Source: https://www.appointpanda.ae. Last reviewed 2026-10-21. General information only; not a diagnosis or a quote. In a UAE emergency call 998.
+Source: https://www.appointpanda.ae. Last reviewed 2026-12-06. General information only; not a diagnosis or a quote. In a UAE emergency call 998.
 
 ## Dental Implants
 URL: https://www.appointpanda.ae/services/dental-implants/
@@ -32,15 +32,21 @@ Risks:
 
 FAQ:
 Q: Does getting a dental implant hurt?
-A: The placement is done under local anaesthetic, so you should feel pressure rather than pain. Afterwards, most people manage the soreness with over-the-counter painkillers for a few days.
+A: The placement is done under local anaesthetic, so you should feel pressure rather than pain. Afterwards, most people manage the soreness with over-the-counter painkillers for 2 to 4 days. Sedation is available for anxious patients or longer surgery.
 Q: How long do dental implants last?
 A: The implant post can last decades with good cleaning and regular check-ups. The crown on top typically needs replacing after 10 to 15 years because it wears like any restoration.
-Q: How much is a dental implant in Dubai?
-A: At private clinics, a single implant with abutment and crown usually costs AED 5,000 to 12,000. A CBCT scan, bone grafting or a sinus lift add to that. These are indicative ranges, not quotes; ask for an itemised written plan.
-Q: Does insurance in Dubai cover implants?
-A: Basic mandatory plans generally do not. Some employer plans include a dental benefit that pays part of the cost up to an annual cap; ask the clinic to request pre-approval from your insurer before treatment.
+Q: Do I need a bone graft for an implant?
+A: Only if the 3D scan shows there is not enough bone. It is more likely if the tooth has been missing for a long time or the implant is in the upper back jaw. In Dubai a graft typically adds AED 1,500 to 5,000 per site.
 Q: Can I get an implant the same day a tooth is removed?
-A: Sometimes. Immediate implants are possible when the bone is healthy and there is no infection. Your dentist will confirm this after reviewing the 3D scan.
+A: Sometimes. Immediate implants are possible when the bone is healthy and there is no active infection. Your dentist will confirm this after reviewing the 3D scan.
+Q: Implant or bridge: which is better?
+A: An implant leaves the neighbouring teeth untouched and is easier to clean. A bridge is quicker, needs no surgery and can make sense if the neighbouring teeth already need crowns. The comparison table above sets out the trade-offs.
+Q: Who is not suitable for dental implants?
+A: Implants are usually delayed for heavy smokers, people with uncontrolled diabetes or active gum disease, and teenagers whose jaws are still growing. Some bone medicines and radiotherapy to the jaw also need a medical review first.
+Q: How successful are dental implants?
+A: Implants have a long track record and most integrate well when planning, hygiene and health factors are right. Ask your dentist what could make failure more likely in your case and what happens, and what it costs, if the implant does not fuse.
+Q: How much is a dental implant in Dubai?
+A: At private clinics, a single implant with abutment and crown usually costs AED 5,000 to 12,000. The Dubai implant guide lists every line, including scans, grafts and full-arch options.
 
 ## Invisalign & Clear Aligners
 URL: https://www.appointpanda.ae/services/invisalign/
@@ -70,16 +76,24 @@ Risks:
 - Relapse if retainers are not worn after treatment
 
 FAQ:
-Q: Is Invisalign faster than braces?
-A: For simple cases it can be similar or slightly faster. For complex cases braces are often more predictable. Your clinician should explain the expected timeline for your specific bite.
+Q: How long does Invisalign take?
+A: Minor cases can finish in 3 to 6 months; most adult cases take 6 to 18 months. Wearing the trays 20 to 22 hours a day is the biggest factor in staying on schedule.
+Q: Is Invisalign better than braces?
+A: Not better, different. Aligners are discreet and removable, and suit many mild to moderate cases. Braces are often more predictable for complex rotations and bite problems and do not rely on wear time.
+Q: Does Invisalign hurt?
+A: Each new tray feels tight for a day or two, which is a sign the teeth are moving. Most people describe pressure rather than pain. Attachments and trays can rub the cheeks at first.
+Q: Can Invisalign fix an overbite?
+A: Many overbites and other bite problems can be improved with aligners and elastics. Severe jaw discrepancies may need braces or jaw surgery. Ask the orthodontist to explain what your plan can and cannot change.
+Q: What are Invisalign attachments?
+A: Small tooth-coloured bumps bonded to some teeth so the trays can grip and push them in the right direction. They are polished off at the end of treatment.
+Q: Do I need a retainer after Invisalign?
+A: Yes. Teeth tend to move back without one. Most people wear a removable retainer at night, and some also have a thin wire bonded behind the front teeth.
 Q: Can I drink coffee with aligners in?
-A: Plain water is fine. Anything else, including coffee and juices, is best taken with trays out, followed by rinsing or brushing, to avoid staining and decay.
-Q: Do I need to see an orthodontist for clear aligners?
-A: Not always. General dentists also provide aligners for straightforward cases. For bite problems or significant crowding, a specialist orthodontist is a sensible choice.
-Q: How many hours a day do I need to wear aligners?
-A: Align Technology advises 20 to 22 hours a day. Take them out only to eat, drink anything other than water, and clean your teeth.
-Q: Does insurance pay for Invisalign in Dubai?
-A: Orthodontic treatment for adults is rarely covered. A few premium plans include orthodontics for children or have a separate orthodontic limit; check your policy wording.
+A: Plain water is fine. Coffee, tea and juices are best taken with trays out, followed by rinsing or brushing, to avoid staining the trays and trapping sugar against the teeth.
+Q: How much does Invisalign cost in Dubai?
+A: Indicative private-clinic prices run from AED 6,000 to 12,000 for a short course to AED 14,000 to 25,000 for comprehensive treatment. The Dubai Invisalign guide compares packages and what quotes include.
+Q: How many hours a day do you wear Invisalign?
+A: About 20 to 22 hours a day. Take the aligners out only to eat, drink anything other than water, and brush. Shorter wear slows tooth movement and can leave the next set of trays not fitting.
 
 ## Braces
 URL: https://www.appointpanda.ae/services/braces/
@@ -108,12 +122,22 @@ Risks:
 - Relapse without retainers
 
 FAQ:
+Q: How long do you need braces?
+A: Usually 12 to 24 months for a full course. Your orthodontist should give you an estimate at the start and explain what could extend it.
+Q: Which type of braces is best?
+A: It depends on your bite, budget and how visible you mind them being. Metal braces suit every case and cost least; ceramic and lingual braces are less visible and cost more.
+Q: Do braces hurt?
+A: Teeth feel sore for a few days after fitting and after each adjustment. Brackets can rub the cheeks early on; orthodontic wax and painkillers such as paracetamol help.
 Q: What is the best age for braces?
 A: An orthodontic check around age 7 can spot problems early, but most full treatment starts between about 10 and 14. Adults can have braces at any age if their gums are healthy.
-Q: Are ceramic braces weaker than metal?
-A: Ceramic brackets are slightly more brittle and can stain if you drink a lot of coffee or tea, but they work well for most cases.
-Q: Can I eat normally with braces?
-A: Most foods are fine. Avoid very hard, sticky or chewy foods such as nuts, toffee and ice, which can break brackets.
+Q: Ceramic vs metal braces: what is the difference?
+A: Ceramic brackets are tooth-coloured and less noticeable but slightly more brittle and prone to staining. Metal brackets are tougher and cheaper. Both move teeth the same way.
+Q: Can adults get braces?
+A: Yes. Age is not a barrier if the gums and bone are healthy. Adults often choose ceramic braces or aligners for discretion.
+Q: What can you not eat with braces?
+A: Avoid very hard, sticky or chewy foods such as nuts, popcorn, toffee, ice and hard sweets. Cut apples and raw carrots into small pieces.
+Q: How much do braces cost in Dubai?
+A: Indicative private-clinic prices are AED 6,000 to 12,000 for metal, AED 9,000 to 16,000 for ceramic and AED 18,000 to 35,000 for lingual braces. The Dubai braces guide lists what quotes usually include.
 
 ## Veneers
 URL: https://www.appointpanda.ae/services/veneers/
@@ -142,12 +166,22 @@ Risks:
 - Colour mismatch if not planned carefully
 
 FAQ:
-Q: How long do porcelain veneers last?
-A: With good care, porcelain veneers commonly last 10 to 15 years. Composite veneers usually need polishing or repair sooner, often within 5 to 7 years.
-Q: Can veneers be removed later?
-A: Porcelain veneers can be replaced but the tooth underneath will always need some covering because enamel was removed. Some composite veneers can be done with little or no preparation.
+Q: How long do veneers last?
+A: With good care, porcelain and E.max veneers commonly last 10 to 15 years. Composite veneers usually need polishing or repair sooner, often within 5 to 7 years.
+Q: Do they shave your teeth for veneers?
+A: For most porcelain veneers, a thin layer of enamel, often under a millimetre, is removed so the veneer sits flush. Composite and no-prep veneers need little or none. Ask exactly how much and on which teeth.
+Q: Do veneers ruin your teeth?
+A: Well-planned veneers protect the tooth underneath, but enamel removal cannot be undone and the teeth will always need covering. Over-preparation of healthy teeth is the main risk, so ask for a mock-up first.
+Q: Composite or porcelain veneers: which is better?
+A: Composite costs less, is done in one visit and can be repaired, but stains and wears sooner. Porcelain lasts longer and keeps its colour, at a higher cost and usually with some enamel removed.
+Q: What are E.max veneers?
+A: E.max is a brand of lithium disilicate ceramic. It is strong and translucent, so it can be made thin and looks natural. Prices are similar to or slightly above other porcelain.
+Q: Can veneers be whitened?
+A: No. Porcelain does not change colour and composite does not respond to whitening, so whiten your natural teeth before the veneer shade is chosen.
 Q: Are veneers the same as a Hollywood smile?
-A: A Hollywood smile usually means veneers or crowns on many upper and lower teeth to create a uniform bright smile. It is a larger, more expensive version of the same treatment.
+A: A Hollywood smile usually means veneers or crowns on most of the upper and lower teeth that show. It is a larger, more expensive version of the same treatment.
+Q: How much are veneers in Dubai?
+A: Indicative private-clinic prices are AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. The Dubai veneers guide breaks down quotes for six or more teeth.
 
 ## Hollywood Smile
 URL: https://www.appointpanda.ae/services/hollywood-smile/
@@ -176,14 +210,20 @@ Risks:
 - Gum inflammation if margins are not well finished
 
 FAQ:
+Q: How many teeth are in a Hollywood smile?
+A: Usually the teeth that show when you smile: often 8 to 10 on the upper jaw, and sometimes the same on the lower, so 16 to 20 in total. Ask the dentist why each tooth is included.
 Q: Is a Hollywood smile permanent?
 A: It is long-lasting but not permanent. Porcelain veneers and crowns generally need replacing after 10 to 15 years, and the underlying teeth will always need covering.
+Q: Veneers or crowns for a Hollywood smile?
+A: Veneers keep more natural tooth and suit teeth with good structure. Crowns suit teeth that are already heavily filled or broken. A plan that crowns healthy teeth deserves a second opinion.
+Q: Does a Hollywood smile damage your teeth?
+A: Preparing teeth removes enamel, which cannot grow back. Done conservatively and planned with a mock-up, the teeth stay healthy under the veneers; over-preparation is the main risk.
+Q: How long does a Hollywood smile take?
+A: Typically 2 to 4 weeks from preparation to fitting, once planning is complete. Whitening, gum treatment or aligners beforehand add time.
 Q: Will it look fake?
-A: Not if the shade, length and shape are matched to your face. Ask for a mock-up and choose a shade that looks natural in daylight.
+A: Not if the shade, length and shape suit your face. Very white "BL" shades and thick, flat teeth are what make a smile look artificial. Ask for a mock-up and look at it in daylight.
 Q: How much is a Hollywood smile in Dubai?
-A: It depends on the number of teeth and the material. Indicative private-clinic prices run from about AED 12,000 for composite on 16 to 20 teeth to AED 32,000 to 100,000 for porcelain or E.max on the same number. Ask for a per-tooth price in writing.
-Q: How many teeth does a Hollywood smile cover?
-A: Usually the teeth that show when you smile: often 8 to 10 on the upper jaw, and sometimes the same on the lower. Ask the dentist why each tooth is included.
+A: Indicative private-clinic prices run from about AED 12,000 for composite on 16 to 20 teeth to AED 32,000 to 100,000 for porcelain or E.max. The Dubai guide compares quotes by number of teeth and material.
 
 ## Teeth Whitening
 URL: https://www.appointpanda.ae/services/teeth-whitening/
@@ -212,12 +252,24 @@ Risks:
 - Uneven results where restorations do not whiten
 
 FAQ:
+Q: Is teeth whitening safe?
+A: Professional peroxide whitening is considered safe when a dentist checks your teeth first and you follow the instructions. Overuse increases sensitivity and gum irritation. It is not advised during pregnancy or breastfeeding.
 Q: How long does whitening last?
 A: Typically 6 months to 2 years, depending on diet and habits. Occasional top-ups with custom trays extend the result.
+Q: Does teeth whitening hurt?
+A: It should not hurt, but short, sharp twinges of sensitivity are common during and for a day or two after. Your dentist can lower the gel strength or space out sessions.
+Q: Zoom vs laser whitening: what is the difference?
+A: Both are in-clinic systems that use a strong peroxide gel, sometimes with a light. The gel does the work; the light is the main difference. Ask which product and concentration the clinic uses.
+Q: Is home or in-clinic whitening better?
+A: In-clinic is faster; trays at home are cheaper and give you a way to top up. Many dentists combine a session with trays. Both use peroxide and can reach similar results.
+Q: Does whitening damage enamel?
+A: Used as directed, professional whitening does not damage enamel. Follow your dentist's schedule rather than adding extra sessions.
 Q: Are whitening kits from shops safe?
 A: Over-the-counter products are weaker and generic trays can let gel touch the gums. Professional whitening is supervised and more predictable.
-Q: Does whitening damage enamel?
-A: Used as directed, professional peroxide whitening does not damage enamel. Overuse can increase sensitivity, so follow your dentist's schedule.
+Q: How much is teeth whitening in Dubai?
+A: Indicative private-clinic prices are AED 700 to 1,800 for take-home trays and AED 1,200 to 3,000 for an in-clinic session. The Dubai whitening guide compares what packages include.
+Q: How many shades whiter can teeth get?
+A: It varies from person to person. Yellow or brown tones usually respond well; grey staining, banding and tetracycline stains respond less. Your dentist records your starting shade so you can see the change, and can tell you before you pay what is realistic for your teeth.
 
 ## Root Canal Treatment
 URL: https://www.appointpanda.ae/services/root-canal/
@@ -247,12 +299,22 @@ Risks:
 - Rarely, a broken instrument or missed canal
 
 FAQ:
-Q: Is root canal treatment painful?
-A: With local anaesthetic it should feel similar to having a filling. You may be tender for a few days afterwards.
+Q: Does a root canal hurt?
+A: With local anaesthetic it should feel similar to having a filling. The pain people link with root canals is usually the infection beforehand. You may be tender for a few days afterwards.
+Q: How long does a root canal take?
+A: Usually one or two visits of 60 to 90 minutes. Molars with several canals, or teeth with active infection, are more often done over two visits.
+Q: Can a root canal be done in one visit?
+A: Often, yes, especially on front teeth and when there is no swelling. If infection needs time to settle, the dentist places medicine in the canals and finishes at a second visit.
+Q: Do I need a crown after a root canal?
+A: Back teeth usually do, because they take strong biting forces and become more brittle. Front teeth with little damage can often be finished with a filling.
 Q: Is it better to pull the tooth?
-A: Keeping your natural tooth is usually best if it can be restored. Extraction is quicker but replacing the tooth with an implant or bridge costs more over time.
-Q: Does insurance cover root canals in Dubai?
-A: Employer plans with dental cover usually treat root canals as basic restorative care, with a co-payment and an annual limit. Basic mandatory plans generally exclude it beyond emergency pain relief.
+A: Keeping a restorable tooth is usually best. Extraction is quicker, but replacing the tooth with an implant or bridge costs more over time, and leaving a gap can let teeth drift.
+Q: What is an endodontist?
+A: A dentist with specialist training in root canal treatment. General dentists do many root canals; endodontists usually take on curved or calcified canals, retreatments and surgery at the root tip.
+Q: How much is a root canal in Dubai?
+A: Indicative private-clinic prices are AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, with the crown extra. The Dubai root canal guide lists what quotes include.
+Q: How long does a root-canal-treated tooth last?
+A: Often many years, and frequently for life, if the canals were well sealed and the tooth is protected. Back teeth last much longer with a crown, because a root-treated molar becomes brittle. Decay under a leaking filling or crown is the usual reason a treated tooth fails.
 
 ## Teeth Cleaning (Scale & Polish)
 URL: https://www.appointpanda.ae/services/teeth-cleaning/
@@ -281,11 +343,23 @@ Risks:
 
 FAQ:
 Q: How often should I get my teeth cleaned?
-A: Every 6 to 12 months suits most adults. The UK's NICE guidance sets recall intervals by individual risk, so if you have gum disease or build tartar quickly, your dentist may suggest every 3 to 4 months.
+A: Every 6 to 12 months suits most adults. If you have gum disease or build tartar quickly, your dentist may suggest every 3 to 4 months.
+Q: Does teeth cleaning hurt?
+A: A routine scale and polish is usually comfortable, with some scraping and vibration. Sensitive areas can be numbed. Deep cleaning is normally done under local anaesthetic.
+Q: What is the difference between scaling and deep cleaning?
+A: A scale and polish removes tartar above and just below the gum line. A deep clean reaches further down the root surface inside gum pockets and treats gum disease.
+Q: Does teeth cleaning whiten teeth?
+A: It removes surface stain from coffee, tea and smoking, so teeth often look brighter, but it does not change their natural colour. That needs whitening.
+Q: How long does a dental cleaning take?
+A: About 30 to 60 minutes. A first visit with a check-up and X-rays takes longer.
 Q: Does cleaning damage enamel?
 A: No. Professional scaling removes tartar, not enamel. Teeth can feel different afterwards simply because the tartar has gone.
+Q: How much is teeth cleaning in Dubai?
+A: Indicative private-clinic prices are AED 250 to 800 for a scale and polish and AED 400 to 1,000 for AirFlow. The Dubai cleaning guide compares check-up packages.
+Q: Is air polishing better than scaling?
+A: They do different jobs. Air polishing (AirFlow) sprays fine powder and water to lift plaque and stain and many people find it gentler. Hard tartar still needs an ultrasonic scaler or hand instruments. Many clinics use both in one visit.
 Q: Is teeth cleaning covered by insurance?
-A: Plans that include dental often cover one or two cleanings a year as preventive care. Basic mandatory plans typically do not.
+A: Often, if your plan includes a dental benefit: many cover one or two scale and polish visits a year, sometimes with a co-payment. Basic plans usually exclude routine cleaning. Ask the clinic to check your cover before the appointment.
 
 ## Emergency Dentist
 URL: https://www.appointpanda.ae/services/emergency-dentist/
@@ -313,11 +387,21 @@ Risks:
 
 FAQ:
 Q: What should I do if a tooth is knocked out?
-A: Hold it by the crown, not the root. If it is dirty, rinse it briefly in milk or cold water. Replant it in the socket straight away if you can and bite on a clean cloth. If not, store it in milk and see a dentist within 30 minutes. Do not replant a baby tooth.
+A: Hold it by the crown, not the root. If it is dirty, rinse it briefly in milk or cold water. Replant it straight away if you can and bite on a clean cloth. If not, store it in milk and see a dentist within 30 minutes.
 Q: Can I go to a hospital for toothache?
 A: Hospital emergency departments manage serious swelling, trauma and infection. For toothache alone, an emergency dental clinic is usually quicker and better equipped.
+Q: When is a swollen face a dental emergency?
+A: Any swelling from a tooth needs a dentist soon. Swelling that spreads towards the eye or neck, with fever or difficulty swallowing or breathing, needs a hospital emergency department or 998 straight away.
+Q: Is a broken tooth an emergency?
+A: It is urgent if it is painful, bleeding or the nerve is exposed. A small chip with no pain can wait for a normal appointment within a few days.
+Q: How do I get rid of tooth pain fast?
+A: Paracetamol or ibuprofen, if suitable for you, and avoiding very hot, cold or sweet food can ease it for a while. Pain that comes back needs a dentist to find and treat the cause.
 Q: Does insurance cover emergency dental treatment?
-A: Emergency treatment to relieve pain or control infection is the dental care most often covered, but what a basic plan pays depends on its wording. Check your policy or call your insurer. Follow-up work such as a crown is usually assessed separately.
+A: Emergency treatment to relieve pain or control infection is the dental care most often covered, but what a basic plan pays depends on its wording. Follow-up work such as a crown is usually assessed separately.
+Q: How much does an emergency dentist cost in Dubai?
+A: Indicative private-clinic prices are AED 200 to 800 for the consultation and X-ray, with any treatment on the day charged on top. The Dubai emergency guide covers late-night options.
+Q: What counts as a dental emergency?
+A: Severe toothache that painkillers do not control, a knocked-out adult tooth, a broken tooth with pain or a sharp edge, bleeding that will not stop, and swelling of the gum or face. Swelling spreading towards the eye or neck, or trouble breathing or swallowing, needs a hospital emergency department or 998.
 
 ## Children's Dentistry
 URL: https://www.appointpanda.ae/services/pediatric-dentistry/
@@ -330,7 +414,7 @@ The first visit is recommended when the first tooth appears or by the first birt
 
 Baby teeth matter even though they fall out: they hold space for adult teeth and decay in them can cause pain and infection.
 
-Indicative UAE cost: AED 200 to AED 600 per check-up. Fillings, sealants and sedation are priced separately.
+Indicative UAE cost: AED 200 to AED 500 per check-up. Fillings, sealants and sedation are priced separately.
 Treatment time: 20 to 45 minutes for a check-up
 Recovery: None for check-ups.
 
@@ -345,11 +429,21 @@ Risks:
 
 FAQ:
 Q: When should my child first see a dentist?
-A: When the first tooth appears or by age one. Early visits make later ones easier.
+A: When the first tooth appears or by the first birthday. Early visits are short and make later ones easier.
+Q: What is the difference between a pediatric dentist and a general dentist?
+A: A pediatric dentist has extra specialist training in treating children, including those who are very young, anxious or have special needs. Many general dentists also see children for routine care.
+Q: Do baby teeth need fillings?
+A: Often, yes. Decay in baby teeth can cause pain and infection, and the teeth hold space for adult ones. Very small early decay may be managed with fluoride and diet changes.
 Q: Are fissure sealants worth it?
 A: For many children, yes. They protect the grooves of back teeth, where childhood decay often starts. They are usually placed when the adult molars come through, around ages 6 and 12.
-Q: Does insurance cover children's dental care?
-A: Family plans with dental benefits often cover check-ups and basic treatment, usually up to an annual limit. Check your policy for age rules and whether sealants are included.
+Q: Is laughing gas safe for kids?
+A: Nitrous oxide is widely used for children and wears off within minutes after the mask is removed. The dentist checks your child's health first and monitors them throughout.
+Q: How often should children see the dentist?
+A: Usually every 6 to 12 months, depending on how likely they are to get decay. Children with past decay may be seen more often.
+Q: How do I prepare my child for the dentist?
+A: Keep it matter-of-fact, read a picture book about a dental visit, let them practise opening wide, and avoid promising that nothing will happen. Dentists often use "tell-show-do" to explain each step.
+Q: How much is a children's dentist in Dubai?
+A: Indicative private-clinic prices are AED 200 to 500 for a check-up and AED 150 to 400 per tooth for sealants. The Dubai children's dentist guide lists clinics and family insurance points.
 
 ## Wisdom Tooth Removal
 URL: https://www.appointpanda.ae/services/wisdom-tooth-removal/
@@ -378,12 +472,20 @@ Risks:
 - Temporary numbness if the tooth is close to the nerve
 
 FAQ:
+Q: Do all wisdom teeth need to be removed?
+A: No. NICE guidance in the UK advises against removing healthy, symptom-free wisdom teeth. Removal is usually advised for repeated infection, decay, damage to the tooth in front or a cyst.
 Q: How painful is wisdom tooth removal?
 A: The procedure itself is numbed. Afterwards, soreness and swelling are normal for a few days and are usually controlled with painkillers your dentist recommends.
+Q: How long is recovery after wisdom tooth removal?
+A: A few days after a simple extraction and about a week after surgical removal. Swelling peaks at 2 to 3 days.
 Q: What is a dry socket?
-A: A painful condition when the blood clot is lost from the socket. Avoid smoking, straws and vigorous rinsing for the first few days to reduce the risk.
+A: A painful condition when the blood clot is lost from the socket, usually 2 to 5 days after the extraction. Avoid smoking, straws and vigorous rinsing for the first few days to reduce the risk.
 Q: Should all four wisdom teeth be removed at once?
 A: Sometimes it is convenient, particularly under sedation. Your dentist will advise based on which teeth are causing problems.
+Q: What can I eat after wisdom tooth extraction?
+A: Soft, lukewarm food such as yoghurt, soup, scrambled eggs, rice and mashed potato. Avoid crunchy, spicy and very hot food until the sockets have closed over.
+Q: How much does wisdom tooth removal cost in Dubai?
+A: Indicative private-clinic prices are AED 500 to 1,500 for a simple extraction and AED 1,200 to 4,500 for surgical removal per tooth, with sedation extra. The Dubai guide lists what quotes include.
 
 ## Dental Crowns
 URL: https://www.appointpanda.ae/services/dental-crowns/
@@ -413,13 +515,19 @@ Risks:
 
 FAQ:
 Q: How long does a crown last?
-A: Commonly 10 to 15 years or more, depending on material, bite forces and hygiene.
+A: Commonly 10 to 15 years or more, depending on material, bite forces and how well the edge is kept clean.
+Q: Which crown material is best?
+A: There is no single best. Zirconia suits back teeth and grinders; E.max often looks best on front teeth; PFM is a lower-cost, proven option. Your dentist should explain the choice for each tooth.
+Q: Zirconia or E.max: what is the difference?
+A: Zirconia is stronger and suits back teeth and people who grind. E.max is more translucent and is often chosen for front teeth.
 Q: Does getting a crown hurt?
 A: The tooth is numbed while it is prepared. It may feel sensitive for a few days afterwards.
-Q: Which is better, zirconia or E.max?
-A: Zirconia is stronger and suits back teeth and people who grind. E.max is more translucent and is often chosen for front teeth. Your dentist will recommend one based on the tooth, your bite and the space available.
+Q: Do I need a crown after a root canal?
+A: Usually on back teeth, because they become brittle and take strong biting forces. Front teeth with little damage can often be finished with a filling.
+Q: Can you get a crown in one day?
+A: Yes, at clinics with an in-house scanner and milling unit. Otherwise you wear a temporary crown for 1 to 2 weeks while a lab makes the final one.
 Q: How much is a crown in Dubai?
-A: Indicative private-clinic prices are AED 1,200 to 2,500 for porcelain fused to metal, AED 1,500 to 3,500 for zirconia and AED 1,800 to 4,500 for E.max. Ask for a written quote that includes any build-up and the temporary crown.
+A: Indicative private-clinic prices are AED 1,200 to 2,500 for PFM, AED 1,500 to 3,500 for zirconia and AED 1,800 to 4,500 for E.max. The Dubai crowns guide lists what quotes include.
 
 ## All-on-4 & Full-Arch Implants
 URL: https://www.appointpanda.ae/services/all-on-4-implants/
@@ -455,16 +563,24 @@ Risks:
 FAQ:
 Q: How much does All-on-4 cost in Dubai?
 A: At private clinics, indicative prices are around AED 25,000 to 65,000 per arch. Lower quotes often cover only the temporary acrylic bridge, so ask whether the final bridge, extractions, sedation and scans are included.
-Q: Is All-on-4 covered by insurance in the UAE?
-A: Usually not. Basic plans exclude implants, and employer plans with dental cover tend to have annual limits far below the cost of a full arch. Some insurers contribute towards extractions; ask the clinic to request pre-approval.
+Q: How much is All-on-4 for both arches in Dubai?
+A: At indicative private-clinic prices of AED 25,000 to 65,000 per arch, fixed bridges on both jaws typically come to about AED 50,000 to 130,000. Some clinics price both arches as a package; check that both final bridges are included.
+Q: Who is a candidate for All-on-4?
+A: Adults who have lost, or are about to lose, most teeth in one jaw and are healthy enough for minor surgery. Smoking and uncontrolled diabetes raise the risk of implants failing, so they need managing first. A CBCT scan shows whether there is enough bone.
+Q: All-on-4 vs All-on-6: which is better?
+A: All-on-6 uses six implants per arch. The extra implants spread the load, which some dentists prefer in the upper jaw or for people with a strong bite. It costs more. Neither is better for everyone.
 Q: Do I really get teeth on the same day?
 A: Often, but not always. A temporary bridge is attached within 1 to 3 days only if the implants are firmly anchored at surgery. If they are not, you wear a denture while they heal.
 Q: How long does an All-on-4 bridge last?
 A: The implants can last many years with good care. Acrylic bridges commonly need replacing or relining after several years; zirconia bridges are harder wearing but can chip.
 Q: Is All-on-4 painful?
 A: Surgery is done under local anaesthetic, usually with sedation. Afterwards, expect soreness and swelling for several days, managed with painkillers your dentist prescribes.
-Q: What is the difference between All-on-4 and All-on-6?
-A: All-on-6 uses six implants per arch. The extra implants spread the load, which some dentists prefer in the upper jaw or for people with a strong bite. It costs more.
+Q: All-on-4 or dentures: what is the difference?
+A: All-on-4 teeth are fixed and do not cover the palate; dentures come out and rest on the gums. A clip-on overdenture on implants sits between the two in cost and stability.
+Q: How many visits does All-on-4 take?
+A: Usually a consultation and scan, surgery day, one or two checks while healing, then 2 to 4 appointments for the final bridge 3 to 6 months later.
+Q: Is All-on-4 covered by insurance in Dubai?
+A: Usually not. Basic plans exclude implants, and employer plans with dental cover tend to have annual limits far below the cost of a full arch. Some insurers contribute towards extractions; ask the clinic to request pre-approval.
 
 ## Gum Disease Treatment
 URL: https://www.appointpanda.ae/services/gum-treatment/
@@ -496,18 +612,26 @@ Risks:
 - Tooth loss if periodontitis is advanced or left untreated
 
 FAQ:
-Q: How much does deep cleaning cost in Dubai?
-A: Indicative prices at private clinics range from about AED 600 to 3,000 for the full mouth, depending on severity and who does it. Ask whether the clinic charges per quarter of the mouth, and whether X-rays and the review are included.
-Q: Is gum treatment covered by insurance in the UAE?
-A: Plans that include a dental benefit often cover periodontal treatment as basic care, subject to a co-payment and an annual limit. Basic plans usually exclude it. Ask the clinic to request pre-approval with your periodontal chart.
-Q: Is deep cleaning painful?
-A: It is normally done with local anaesthetic, so you should feel vibration and pressure rather than pain. Gums can be sore and teeth sensitive for a few days afterwards.
+Q: How much does gum disease treatment cost in Dubai?
+A: Indicative private-clinic prices range from about AED 600 to 3,000 for a full-mouth deep clean, or AED 200 to 750 per quarter of the mouth. Gum surgery or grafting by a periodontist costs about AED 2,000 to 8,000 per area.
 Q: Can gum disease be cured?
 A: Gingivitis can be fully reversed. Periodontitis can be stopped from getting worse, but lost bone does not grow back by itself, so long-term maintenance is needed.
-Q: What is the difference between a scale and polish and a deep clean?
-A: A scale and polish removes tartar above and just below the gum line. A deep clean reaches further down the root surface inside gum pockets and usually needs anaesthetic.
+Q: What is a periodontist?
+A: A dentist with specialist training in the gums and the bone that supports the teeth. They treat advanced gum disease, carry out gum surgery and grafts, and manage problems around implants.
+Q: Is deep cleaning painful?
+A: It is normally done with local anaesthetic, so you should feel vibration and pressure rather than pain. Gums can be sore and teeth sensitive for a few days afterwards.
+Q: Can receding gums grow back?
+A: Not by themselves. Treating the cause stops further recession, and a gum graft can cover exposed roots in suitable cases.
 Q: Why do my gums bleed when I brush?
 A: Bleeding is usually a sign of gum inflammation caused by plaque. Keep brushing gently and see a dentist; bleeding that does not settle should be checked.
+Q: What is the difference between a scale and polish and a deep clean?
+A: A scale and polish removes tartar above and just below the gum line. A deep clean reaches further down the root surface inside gum pockets and usually needs anaesthetic.
+Q: Is gum treatment covered by insurance in Dubai?
+A: Plans that include a dental benefit often cover periodontal treatment as basic care, subject to a co-payment and an annual limit. Basic plans usually exclude it. Ask the clinic to request pre-approval with your periodontal chart.
+Q: What is a gum graft?
+A: A periodontist takes a thin piece of tissue, usually from the roof of the mouth, or uses a donor material, and attaches it where the gum has receded. It covers exposed roots, reduces sensitivity and protects the tooth from further recession.
+Q: How much is a gum graft in Dubai?
+A: Gum surgery or grafting by a periodontist typically costs AED 2,000 to 8,000 per area at private clinics in Dubai. The number of teeth treated and the graft material explain most of the spread.
 
 ## Tooth Extraction
 URL: https://www.appointpanda.ae/services/tooth-extraction/
@@ -540,17 +664,21 @@ Risks:
 
 FAQ:
 Q: How much does a tooth extraction cost in Dubai?
-A: Indicative private-clinic prices range from about AED 300 to 800 for a simple extraction and AED 1,000 to 2,500 for a surgical one. Sedation and bone grafting are extra.
-Q: Is tooth extraction covered by insurance in Dubai?
-A: Plans with a dental benefit commonly cover extractions as basic or surgical treatment, subject to a co-payment and an annual limit. Basic plans may only cover emergency treatment. Check your policy and ask the clinic to get pre-approval.
+A: Indicative private-clinic prices range from about AED 300 to 1,000 for a simple extraction and AED 1,000 to 2,500 for a surgical one. Sedation and bone grafting are extra.
 Q: Does having a tooth pulled hurt?
 A: The area is numbed, so you should feel pressure but not sharp pain. Once the anaesthetic wears off, soreness is usually controlled with paracetamol or ibuprofen if these are suitable for you.
+Q: How long does it take to heal after an extraction?
+A: The gum usually closes within 1 to 2 weeks, and the bone fills in over a few months. Most people feel normal within a few days of a simple extraction.
 Q: What can I eat after a tooth extraction?
-A: Stick to soft, lukewarm food for the first day or two, and chew on the other side. Avoid hot drinks while you are numb.
+A: Soft, lukewarm food for the first day or two, chewing on the other side. Avoid hot drinks while you are numb and crunchy food that can lodge in the socket.
 Q: How do I avoid dry socket?
 A: For the first few days, do not smoke, use straws or rinse hard. From the next day, gentle warm salt-water rinses help keep the area clean.
+Q: Can I smoke after an extraction?
+A: It is best not to for at least 72 hours, and longer after a surgical extraction. Smoking is one of the biggest risk factors for dry socket.
 Q: Do I need to replace an extracted tooth?
 A: Not always. Your dentist will explain whether the gap affects your bite or appearance. Options include an implant, a bridge or a partial denture.
+Q: Is tooth extraction covered by insurance in Dubai?
+A: Plans with a dental benefit commonly cover extractions as basic or surgical treatment, subject to a co-payment and an annual limit. Basic plans may only cover emergency treatment. Ask the clinic to get pre-approval.
 
 ## Dental Fillings
 URL: https://www.appointpanda.ae/services/dental-fillings/
@@ -582,17 +710,23 @@ Risks:
 
 FAQ:
 Q: How much does a filling cost in Dubai?
-A: Indicative private-clinic prices are around AED 250 to 900 per tooth. Size, number of surfaces and material are the main factors.
-Q: Are fillings covered by insurance in Dubai?
-A: Plans with dental cover usually treat fillings as basic restorative care, often with a co-payment and an annual limit. Some policies only pay the amalgam rate for back teeth. Basic plans often exclude routine dental work.
-Q: Are white fillings better than silver fillings?
-A: Composite fillings match the tooth and need less healthy tooth removed. Amalgam is very durable on back teeth. Your dentist will advise based on cavity size and position.
-Q: How long does a filling last?
-A: It varies with size, material, bite and hygiene. Many fillings last for years, but they wear and can develop new decay at the edges, so check-ups matter.
-Q: Should I replace my old amalgam fillings?
-A: If they are intact and decay-free, most dental bodies do not recommend replacing them routinely. Removing sound fillings also removes some healthy tooth.
+A: Indicative private-clinic prices are around AED 250 to 900 per tooth. Size, number of surfaces and material are the main factors; inlays and onlays cost AED 1,500 to 3,500.
 Q: Does getting a filling hurt?
 A: With local anaesthetic you should feel pressure and vibration, not pain. Tell the dentist if you feel anything sharp so they can top up the anaesthetic.
+Q: How long do fillings last?
+A: It varies with size, material, bite and hygiene. Many fillings last for years, but they wear and can develop new decay at the edges, so check-ups matter.
+Q: Composite or amalgam: which is better?
+A: Composite matches the tooth and needs less healthy tooth removed. Amalgam is very durable on large back-tooth fillings. Your dentist will advise based on cavity size and position.
+Q: Can a cavity heal without a filling?
+A: Very early enamel decay, before a hole forms, can sometimes be stopped with fluoride and better cleaning. Once there is a cavity, it will not heal by itself.
+Q: Why does my tooth hurt after a filling?
+A: Some sensitivity after a deep filling is normal and settles over days or weeks. Pain on biting often means the filling is high. Throbbing or lingering pain should be checked, as the nerve may be inflamed.
+Q: Should I replace my old amalgam fillings?
+A: If they are intact and decay-free, most dental bodies do not recommend replacing them routinely. Removing sound fillings also removes some healthy tooth.
+Q: Are fillings covered by insurance in Dubai?
+A: Plans with dental cover usually treat fillings as basic restorative care, often with a co-payment and an annual limit. Some policies only pay the amalgam rate for back teeth. Basic plans often exclude routine dental work.
+Q: Can you get an abscess after a filling?
+A: Occasionally. If decay was very deep, the nerve can die months later and an abscess can form, often with throbbing pain, a bad taste or a swelling on the gum. See a dentist; the tooth may need a root canal. Pain on biting soon after a filling is more often a high filling, which is a quick fix.
 
 ## Dentures
 URL: https://www.appointpanda.ae/services/dentures/
@@ -625,17 +759,21 @@ Risks:
 
 FAQ:
 Q: How much do dentures cost in Dubai?
-A: Indicative private-clinic prices range from about AED 1,500 to 8,000 per denture for conventional full or partial dentures. Implant-retained dentures cost substantially more because of the implants.
-Q: Are dentures covered by insurance in the UAE?
-A: Some plans with dental cover include dentures as major restorative treatment, often with a waiting period, co-payment and annual limit. Basic plans usually exclude them. Ask the clinic to request pre-approval.
+A: Indicative private-clinic prices range from about AED 1,500 to 8,000 per denture for conventional full or partial dentures. Implant-retained dentures cost about AED 15,000 to 35,000 per arch including the implants.
+Q: Full or partial dentures: what is the difference?
+A: A full denture replaces every tooth in a jaw and rests on the gums. A partial fills gaps between your own teeth and is held by clasps or a metal frame.
+Q: Are flexible dentures better?
+A: They look neat because no metal clasps show, and some people find them comfortable. They are harder to adjust, reline or add teeth to than acrylic or chrome dentures.
 Q: How long does it take to get used to dentures?
 A: Most people need a few weeks to adapt to eating and speaking with new dentures. Reading aloud and starting with soft food help.
+Q: Can you eat normally with dentures?
+A: Most foods become manageable with practice. Very hard, sticky or tough food stays difficult, particularly with a lower full denture. Implant-retained dentures improve chewing a lot.
 Q: Should I sleep with my dentures in?
 A: Dentists generally advise taking them out at night to let the gums rest and to reduce the risk of fungal infection. Keep them clean and moist overnight.
 Q: How long do dentures last?
-A: The gums and bone change shape over time, so dentures usually need relining after a few years and replacing after several more. Your dentist will check the fit at reviews.
-Q: Can I get dentures the same day my teeth are removed?
-A: Yes. An immediate denture is made before extraction and fitted on the day. It needs relining or replacing once the gums have healed, which adds to the cost.
+A: Dentures usually need relining after a few years and replacing after several more, because the gums and bone change shape. Your dentist will check the fit at reviews.
+Q: Are dentures covered by insurance in Dubai?
+A: Some plans with dental cover include dentures as major restorative treatment, often with a waiting period, co-payment and annual limit. Basic plans usually exclude them. Ask the clinic to request pre-approval.
 
 ## Dental Bridges
 URL: https://www.appointpanda.ae/services/dental-bridges/
@@ -668,21 +806,23 @@ Risks:
 FAQ:
 Q: How much does a dental bridge cost in Dubai?
 A: Indicative private-clinic prices are about AED 1,200 to 4,000 per unit. A three-unit bridge replacing one tooth is therefore roughly AED 3,600 to 12,000, depending on material.
-Q: Are bridges covered by insurance in the UAE?
-A: Some plans with dental cover include bridges as major restorative treatment, with co-payments and annual limits. Basic plans usually exclude them. Pre-approval is normally required.
 Q: Bridge or implant: which is better?
 A: An implant avoids reshaping the neighbouring teeth and is easier to clean. A bridge is faster and has no surgery. If the neighbours already need crowns, a bridge can make sense.
 Q: How long does a bridge last?
 A: Many last 10 years or more with good cleaning and check-ups. The supporting teeth are the usual weak point.
 Q: Does getting a bridge hurt?
 A: The teeth are numbed while they are prepared. Some sensitivity afterwards is common and usually settles.
+Q: How do you clean under a bridge?
+A: Thread floss under the false tooth with a floss threader or superfloss, or use a water flosser. Your hygienist can show you the easiest method for your bridge.
 Q: What is a Maryland bridge?
 A: A bridge with a false tooth held by thin wings bonded to the back of the neighbouring teeth. It needs little drilling but is less strong, so it is mainly used for front teeth.
+Q: Are bridges covered by insurance in Dubai?
+A: Some plans with dental cover include bridges as major restorative treatment, with co-payments and annual limits. Basic plans usually exclude them. Pre-approval is normally required.
 
 ## Dental Bonding
 URL: https://www.appointpanda.ae/services/dental-bonding/
 
-Dental bonding uses tooth-coloured composite resin, shaped by hand and hardened with a light, to repair chips, close small gaps or reshape teeth. In Dubai, private clinics typically charge AED 400 to 1,500 per tooth. Most cases are done in one visit with little or no drilling. It suits minor cosmetic changes.
+Dental bonding uses tooth-coloured composite resin, shaped by hand and hardened with a light, to repair chips, close small gaps or reshape teeth. In Dubai, private clinics typically charge AED 400 to 2,000 per tooth. Most cases are done in one visit with little or no drilling. It suits minor cosmetic changes.
 
 Bonding (also called composite bonding or cosmetic bonding) adds resin to the surface of a tooth. The dentist roughens the enamel slightly, applies a bonding agent, then builds up the composite in layers, sets each one with a curing light and polishes it. Usually no enamel is removed, so the process can be reversed or redone.
 
@@ -690,7 +830,7 @@ It is used to repair small chips, cover marks, close small gaps, even out uneven
 
 Composite is less hard than porcelain. It can stain, chip and lose its shine over time, so bonded teeth need polishing and occasional repairs. If you plan to whiten your teeth, do it first, because composite does not change colour with whitening.
 
-Indicative UAE cost: AED 400 to AED 1,500 per tooth. Indicative only. Repairing a small chip sits at the lower end; full-coverage composite veneers at the upper end.
+Indicative UAE cost: AED 400 to AED 2,000 per tooth. Indicative only. Repairing a small chip sits at the lower end; full-coverage composite veneers at the upper end.
 Treatment time: One visit; about 30 to 60 minutes per tooth
 Recovery: No recovery time. Avoid strongly coloured food and drinks such as coffee, tea and turmeric for the first 48 hours, and avoid biting hard objects with bonded teeth.
 
@@ -709,22 +849,26 @@ Risks:
 
 FAQ:
 Q: How much does dental bonding cost in Dubai?
-A: Indicative private-clinic prices are about AED 400 to 1,500 per tooth, depending on how much composite is used. Ask for a per-tooth price if several teeth are involved.
-Q: Is bonding covered by insurance in the UAE?
-A: Cosmetic bonding is usually excluded. Bonding to repair a broken tooth after an accident may be covered under a dental benefit with pre-approval.
-Q: How long does bonding last?
-A: It varies with diet, habits and bite. Expect to need polishing and some repairs over the years, and eventual replacement.
+A: Indicative private-clinic prices are about AED 400 to 2,000 per tooth, depending on how much composite is used. Ask for a per-tooth price if several teeth are involved.
+Q: How long does tooth bonding last?
+A: Often about 4 to 8 years, with polishing and small repairs along the way. Diet, grinding and smoking make the biggest difference.
 Q: Bonding or veneers: which is better?
 A: Bonding is cheaper, done in one visit and usually removes no enamel. Porcelain veneers cost more but resist staining and chipping better.
 Q: Does bonding damage your teeth?
 A: Usually no enamel is drilled away, only lightly roughened. The composite can be removed or replaced later.
+Q: Can bonding close gaps between teeth?
+A: Yes, small gaps. Larger gaps can make teeth look too wide when closed with composite, so aligners may be suggested first.
 Q: Can bonded teeth be whitened?
 A: No. Composite does not respond to whitening, so whiten first and match the bonding to the new shade.
+Q: Is edge bonding available in Dubai?
+A: Yes. Edge bonding to repair or even out the biting edges of front teeth is offered by many general and cosmetic dentists in Dubai. Ask to see examples of the dentist's own work.
+Q: Is bonding covered by insurance in Dubai?
+A: Cosmetic bonding is usually excluded. Bonding to repair a broken tooth after an accident may be covered under a dental benefit with pre-approval.
 
 ## Sedation Dentistry
 URL: https://www.appointpanda.ae/services/sedation-dentistry/
 
-Sedation dentistry uses medicine to help you relax during treatment: laughing gas (nitrous oxide), oral tablets or intravenous (IV) sedation. In Dubai, private clinics typically charge AED 300 to 4,000 per session on top of the treatment itself. It suits anxious patients, long procedures and people with a strong gag reflex.
+Sedation dentistry uses medicine to help you relax during treatment: laughing gas (nitrous oxide), oral tablets or intravenous (IV) sedation. In Dubai, private clinics typically charge AED 300 to 3,000 per session on top of the treatment itself. It suits anxious patients, long procedures and people with a strong gag reflex.
 
 Sedation is not the same as general anaesthesia. With conscious sedation you stay awake and able to respond, but feel calm and often remember little afterwards. Local anaesthetic is still used to numb the tooth.
 
@@ -732,7 +876,7 @@ There are three common types. Nitrous oxide (laughing gas) is breathed through a
 
 General anaesthesia, where you are fully asleep, is mostly used for major oral surgery and for some young children or people with special needs. It is given by an anaesthetist and is often done in a hospital or day-surgery setting.
 
-Indicative UAE cost: AED 300 to AED 4,000 per session, on top of the dental treatment. Indicative only. Laughing gas sits at the lower end and IV sedation at the upper end. General anaesthesia in a hospital or day-surgery unit costs more.
+Indicative UAE cost: AED 300 to AED 3,000 per session, on top of the dental treatment. Indicative only. Laughing gas sits at the lower end and IV sedation at the upper end. General anaesthesia in a hospital or day-surgery unit costs more.
 Treatment time: Matches the length of the treatment; allow extra time to recover in the clinic, from a few minutes after laughing gas to an hour or more after IV sedation
 Recovery: Laughing gas wears off within minutes. After oral or IV sedation, do not drive, work, sign important documents or drink alcohol for the rest of the day, and have an adult with you for some hours.
 
@@ -751,17 +895,115 @@ Risks:
 
 FAQ:
 Q: How much does sedation dentistry cost in Dubai?
-A: Indicative private-clinic prices are about AED 300 to 800 for laughing gas and roughly AED 1,500 to 4,000 for IV sedation per session, charged on top of the treatment.
-Q: Is dental sedation covered by insurance in the UAE?
-A: Sometimes, when it is medically necessary for covered treatment such as surgical extractions, and usually only with pre-approval. Sedation for anxiety alone is often excluded.
+A: Indicative private-clinic prices are about AED 300 to 800 for laughing gas, AED 300 to 1,000 for oral sedation and AED 1,000 to 3,000 for IV sedation per session, charged on top of the treatment.
+Q: What types of sedation are used in dentistry?
+A: Laughing gas (nitrous oxide), oral sedation with a tablet, and IV sedation through a vein. General anaesthesia, where you are fully asleep, is used for major surgery and some children or people with special needs.
 Q: Will I be asleep during sedation?
 A: Not with conscious sedation. You stay awake and can respond, but feel relaxed and may remember little. Only general anaesthesia puts you fully to sleep.
-Q: Is dental sedation safe?
+Q: Is IV sedation safe?
 A: It is widely used when patients are assessed beforehand and monitored throughout by a trained team. Tell the dentist about every medical condition and medicine you take.
+Q: Is laughing gas safe?
+A: Nitrous oxide is mild and wears off within minutes once you breathe normal air. It is used for adults and children, though it is avoided in some conditions and early pregnancy.
 Q: Can I drive after dental sedation?
 A: After laughing gas you can usually drive once you feel normal. After oral or IV sedation you should not drive for the rest of the day and need an adult to take you home.
 Q: Can children have dental sedation?
 A: Laughing gas is often used for children. Deeper sedation or general anaesthesia for children is handled by paediatric dentists and anaesthetists in suitable settings.
+Q: Is dental sedation covered by insurance in Dubai?
+A: Sometimes, when it is medically necessary for covered treatment such as surgical extractions, and usually only with pre-approval. Sedation for anxiety alone is often excluded.
+Q: How much is IV sedation in Dubai?
+A: Usually AED 1,000 to 3,000 per session at private clinics, on top of the dental treatment. Longer sessions and an anaesthetist attending cost more. Ask for the sedation fee to be listed separately in the quote.
+Q: Who gives IV sedation: an anaesthetist or a dentist?
+A: Either, depending on the clinic. Some use an anaesthetist; others have a dentist trained and licensed to give sedation, with a second trained person monitoring you. Ask who will give it, how you will be monitored and what equipment the clinic has for emergencies.
+
+## Dental Sealants
+URL: https://www.appointpanda.ae/services/dental-sealants/
+
+Dental sealants (fissure sealants) are a thin protective coating painted into the grooves of back teeth to keep food and bacteria out. In Dubai, private clinics typically charge AED 150 to 400 per tooth. Each tooth takes a few minutes, with no drilling or injection. They suit children's new adult molars and some adults prone to decay.
+
+The chewing surfaces of back teeth have deep grooves called fissures. Toothbrush bristles often cannot reach the bottom of them, so plaque sits there and decay starts. A sealant is a thin layer of resin or glass ionomer that flows into the grooves and sets hard, turning a deep groove into a smooth surface that is easy to brush.
+
+Sealants are most often placed on a child's first adult molars, which come through around age 6, and the second molars, around age 12. They are quick and painless: no drilling and no injection. Dentists in Dubai often suggest them at a routine children's check-up, especially for children who have already had fillings in baby teeth.
+
+Sealants prevent decay; they do not treat it. If a groove already has a cavity, it needs a filling instead. A sealed tooth still needs brushing with fluoride toothpaste, because sealants protect the biting surface only, not the sides of the tooth or the gaps between teeth.
+
+Indicative UAE cost: AED 150 to AED 400 per tooth. Indicative only. Sealing four molars at one visit typically costs AED 600 to 1,600; a check-up is usually charged separately.
+Treatment time: A few minutes per tooth; four molars usually take one visit of 20 to 30 minutes
+Recovery: None. Your child can eat and drink normally straight after.
+
+Steps:
+1. Check: The dentist checks the tooth for decay, sometimes with an X-ray. Sealants only go on sound teeth.
+2. Clean and dry: The grooves are cleaned and the tooth is isolated with cotton rolls so saliva cannot get in.
+3. Prepare the surface: A mild gel roughens the enamel slightly so the sealant bonds. It is rinsed off after a few seconds.
+4. Apply and set: The liquid sealant is painted into the grooves and hardened with a blue curing light in a few seconds.
+5. Check the bite: The dentist checks the seal and the bite. The child can eat straight away.
+
+Risks:
+- A sealant can chip or wear and needs a top-up
+- A partly lost sealant can trap plaque if it is not checked
+- If placed over undetected decay, the decay can continue underneath, which is why the tooth is checked first
+
+FAQ:
+Q: How much do dental sealants cost in Dubai?
+A: Indicative private-clinic prices are AED 150 to 400 per tooth, so sealing four first molars typically costs AED 600 to 1,600. The check-up is usually charged separately.
+Q: Are fissure sealants worth it?
+A: For many children, yes, especially those with deep grooves or past decay. They protect the biting surfaces of back teeth, where much childhood decay starts. For low-risk teeth with shallow grooves the benefit is smaller.
+Q: At what age should sealants be applied?
+A: Usually soon after the first adult molars come through around age 6, and again for the second molars around age 12.
+Q: Do sealants hurt?
+A: No. There is no drilling and no injection. Most children find the hardest part is keeping their mouth open and the tooth dry for a few minutes.
+Q: How long do sealants last?
+A: Often several years. They wear with chewing, so the dentist checks them at each visit and tops them up if part has come away.
+Q: Can adults get sealants?
+A: Yes, on healthy back teeth with deep grooves and no fillings, particularly for adults who get decay easily. They are less commonly needed than in children.
+Q: Are dental sealants safe?
+A: Yes. Dental bodies consider them safe. The BPA-related exposure from a resin sealant is very small; ask for a BPA-free or glass ionomer product if you prefer.
+Q: Does insurance in Dubai cover sealants?
+A: Some family plans with a dental benefit cover sealants as preventive care for children, often with an age limit. Basic plans usually exclude routine dental care. Check your policy or ask the clinic to confirm with your insurer.
+
+## Dental X-Rays (OPG & CBCT)
+URL: https://www.appointpanda.ae/services/dental-x-rays/
+
+Dental X-rays show decay between teeth, roots, bone and teeth still under the gum. In Dubai, private clinics typically charge AED 50 to 200 for a small X-ray, AED 150 to 500 for a panoramic OPG and AED 300 to 1,000 for a 3D CBCT scan. Each takes seconds to a few minutes, at a low radiation dose.
+
+A dentist can only see the surfaces of the teeth. X-rays show what is hidden: decay between teeth and under old fillings, infection at the tip of a root, bone levels around teeth and implants, and wisdom teeth or adult teeth still under the gum. Most clinics in Dubai now use digital X-rays, which show the image on screen within seconds.
+
+There are two families. Intraoral X-rays (bitewing and periapical) use a small sensor inside the mouth and show a few teeth in detail. Extraoral X-rays are taken from outside: the panoramic OPG shows both jaws in one image, a lateral ceph shows the jaw and skull from the side for braces planning, and a CBCT scan builds a 3D model for implants, wisdom teeth and complex root canals.
+
+X-rays are prescribed for a reason, not routinely at every visit. How often you need them depends on your risk of decay and gum disease. If another clinic took X-rays recently, bring or request them; a new dentist can often use them instead of taking new ones.
+
+Indicative UAE cost: AED 50 to AED 1,000 per X-ray or scan. Indicative only. Small intraoral X-rays sit at the lower end and CBCT scans at the upper end. X-rays are often bundled into a check-up or consultation.
+Treatment time: Seconds for a small X-ray; about 10 to 20 seconds of scanning for an OPG or CBCT, with the whole visit taking 5 to 15 minutes
+Recovery: None. You can go back to normal activities straight away.
+
+Steps:
+1. Reason and history: The dentist explains why an X-ray is needed, checks for recent X-rays elsewhere and asks about pregnancy.
+2. Positioning: For a bitewing or periapical, you bite on a small sensor holder. For an OPG or CBCT, you stand or sit in the machine and bite on a small guide.
+3. Exposure: You keep still for a moment: a fraction of a second for small X-rays, about 10 to 20 seconds while an OPG or CBCT arm rotates around your head.
+4. Review: Digital images appear within seconds or minutes. A CBCT is reviewed on a computer in 3D slices.
+5. Report and copy: The dentist explains the findings. Ask for a digital copy; for CBCT scans, a written report may be provided.
+
+Risks:
+- A small radiation dose, kept low by taking X-rays only when they will change treatment
+- Repeat X-rays and extra cost if earlier images are not shared between clinics
+- Gagging with intraoral sensors, which smaller sensors or an OPG can sometimes avoid
+
+FAQ:
+Q: How much does a dental X-ray cost in Dubai?
+A: Indicative private-clinic prices are AED 50 to 200 for a small bitewing or periapical X-ray, AED 150 to 500 for a panoramic OPG and AED 300 to 1,000 for a CBCT scan. X-rays are often bundled into a check-up or consultation.
+Q: What is an OPG X-ray?
+A: An orthopantomogram (OPG) is a panoramic X-ray that shows all the teeth, both jaws, the sinuses and the jaw joints in one image. The machine rotates around your head for about 10 to 20 seconds.
+Q: What is the difference between an OPG and a CBCT?
+A: An OPG is a flat 2D overview. A CBCT builds a 3D model, so the dentist can measure bone and see exactly where nerves and the sinus are. CBCT is used for implants and complex cases and gives a higher dose.
+Q: Are dental X-rays safe?
+A: Yes, when taken for a clear reason. A small dental X-ray gives a very low dose, roughly the natural background radiation of about a day. Dentists aim to use the fewest and smallest X-rays that answer the clinical question.
+Q: Can I have a dental X-ray while pregnant?
+A: Tell the dentist first. Routine X-rays are usually postponed, but an X-ray needed to diagnose pain or infection can usually still be taken. The dentist will decide with you.
+Q: How often should I have dental X-rays?
+A: It depends on your risk. Some adults need bitewings every one to two years or less; children and people with frequent decay may need them more often.
+Q: Do I need a CBCT scan before an implant?
+A: Most implant dentists take one to measure bone and find the nerve and sinus before planning. In Dubai it typically costs AED 300 to 1,000 and is sometimes included in the implant consultation.
+Q: Does insurance in Dubai cover dental X-rays?
+A: Plans with a dental benefit usually cover diagnostic X-rays linked to covered treatment or a check-up. Basic plans generally exclude routine dental care. A CBCT for implants may be excluded if the implant is.
 
 ## Dentists in Dubai
 URL: https://www.appointpanda.ae/dubai/
@@ -790,135 +1032,187 @@ A: Many clinics open until 9 or 10 pm and some open on weekends. Call ahead for 
 ## Dental Implants in Dubai
 URL: https://www.appointpanda.ae/dubai/services/dental-implants/
 
-Implant quotes in Dubai are often hard to compare because clinics bundle different things. Before comparing prices, ask each clinic to list the implant brand, the abutment, the crown material, the CBCT scan, any temporary tooth and the review visits. A low headline price sometimes covers the implant post only.
+Implant quotes in Dubai are hard to compare because clinics bundle different things. Ask each clinic to list the implant brand, the abutment, the crown material, the CBCT scan, any temporary tooth and the review visits. A low headline price sometimes covers the implant post only.
 
-Implant treatment runs over several months, so choose a clinic you can reach easily from home or work for every visit. If you may leave Dubai during treatment, ask for the implant brand, size and connection type in writing so another dentist can work on it later.
+Treatment runs over several months, so pick a clinic you can reach easily from home or work. If you might leave Dubai before the crown is fitted, ask for the implant brand, size and connection type in writing so another dentist can finish the work.
 
-Implants are placed by general dentists with implant training as well as by oral surgeons, periodontists and prosthodontists. For bone grafts, sinus lifts or full-arch treatment, ask who places the implant and who makes the teeth, because in some clinics these are two different people. Payment in instalments across the treatment stages is commonly offered; ask for the total in writing.
+Payment in instalments across the surgical and crown stages is commonly offered. Ask for the full total in writing before the first payment, including anything that depends on what the surgeon finds on the day.
 
 Insurance: Surgical treatment is covered by some dental benefits when it is medically necessary, often with pre-approval. Implants in particular are frequently excluded or capped. Dubai's mandatory basic plans generally exclude routine dental care, so cover depends on your employer's plan.
 
 FAQ:
-Q: How much is a dental implant in Dubai?
-A: A single implant with abutment and crown usually costs AED 5,000 to 12,000 at private clinics. A CBCT scan (AED 300 to 1,000) and bone grafting (AED 1,500 to 5,000 per site) are often extra. These are indicative ranges; ask for an itemised written quote.
+Q: How much is a single dental implant in Dubai?
+A: At private clinics a single implant with its abutment and crown usually costs AED 5,000 to 12,000. The post and abutment alone are about AED 3,000 to 8,000 and the crown AED 1,500 to 4,000. These are indicative ranges; ask for an itemised written quote.
+Q: How much does a bone graft cost in Dubai?
+A: Usually AED 1,500 to 5,000 per site, depending on the size of the defect and the graft material. A sinus lift costs AED 3,000 to 8,000 per side. Both are normally priced on top of the implant.
+Q: Why are some implants in Dubai advertised from AED 1,999?
+A: Low headline prices usually cover the implant post only, often from a value system, and leave out the abutment, crown, scan and any grafting. Ask for the all-in price of one finished tooth before you compare.
+Q: Does insurance in Dubai cover dental implants?
+A: Rarely in full. The basic plan generally excludes them, and employer plans with a dental benefit often exclude implants or cap them under an annual limit. If your plan pays anything, get pre-approval in writing first.
+Q: Which implant brands do Dubai clinics use?
+A: Clinics use a range of systems, from premium international brands such as Straumann and Nobel Biocare to lower-cost systems. The brand affects the price and how easily another dentist can source parts later, so ask which one you are getting.
+Q: Is it cheaper to get implants in Turkey than in Dubai?
+A: Headline prices abroad are often lower. But implants need several visits over months, and problems during healing are harder to manage from another country. Add return flights, time off and the cost of fixing a loose crown before comparing.
 Q: Do Dubai clinics offer All-on-4 or full-arch implants?
-A: Yes, some clinics offer fixed full-arch treatment, with indicative prices of AED 25,000 to 65,000 per arch. Ask about the surgeon's full-arch experience and get the temporary and final teeth priced separately in the quote.
-Q: Can I start implants in Dubai and finish abroad?
-A: It is possible but not ideal. Components differ between implant systems, so finishing with the same clinic, or at least the same system, avoids compatibility problems. Ask for your implant records in writing.
+A: Yes, some clinics offer fixed full-arch treatment, with indicative prices of AED 25,000 to 65,000 per arch. Ask about the surgeon's full-arch experience. The full mouth implants guide covers the cost per arch and what a quote should list.
 Q: Is the CBCT scan included in an implant consultation in Dubai?
-A: It depends on the clinic. Some include the scan in the consultation fee, others charge it separately or send you to an imaging centre. Ask when you book.
+A: It depends on the clinic. Some include the scan in the consultation fee, others charge AED 300 to 1,000 or send you to an imaging centre. Ask when you book.
+Q: Who is licensed to place implants in Dubai?
+A: Implants are placed by licensed dentists (DHA, or DHCC inside Dubai Healthcare City): often an oral surgeon, periodontist or prosthodontist, sometimes a general dentist with implant training. Check the dentist's licence title on the DHA professional search, then ask how many implants they place and how often.
 
 ## Invisalign & Clear Aligners in Dubai
 URL: https://www.appointpanda.ae/dubai/services/invisalign/
 
-Invisalign and other clear aligners are offered in Dubai by specialist orthodontists and by general dentists. Ask who will plan your case and whether they adjust the digital plan themselves or accept the manufacturer's automated set-up as it comes.
+Invisalign is offered in Dubai by specialist orthodontists and by general dentists. Ask who will plan your case and whether they adjust the digital plan themselves or accept the automated set-up as it comes.
 
-Quotes differ mainly in what they leave out. Check whether refinement trays, attachments, retainers and review visits are included, and how many trays the plan allows before extra charges apply. Monthly instalment plans are common; ask for the total figure in writing.
+Quotes differ mainly in what they leave out: refinement trays, attachments, retainers and review visits. Monthly instalment plans are common, so ask for the total figure in writing as well as the monthly one.
 
-Reviews are every 6 to 10 weeks for a year or more, so a clinic near home or work is easier to keep up with. If you travel often, ask whether the clinic can give you several sets of trays at once or check progress from photos between visits.
+Reviews run every 6 to 10 weeks for a year or more, so a clinic near home or work is easier to keep up with. If you travel often, ask whether the clinic can give you several sets of trays at once or check progress from photos between visits.
 
 Insurance: Orthodontic treatment for adults is rarely covered. Some family plans have a separate orthodontic limit for children, usually with age rules. Dubai's mandatory basic plans generally exclude routine dental care, so cover depends on your employer's plan.
 
 FAQ:
-Q: How much is Invisalign in Dubai?
-A: Indicative private-clinic prices are AED 6,000 to 12,000 for a short course, AED 10,000 to 16,000 for moderate cases and AED 14,000 to 25,000 for comprehensive treatment. Retainers add AED 800 to 2,500 if they are not included.
-Q: Is Invisalign cheaper in Dubai than in the UK?
-A: Prices overlap. Some Dubai quotes are lower and some higher than typical UK private prices, and the difference depends more on the length of the course and what is included than on the country. Compare itemised quotes.
-Q: Do Dubai clinics offer aligner brands other than Invisalign?
-A: Yes. Several clinics offer other clear aligner systems, sometimes at lower cost. How carefully the clinician plans and monitors the case matters more than the brand.
-Q: Can I pay for aligners in instalments in Dubai?
-A: Instalment plans spread over the treatment period are commonly offered, and some card providers offer instalments too. Ask for the total cost in writing before signing.
-Q: How many hours a day do I need to wear aligners?
-A: Align Technology advises 20 to 22 hours a day. Take them out only to eat, drink anything other than water, and clean your teeth.
+Q: How much does Invisalign cost in Dubai?
+A: Indicative private-clinic prices are AED 6,000 to 12,000 for Express or Lite, AED 10,000 to 16,000 for Moderate and AED 14,000 to 25,000 for Comprehensive. Retainers add AED 800 to 2,500 if they are not included.
+Q: What is the cheapest Invisalign in Dubai?
+A: The lowest prices are for Express or Lite, about AED 6,000 to 12,000, and they only suit minor crowding or spacing. Other aligner brands can cost less. To compare fairly, ask each clinic for the package, refinements and retainers in one written total.
+Q: Does insurance in Dubai cover Invisalign?
+A: Adult aligners are rarely covered. The basic plan excludes orthodontics, and family plans with an orthodontic benefit usually limit it to children, with a cap and pre-approval. Check your policy wording before assuming any cover.
+Q: Is an orthodontist or a general dentist better for Invisalign in Dubai?
+A: For minor crowding, an experienced general dentist can do well. For bite problems, missing teeth or teenagers, a specialist orthodontist is usually the safer choice. You can check either on the DHA Sheryan medical directory.
+Q: What is included in an Invisalign package in Dubai?
+A: Usually the scan, ClinCheck plan, aligners, attachments and review visits. Refinements and retainers vary most between clinics, so ask for a written list of what is in the price.
+Q: Are cheaper aligner brands as good as Invisalign?
+A: For mild cases they can work well. How carefully the clinician plans and monitors the treatment matters more than the brand. Check what happens, and what it costs, if you need more trays.
+Q: Can I pay for Invisalign in instalments in Dubai?
+A: Instalment plans spread over the treatment are commonly offered, and some card providers offer instalments too. Ask for the total cost in writing before signing.
+Q: How do I find an Invisalign provider near me in Dubai?
+A: Use the "Near me" button at the top of this page, or open the area pages below. Choose a clinic you can reach every 6 to 10 weeks for a year or more, close to home or work.
 
 ## Braces in Dubai
 URL: https://www.appointpanda.ae/dubai/services/braces/
 
-Specialist orthodontists and general dentists both fit braces in Dubai. For a child, an orthodontist's assessment helps decide whether to start early or wait until more adult teeth have come through, and a second opinion before a long course is reasonable.
+Specialist orthodontists and general dentists both fit braces in Dubai. For a child, an orthodontist's assessment helps decide whether to start early or wait for more adult teeth, and a second opinion before a two-year course is reasonable.
 
-Adjustment visits are every 4 to 8 weeks for one to two years, often after school. Ask how easy it is to get late-afternoon slots and what happens if a bracket breaks between visits, including whether repair visits are charged.
+Adjustments every 4 to 8 weeks usually fall after school, and those slots go first. Ask how easy late-afternoon appointments are to get and what happens if a bracket breaks between visits.
 
-Quotes vary in what they cover. Check whether the price includes records (X-rays, photos and scans), all adjustment visits, emergency repairs and retainers, and whether payment can be spread over the course.
+Some employer family plans pay towards children's braces, but only with pre-approval before the braces go on. Start that paperwork as soon as you have the treatment plan.
 
 Insurance: Orthodontic treatment for adults is rarely covered. Some family plans have a separate orthodontic limit for children, usually with age rules. Dubai's mandatory basic plans generally exclude routine dental care, so cover depends on your employer's plan.
 
 FAQ:
-Q: How much do braces cost in Dubai?
+Q: How much are braces in Dubai?
 A: Indicative private-clinic prices for a full course are AED 6,000 to 12,000 for metal braces, AED 9,000 to 16,000 for ceramic or self-ligating braces and AED 18,000 to 35,000 for lingual braces. Retainers may add AED 800 to 2,500.
-Q: Do I need a DHA-licensed orthodontist for braces?
-A: Any dentist treating you in Dubai must hold a DHA licence, or a Dubai Healthcare City licence inside the free zone. Orthodontist is a separate specialist category. General dentists can fit braces, but for children and complex bites a specialist orthodontist is often the safer choice.
-Q: Are ceramic braces popular in Dubai?
-A: Adults often choose ceramic or lingual braces because they are less visible. Both cost more than metal braces, and ceramic brackets can stain with frequent coffee or tea.
+Q: Are braces cheaper than Invisalign in Dubai?
+A: Metal braces usually are: about AED 6,000 to 12,000, against AED 14,000 to 25,000 for a Comprehensive Invisalign course. Ceramic braces and shorter aligner courses overlap in price.
+Q: Does insurance in Dubai cover braces for children?
+A: Some employer family plans include an orthodontic benefit for children, usually with an age limit, a cap and pre-approval. The basic plan generally excludes braces, and adult braces are rarely covered.
+Q: How often are braces adjusted in Dubai clinics?
+A: Every 4 to 8 weeks, depending on the stage of treatment and the bracket system. Visits are usually short. Book after-school slots early, as they fill first.
+Q: Do I need a specialist orthodontist in Dubai?
+A: Every dentist in Dubai must be licensed by the DHA, or the Dubai Healthcare City Authority inside the free zone. Orthodontist is a separate specialist category. For children and complex bites a specialist is often the safer choice; simple adult cases are often handled well by experienced general dentists.
+Q: What are Myobraces and who offers them in Dubai?
+A: Myobrace is a removable pre-orthodontic appliance for children, worn for an hour or two a day and overnight with exercises. Some Dubai clinics offer it. Ask an orthodontist whether it suits your child and what happens if braces are still needed later.
 Q: What happens if a bracket breaks?
-A: Call the clinic. Most repairs are quick and can wait for your next convenient slot unless a wire is causing pain. Ask whether repair visits are included in your quote.
+A: Call the clinic. Most repairs are quick and can wait for your next convenient slot unless a wire is causing pain; orthodontic wax covers a sharp end in the meantime. Ask whether repair visits are in your quote.
+Q: Can adults get braces in Dubai?
+A: Yes. Healthy gums matter more than age. Many adults choose ceramic or lingual braces, or aligners, because they show less.
 
 ## Veneers in Dubai
 URL: https://www.appointpanda.ae/dubai/services/veneers/
 
 Veneer prices in Dubai vary widely, and a low headline price is often for composite rather than porcelain, or leaves out the mock-up, temporaries or the lab fee. Ask each clinic to state the material, the number of teeth and what is included per tooth.
 
-Ask to see the dentist's own before-and-after cases, ideally of patients with a similar starting point, and look at the proposed shade in daylight. Approve a mock-up before any enamel is removed, and take time to decide between the consultation and the preparation visit.
+Look at the proposed shade in daylight, not only under the clinic lights, and approve a mock-up before any enamel is removed. Take time to decide between the consultation and the preparation visit.
 
 Visitors sometimes plan veneers during a short stay. Porcelain veneers need two or three visits over one to three weeks, and the bite is often checked again a week or two after bonding, so plan to be in Dubai for the whole course or choose composite.
 
 Insurance: Cosmetic treatment is generally excluded from insurance, so plan to pay for it yourself and ask for a written quote. Dubai's mandatory basic plans generally exclude routine dental care, so cover depends on your employer's plan.
 
 FAQ:
-Q: How much are veneers in Dubai?
+Q: How much do veneers cost in Dubai per tooth?
 A: Indicative private-clinic prices are AED 800 to 2,000 per tooth for composite, AED 2,000 to 4,500 for porcelain and AED 2,000 to 5,000 for E.max. Six porcelain or E.max veneers usually come to AED 12,000 to 30,000.
+Q: What is the price of E.max veneers in Dubai?
+A: Usually AED 2,000 to 5,000 per tooth at private clinics. The lab, the dentist and whether a mock-up and temporaries are included explain most of the spread.
+Q: Are composite veneers in Dubai worth it?
+A: They suit small changes and tighter budgets: AED 800 to 2,000 per tooth, done in one visit, often with little or no drilling. Expect polishing from time to time and replacement after about 5 to 7 years.
+Q: Does insurance cover veneers in Dubai?
+A: Generally not, because veneers are cosmetic. If a tooth is broken and needs restoring, part of the cost may be considered under a dental benefit with pre-approval.
 Q: Why do veneer prices in Dubai vary so much?
 A: Material, the lab, the dentist's experience and whether a mock-up and temporaries are included all change the price. Compare quotes for the same material and number of teeth.
 Q: Can I get veneers in one day in Dubai?
 A: Composite veneers can be done in one visit. Porcelain veneers made by a lab usually take one to three weeks, unless the clinic mills them on site.
-Q: Is it cheaper to get veneers in Turkey than in Dubai?
-A: Headline prices abroad can be lower, but follow-up is harder if a veneer chips or debonds, and a short trip limits time for a mock-up and adjustments. Consider the cost of repairs and return trips as well as the first quote.
+Q: Veneers in Dubai vs Turkey: what is different?
+A: Headline prices abroad can be lower, but a short trip leaves little time for a mock-up and adjustments, and follow-up is harder if a veneer chips or comes off. Count repairs and return trips as well as the first quote.
+Q: How do I find a veneers clinic near me in Dubai?
+A: Use the "Near me" button at the top of this page, or open the area pages below. Porcelain veneers need two or three visits, so a clinic close to home or work saves time.
+Q: How do I choose a veneers dentist in Dubai?
+A: Look for someone who shows you photos of their own cases, makes a mock-up on your teeth before any drilling, and names the material and lab in writing. Check the licence title on the DHA professional search; a prosthodontist has specialist training in this work. Be wary of a plan that treats more teeth than you asked about.
 
 ## Hollywood Smile in Dubai
 URL: https://www.appointpanda.ae/dubai/services/hollywood-smile/
 
-In Dubai the term "Hollywood smile" covers anything from composite bonding on a few front teeth to porcelain veneers or crowns on 20 teeth, so two quotes with the same name can describe very different treatments. Ask each clinic for the number of teeth, the material and the price per tooth.
+In Dubai the term "Hollywood smile" covers anything from composite bonding on a few front teeth to porcelain veneers or crowns on 20 teeth, so two quotes with the same name can describe very different treatment. Ask each clinic for the number of teeth, the material and the price per tooth.
 
-Ask whether whitening, gum contouring or a short course of aligners would let you treat fewer teeth, and why each tooth in the plan is included. Approve a mock-up of the shape and shade before any enamel is removed, and look at the shade in daylight.
+Ask whether whitening, gum contouring or a short course of aligners would let you treat fewer teeth, and why each tooth in the plan is included.
 
 If you are visiting Dubai for treatment, allow for the full course: the design and mock-up visit, preparation, two or three weeks of temporaries while the lab works, and a bite check after bonding. Ask what happens, and who pays, if a veneer chips after you leave.
 
 Insurance: Cosmetic treatment is generally excluded from insurance, so plan to pay for it yourself and ask for a written quote. Dubai's mandatory basic plans generally exclude routine dental care, so cover depends on your employer's plan.
 
 FAQ:
-Q: How much does a Hollywood smile cost in Dubai?
+Q: How much is a Hollywood smile in Dubai?
 A: Indicative private-clinic prices are AED 12,000 to 40,000 for composite on 16 to 20 teeth, AED 20,000 to 50,000 for porcelain or E.max on 10 upper teeth, and AED 32,000 to 100,000 for porcelain or E.max on 16 to 20 teeth.
+Q: Why do Hollywood smile prices in Dubai vary so much?
+A: The number of teeth, the material, the lab and the dentist all change the price, and some packages include whitening or a trial smile while others do not. Compare the price per tooth for the same material.
+Q: What is the cheapest way to get a Hollywood smile in Dubai?
+A: Treat fewer teeth, or use composite. Whitening plus bonding on a few front teeth, or veneers on the 8 to 10 teeth that show, often costs far less than a 20-tooth plan. Ask whether the lower teeth really need treating.
 Q: How many teeth does a Hollywood smile cover?
 A: It depends on how wide your smile is. Many people show 8 to 10 upper teeth when they smile, so treating those may be enough. Plans with 16 to 20 teeth include lower teeth as well. Ask why each tooth is included.
 Q: How long do I need to stay in Dubai for a Hollywood smile?
 A: For porcelain or E.max, plan on two to four weeks once the design is agreed, with three to five visits. Composite can often be finished in one or two long visits.
+Q: Is a Hollywood smile cheaper in Turkey than in Dubai?
+A: Headline prices are often lower. A short trip leaves little time for a trial smile and adjustments, though, and repairs mean another flight. Ask any clinic what their guarantee covers once you have gone home.
+Q: Does insurance cover a Hollywood smile in Dubai?
+A: No, as a rule: it is cosmetic. Fillings or gum treatment needed beforehand may be covered under a dental benefit, so ask the clinic to price that work separately.
 Q: Is a Hollywood smile with crowns different from veneers?
 A: Crowns cover the whole tooth and need more of it removed; veneers cover the front. Crowns may suit heavily filled or broken teeth, while veneers keep more natural tooth. Ask why the clinic recommends one over the other for each tooth.
+Q: What should a Hollywood smile quote include?
+A: The number of teeth, veneers or crowns for each, the material (composite, porcelain or E.max), the smile design and mock-up, temporaries, any whitening of untreated teeth, a night guard, and review visits. Ask too what the clinic charges to repair or replace a veneer that chips in the first years.
 
 ## Teeth Whitening in Dubai
 URL: https://www.appointpanda.ae/dubai/services/teeth-whitening/
 
-Whitening offers in Dubai are often sold by the name of the system, such as "laser" or a branded lamp. The light matters less than the peroxide gel and how carefully the gums are protected. Ask which gel and concentration the clinic uses and whether custom trays for top-ups are included.
+Whitening offers in Dubai are often sold by the name of the system, such as "laser" or a branded lamp. The light matters less than the peroxide gel and how carefully the gums are protected, so ask which gel and strength the clinic uses and whether custom trays for top-ups are included.
 
-A check-up and a scale and polish should come before whitening, so decay and tartar are dealt with first. Offers that skip the examination are cheaper, but whitening over untreated decay or exposed roots can be painful. Ask whether the cleaning is in the price.
+A check-up and a scale and polish should come before whitening, so decay and tartar are dealt with first. Whitening over untreated decay or exposed roots can be painful. Ask whether the cleaning is in the price.
 
-Clinics near offices in Downtown and Business Bay can often fit an in-clinic session into a long lunch break or an evening. If you have crowns, veneers or fillings on front teeth, ask how they will match afterwards, because they do not whiten.
+Clinics near offices in Downtown and Business Bay can often fit an in-chair session into a long lunch break or an evening. If you have crowns, veneers or fillings on front teeth, ask how they will match afterwards, because they do not whiten.
 
 Insurance: Cosmetic treatment is generally excluded from insurance, so plan to pay for it yourself and ask for a written quote. Dubai's mandatory basic plans generally exclude routine dental care, so cover depends on your employer's plan.
 
 FAQ:
 Q: How much is teeth whitening in Dubai?
-A: Indicative private-clinic prices are AED 700 to 1,800 for take-home trays, AED 1,200 to 3,000 for an in-clinic session and AED 1,800 to 4,000 for both. A scale and polish beforehand costs AED 250 to 800 if not included.
-Q: Is laser teeth whitening in Dubai better?
-A: The light or "laser" used in some systems is mainly there to speed the gel up. The result depends mostly on the peroxide gel, the time it is applied and your starting shade. Ask the clinic what results to expect for your teeth.
-Q: How long does an in-clinic whitening session take?
-A: Usually 60 to 90 minutes, including protecting the gums. You may be asked to avoid strongly coloured food and drink for about 48 hours afterwards.
-Q: Is whitening from a salon safe?
-A: Professional-strength whitening should follow a dental examination. Salon treatments may skip that check. If you have decay, gum problems or sensitive teeth, see a licensed dentist first.
+A: Indicative private-clinic prices are AED 700 to 1,800 for take-home trays, AED 1,200 to 3,000 for an in-chair session and AED 1,800 to 4,000 for both. A scale and polish beforehand costs AED 250 to 800 if it is not included.
+Q: How much is Zoom whitening in Dubai?
+A: Zoom is an in-chair system, so expect prices within the in-chair range of about AED 1,200 to 3,000 per session, more if take-home trays are added. Ask whether the cleaning and trays are included.
+Q: Is laser teeth whitening in Dubai worth it?
+A: The laser or light mainly speeds the gel up. The result depends on the peroxide gel, how long it is applied and your starting shade. Ask the clinic what change to expect for your teeth before paying for a premium system.
+Q: Can salons whiten teeth in Dubai?
+A: Some salons and spas advertise whitening. Clinical-strength gel should only be used after a dental examination, under a licensed dentist. If you have decay, gum problems or sensitive teeth, see a dentist first.
+Q: Does insurance cover teeth whitening in Dubai?
+A: No. Whitening is cosmetic. The check-up and cleaning beforehand may be covered by an employer plan with a dental benefit, so ask the clinic to bill them separately.
+Q: Where can I get teeth whitening near Dubai Mall?
+A: There are dental clinics in Downtown Dubai and Business Bay, a short taxi ride from Dubai Mall and near the Burj Khalifa/Dubai Mall metro station. Use the Downtown Dubai area page to see clinics listed there, and phone to confirm whitening slots.
+Q: Does whitening make teeth sensitive?
+A: It can, for a day or two. Take-home trays with a lower-strength gel, a desensitising toothpaste beforehand and shorter sessions help. Tell the dentist if your teeth are already sensitive.
+Q: How long does teeth whitening last?
+A: It fades gradually, faster with coffee, tea or smoking. Occasional top-ups with your custom trays keep the shade. Crowns, veneers and fillings stay the colour they were made.
 
 ## Root Canal Treatment in Dubai
 URL: https://www.appointpanda.ae/dubai/services/root-canal/
 
-In Dubai, root canals are done by general dentists and by specialist endodontists. A general dentist routinely treats front teeth and straightforward premolars. For molars, curved canals or a tooth that has had a root canal before, ask whether the clinic has an endodontist who works with a microscope.
+In Dubai, root canals are done by general dentists and by specialist endodontists. A general dentist routinely treats front teeth and straightforward premolars; for molars, curved canals or a tooth treated before, ask whether the clinic has an endodontist who works with a microscope.
 
 Ask for the price of the root canal and the crown together, because back teeth usually need a crown within a few weeks to stop them cracking. Some quotes also leave out the X-rays and the temporary filling between visits.
 
@@ -927,63 +1221,81 @@ If you are in pain, say so when you call. Clinics can usually relieve pain on th
 Insurance: Restorative work such as fillings, root canals and crowns is commonly part of a dental benefit, with a co-payment and an annual limit. Crowns are sometimes covered at a lower rate. Dubai's mandatory basic plans generally exclude routine dental care, so cover depends on your employer's plan.
 
 FAQ:
-Q: How much is a root canal in Dubai?
+Q: How much does a root canal cost in Dubai?
 A: Indicative private-clinic prices are AED 1,000 to 2,500 for a front tooth, AED 1,300 to 3,000 for a premolar, AED 1,800 to 4,500 for a molar and AED 2,500 to 6,000 for retreatment. The crown is usually extra.
-Q: Should I see an endodontist in Dubai?
-A: For molars, retreatments or complex canals, an endodontist is a good choice. Simple front-tooth root canals are routinely done by general dentists.
-Q: Does insurance in Dubai cover root canals?
+Q: How much is a molar root canal in Dubai?
+A: Usually AED 1,800 to 4,500 at private clinics, plus AED 1,200 to 4,500 for the crown most molars need afterwards. An endodontist may charge towards the upper end.
+Q: How much is a crown after a root canal in Dubai?
+A: AED 1,200 to 4,500 depending on the material, plus AED 300 to 1,200 if a core build-up or post is needed. Ask for the root canal and crown to be quoted together.
+Q: Does insurance in Dubai cover root canal treatment?
 A: Employer plans with a dental benefit often do, with a co-payment and an annual limit. The basic mandatory plan generally covers only emergency pain relief. Ask the clinic to request pre-approval for the root canal and the crown.
-Q: Can a root canal be done in one visit?
-A: Often, yes, if there is no significant infection. Otherwise it may take two visits, with medicine placed in the tooth in between.
+Q: Should I see an endodontist or a general dentist in Dubai?
+A: For molars, retreatments or complex canals, an endodontist is a good choice. Simple front-tooth root canals are routinely done by general dentists.
+Q: Can I get a same-day root canal in Dubai?
+A: Often, yes, if there is no significant infection. Many clinics can at least relieve the pain on the day you call. With an abscess, treatment may take two visits.
+Q: Does a root canal hurt?
+A: It is done under local anaesthetic, so it should feel much like a filling. The tooth is often tender for a few days afterwards, and normal pain relief usually manages it.
+Q: How do I find a root canal specialist near me in Dubai?
+A: Use the "Near me" button at the top of this page, or open the area pages below. Ask each clinic whether an endodontist works there and on which days.
 
 ## Teeth Cleaning (Scale & Polish) in Dubai
 URL: https://www.appointpanda.ae/dubai/services/teeth-cleaning/
 
-Cleaning is often the first visit with a new clinic in Dubai, so it is a practical way to try a clinic before you need larger treatment. Ask whether the price includes the dentist's examination and X-rays or covers the hygienist's cleaning only.
+Cleaning is often the first visit with a new clinic in Dubai, which makes it a practical way to try a clinic before you need larger treatment. Ask whether the price includes the dentist's examination and X-rays or covers the cleaning only.
 
-Some clinics sell AirFlow or "guided biofilm therapy" as a premium clean. It uses a powder and water spray to remove stain and plaque and can feel gentler, but a standard scale and polish removes tartar too. Ask which one the clinic recommends for you and why.
-
-If your gums bleed or the hygienist finds deep pockets, you may be offered deep cleaning, charged per quadrant over more than one visit. Ask for the gum measurements and a written plan before agreeing.
+If your gums bleed or the hygienist finds deep pockets, you may be offered deep cleaning, charged per quarter of the mouth over more than one visit. Ask to see the gum measurements and get a written plan before agreeing.
 
 Insurance: Check-ups and cleaning are the treatments most often included when a plan has a dental benefit, usually once or twice a year. Dubai's mandatory basic plans generally exclude routine dental care, so cover depends on your employer's plan.
 
 FAQ:
 Q: How much is teeth cleaning in Dubai?
-A: Indicative private-clinic prices are AED 250 to 800 for a scale and polish, AED 400 to 1,000 for AirFlow, AED 350 to 1,000 for a check-up with cleaning and X-rays, and AED 200 to 750 per quadrant for deep cleaning.
+A: Indicative private-clinic prices are AED 250 to 800 for a scale and polish, AED 400 to 1,000 for AirFlow, AED 350 to 1,000 for a check-up with cleaning and X-rays, and AED 200 to 750 per quarter of the mouth for deep cleaning.
 Q: Does insurance in Dubai cover a scale and polish?
 A: Employer plans with a dental benefit often cover one or two cleanings a year. The basic mandatory plan generally does not. Ask the clinic to check your cover before the visit.
-Q: Is AirFlow better than a normal cleaning?
-A: AirFlow removes stain and soft plaque well, and some people find it more comfortable. Hard tartar may still need an ultrasonic scaler. Both are acceptable ways to clean teeth; ask what your gums need.
+Q: How much is a deep cleaning in Dubai?
+A: Usually AED 200 to 750 per quarter of the mouth. Deep cleaning treats gum disease, so the gum disease treatment guide has the full prices and what to ask.
+Q: Do Dubai clinics have dental hygienists?
+A: Some clinics employ licensed dental hygienists; in others the dentist does the cleaning. Both are fine. Ask when you book who will see you.
+Q: Is AirFlow cleaning available in Dubai?
+A: Yes, some clinics offer AirFlow or guided biofilm therapy, usually for AED 400 to 1,000. It removes stain and soft plaque well; hard tartar may still need an ultrasonic scaler.
 Q: How often should I get my teeth cleaned?
 A: Every six months suits most people. Your dentist may suggest every three to four months if you have gum disease or build tartar quickly, or a longer gap if your gums are healthy.
+Q: Does teeth cleaning whiten teeth?
+A: It removes surface stain from coffee, tea and smoking, so teeth often look brighter. It does not change the natural colour of the tooth; that needs whitening.
+Q: Where can I get teeth cleaning near me in Dubai?
+A: Use the "Near me" button at the top of this page, or open the area pages below. If you have insurance with a dental benefit, check that the clinic is in your network first.
 
 ## Emergency Dentist in Dubai
 URL: https://www.appointpanda.ae/dubai/services/emergency-dentist/
 
-Phone before you travel. Describe the problem, ask whether a dentist can see you today and ask the consultation fee, including any out-of-hours surcharge. Opening hours vary between clinics, and some open late in the evening or at weekends, so use the clinic's own phone line to confirm.
+Phone before you travel. Describe the problem, ask whether a dentist can see you today and ask the consultation fee, including any out-of-hours surcharge. Hours vary between clinics, so use the clinic's own phone line to confirm.
 
-Dubai traffic at peak hours can add half an hour to a journey across the city, so the nearest clinic that can see you is usually the better choice than a preferred clinic further away. Bring your Emirates ID, insurance card and a list of any medicines you take.
-
-For a knocked-out adult tooth, hold it by the crown, put it back in the socket straight away if you can, or keep it in milk, and get to a dentist within 30 minutes. Go to a hospital emergency department or call 998 if swelling spreads towards the eye or neck, you have difficulty breathing or swallowing, or there is a serious facial injury.
+Dubai traffic at peak hours can add half an hour to a journey across the city, so the nearest clinic that can see you is usually a better choice than a favourite clinic further away. Bring your Emirates ID or passport, your insurance card and a list of any medicines you take.
 
 Insurance: Emergency treatment to relieve pain or control infection is the dental care most often covered, including under some basic plans. Follow-up work is usually assessed separately. Dubai's mandatory basic plans generally exclude routine dental care, so cover depends on your employer's plan.
 
 FAQ:
+Q: Are there 24-hour dentists in Dubai?
+A: Hours change, so we do not label any clinic as open 24 hours. Some private clinics open late and at weekends; phone first. For serious swelling, bleeding or injury at night, go to a hospital emergency department or call 998.
+Q: How much does an emergency dentist cost in Dubai?
+A: Indicative private-clinic prices are AED 200 to 800 for the consultation and X-ray. Treatment on the day costs extra: AED 300 to 1,500 for pain relief or draining an abscess, or AED 300 to 1,000 for a simple extraction.
 Q: Can I get an emergency dentist in Dubai on a Friday or Sunday?
 A: Some private clinics open at weekends and some open late in the evening, but hours vary. Phone the clinic to confirm before you travel. For serious swelling or trauma, hospital emergency departments are open around the clock.
-Q: How much does an emergency dentist cost in Dubai?
-A: Indicative private-clinic prices are AED 200 to 800 for the consultation and X-ray. Treatment on the day costs extra: AED 300 to 1,500 for pain relief or draining an abscess, or AED 400 to 1,200 for a simple extraction.
+Q: Which hospitals in Dubai treat dental emergencies?
+A: Hospital emergency departments, government and private, treat facial swelling, injury and bleeding at any hour, and Rashid Hospital runs Dubai's main trauma centre. For toothache alone, a dental clinic is usually quicker.
+Q: Will my Dubai insurance cover emergency dental care?
+A: Emergency treatment to relieve pain or treat infection is the dental care most often covered, including under the basic plan. Follow-up treatment may not be. Check your policy and ask the clinic about direct billing.
+Q: What should a tourist do for a dental emergency in Dubai?
+A: Phone a nearby private clinic, bring your passport and travel insurance details, and expect to pay and claim later. Ask for an itemised receipt and a dentist's report. For serious swelling or injury, go to a hospital emergency department.
 Q: What should I do if a tooth is knocked out?
 A: Hold it by the crown, not the root. Rinse briefly if dirty and put it back in the socket if you can, or keep it in milk. Get to a dentist within 30 minutes. Do not replant a baby tooth.
-Q: Will my Dubai insurance cover emergency dental care?
-A: Emergency treatment to relieve pain or treat infection is the dental care most often covered, including under the basic plan. Follow-up treatment may not be covered. Check your policy and ask the clinic about direct billing.
 Q: When should I go to hospital instead of a dentist?
 A: Go to a hospital emergency department or call 998 if swelling is spreading to your eye or neck, you have difficulty breathing or swallowing, bleeding will not stop, or you have a serious injury to the face or head.
 
 ## Children's Dentistry in Dubai
 URL: https://www.appointpanda.ae/dubai/services/pediatric-dentistry/
 
-In Dubai, children are seen by specialist pediatric dentists and by family dentists. For routine check-ups a family dentist is usually fine. For very young, anxious or medically complex children, or treatment that may need sedation, a pediatric dentist is trained for that work.
+In Dubai, children are seen by specialist pediatric dentists and by family dentists. For routine check-ups a family dentist who sees children often is usually fine. For very young, anxious or medically complex children, or treatment that may need sedation, a pediatric dentist is trained for that work.
 
 After-school and weekend appointments go quickly, so book the next check-up as you leave. Ask whether a parent can stay in the room and how the clinic handles a nervous first visit.
 
@@ -992,42 +1304,54 @@ If your child needs extensive treatment, a clinic may suggest sedation or a gene
 Insurance: Family plans with dental benefits usually include children's check-ups and basic treatment. Dubai's mandatory basic plans generally exclude routine dental care, so cover depends on your employer's plan.
 
 FAQ:
-Q: How much is a children's dentist in Dubai?
+Q: How much is a children's dental check-up in Dubai?
 A: Indicative private-clinic prices are AED 200 to 500 for a check-up, AED 100 to 300 for fluoride varnish, AED 150 to 400 per tooth for sealants and AED 300 to 900 for a baby-tooth filling. Treatment under general anaesthetic can cost AED 4,000 to 15,000 including facility fees.
-Q: Do I need a specialist pediatric dentist in Dubai?
-A: For routine check-ups a family dentist is fine. For very young, anxious or medically complex children, or treatment that may need sedation, a pediatric specialist is helpful. You can check the licence category on the DHA register.
+Q: How much are dental sealants in Dubai?
+A: Usually AED 150 to 400 per tooth. The dental sealants guide covers the cost and how long they last.
+Q: How do I find a DHA-licensed pediatric dentist in Dubai?
+A: Search the dentist's name in the DHA Sheryan medical directory, or the Dubai Healthcare City Authority register for Healthcare City clinics. A pediatric specialist is licensed in pediatric dentistry.
 Q: When should my child first see a dentist?
 A: When the first tooth appears or by the first birthday, as advised by the American Academy of Pediatric Dentistry. Early visits are short and help the child get used to the clinic.
 Q: Does family insurance in Dubai cover children's dental care?
 A: Plans with a dental benefit often cover check-ups and basic treatment for children. The basic mandatory plan generally does not include routine dental care. Check your policy wording.
+Q: Where are children treated under general anaesthetic in Dubai?
+A: In hospitals and day-surgery facilities licensed for it, with an anaesthetist. Ask the dentist where they operate, and get a written estimate including facility fees (AED 4,000 to 15,000) and your insurer's pre-approval.
+Q: Are there pediatric dentists open at weekends in Dubai?
+A: Some clinics offer weekend appointments, and these slots fill quickly. Book the next check-up as you leave each visit.
+Q: How do I find a kids dentist near me in Dubai?
+A: Use the "Near me" button at the top of this page, or open the area pages below. A clinic near home or school makes six-monthly check-ups easier to keep.
 
 ## Wisdom Tooth Removal in Dubai
 URL: https://www.appointpanda.ae/dubai/services/wisdom-tooth-removal/
 
-An X-ray, and sometimes a CBCT scan, shows whether a wisdom tooth needs a simple or a surgical extraction. Ask for the quote after the scan, because the price depends on how the tooth is positioned and how close it sits to the nerve.
-
-Impacted wisdom teeth in Dubai are removed by oral surgeons and by general dentists with surgical experience. If the tooth is deeply buried or close to the nerve, ask whether an oral and maxillofacial surgeon will do it.
+An X-ray, and sometimes a CBCT scan, shows whether a wisdom tooth needs a simple or a surgical extraction. Ask for the quote after the imaging, because the price depends on how the tooth sits and how close it is to the nerve.
 
 Book surgical removal before a weekend or a few quieter days at work, because swelling usually peaks on day two or three. If you want all four removed at once under sedation, ask whether that suits your case and where the sedation will be given.
 
 Insurance: Surgical treatment is covered by some dental benefits when it is medically necessary, often with pre-approval. Implants in particular are frequently excluded or capped. Dubai's mandatory basic plans generally exclude routine dental care, so cover depends on your employer's plan.
 
 FAQ:
-Q: How much is wisdom tooth removal in Dubai?
+Q: How much is wisdom tooth extraction in Dubai?
 A: Indicative private-clinic prices are AED 500 to 1,500 for a simple extraction, AED 1,200 to 3,000 for surgical removal of a partly erupted tooth and AED 2,000 to 4,500 for a tooth impacted in bone. IV sedation adds AED 1,000 to 3,000.
-Q: Do I need an oral surgeon in Dubai to remove a wisdom tooth?
-A: Not always. General dentists remove straightforward wisdom teeth. For deeply impacted teeth or teeth close to the nerve, an oral surgeon is often recommended. You can check the licence category on the DHA register.
-Q: How many days off work do I need?
-A: Expect to take one to three days off after surgical removal. Swelling usually peaks around day two or three. A simple extraction often needs no more than the rest of the day.
+Q: How much is surgical wisdom tooth removal in Dubai?
+A: Usually AED 1,200 to 3,000 per tooth if it is partly through or under the gum, and AED 2,000 to 4,500 if it is impacted in bone. A CBCT scan (AED 300 to 1,000) may be added if the root is near the nerve.
+Q: Should I see an oral surgeon in Dubai for an impacted wisdom tooth?
+A: Not always. General dentists remove many partly erupted wisdom teeth. For deeply impacted teeth or roots close to the nerve, an oral and maxillofacial surgeon is often recommended. You can check the licence category in the DHA Sheryan directory.
+Q: Can I have wisdom teeth removed under sedation in Dubai?
+A: Yes. IV sedation (AED 1,000 to 3,000) is offered in facilities licensed for it, and general anaesthetic in hospitals or day-surgery units. Ask who gives the sedation and where.
 Q: Does insurance in Dubai cover wisdom tooth removal?
 A: It depends on your plan. Employer plans with a dental benefit often cover medically necessary removal with pre-approval. The basic plan generally covers only emergency care.
+Q: How many days off work do I need?
+A: Expect one to three days off after surgical removal. Swelling usually peaks around day two or three. A simple extraction often needs no more than the rest of the day.
+Q: Do all wisdom teeth need to come out?
+A: No. A wisdom tooth that is fully through, healthy and easy to clean can often stay. Removal is usually advised for repeated infection, decay that cannot be fixed, or damage to the neighbouring tooth.
+Q: Where can I get wisdom tooth removal near me in Dubai?
+A: Use the "Near me" button at the top of this page, or open the area pages below. Choose a clinic close to home: you may want to go straight home afterwards, and someone should take you if you have sedation.
 
 ## Dental Crowns in Dubai
 URL: https://www.appointpanda.ae/dubai/services/dental-crowns/
 
-Some Dubai clinics mill crowns on site and fit them the same day, while others send the work to a dental lab, which means a temporary crown for one to two weeks. Same-day crowns are convenient if you are short of time; lab-made crowns may suit front teeth where shade matching is harder.
-
-Ask which material the dentist recommends for this tooth and why. Zirconia is very strong for back teeth, while E.max and layered porcelain are often chosen for front teeth. Check whether a core build-up or post (AED 300 to 1,200) is needed and included.
+Some Dubai clinics mill crowns on site and fit them the same day, while others send the work to a dental lab, which means a temporary crown for one to two weeks. Same-day crowns suit people short on time; a lab-made crown may suit a front tooth where shade matching is harder.
 
 If the crown follows a root canal, ask for both to be priced together and whether the same dentist will do both. Ask what the guarantee covers if the crown chips or comes loose.
 
@@ -1036,9 +1360,17 @@ Insurance: Restorative work such as fillings, root canals and crowns is commonly
 FAQ:
 Q: How much is a dental crown in Dubai?
 A: Indicative private-clinic prices per crown are AED 1,200 to 2,500 for porcelain fused to metal, AED 1,500 to 3,500 for zirconia, AED 1,800 to 4,500 for E.max and AED 1,800 to 4,000 for a same-day milled crown.
+Q: How much is a zirconia crown in Dubai?
+A: Usually AED 1,500 to 3,500 for full zirconia, and up to about AED 4,500 for layered zirconia on a front tooth. A core build-up adds AED 300 to 1,200 if needed.
+Q: How much is an E.max crown in Dubai?
+A: Usually AED 1,800 to 4,500 at private clinics. E.max is often chosen for front teeth because it lets light through like natural enamel.
 Q: Which is better, zirconia or E.max?
 A: Zirconia is stronger and often used on back teeth and for people who grind. E.max is more translucent and often chosen for front teeth. Your dentist should explain the choice for each tooth.
 Q: Can I get a same-day crown in Dubai?
-A: Some clinics mill crowns on site and fit them in one visit of a few hours. Ask when booking whether the clinic has this option and whether it suits your tooth.
+A: Some clinics mill crowns on site and fit them in one visit of a few hours, usually for AED 1,800 to 4,000. Ask when booking whether the clinic has this option and whether it suits your tooth.
+Q: Is a crown after root canal included in the Dubai price?
+A: Usually not. Root canal quotes in Dubai normally exclude the crown, which costs AED 1,200 to 4,500. Ask for both, and any build-up, in one written quote.
 Q: Does insurance in Dubai cover crowns?
 A: Employer plans with a dental benefit often cover crowns needed to restore a damaged tooth, with pre-approval and a co-payment. The basic plan generally does not. Crowns for appearance alone are rarely covered.
+Q: How long does a dental crown last?
+A: Often many years with good care, but it depends on the material, your bite and how well the tooth underneath is looked after. Grinding, decay at the edge and gum disease shorten it, so keep up check-ups.
