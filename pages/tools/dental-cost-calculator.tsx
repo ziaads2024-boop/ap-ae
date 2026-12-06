@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Calculator } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Calculator, Minus, Plus, Search } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { PageHero } from '@/components/layout/PageHero';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { BulletList, FaqList, JsonLd, Section } from '@/components/guide/GuideBlocks';
+import { ModuleCard, RailLayout } from '@/components/conversion/GuideLanding';
+import { LeadCaptureCard, MobileLeadBar } from '@/components/conversion/LeadCapture';
 import { emirateBySlug, formatAed, insuranceNote, services, urls, type Faq } from '@/content';
 import { breadcrumbSchema, faqSchema } from '@/content/schema';
 
@@ -29,6 +31,7 @@ const faqs: Faq[] = [
 ];
 
 export default function DentalCostCalculator() {
+  const uid = useId();
   const [slug, setSlug] = useState(services[0].slug);
   const [count, setCount] = useState(1);
   const service = services.find((s) => s.slug === slug)!;
@@ -37,7 +40,13 @@ export default function DentalCostCalculator() {
   const n = multi ? Math.min(Math.max(count, 1), 28) : 1;
   const estimate = useMemo(() => ({ from: service.price.from * n, to: service.price.to * n }), [service, n]);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Dental cost calculator', path: '/tools/dental-cost-calculator/' }];
-  const field = 'h-12 w-full rounded-xl border border-black/10 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ink/20';
+  const field = 'h-12 w-full rounded-2xl border border-navy-100 bg-white px-4 text-[15px] text-ink focus:border-navy-300 focus:outline-none focus:ring-4 focus:ring-navy-300/25';
+  const lead = {
+    source: 'tool:cost-calculator',
+    topic: `${service.name}${multi && n > 1 ? ` x${n}` : ''} (estimate ${formatAed(estimate.from)} – ${formatAed(estimate.to)})`,
+    title: 'Get a real quote from a clinic',
+    intro: `Only a clinic can price your case after an examination. Leave your details and we connect you with clinics in Dubai offering ${service.name.toLowerCase()}.`,
+  };
 
   return (
     <PageLayout>
@@ -55,48 +64,59 @@ export default function DentalCostCalculator() {
         tone="lemon"
       />
 
-      <div className="mx-auto max-w-5xl px-5">
-        <section className="mt-10 grid gap-6 md:grid-cols-2">
-          <div className="space-y-4 rounded-3xl border border-black/10 bg-white p-6">
-            <label className="block">
-              <span className="mb-1 block text-xs font-semibold text-zinc-600">Treatment</span>
-              <select value={slug} onChange={(e) => setSlug(e.target.value)} className={field}>
+      <RailLayout sticky={<LeadCaptureCard {...lead} eyebrow="Next step" />}>
+        <section aria-label="Calculator" className="glass-card mt-2 grid gap-2.5 p-2.5 md:grid-cols-2 lg:mt-10">
+          <div className="space-y-5 rounded-[22px] border border-navy-100 bg-white p-6">
+            <p className="module-label"><Calculator className="h-4 w-4 text-ember-600" aria-hidden="true" /> Your plan</p>
+            <div>
+              <label htmlFor={`${uid}-t`} className="mb-1.5 block text-[13px] font-medium text-navy-800">Treatment</label>
+              <select id={`${uid}-t`} value={slug} onChange={(e) => setSlug(e.target.value)} className={field}>
                 {services.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
               </select>
-            </label>
+            </div>
             {multi && (
-              <label className="block">
-                <span className="mb-1 block text-xs font-semibold text-zinc-600">Number of teeth</span>
-                <input type="number" min={1} max={28} value={count} onChange={(e) => setCount(Number(e.target.value) || 1)} className={field} />
-              </label>
+              <div>
+                <label htmlFor={`${uid}-n`} className="mb-1.5 block text-[13px] font-medium text-navy-800">Number of teeth</label>
+                <div className="flex items-center gap-2">
+                  <button type="button" className="icon-btn shrink-0" onClick={() => setCount(Math.max(1, n - 1))} aria-label="One tooth fewer" disabled={n <= 1}><Minus className="h-4 w-4" /></button>
+                  <input id={`${uid}-n`} type="number" inputMode="numeric" min={1} max={28} value={count} onChange={(e) => setCount(Number(e.target.value) || 1)} className={`${field} text-center tabular-nums`} />
+                  <button type="button" className="icon-btn shrink-0" onClick={() => setCount(Math.min(28, n + 1))} aria-label="One tooth more" disabled={n >= 28}><Plus className="h-4 w-4" /></button>
+                </div>
+              </div>
             )}
-            <p className="text-xs leading-relaxed text-zinc-500">{service.price.note}</p>
+            <p className="text-[13px] leading-relaxed text-navy-700">{service.price.note}</p>
           </div>
-          <div className="rounded-3xl bg-ink p-6 text-white" aria-live="polite">
-            <Calculator className="h-6 w-6 text-tone-lemon" />
-            <p className="mt-3 text-sm text-zinc-300">Typical range{multi && n > 1 ? ` for ${n} teeth` : ''}</p>
-            <p className="display mt-1 text-5xl">{formatAed(estimate.from)} – {formatAed(estimate.to)}</p>
-            <p className="mt-2 text-sm text-zinc-300">{multi && n > 1 ? `${formatAed(service.price.from)} – ${formatAed(service.price.to)} ${service.price.unit}` : service.price.unit}</p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <Link href={urls.service(service.slug)} className="btn-ghost bg-white">Read the {service.shortName.toLowerCase()} guide</Link>
-              <Link href={`/find-clinics/?specialty=${service.slug}`} className="btn-ghost bg-white">Find clinics</Link>
+          <div className="feature-card flex flex-col p-6" aria-live="polite">
+            <p className="module-label !text-navy-800"><span className="dot" aria-hidden="true" />Typical range{multi && n > 1 ? ` for ${n} teeth` : ''}</p>
+            <p className="kpi mt-4 text-[clamp(2.25rem,4.4vw,3.25rem)] tabular-nums text-ink">{formatAed(estimate.from)}</p>
+            <p className="mt-1 text-lg font-medium tabular-nums text-ink">to {formatAed(estimate.to)}</p>
+            <div className="mt-4 h-2 rounded-full bg-gradient-to-r from-ember/30 to-ember" aria-hidden="true" />
+            <p className="mt-3 text-sm text-navy-800">{multi && n > 1 ? `${formatAed(service.price.from)} – ${formatAed(service.price.to)} ${service.price.unit}` : service.price.unit}</p>
+            <div className="mt-auto flex flex-wrap gap-2 pt-6">
+              <Link prefetch={false} href={`/find-clinics/?specialty=${service.slug}`} className="btn-ink"><Search className="h-4 w-4" aria-hidden="true" /> Find clinics</Link>
+              <Link prefetch={false} href={urls.service(service.slug)} className="btn-ghost">Read the {service.shortName.toLowerCase()} guide <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
           </div>
         </section>
 
         <Section eyebrow="Price" title="What changes the price">
-          <BulletList items={service.priceFactors} tone={service.tone} />
+          <ModuleCard><BulletList items={service.priceFactors} tone={service.tone} /></ModuleCard>
         </Section>
 
         <Section eyebrow="Insurance" title="Will insurance help?">
-          <p className="max-w-3xl text-[15px] leading-relaxed text-zinc-700">{insuranceNote(service, dubai)}</p>
+          <ModuleCard tone="glass" className="!rounded-[24px]">
+            <p className="max-w-3xl text-[15px] leading-relaxed text-navy-800">{insuranceNote(service, dubai)}</p>
+            <Link prefetch={false} href="/insurance/" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink underline underline-offset-2">How dental insurance works in the UAE <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </ModuleCard>
         </Section>
 
         <Section id="faq" eyebrow="FAQ" title="About these estimates">
           <FaqList faqs={faqs} />
         </Section>
         <div className="pb-14" />
-      </div>
+      </RailLayout>
+
+      <MobileLeadBar {...lead} label="Get a real quote" sub={`${service.name} · from ${formatAed(service.price.from)}`} />
     </PageLayout>
   );
 }

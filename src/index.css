@@ -420,7 +420,7 @@
   .chip:hover { background: #E3E6EA; color: var(--ink); }
   .chip[aria-current="true"], .chip[aria-current="page"], .chip[aria-pressed="true"], .chip-active { background: var(--ink); color: #fff; border-color: var(--ink); }
   .chip[aria-current="true"]:hover, .chip[aria-current="page"]:hover, .chip[aria-pressed="true"]:hover, .chip-active:hover { background: #2A2D35; color: #fff; }
-  .glass-card .chip, .block-card-static .chip { background: #EEF0F3; }
+  .glass-card .chip:not([aria-current="true"]):not([aria-current="page"]):not([aria-pressed="true"]):not(.chip-active), .block-card-static .chip:not([aria-current="true"]):not([aria-current="page"]):not([aria-pressed="true"]):not(.chip-active) { background: #EEF0F3; }
 
   /* Segmented control: grey track, active item is a solid near-black pill */
   .segmented {
