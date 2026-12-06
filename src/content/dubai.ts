@@ -128,7 +128,7 @@ export const dubaiAreas: DubaiArea[] = [
     notes: [
       'DIFC is a financial free zone with its own courts and business rules, but healthcare inside it is licensed like most of Dubai, so dentists here should appear on the DHA register. The clinics are mainly in Gate Village, Index Tower and the office buildings around them, and their hours are built around the working day.',
       'Expect the busiest slots to be before 9 am, at lunchtime and after 6 pm. If you work in the district, ask for an early appointment so you are back at your desk on time. Many people here have enhanced insurance through their employer; check whether the clinic bills your insurer directly or whether you pay first and claim back.',
-      'Prices often sit towards the upper end of the Dubai range. That is not a reason to avoid DIFC, but it is a reason to ask for an itemised quote and compare it with one from Business Bay or Karama for larger work.',
+      'For larger work, ask for an itemised quote and compare it with one from a clinic in Business Bay or Karama, so you know what you are paying for.',
     ],
     gettingThere: 'Financial Centre and Emirates Towers stations on the Red Line connect to DIFC by covered footbridges. Paid parking under Gate Village is the main option for drivers.',
     nearby: ['downtown-dubai', 'business-bay', 'healthcare-city'],
@@ -193,7 +193,7 @@ export const dubaiAreas: DubaiArea[] = [
     summary: 'A mixed industrial and residential area between Sheikh Zayed Road and Al Khail Road, with clinics that serve workers, nearby residents and visitors to Alserkal Avenue.',
     notes: [
       'Al Quoz splits into the industrial areas, Al Quoz Industrial 1 to 4, and the residential parts of Al Quoz 1 to 4. Warehouses, workshops and galleries such as those at Alserkal Avenue sit close to staff accommodation and villa streets. Dental clinics here include small practices in the residential pockets and medical centres that look after people who work in the industrial zones.',
-      'Clinics in Al Quoz often keep long hours for shift workers, opening early or staying open late. If you work odd hours, ask about them when you book. Routine treatment can cost less here than in Jumeirah or Downtown next door, but compare like with like: the same filling material, the same X-rays and the same follow-up.',
+      'Clinics in Al Quoz often keep long hours for shift workers, opening early or staying open late. If you work odd hours, ask about them when you book. If you compare an Al Quoz quote with one from Jumeirah or Downtown next door, compare like with like: the same filling material, the same X-rays and the same follow-up.',
       'Residents of Al Safa, Al Barsha and Jumeirah sometimes use Al Quoz clinics because the roads in are quieter than on the coast.',
     ],
     gettingThere: 'Al Quoz is spread out and mostly reached by car or taxi via Al Khail Road, Sheikh Zayed Road and Umm Suqeim Street. Red Line stations along Sheikh Zayed Road serve its western edge.',
@@ -305,12 +305,12 @@ export const dubaiAreas: DubaiArea[] = [
     summary: 'One of Dubai\'s oldest districts, on the western side of the Creek, around Al Fahidi, Meena Bazaar and Al Mankhool, with many long-established clinics and dentists who speak a wide range of languages.',
     notes: [
       'Bur Dubai covers the old town by the Creek, including the Al Fahidi historic neighbourhood, the textile souk and Meena Bazaar, and the dense apartment streets of Al Mankhool and Al Raffa behind them. Clinics here are often on the first floor above shops, or in older medical buildings on Khalid Bin Al Waleed Road, which locals still call Bank Street, and around BurJuman.',
-      'Many clinics here have been open for years and serve the families who have lived in the area for a generation. Dentists who speak Hindi, Urdu, Malayalam, Tamil, Tagalog, Arabic and Persian are easy to find, so if you want to explain a problem in your own language, ask when you book. Routine treatment is often competitively priced.',
+      'Many clinics here have been open for years and serve the families who have lived in the area for a generation. Dentists who speak Hindi, Urdu, Malayalam, Tamil, Tagalog, Arabic and Persian are easy to find, so if you want to explain a problem in your own language, ask when you book.',
       'Patients in Bur Dubai often come for restorative work: veneers, crowns, root canals, gum treatment and braces. For anything structural, the dentist\'s training matters more than the price. Ask whether a specialist endodontist or prosthodontist will do the work, which lab makes the crown or veneer, and what happens if it chips in the first year.',
       'Streets in the old town are narrow and parking is scarce, especially in the evening. The metro is usually the better option.',
     ],
     gettingThere: 'Al Fahidi and Al Ghubaiba stations on the Green Line serve the old town, and BurJuman is an interchange for the Red and Green lines. Abras cross the Creek to Deira from the Bur Dubai abra station.',
-    costNote: 'Routine treatment in Bur Dubai is often at the lower end of the Dubai range. For crowns and veneers, ask the clinic to name the material and the lab in the written quote.',
+    costNote: 'Clinics in Bur Dubai set their own prices. For crowns and veneers, ask the clinic to name the material and the lab in the written quote.',
     kidsNote: 'Many Bur Dubai family clinics see children alongside parents. If your child is very young or anxious, ask whether a paediatric dentist is available.',
     emergencyNote: 'For a facial injury or spreading swelling, Rashid Hospital\'s emergency department is a short drive from Bur Dubai.',
     nearby: ['karama', 'oud-metha', 'deira'],
@@ -320,12 +320,12 @@ export const dubaiAreas: DubaiArea[] = [
     summary: 'A busy residential and shopping district between Bur Dubai and Zabeel Park, around Karama Centre and the Karama market, known for good-value clinics.',
     notes: [
       'Karama is a grid of older low-rise apartment blocks, small shops and restaurants, with the Karama market, Karama Centre and Karama Park at its heart and BurJuman on its northern edge. Clinics are often on the first floor of residential buildings or inside small medical centres, and many have been there for years.',
-      '"Best dentist in Karama" and "dental clinic in Karama" are both common searches, and the people making them are usually looking for good value. Karama has a reputation for lower prices on routine care, and plenty of clinics compete on it. A low headline price is only useful if you know what it covers. Ask whether the quoted price includes the examination, X-rays, any anaesthetic and the follow-up visit. For a root canal, ask whether the crown is included or extra.',
+      '"Best dentist in Karama" and "dental clinic in Karama" are both common searches, and the people making them are usually looking for good value. With many clinics a few streets apart, it is easy to compare quotes. A low headline price is only useful if you know what it covers. Ask whether the quoted price includes the examination, X-rays, any anaesthetic and the follow-up visit. For a root canal, ask whether the crown is included or extra.',
       'There is no single "best" dentist for everyone. For a family, it might be the clinic with Friday evening hours. For a nervous patient, it might be the dentist who explains each step. For an implant, it is the one with the most relevant training. Check the dentist\'s DHA licence before you book; it takes a minute.',
       'Parking in Karama is tight in the evenings and on weekends, and the streets are one-way in places. Walking from the metro is often quicker than driving.',
     ],
     gettingThere: 'ADCB station on the Red Line sits on the western side of Karama, and BurJuman station, on both the Red and Green lines, is on its northern edge. Oud Metha station on the Green Line is a short walk from the eastern side.',
-    costNote: 'Karama is one of the areas where people come for lower prices. Ask for the total in writing, including X-rays and follow-up visits, before you agree to treatment.',
+    costNote: 'Many Karama patients compare on price. Ask for the total in writing, including X-rays and follow-up visits, before you agree to treatment.',
     kidsNote: 'Family clinics in Karama commonly see children for check-ups and fillings. Ask whether fluoride varnish is included in the child\'s check-up price.',
     emergencyNote: 'Rashid Hospital, a few minutes\' drive from Karama, runs one of Dubai\'s main trauma and emergency departments.',
     nearby: ['bur-dubai', 'oud-metha', 'healthcare-city'],
@@ -581,7 +581,7 @@ export const visitReasons: VisitReason[] = [
     ],
   },
   {
-    slug: 'broken-tooth', label: 'Chipped or broken tooth', services: ['emergency-dentist', 'dental-crowns', 'veneers'], urgency: 'soon',
+    slug: 'broken-tooth', label: 'Chipped or broken tooth', services: ['emergency-dentist', 'dental-bonding', 'dental-crowns', 'veneers'], urgency: 'soon',
     title: "Broken or Chipped Tooth in Dubai: What to Do Now", h1: "Chipped or broken tooth in Dubai: what to do and how it is fixed",
     detail: [
       "How a broken tooth is fixed depends on how much is missing and whether the nerve is exposed. A small chip on a front tooth can often be smoothed or rebuilt with composite bonding in one visit. A larger break usually needs a crown, and a break that reaches the nerve may need a root canal first.",
@@ -624,10 +624,10 @@ export const visitReasons: VisitReason[] = [
   },
   {
     slug: 'checkup-and-cleaning', label: 'Check-up and cleaning', services: ['teeth-cleaning'], urgency: 'routine',
-    title: "Dental Check-up and Cleaning in Dubai: Cost and What Happens", h1: "Dental check-up and cleaning in Dubai: what happens and what it costs",
+    title: "Dental Check-up in Dubai: What Happens at Your Visit", h1: "Your dental check-up in Dubai: what happens and how often",
     detail: [
       "A routine visit usually combines an examination by the dentist with a scale and polish by the dentist or a hygienist. X-rays are taken when needed, often every year or two for adults. Expect 30 to 60 minutes.",
-      "At Dubai private clinics a check-up with cleaning typically costs AED 250 to 1,000. Deep cleaning for gum disease is charged separately and costs more. Many employer plans with a dental benefit cover one or two check-ups a year; the basic mandatory plans usually do not.",
+      "A scale and polish typically costs AED 250 to 800 at Dubai private clinics, or AED 350 to 1,000 with a check-up and X-rays; the teeth cleaning guide has the full price table. Many employer plans with a dental benefit cover one or two check-ups a year; the basic mandatory plans usually do not.",
     ],
     advice: 'Most adults benefit from a check-up and professional cleaning every six months; it is the visit that catches problems while they are small.',
     steps: [
@@ -639,12 +639,12 @@ export const visitReasons: VisitReason[] = [
     whatToSay: 'When you last had a check-up, any sensitivity or bleeding gums, and whether you need X-rays.',
     faqs: [
       { q: 'Is a check-up covered by insurance?', a: 'Plans that include dental often cover one or two check-ups and cleanings a year. Basic mandatory plans usually do not.' },
-      { q: "How much is teeth cleaning in Dubai?", a: "Typically AED 250 to 1,000 for a check-up with scale and polish at a private clinic. Deep cleaning below the gum line is charged separately, often per quarter of the mouth." },
+      { q: "Do I need X-rays at every check-up?", a: "No. Adults usually have small bitewing X-rays every one to two years, more often if you get a lot of decay. The dentist decides based on your mouth, and should tell you before taking any." },
       { q: "How often should I have a dental check-up?", a: "Most adults are seen every six months to a year. Your dentist may suggest more often if you have gum disease or many fillings, or less often if your mouth is very healthy." },
     ],
   },
   {
-    slug: 'bleeding-gums', label: 'Bleeding gums', services: ['teeth-cleaning'], urgency: 'routine',
+    slug: 'bleeding-gums', label: 'Bleeding gums', services: ['gum-treatment', 'teeth-cleaning'], urgency: 'routine',
     title: "Bleeding Gums Treatment in Dubai: Causes and What to Do", h1: "Bleeding gums: causes, treatment and where to go in Dubai",
     detail: [
       "Gums usually bleed because plaque along the gum line has made them inflamed, a stage called gingivitis. A professional cleaning and better brushing and flossing at home usually settle it within a few weeks.",
@@ -661,15 +661,15 @@ export const visitReasons: VisitReason[] = [
     faqs: [
       { q: 'Is bleeding gums serious?', a: 'Early gum disease is very common and treatable. Left alone, it can progress and loosen teeth, so it is worth a check-up.' },
       { q: "Who treats bleeding gums in Dubai?", a: "Start with a general dentist or hygienist for an examination and cleaning. If you have deep pockets or bone loss, they may refer you to a periodontist, a gum specialist." },
-      { q: "How much does gum treatment cost in Dubai?", a: "A routine cleaning typically costs AED 250 to 1,000. Deep cleaning for gum disease is usually charged per quarter of the mouth and costs more; ask for a written plan after the gum assessment." },
+      { q: "How much does gum treatment cost in Dubai?", a: "A scale and polish typically costs AED 250 to 800. Deep cleaning for gum disease is usually charged at AED 200 to 750 per quarter of the mouth; ask for a written plan after the gum assessment." },
     ],
   },
   {
-    slug: 'missing-tooth', label: 'Missing tooth', services: ['dental-implants', 'dental-crowns'], urgency: 'routine',
+    slug: 'missing-tooth', label: 'Missing tooth', services: ['dental-implants', 'dental-bridges', 'dentures', 'dental-crowns'], urgency: 'routine',
     title: "Missing Tooth in Dubai: Implant, Bridge or Denture?", h1: "Missing tooth in Dubai: implant, bridge or denture?",
     detail: [
       "There are three main ways to replace a tooth. An implant is a post placed in the jawbone with a crown on top; it takes several months and does not involve the neighbouring teeth. A bridge fixes a false tooth to the teeth either side. A removable partial denture is the quickest and cheapest.",
-      "In Dubai a single implant with its crown typically costs AED 5,000 to 12,000, with bone grafting and scans often extra. Each crown in a bridge typically costs AED 1,200 to 4,500. Insurance rarely covers implants in full, so if your plan has a dental benefit, ask the clinic to request pre-approval.",
+      "In Dubai a single implant with its crown typically costs AED 5,000 to 12,000, with bone grafting and scans often extra. Each unit of a bridge typically costs AED 1,200 to 4,000. Insurance rarely covers implants in full, so if your plan has a dental benefit, ask the clinic to request pre-approval.",
     ],
     advice: 'Replacing a missing tooth stops neighbouring teeth drifting into the gap; implants, bridges and dentures are the main options.',
     steps: [
@@ -687,7 +687,7 @@ export const visitReasons: VisitReason[] = [
   },
   {
     slug: 'crooked-teeth', label: 'Crooked or gappy teeth', services: ['invisalign', 'braces'], urgency: 'routine',
-    title: "Crooked Teeth in Dubai: Braces or Clear Aligners?", h1: "Crooked or gappy teeth: braces or clear aligners in Dubai?",
+    title: "Crooked or Gappy Teeth in Dubai: Your Treatment Options", h1: "Crooked or gappy teeth in Dubai: your treatment options",
     detail: [
       "Fixed braces and clear aligners such as Invisalign both move teeth. Braces suit complex bites and do not depend on you remembering to wear them. Aligners are removable and harder to see, but only work if worn about 22 hours a day.",
       "In Dubai a full course of braces typically costs AED 6,000 to 35,000 depending on the type, and clear aligners AED 6,000 to 25,000. Retainers afterwards are essential and sometimes charged separately. Orthodontic cover for adults is uncommon on Dubai insurance plans.",
@@ -708,7 +708,7 @@ export const visitReasons: VisitReason[] = [
   },
   {
     slug: 'stained-teeth', label: 'Stained or yellow teeth', services: ['teeth-whitening', 'teeth-cleaning', 'veneers'], urgency: 'routine',
-    title: "Yellow or Stained Teeth: Whitening Options in Dubai", h1: "Stained or yellow teeth: cleaning, whitening or veneers in Dubai?",
+    title: "Yellow or Stained Teeth: Causes and What Fixes Them", h1: "Yellow or stained teeth: causes and what fixes them",
     detail: [
       "Coffee, tea, smoking and some foods leave stain on the surface of the teeth, which a scale and polish often removes. Yellowing from within the tooth, which comes with age, responds to whitening. Grey or patchy staining from an old injury, a root canal or certain antibiotics may not, and then bonding or veneers are the options.",
       "In Dubai a professional whitening course typically costs AED 700 to 4,000, with take-home trays at the lower end and in-clinic sessions at the higher end. Insurance treats whitening as cosmetic and does not cover it.",
@@ -729,7 +729,7 @@ export const visitReasons: VisitReason[] = [
   },
   {
     slug: 'smile-makeover', label: 'Smile makeover', services: ['veneers', 'hollywood-smile', 'teeth-whitening'], urgency: 'routine',
-    title: "Smile Makeover in Dubai: How to Plan It and What It Costs", h1: "Smile makeover in Dubai: how to plan it and what it costs",
+    title: "Planning a Smile Makeover in Dubai: Where to Start", h1: "Planning a smile makeover in Dubai: where to start",
     detail: [
       "A smile makeover is a plan, not a single treatment. It might combine whitening, bonding, aligners to straighten teeth first, gum reshaping, and veneers or crowns. The \"Hollywood smile\" people search for in Dubai usually means veneers or crowns on most of the teeth that show.",
       "Costs range widely. Veneers typically cost AED 800 to 5,000 per tooth, and a full Hollywood smile AED 12,000 to 100,000, depending on the number of teeth and the material. Veneers remove enamel, which cannot be put back, so take your time and compare plans.",
@@ -744,12 +744,12 @@ export const visitReasons: VisitReason[] = [
     whatToSay: 'What you would like to change, any photos of smiles you like, and your budget range.',
     faqs: [
       { q: 'Do I need veneers on every tooth?', a: 'Usually not. Many people only need the teeth that show when they smile treated, and some need only whitening and bonding.' },
-      { q: "How much is a Hollywood smile in Dubai?", a: "Typically AED 12,000 to 100,000, depending mainly on the number of teeth and whether composite, porcelain or E.max veneers or crowns are used. Ask for a quote that lists each tooth." },
+      { q: "Is a smile makeover the same as a Hollywood smile?", a: "Not quite. A Hollywood smile usually means veneers or crowns on most visible teeth, from about AED 12,000 in composite to AED 100,000 in porcelain. A smile makeover can be much smaller, such as whitening plus bonding on two teeth. The Hollywood smile guide for Dubai lists prices by material." },
       { q: "Is it cheaper to have veneers done abroad?", a: "The upfront price is sometimes lower. Before deciding, check who handles aftercare, what happens if a veneer chips or comes off, and how many times you would need to fly back." },
     ],
   },
   {
-    slug: 'wisdom-tooth-pain', label: 'Wisdom tooth pain', services: ['wisdom-tooth-removal', 'emergency-dentist'], urgency: 'soon',
+    slug: 'wisdom-tooth-pain', label: 'Wisdom tooth pain', services: ['wisdom-tooth-removal', 'tooth-extraction', 'emergency-dentist'], urgency: 'soon',
     title: "Wisdom Tooth Pain in Dubai: What to Do and When to Remove", h1: "Wisdom tooth pain in Dubai: what to do and when it needs removing",
     detail: [
       "Wisdom teeth usually come through between the late teens and mid-twenties. When there is not enough room, the gum over a partly erupted tooth traps food and becomes infected, a condition called pericoronitis. It is the most common cause of wisdom tooth pain.",
@@ -770,11 +770,11 @@ export const visitReasons: VisitReason[] = [
     ],
   },
   {
-    slug: 'childs-first-visit', label: 'Child\'s first visit', services: ['pediatric-dentistry'], urgency: 'routine',
+    slug: 'childs-first-visit', label: 'Child\'s first visit', services: ['pediatric-dentistry', 'dental-sealants'], urgency: 'routine',
     title: "Child's First Dental Visit in Dubai: When and What to Expect", h1: "Your child's first dental visit in Dubai: when to go and what happens",
     detail: [
       "A first visit is usually short. The dentist counts the teeth, checks the gums and bite, looks for early decay and talks to you about brushing, fluoride toothpaste, diet and habits such as thumb-sucking. Very young children often sit on a parent's lap.",
-      "In Dubai a children's check-up typically costs AED 200 to 600 at a private clinic. Fluoride varnish and fissure sealants, which help protect the back teeth, are priced separately. Check whether your family plan includes dental cover for children.",
+      "In Dubai a children's check-up typically costs AED 200 to 500 at a private clinic. Fluoride varnish and fissure sealants, which help protect the back teeth, are priced separately. Check whether your family plan includes dental cover for children.",
     ],
     advice: 'Children should see a dentist when their first tooth appears or by their first birthday; early visits are short and mostly about getting comfortable.',
     steps: [
@@ -786,13 +786,13 @@ export const visitReasons: VisitReason[] = [
     whatToSay: 'Your child\'s age, whether they have any pain or visible marks on their teeth, and whether they are nervous.',
     faqs: [
       { q: 'Should I see a pediatric dentist or a family dentist?', a: 'Either is fine for routine visits. A pediatric specialist helps with very young, anxious or medically complex children.' },
-      { q: "How much is a children's dental check-up in Dubai?", a: "Typically AED 200 to 600 at private clinics. Fillings, sealants and sedation are priced separately." },
+      { q: "How much is a children's dental check-up in Dubai?", a: "Typically AED 200 to 500 at private clinics. Fillings, sealants and sedation are priced separately." },
       { q: "When should my child first see a dentist?", a: "When the first tooth appears, or by the first birthday. Early visits are short and help your child get used to the dentist before any treatment is needed." },
     ],
   },
   {
-    slug: 'dental-anxiety', label: 'Nervous about the dentist', services: ['teeth-cleaning', 'pediatric-dentistry'], urgency: 'routine',
-    title: "Nervous of the Dentist? Anxiety-Friendly Dental Care in Dubai", h1: "Nervous about the dentist? How to get care in Dubai",
+    slug: 'dental-anxiety', label: 'Nervous about the dentist', services: ['sedation-dentistry', 'teeth-cleaning', 'pediatric-dentistry'], urgency: 'routine',
+    title: "Nervous of the Dentist? Anxiety-Friendly Care in Dubai", h1: "Nervous about the dentist? How to get care in Dubai",
     detail: [
       "Dental anxiety is common, and dentists deal with it every day. Telling the clinic is the most useful thing you can do, because it changes how they book and run your appointment.",
       "Options range from simple things, such as a longer slot, a first visit with no treatment, music or a stop signal, to inhalation sedation (\"laughing gas\") or IV sedation for longer or more difficult procedures. Sedation must be given by trained, licensed staff; ask who gives it, how you will be monitored and what it costs.",
@@ -807,6 +807,8 @@ export const visitReasons: VisitReason[] = [
     whatToSay: 'What makes you anxious, whether you would like a first visit without treatment, and whether you want to discuss sedation.',
     faqs: [
       { q: 'Can I have sedation for dental treatment in Dubai?', a: 'Some clinics offer sedation for anxious patients or longer procedures. It must be provided by trained, licensed staff; ask the clinic how they do it.' },
+      { q: "How much does dental sedation cost in Dubai?", a: "It is charged on top of the treatment: roughly AED 300 to 800 for laughing gas, AED 300 to 1,000 for a sedative tablet and AED 1,000 to 3,000 for IV sedation. Insurers rarely pay for sedation used only for anxiety, so ask for the fee in writing." },
+      { q: "What if I have avoided the dentist for years?", a: "Say so when you book. A first visit is usually an examination and X-rays, with a plan for what needs doing first. Dentists see people after long gaps all the time, and the plan can be split into short visits." },
       { q: "Can I be put to sleep for dental treatment in Dubai?", a: "Some clinics offer IV sedation, which makes you very relaxed and drowsy, and some hospitals offer general anaesthesia for complex cases or children. Both need an assessment first. Ask the clinic what they provide and who gives it." },
     ],
   },
@@ -825,7 +827,7 @@ export const DUBAI_BIGGEST_AREAS = ['jumeirah', 'deira', 'umm-suqeim', 'al-barsh
 export const dubaiHub = {
   intro: [
     'Most dentists in Dubai work in private clinics, so you can book directly without a referral. Clinics are licensed by the Dubai Health Authority (DHA), except those inside Dubai Healthcare City, which have their own regulator. Each clinic sets its own prices, so the same treatment can cost very different amounts a few kilometres apart.',
-    'Clinics cluster where people live and work. Jumeirah, Umm Suqeim and Al Safa have villa clinics with parking at the door. Deira, Bur Dubai and Karama have long-established practices where many languages are spoken and routine treatment is often cheaper. Dubai Marina, JLT and Business Bay have tower clinics with early and late slots, and Healthcare City has a high share of specialists. For treatment that needs several visits, choose a clinic near where you will be for all of them, not just the first.',
+    'Clinics cluster where people live and work. Jumeirah, Umm Suqeim and Al Safa have villa clinics with parking at the door. Deira, Bur Dubai and Karama have long-established practices where many languages are spoken. Dubai Marina, JLT and Business Bay have tower clinics with early and late slots, and Healthcare City has a high share of specialists. For treatment that needs several visits, choose a clinic near where you will be for all of them, not just the first.',
     'The UAE weekend is Saturday and Sunday, and Friday is a shorter working day for many offices. Plenty of clinics open on Friday and Saturday, and some stay open until 10 pm or later. Each area page shows how many clinics there list Friday, late-night and 24-hour hours.',
   ],
   licenceSteps: [
@@ -835,12 +837,12 @@ export const dubaiHub = {
     'Match the title to the treatment. Orthodontists, endodontists, periodontists, prosthodontists, oral surgeons and paediatric dentists have specialist training in that area; a general dentist may also be qualified to do the work, so ask about their experience with it.',
   ],
   faqs: [
-    { q: 'How much does a dentist cost in Dubai?', a: 'At private clinics a check-up with cleaning typically costs AED 250 to 1,000, and an emergency consultation with an X-ray AED 200 to 800. Larger treatment is priced separately, for example AED 1,000 to 6,000 for a root canal or AED 5,000 to 12,000 for an implant with its crown. These are typical ranges, not quotes.' },
+    { q: 'How much does a dentist cost in Dubai?', a: 'At private clinics a scale and polish typically costs AED 250 to 800, or AED 350 to 1,000 with a check-up and X-rays, and an emergency consultation with an X-ray AED 200 to 800. Larger treatment is priced separately, for example AED 1,000 to 6,000 for a root canal or AED 5,000 to 12,000 for an implant with its crown. These are typical ranges, not quotes.' },
     { q: 'Are dental clinics in Dubai open on Friday?', a: 'Many are. The UAE weekend is Saturday and Sunday, and plenty of clinics open on Friday and Saturday too. Each area page shows how many clinics in that area list Friday and Saturday hours. Confirm with the clinic before you go, because hours change.' },
     { q: 'Is there a 24-hour dentist in Dubai?', a: 'A few clinics list 24-hour opening, and area pages show them where listed. For severe swelling, a facial injury or trouble breathing or swallowing, go to a hospital emergency department or call 998; they are open around the clock.' },
     { q: 'How do I check if a dentist in Dubai is licensed?', a: 'Search the dentist\'s name in the DHA professional search on the DHA website. If the clinic is inside Dubai Healthcare City, check the Dubai Healthcare City Authority\'s register instead.' },
-    { q: 'Does health insurance in Dubai cover dental treatment?', a: 'The basic plans required by law generally exclude routine dental care beyond emergency pain relief. Many employer plans add a dental benefit with an annual limit and a co-payment, usually covering check-ups, cleaning, fillings and root canals. Cosmetic treatment is rarely covered.' },
+    { q: 'Which Dubai clinics accept my insurance?', a: 'Each clinic works with its own list of insurers and networks. Use the insurance filter when you search, or start from the insurance pages, which list the clinics that have confirmed each plan. Then ask the clinic to check your dental benefit before treatment.' },
     { q: 'Can I see a dentist in Dubai without insurance?', a: 'Yes. Almost all private clinics accept patients who pay for themselves. Ask for the price in writing before treatment starts.' },
-    { q: 'Which area of Dubai is best for a dentist?', a: 'The one you can get to easily for every visit. Deira, Bur Dubai and Karama are often cheaper for routine treatment, Healthcare City has many specialists, and Jumeirah and Umm Suqeim have villa clinics with parking. Compare the dentist\'s licence and a written quote rather than the postcode.' },
+    { q: 'Which area of Dubai is best for a dentist?', a: 'The one you can get to easily for every visit. Clinics in every area set their own prices, so compare two written quotes. Healthcare City has many specialists, and Jumeirah and Umm Suqeim have villa clinics with parking. Compare the dentist\'s licence and a written quote rather than the postcode.' },
   ],
 };

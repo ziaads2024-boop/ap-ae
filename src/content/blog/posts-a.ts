@@ -146,7 +146,7 @@ export const postsA: BlogRewrite[] = [
 <tr><td>Replacing a filling</td><td>250 to 900 per tooth</td></tr>
 <tr><td>Root canal, front tooth</td><td>1,000 to 2,500</td></tr>
 <tr><td>Root canal, molar</td><td>1,800 to 4,500</td></tr>
-<tr><td>Crown afterwards</td><td>1,500 to 4,500</td></tr>
+<tr><td>Crown afterwards</td><td>1,200 to 4,500</td></tr>
 </tbody>
 </table>
 <p>If the filling was placed recently, ask the clinic that did it whether the review visit is charged. Policies differ. Our <a href="/dubai/services/root-canal/">root canal guide for Dubai</a> explains how insurers usually treat endodontic work and what to ask for in a written quote.</p>
@@ -177,7 +177,7 @@ export const postsA: BlogRewrite[] = [
       { q: 'Can a tooth get infected years after a filling?', a: 'Yes. New decay can form at the edges of an old filling, or the tooth can crack, letting bacteria reach the nerve. This is why check-up X-rays are useful even when a filled tooth feels fine.' },
       { q: 'Will antibiotics cure an infected tooth?', a: 'No. They can help control spreading infection or fever, but the infected tissue inside the tooth has to be removed by root canal treatment or extraction, or the infection usually returns.' },
       { q: 'Does an infection after a filling mean the dentist made a mistake?', a: 'Not necessarily. When decay is very deep, the nerve may already be damaged before the filling is placed, and it can fail even after careful treatment. Ask your dentist to explain what they saw on the X-ray.' },
-      { q: 'How much does a root canal cost in Dubai?', a: 'Indicative private-clinic prices are about AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, with a crown usually charged separately at around AED 1,500 to 4,500.' },
+      { q: 'How much does a root canal cost in Dubai?', a: 'Indicative private-clinic prices are about AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, with a crown usually charged separately at around AED 1,200 to 4,500.' },
     ],
     sources: [
       { title: 'NHS: Dental abscess', url: 'https://www.nhs.uk/conditions/dental-abscess/' },

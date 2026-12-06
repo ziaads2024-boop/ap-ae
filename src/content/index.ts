@@ -37,8 +37,8 @@ export const isComingSoonPath = (path: string) => {
 };
 
 /** Date the editorial content in src/content was last reviewed. Update when content changes. */
-export const CONTENT_REVIEWED = '2026-10-21';
-export const CONTENT_REVIEWED_LABEL = 'October 2026';
+export const CONTENT_REVIEWED = '2026-12-06';
+export const CONTENT_REVIEWED_LABEL = 'December 2026';
 
 export const urls = {
   service: (s: string) => `/services/${s}/`,

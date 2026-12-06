@@ -13,10 +13,10 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Composite and porcelain veneers in Karama: indicative AED prices per tooth, how local clinics quote, metro access and what to confirm before you agree.',
     answer:
-      'Veneers in Karama are offered by general and cosmetic dentists in the neighbourhood\'s many small clinics. Typical Dubai prices are AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. Karama quotes often sit towards the lower end, so check which material and lab the price covers before comparing clinics.',
+      'Veneers in Karama are offered by general and cosmetic dentists in the neighbourhood\'s many small clinics. Typical Dubai prices are AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. Check which material and lab the price covers before comparing clinics.',
     local: [
       'Most Karama dental clinics occupy a floor or two in the low-rise blocks around Karama Centre and the old market streets, often inside a polyclinic that also runs GP and dermatology rooms. Many are long-established, and the dentist who places your veneers is frequently also the one doing everyone\'s fillings and cleanings. That is fine for composite work, which is built up by hand in one sitting. For porcelain or E.max, ask whether the clinic has a dentist with a cosmetic or prosthodontic background and which dental lab makes the shells.',
-      'Veneer quotes in Karama tend to be competitive, partly because of how many clinics sit within a few streets of each other. A low figure can mean composite rather than porcelain, fewer teeth than you expected, or a mock-up charged separately. Ask for the price per tooth, the material and the number of teeth in writing.',
+      'With many clinics within a few streets of each other, it is easy to collect two or three quotes in an afternoon. A low figure can mean composite rather than porcelain, fewer teeth than you expected, or a mock-up charged separately. Ask for the price per tooth, the material and the number of teeth in writing.',
       'Porcelain veneers need at least two visits: preparation and impressions or a scan, then fitting one to three weeks later. ADCB station on the Red Line and Oud Metha on the Green Line put most clinics within a short walk, which helps when you are coming back several times. Evening street parking is hard to find, so the metro is often the calmer option.',
       'Staff in Karama clinics commonly speak Hindi, Malayalam, Tamil, Urdu, Tagalog and Arabic as well as English. If you want to discuss shade, shape and how much enamel will be removed in your own language, ask when you book. Check the dentist\'s DHA licence on Sheryan before you start.',
     ],
@@ -27,7 +27,7 @@ export const notesD: AreaServiceNote[] = [
       'Cosmetic veneers are rarely covered by insurance, so ask about payment plans up front.',
     ],
     faqs: [
-      { q: 'How much do veneers cost in Karama?', a: 'Indicative Dubai prices are AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. Karama clinics often quote towards the lower end, but confirm the material and number of teeth.' },
+      { q: 'How much do veneers cost in Karama?', a: 'Indicative Dubai prices are AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. Confirm the material and number of teeth.' },
       { q: 'Can I get veneers in one day in Karama?', a: 'Composite veneers are usually done in a single visit. Porcelain or E.max veneers need a second appointment once the lab has made them, usually one to three weeks later.' },
       { q: 'Which metro station is closest to Karama dental clinics?', a: 'ADCB station on the Red Line and Oud Metha station on the Green Line serve most of Karama. BurJuman interchange is also within walking distance of the western side.' },
     ],
@@ -39,7 +39,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Invisalign and clear aligners in Karama, Dubai: indicative AED prices by case, what a lower quote may leave out, review visits and getting there by metro.',
     answer:
-      'Several Karama clinics offer Invisalign and other clear aligners, usually through a general dentist or a visiting orthodontist. In Dubai, a short Invisalign course typically costs AED 6,000 to 12,000 and a comprehensive case AED 14,000 to 25,000. Other aligner brands can start lower. Ask who plans your case and whether refinements and retainers are included.',
+      'In Karama, aligners may be planned by a general dentist or a visiting orthodontist, so ask which. In Dubai, a short Invisalign course typically costs AED 6,000 to 12,000 and a comprehensive case AED 14,000 to 25,000. Other aligner brands can start lower. Ask who plans your case and whether refinements and retainers are included.',
     local: [
       'Clear aligner treatment in Karama is often run by a general dentist who is certified to prescribe Invisalign, with an orthodontist visiting on set days in some practices. Both routes are legitimate, but they suit different cases. Mild crowding or a small gap can be handled well by an experienced general dentist; a deep bite, crossbite or jaw-related problem is better planned by an orthodontist. Ask which one will sign off your ClinCheck plan, the digital simulation of how your teeth will move.',
       'Karama is known for good-value care, and aligner prices here tend to follow that pattern. Lower quotes are sometimes for a non-Invisalign brand, a single arch, or a capped number of trays. None of that is wrong, but you should know which you are paying for. Retainers after treatment cost AED 800 to 2,500 a set when they are not bundled.',
@@ -52,7 +52,7 @@ export const notesD: AreaServiceNote[] = [
       'Ask the clinic to check whether your insurance covers orthodontics at all; many Dubai plans do not for adults.',
     ],
     faqs: [
-      { q: 'What does Invisalign cost in Karama?', a: 'Typical Dubai prices are AED 6,000 to 12,000 for a short course and AED 14,000 to 25,000 for a comprehensive case. Karama clinics are often competitive, so compare what each quote includes.' },
+      { q: 'What does Invisalign cost in Karama?', a: 'Typical Dubai prices are AED 6,000 to 12,000 for a short course and AED 14,000 to 25,000 for a comprehensive case. Compare what each quote includes.' },
       { q: 'Do Karama clinics have orthodontists for Invisalign?', a: 'Some do, and others use a certified general dentist or a visiting orthodontist. Ask who designs and supervises your plan, and check their DHA licence and title on Sheryan.' },
       { q: 'How often will I need to visit during aligner treatment?', a: 'Usually every six to ten weeks for a check and new trays, plus a final visit for retainers.' },
     ],
@@ -64,7 +64,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Dental implants in Karama, Dubai: indicative AED prices per tooth, CBCT scans and grafts, who places implants in local clinics, and checks before surgery.',
     answer:
-      'A single dental implant with abutment and crown typically costs AED 5,000 to 12,000 in Dubai, and Karama quotes often land in the lower half. Treatment takes three to nine months over four to six visits. In Karama, confirm who places the implant, which implant brand is used, and whether the CBCT scan and crown are in the price.',
+      'A single dental implant with abutment and crown typically costs AED 5,000 to 12,000 in Dubai. Treatment takes three to nine months over four to six visits. In Karama, confirm who places the implant, which implant brand is used, and whether the CBCT scan and crown are in the price.',
     local: [
       'Karama has plenty of clinics advertising implants, and the headline prices can look very different from one street to the next. The gap usually comes down to the implant system, whether the crown is zirconia or porcelain fused to metal, and whether the scan, abutment and temporary tooth are included. Ask for a line-by-line quote. A bone graft adds AED 1,500 to 5,000 per site if your jaw needs building up.',
       'Implant surgery should be done by a dentist trained in implantology, often an oral surgeon, periodontist or prosthodontist. In a small Karama practice that may be a visiting specialist who comes in on certain days, so your surgery date can depend on their schedule. That is normal, but check their name and title on Sheryan, the DHA licensing portal, before the day.',
@@ -77,7 +77,7 @@ export const notesD: AreaServiceNote[] = [
       'Ask your insurer early; many Dubai plans exclude implants or need pre-approval.',
     ],
     faqs: [
-      { q: 'How much is a dental implant in Karama?', a: 'Indicative Dubai prices are AED 5,000 to 12,000 per tooth including abutment and crown. Karama clinics often quote at the lower end, so compare brands and what is included.' },
+      { q: 'How much is a dental implant in Karama?', a: 'Indicative Dubai prices are AED 5,000 to 12,000 per tooth including abutment and crown. Compare brands and what is included.' },
       { q: 'Is a cheaper implant in Karama lower quality?', a: 'Not necessarily. Price differences often reflect the implant system and what the quote covers. Ask for the brand, the surgeon\'s qualifications and a full itemised quote.' },
       { q: 'How long does implant treatment take?', a: 'Usually three to nine months from placement to final crown, longer if a bone graft is needed first.' },
     ],
@@ -89,7 +89,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Children\'s dentistry in Karama, Dubai: check-up and sealant prices, family clinics with multilingual staff, timing and choosing a pediatric dentist.',
     answer:
-      'Many Karama clinics see children alongside adults, and a few have a dedicated pediatric dentist. In Dubai, a child\'s check-up typically costs AED 200 to 500 and a fissure sealant AED 150 to 400 per tooth. Karama works well for families who want a dentist who speaks their home language; ask whether a pediatric specialist or a general dentist will see your child.',
+      'Family clinics in Karama see adults and children; ask whether a dedicated pediatric dentist works there. In Dubai, a child\'s check-up typically costs AED 200 to 500 and a fissure sealant AED 150 to 400 per tooth. Karama works well for families who want a dentist who speaks their home language; ask whether a pediatric specialist or a general dentist will see your child.',
     local: [
       'Karama is a family neighbourhood as much as a shopping district, and its clinics reflect that. A typical set-up is a family dental practice where the same team sees parents and children, sometimes with a pediatric dentist working certain days of the week. For routine check-ups, fluoride varnish and small fillings, a gentle general dentist is often enough. For a very anxious child, extensive decay or treatment that may need sedation, ask specifically for a pediatric specialist.',
       'Language matters more with children than with adults. Karama clinics often have staff who speak Malayalam, Tamil, Hindi, Urdu, Tagalog or Arabic, which can make a first visit much easier for a young child. Mention it when you book so the right person is on shift.',
@@ -118,7 +118,7 @@ export const notesD: AreaServiceNote[] = [
     local: [
       'Fixed braces mean regular visits, usually every four to eight weeks for 12 to 24 months. That makes location almost as important as price. Karama suits people who live or work in Bur Dubai, Oud Metha or Al Mankhool, or who are already on the Red or Green metro lines. ADCB and Oud Metha stations are both close to the main clinic streets.',
       'Orthodontics in Karama is often provided by a specialist orthodontist who works across two or three clinics in the week. Some general dentists also fit braces. For a teenager with a developing bite, or an adult with a complicated case, an orthodontist is the safer choice. Look up the practitioner\'s title on Sheryan; "orthodontist" is a registered specialist title in Dubai.',
-      'Braces quotes in Karama tend to be competitive, especially for metal brackets. Check how the price is structured. Some clinics charge one package; others take a fitting fee and then a monthly adjustment fee, which can add up if treatment runs long. Lost or broken brackets are sometimes extra, and retainers at the end cost AED 800 to 2,500 when not included.',
+      'Check how the price is structured. Some clinics charge one package; others take a fitting fee and then a monthly adjustment fee, which can add up if treatment runs long. Lost or broken brackets are sometimes extra, and retainers at the end cost AED 800 to 2,500 when not included.',
     ],
     tips: [
       'Ask whether the price is a single package or a fitting fee plus monthly charges.',
@@ -142,7 +142,7 @@ export const notesD: AreaServiceNote[] = [
       'Root canal treatment in Dubai typically costs AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, with the crown charged separately. Karama clinics often quote at the lower end and can usually see a painful tooth within a day or two. Ask for the root canal and crown to be priced together.',
     local: [
       'Karama clinics handle a lot of root canal work, much of it done by experienced general dentists. A straightforward front tooth or premolar is routine for them. Curved molar roots, a previous root canal that has failed, or a tooth with a crack may be referred to an endodontist, a root canal specialist. Some Karama practices have one on certain days; others refer to clinics in Oud Metha or Dubai Healthcare City nearby.',
-      'People often come to Karama with a toothache and a price in mind. The figure you hear on the phone is usually for the root canal alone. A molar almost always needs a crown afterwards, which adds AED 1,500 to 4,500, and X-rays or a temporary filling may be billed on top. Ask for everything on one quote. If you have insurance, the clinic will usually request pre-approval before starting, which can take a day or so.',
+      'People often come to Karama with a toothache and a price in mind. The figure you hear on the phone is usually for the root canal alone. A molar almost always needs a crown afterwards, which adds AED 1,200 to 4,500, and X-rays or a temporary filling may be billed on top. Ask for everything on one quote. If you have insurance, the clinic will usually request pre-approval before starting, which can take a day or so.',
       'Treatment normally takes one or two visits of 60 to 90 minutes. The tooth may be tender for a few days, so avoid booking the second visit right before a long shift. Most clinics are a few minutes on foot from either ADCB or Oud Metha metro, so you can skip the evening hunt for parking.',
     ],
     tips: [
@@ -164,7 +164,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Teeth whitening in Karama, Dubai: in-clinic and take-home prices in AED, why a scale and polish comes first, offers to read carefully and metro access.',
     answer:
-      'Professional teeth whitening in Dubai typically costs AED 700 to 1,800 for take-home trays and AED 1,200 to 3,000 for an in-clinic session. Karama clinics frequently run whitening offers, often near the lower end of those ranges. Ask what concentration of gel is used, whether a cleaning is included, and how sensitivity will be handled.',
+      'Professional teeth whitening in Dubai typically costs AED 700 to 1,800 for take-home trays and AED 1,200 to 3,000 for an in-clinic session. Whitening offers are common; check what the offer includes before you book. Ask what concentration of gel is used, whether a cleaning is included, and how sensitivity will be handled.',
     local: [
       'Whitening is one of the treatments Karama clinics promote most, and offers often bundle it with a scale and polish. That pairing makes sense: removing tartar and surface stain first lets the gel work evenly, and sometimes the cleaning alone brightens teeth enough. Read the offer closely. Check whether it is an in-clinic session, take-home trays or both, and whether the trays are custom-made or one-size.',
       'In-clinic whitening takes 60 to 90 minutes in the chair, so a weekday morning slot is easier to get than an evening. Take-home trays need one appointment for impressions or a scan and a short follow-up. If you work nearby, the trays route fits a lunch break; ADCB station on the Red Line is a few minutes\' walk from most clinics, and Oud Metha station serves the eastern side.',
@@ -177,7 +177,7 @@ export const notesD: AreaServiceNote[] = [
       'Avoid coffee, tea and shisha for 48 hours after an in-clinic session.',
     ],
     faqs: [
-      { q: 'How much is teeth whitening in Karama?', a: 'Typical Dubai prices are AED 700 to 1,800 for take-home trays and AED 1,200 to 3,000 for an in-clinic session. Karama offers often sit near the lower end.' },
+      { q: 'How much is teeth whitening in Karama?', a: 'Typical Dubai prices are AED 700 to 1,800 for take-home trays and AED 1,200 to 3,000 for an in-clinic session.' },
       { q: 'Is laser whitening better?', a: '"Laser" or light-activated whitening uses a light with the gel; the peroxide does the whitening. Results are similar to other in-clinic systems.' },
       { q: 'Does insurance cover whitening?', a: 'Generally no. It is treated as cosmetic.' },
     ],
@@ -189,7 +189,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Hollywood smile in Karama, Dubai: indicative AED prices for composite and porcelain, how many teeth are treated, and what to check about dentist and lab.',
     answer:
-      'A Hollywood smile in Dubai typically costs AED 12,000 to 40,000 with composite on 16 to 20 teeth, or AED 32,000 to 100,000 in porcelain or E.max. Karama clinics often quote towards the lower end. Before agreeing, ask how many teeth will be prepared, how much enamel comes off and who designs the smile.',
+      'A Hollywood smile in Dubai typically costs AED 12,000 to 40,000 with composite on 16 to 20 teeth, or AED 32,000 to 100,000 in porcelain or E.max. Before agreeing, ask how many teeth will be prepared, how much enamel comes off and who designs the smile.',
     local: [
       'Karama is where a lot of people first ask about a Hollywood smile, usually after seeing a low price in an advert. Those figures are often for composite veneers, which are built directly on the teeth in one or two long sessions. Composite costs less and removes little or no enamel, but it stains and chips more readily and usually needs polishing or repairs within a few years. Porcelain or E.max lasts longer and costs considerably more.',
       'The bigger question is how much tooth is removed. Full crowns on healthy teeth remove far more structure than veneers, and that cannot be undone. A careful dentist will suggest the fewest teeth that achieve the look, often the eight to ten that show when you smile, and may recommend whitening or aligners first. Ask to see a mock-up on your own teeth before any drilling.',
@@ -214,7 +214,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Scale and polish in Karama, Dubai: indicative AED prices, check-up packages, insurance cover for cleanings and quick appointments near ADCB metro.',
     answer:
-      'A scale and polish in Dubai typically costs AED 250 to 800, or AED 350 to 1,000 with a check-up and X-rays. Karama is one of the areas where cleaning packages are commonly priced at the lower end. Most visits take 30 to 60 minutes. Ask whether a hygienist or dentist does the cleaning and whether X-rays are included.',
+      'A scale and polish in Dubai typically costs AED 250 to 800, or AED 350 to 1,000 with a check-up and X-rays. Most visits take 30 to 60 minutes. Ask whether a hygienist or dentist does the cleaning and whether X-rays are included.',
     local: [
       'Routine cleaning is bread-and-butter work for Karama clinics, and many sell it as a check-up package with X-rays and a short consultation. These packages are often good value. Check what you actually get: some include a full set of bitewing X-rays, others only an examination. If you have gum disease, the clinic may recommend deep cleaning per quarter of the mouth, which is a separate treatment at AED 200 to 750 per quarter.',
       'In some Karama practices a dental hygienist does the scale and polish; in others the dentist does it. Either is fine. What matters is that someone checks your gums with a probe and tells you if there is bleeding or pocketing, not just that your teeth look shinier.',
@@ -321,7 +321,7 @@ export const notesD: AreaServiceNote[] = [
     local: [
       'Implant work in Oud Metha is often shared between two people: a surgeon who places the post and a restorative dentist who fits the crown months later. Sometimes both work in the same clinic; sometimes the surgery happens at a specialist practice in Healthcare City and the crown is fitted back in Oud Metha. Either way, ask who is responsible if something goes wrong, and get both stages in one written quote.',
       'Because Oud Metha is so close to hospitals and specialist centres, more complex cases such as sinus lifts, larger bone grafts or full-arch work are easier to arrange here than in many residential areas. A sinus lift adds AED 3,000 to 8,000 per side; a bone graft AED 1,500 to 5,000 per site. Ask whether the CBCT scan, at AED 300 to 1,000, is included in your consultation.',
-      'Prices on the Oud Metha side tend to sit slightly below specialist centres in Healthcare City, but compare like with like: the implant system, the crown material, the number of review visits. Check the surgeon\'s licence and specialist title on Sheryan, or with the Dubai Healthcare City Authority if they practise inside the free zone.',
+      'Compare like with like: the implant system, the crown material, the number of review visits. Check the surgeon\'s licence and specialist title on Sheryan, or with the Dubai Healthcare City Authority if they practise inside the free zone.',
       'After surgery, arrange a lift home or a taxi rather than the metro.',
     ],
     tips: [
@@ -397,7 +397,7 @@ export const notesD: AreaServiceNote[] = [
     local: [
       'Most root canals are done by general dentists, and Oud Metha clinics handle routine cases every day. The advantage of this area is how close you are to endodontists, the specialists who deal with the trickier teeth: molars with curved or extra canals, teeth that have had a root canal before, or cases where a crack is suspected. Several practise in Dubai Healthcare City across the road, and some Oud Metha clinics refer to them directly.',
       'Endodontists often use a dental microscope and may charge more per tooth, but for a difficult molar or a retreatment that can make the difference between keeping and losing the tooth. If your general dentist suggests extraction, it is reasonable to ask for an endodontist\'s view first.',
-      'Insurance pre-approval is common for root canals in Dubai and can take a day or two. The dentist may relieve the pain and place a temporary dressing while approval comes through. Ask for the root canal, X-rays and the crown to be quoted together, since a molar crown adds AED 1,500 to 4,500. Oud Metha station on the Green Line is a short walk from the main clinic streets.',
+      'Insurance pre-approval is common for root canals in Dubai and can take a day or two. The dentist may relieve the pain and place a temporary dressing while approval comes through. Ask for the root canal, X-rays and the crown to be quoted together, since a molar crown adds AED 1,200 to 4,500. Oud Metha station on the Green Line is a short walk from the main clinic streets.',
     ],
     tips: [
       'Ask whether an endodontist should see a molar or a previously treated tooth.',
@@ -496,7 +496,7 @@ export const notesD: AreaServiceNote[] = [
       'For dental pain or a broken tooth in Oud Metha, phone a nearby clinic; many can fit in an urgent case the same day. The first emergency visit, with an X-ray, is usually priced between AED 200 and 800 in Dubai, and any treatment is added. Facial injuries, spreading swelling, or trouble breathing or swallowing need a hospital: Rashid Hospital\'s emergency department is in Oud Metha, or call 998.',
     local: [
       'Oud Metha is one of the better-served parts of Dubai for urgent care. Dental clinics and medical centres line the main roads, Dubai Healthcare City is next door, and Rashid Hospital, the government trauma centre, sits on the district\'s edge. That gives you a clear choice. A toothache, a lost filling, a cracked tooth or a painful wisdom tooth belongs in a dental clinic. A jaw injury after a fall or road accident, or swelling that is closing an eye or reaching the neck, belongs in a hospital emergency department.',
-      'When you phone a clinic, say what happened and when, whether there is swelling or fever, and whether you have insurance. Ask whether a dentist is available now and what the consultation and X-ray cost. Some clinics charge an out-of-hours surcharge of AED 100 to 500 in the late evening. Draining an abscess costs around AED 300 to 1,500 and a simple extraction AED 400 to 1,200.',
+      'When you phone a clinic, say what happened and when, whether there is swelling or fever, and whether you have insurance. Ask whether a dentist is available now and what the consultation and X-ray cost. Some clinics charge an out-of-hours surcharge of AED 100 to 500 in the late evening. Draining an abscess costs around AED 300 to 1,500 and a simple extraction AED 300 to 1,000.',
       'If a permanent tooth is knocked out, pick it up by the crown, rinse it briefly in milk if dirty, and try to put it back in its socket or keep it in milk. Get to a dentist within an hour. Oud Metha station on the Green Line and taxis on Oud Metha Road are the quickest ways in without parking hassle.',
     ],
     tips: [
@@ -506,7 +506,7 @@ export const notesD: AreaServiceNote[] = [
       'Do not put aspirin directly on the gum; it burns the tissue.',
     ],
     faqs: [
-      { q: 'Is there an emergency dentist in Oud Metha?', a: 'Several clinics in Oud Metha and Dubai Healthcare City see urgent cases. Hours vary, so phone first to confirm a dentist is on duty.' },
+      { q: 'Is there an emergency dentist in Oud Metha?', a: 'Clinics in Oud Metha and Dubai Healthcare City are close together, so if one cannot see you another may. Hours vary, so phone first to confirm a dentist is on duty.' },
       { q: 'What does an emergency dental visit cost?', a: 'Typically AED 200 to 800 for the consultation and X-ray in Dubai, plus any treatment such as draining an abscess or an extraction.' },
       { q: 'Should I go to Rashid Hospital for toothache?', a: 'Usually not. A dental clinic is the right place for toothache. Hospital emergency departments are for facial injuries, spreading swelling, or difficulty breathing or swallowing.' },
     ],
@@ -520,7 +520,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Veneers in Bur Dubai: indicative AED prices per tooth, clinics near BurJuman and Al Fahidi metro, multilingual dentists and how to compare veneer quotes.',
     answer:
-      'Bur Dubai\'s long-established clinics offer composite veneers from about AED 800 up to 2,000 a tooth, and porcelain or E.max from roughly AED 2,000 up to 5,000, in line with wider Dubai pricing. Quotes here are often competitive and dentists speak many languages. Before booking, confirm the material, the number of teeth, the lab used and the dentist\'s DHA licence on Sheryan.',
+      'Bur Dubai\'s long-established clinics offer composite veneers from about AED 800 up to 2,000 a tooth, and porcelain or E.max from roughly AED 2,000 up to 5,000, in line with wider Dubai pricing. Dentists here speak many languages. Before booking, confirm the material, the number of teeth, the lab used and the dentist\'s DHA licence on Sheryan.',
     local: [
       'Many Bur Dubai dental practices have been in the same building for decades, often on an upper floor above shops on Khalid Bin Al Waleed Road (Bank Street), in Al Mankhool, or in the lanes around Meena Bazaar. Some started as family practices and added cosmetic dentistry later. That history is useful when you are choosing someone for veneers: ask how long the dentist has been doing porcelain work specifically, and ask to see before-and-after photos of their own cases rather than stock images.',
       'Language is a genuine strength of the area. Clinics often have dentists or staff who speak Hindi, Urdu, Malayalam, Tagalog, Arabic and other languages, which helps when you are describing exactly how you want your teeth to look.',
@@ -533,7 +533,7 @@ export const notesD: AreaServiceNote[] = [
       'Book the try-in at a time when you can study the result in daylight.',
     ],
     faqs: [
-      { q: 'How much do veneers cost in Bur Dubai?', a: 'Composite runs from about AED 800 up to 2,000 a tooth and porcelain or E.max from roughly AED 2,000 up to 5,000. Bur Dubai clinics are often towards the competitive end.' },
+      { q: 'How much do veneers cost in Bur Dubai?', a: 'Composite runs from about AED 800 up to 2,000 a tooth and porcelain or E.max from roughly AED 2,000 up to 5,000.' },
       { q: 'How many visits do porcelain veneers need?', a: 'Usually two or three: preparation and impressions, an optional try-in, and fitting one to three weeks later.' },
       { q: 'Do veneers damage your teeth?', a: 'Porcelain veneers need some enamel removed, which is permanent. Composite needs little or none. Ask the dentist how much will be removed.' },
     ],
@@ -545,7 +545,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Invisalign in Bur Dubai: indicative AED prices for aligner courses, Invisalign versus other brands, who plans your case and review visits by metro.',
     answer:
-      'Bur Dubai clinics offer Invisalign and other clear aligner brands, often at competitive prices. Across Dubai, Invisalign runs from about AED 6,000 for a short course up to AED 25,000 for complex cases on both arches, while other aligner brands run from roughly AED 5,000 up to 15,000. Ask which brand you are getting and who plans your case.',
+      'Ask whether a quote is for Invisalign or another clear aligner brand. Across Dubai, Invisalign runs from about AED 6,000 for a short course up to AED 25,000 for complex cases on both arches, while other aligner brands run from roughly AED 5,000 up to 15,000. Ask which brand you are getting and who plans your case.',
     local: [
       'Clear aligners have become one of the more common treatments in Bur Dubai\'s general practices, and you will see several brands advertised side by side. Invisalign is the name most people recognise, but the clinic may also offer alternative aligner systems at a lower price. Both can work for suitable cases. The difference that matters to you is how much planning and supervision is included, how many refinement trays you get, and whether an orthodontist reviews the plan.',
       'Before you agree, ask to see the digital treatment simulation on screen and ask the dentist how confident they are about the final result. If your teeth are badly crowded or your bite is off, request an orthodontist\'s opinion as well; some Bur Dubai clinics have one visiting during the week.',
@@ -570,7 +570,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Dental implants in Bur Dubai: indicative AED cost per tooth, CBCT scans, implant brands, visiting surgeons and checks before booking implant surgery.',
     answer:
-      'Implant quotes in Dubai run from about AED 5,000 up to 12,000 per tooth with the abutment and crown, and many Bur Dubai clinics sit in the lower half of that spread. Treatment usually takes three to nine months. Ask for the implant brand, the surgeon\'s qualifications, and whether the CBCT scan, abutment and crown are part of the quoted price.',
+      'Implant quotes in Dubai run from about AED 5,000 up to 12,000 per tooth with the abutment and crown. Treatment usually takes three to nine months. Ask for the implant brand, the surgeon\'s qualifications, and whether the CBCT scan, abutment and crown are part of the quoted price.',
     local: [
       'Bur Dubai has a large number of dental clinics in a compact area, and implant prices are one of the places where competition shows. A low advertised price can be genuine, reflecting lower overheads in an older building, or it can be for the implant post only, with the abutment, crown and scan charged later. Ask for an itemised quote and compare it line by line with another clinic.',
       'In many Bur Dubai practices the implant surgery is carried out by a visiting oral surgeon or periodontist who works across several clinics. Find out who that is, check their licence and title on Sheryan, and ask how follow-up is handled if you have a problem on a day they are not in. Ask too which implant system is used. Well-established brands are easier to service if you move clinics or leave Dubai.',
@@ -583,7 +583,7 @@ export const notesD: AreaServiceNote[] = [
       'Take a taxi home after surgery rather than driving.',
     ],
     faqs: [
-      { q: 'How much are dental implants in Bur Dubai?', a: 'Most Dubai quotes run from about AED 5,000 up to 12,000 per tooth, abutment and crown included. Bur Dubai quotes often sit in the lower half; check what is included.' },
+      { q: 'How much are dental implants in Bur Dubai?', a: 'Most Dubai quotes run from about AED 5,000 up to 12,000 per tooth, abutment and crown included. Check what is included.' },
       { q: 'Do I need a bone graft?', a: 'Only if there is not enough bone to hold the implant. A graft adds about AED 1,500 to 5,000 per site and can lengthen treatment.' },
       { q: 'What if I leave Dubai before treatment ends?', a: 'Ask for your records and implant details. A widely used implant brand makes it easier for another dentist to complete or maintain the work.' },
     ],
@@ -620,7 +620,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Braces in Bur Dubai: indicative AED prices for metal, ceramic and lingual braces, payment plans, orthodontist days and reaching clinics by metro.',
     answer:
-      'Bur Dubai\'s neighbourhood clinics often price orthodontics competitively and many offer monthly payment plans. Across Dubai, a full course of metal braces runs from about AED 6,000 up to 12,000, and ceramic from about AED 9,000 up to 16,000. Treatment usually lasts 12 to 24 months, so check which days the orthodontist is in and whether adjustments and retainers are included.',
+      'Ask whether monthly payment plans are offered. Across Dubai, a full course of metal braces runs from about AED 6,000 up to 12,000, and ceramic from about AED 9,000 up to 16,000. Treatment usually lasts 12 to 24 months, so check which days the orthodontist is in and whether adjustments and retainers are included.',
     local: [
       'Orthodontics in Bur Dubai is often a monthly arrangement in more ways than one. Many clinics spread the cost over the treatment period, which suits people who prefer to pay as they go. Read the plan carefully: some charge per adjustment visit, so if treatment runs longer than planned, the total rises. Others fix the fee for the full course.',
       'Specialist orthodontists in older districts like this one often rotate through several clinics, coming in one or two days a week. That is normal, but it means a broken bracket may wait until their next day unless a general dentist on site can fix it. Ask how breakages are handled, and check the orthodontist\'s title on Sheryan.',
@@ -645,7 +645,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Root canal treatment in Bur Dubai: indicative AED prices by tooth, the crown afterwards, insurance pre-approval and clinics near BurJuman and Al Fahidi.',
     answer:
-      'At Dubai private clinics, a root canal runs from about AED 1,000 for a front tooth up to AED 4,500 for a molar, and the crown afterwards adds roughly AED 1,500 to 4,500. Bur Dubai clinics are often competitive on price and can usually see a painful tooth quickly. Ask whether the dentist or an endodontist will treat your tooth.',
+      'At Dubai private clinics, a root canal runs from about AED 1,000 for a front tooth up to AED 4,500 for a molar, and the crown afterwards adds roughly AED 1,200 to 4,500. Call early and say you are in pain; many clinics can fit in an urgent case. Ask whether the dentist or an endodontist will treat your tooth.',
     local: [
       'A typical Bur Dubai patient with toothache wants two things: relief today and a fair price for the full treatment. Many clinics in the district can manage both. The first visit often removes the infected pulp and places a dressing, which takes the pain away. The canals are then cleaned, shaped and sealed at the same or a second visit, and a crown is placed once the tooth has settled.',
       'Ask what the quoted price includes. In some practices X-rays and the temporary filling are separate, and the crown is always an additional item. Insured patients normally wait a day or two while the insurer approves the work. Basic plans in Dubai often have limited dental cover, so ask the clinic to check before treatment starts.',
@@ -670,7 +670,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Teeth whitening in Bur Dubai: in-clinic and take-home prices in AED, why to use a licensed dentist, sensitivity and clinics near BurJuman metro.',
     answer:
-      'Bur Dubai clinics often price whitening competitively and run packages with a cleaning. In Dubai, take-home trays run from about AED 700 up to 1,800 and a chairside session from about AED 1,200 up to 3,000. Whitening should be done or prescribed by a licensed dentist; ask for a check-up first and what shade change is realistic for your teeth.',
+      'Ask whether a cleaning is included in the whitening package. In Dubai, take-home trays run from about AED 700 up to 1,800 and a chairside session from about AED 1,200 up to 3,000. Whitening should be done or prescribed by a licensed dentist; ask for a check-up first and what shade change is realistic for your teeth.',
     local: [
       'In a busy shopping district like Bur Dubai you may see whitening sold in places that are not dental clinics. Professional-strength peroxide gel should be used under a licensed dentist\'s supervision, partly because it can burn gums if trays fit badly, and partly because a dentist will spot problems that whitening can make worse, such as cracked teeth or exposed roots.',
       'Most Bur Dubai dental clinics offer three options: custom trays for home use over one to two weeks, an in-clinic session of 60 to 90 minutes, or both together for AED 1,800 to 4,000. The combination gives the fastest result and a way to top up later. People with tea or coffee stains often get more from a scale and polish first than they expect.',
@@ -695,7 +695,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Hollywood smile in Bur Dubai: composite and porcelain price ranges in AED, how to judge a smile makeover offer and what to ask before teeth are prepared.',
     answer:
-      'Bur Dubai\'s smile makeover quotes often lean towards the lower end of Dubai pricing, where a full composite makeover starts near AED 12,000 and a full porcelain or E.max one can reach AED 100,000. Ask for a per-tooth price, the number of teeth, whether veneers or crowns are planned, and a mock-up before any preparation.',
+      'In Dubai a full composite makeover starts near AED 12,000 and a full porcelain or E.max one can reach AED 100,000. Ask for a per-tooth price, the number of teeth, whether veneers or crowns are planned, and a mock-up before any preparation.',
     local: [
       'Smile makeover offers are everywhere in Bur Dubai, and some headline prices are low enough to be worth questioning. A package priced well below the typical range is usually composite rather than porcelain, covers fewer teeth than you assumed, or uses crowns where veneers would be gentler. None of these is automatically wrong, but you should know which you are buying.',
       'The planning visit is where you learn the most. A careful dentist will photograph your smile, check your gums and bite, and often suggest a wax-up or digital design. They may also suggest whitening the lower teeth instead of veneering them, or straightening crowded teeth first. A clinic that wants to crown all 20 teeth on the first visit, without explaining why, deserves a second opinion.',
@@ -720,7 +720,7 @@ export const notesD: AreaServiceNote[] = [
     metaDescription:
       'Scale and polish in Bur Dubai: indicative AED prices, check-up packages, insurance allowances, hygienist or dentist, and quick visits by metro.',
     answer:
-      'Bur Dubai clinics commonly sell cleaning as part of a check-up package at competitive prices. In Dubai, a scale and polish runs from about AED 250 up to 800, or up to about AED 1,000 when an examination and X-rays are added. Most appointments are under an hour. Find out if radiographs are part of the price and whether your policy pays for routine cleaning.',
+      'Cleaning is often sold as part of a check-up package; ask whether X-rays are included. In Dubai, a scale and polish runs from about AED 250 up to 800, or up to about AED 1,000 when an examination and X-rays are added. Most appointments are under an hour. Find out if radiographs are part of the price and whether your policy pays for routine cleaning.',
     local: [
       'Routine cleaning is the easiest treatment to fit around a working day in Bur Dubai. Clinics near BurJuman and along Khalid Bin Al Waleed Road are a few minutes from the metro, and many open in the evening. Many clinics in this part of town see a steady stream of office and retail workers on their lunch break.',
       'Package prices vary in what they include. A low "check-up and cleaning" price may cover only a visual examination and a quick polish. A more thorough visit includes bitewing X-rays to look for decay between teeth, gum measurements, and a scale above and below the gumline. Ask what you will get before comparing prices.',
@@ -743,12 +743,12 @@ export const notesD: AreaServiceNote[] = [
     service: 'emergency-dentist',
     metaTitle: 'Emergency Dentist Bur Dubai: Urgent Care',
     metaDescription:
-      'Emergency dentist in Bur Dubai: what to do in the first hour, typical AED cost of an urgent visit, late-opening clinics and when hospital is the right place.',
+      'Emergency dentist in Bur Dubai: what to do in the first hour, typical AED cost of an urgent visit, late-opening clinics and when to go to hospital.',
     answer:
       'If you have severe toothache, a broken tooth or a swollen face in Bur Dubai, phone local clinics first; many open late and see urgent cases the same day. An urgent visit with an X-ray runs from about AED 200 up to 800 in Dubai, before any treatment. Swelling near the eye or neck, or difficulty breathing or swallowing, needs 998 or a hospital.',
     local: [
       'Bur Dubai\'s clinic density works in your favour in an emergency. There are many practices within walking distance of BurJuman, Sharaf DG and Al Fahidi stations, and several open into the evening and at weekends. Still, phone before you go. Ask whether a dentist is free now, what the consultation and X-ray cost, and whether there is a late-evening surcharge.',
-      'Common emergencies here are a cracked tooth after biting on something hard, a lost crown, an abscess that has built up over a few days, and wisdom tooth pain. The aim of the first visit is to stop the pain and deal with infection. Treatment on the day might be opening and dressing the tooth, a temporary filling at AED 200 to 600, or an extraction at AED 400 to 1,200. Antibiotics alone do not fix a dental abscess, though they may be prescribed alongside treatment.',
+      'Common emergencies here are a cracked tooth after biting on something hard, a lost crown, an abscess that has built up over a few days, and wisdom tooth pain. The aim of the first visit is to stop the pain and deal with infection. Treatment on the day might be opening and dressing the tooth, a temporary filling at AED 200 to 600, or a simple extraction at AED 300 to 1,000. Antibiotics alone do not fix a dental abscess, though they may be prescribed alongside treatment.',
       'For a serious facial injury, uncontrolled bleeding, or swelling that is spreading quickly, do not go to a small clinic. Call 998 or go to a hospital emergency department; Rashid Hospital in nearby Oud Metha runs a major trauma centre. If a crown falls off, keep it and bring it with you, since it can often be re-cemented.',
     ],
     tips: [
@@ -776,7 +776,7 @@ export const notesD: AreaServiceNote[] = [
     local: [
       'Healthcare City is not a residential neighbourhood but a free zone built around hospitals, medical office buildings and a medical university. Its dental practices are mostly in multi-tenant clinic buildings such as Al Razi and Ibn Sina, and many are run by specialists. For veneers, that means you are more likely to find a prosthodontist, the specialist in crowns, veneers and complex restorations, than in a typical neighbourhood clinic.',
       'The regulator is different too. Practitioners inside the zone are licensed by the Dubai Healthcare City Authority, so you will not find them on Sheryan, the DHA\'s portal. Check the dentist\'s licence and specialist title with the Authority instead, and keep their name and licence number with your treatment records.',
-      'Veneer prices in Healthcare City tend to sit towards the upper half of the Dubai range, reflecting specialist fees and in many cases premium labs. Ask what that buys you: a digital smile design, a try-in of temporary veneers, the lab\'s name, and how long the clinic will repair or replace a veneer that chips. The Green Line stops inside the zone, and the clinic buildings have paid car parks, so getting to two or three fitting visits is straightforward.',
+      'Specialist fees and the lab used affect veneer prices, so ask who will do the work and where it is made. Ask what that buys you: a digital smile design, a try-in of temporary veneers, the lab\'s name, and how long the clinic will repair or replace a veneer that chips. The Green Line stops inside the zone, and the clinic buildings have paid car parks, so getting to two or three fitting visits is straightforward.',
     ],
     tips: [
       'Check the dentist\'s licence with the Dubai Healthcare City Authority, not Sheryan.',
@@ -785,7 +785,7 @@ export const notesD: AreaServiceNote[] = [
       'Use the paid car park in your clinic\'s building or the Green Line station.',
     ],
     faqs: [
-      { q: 'How much do veneers cost in Dubai Healthcare City?', a: 'Lab-made ceramic veneers usually cost AED 2,000 to 5,000 each in Dubai, and composite ones from AED 800 up to 2,000. Specialist practices here often quote in the upper half.' },
+      { q: 'How much do veneers cost in Dubai Healthcare City?', a: 'Lab-made ceramic veneers usually cost AED 2,000 to 5,000 each in Dubai, and composite ones from AED 800 up to 2,000.' },
       { q: 'Who regulates dentists in Dubai Healthcare City?', a: 'The Dubai Healthcare City Authority, not the Dubai Health Authority. Check licences with the Authority.' },
       { q: 'Are E.max veneers better than porcelain?', a: 'E.max is a type of strong glass ceramic. Both can look natural; the dentist will suggest one based on your bite and the look you want.' },
     ],
@@ -801,7 +801,7 @@ export const notesD: AreaServiceNote[] = [
     local: [
       'If your case is more than a little crowding, an orthodontist is the person you want planning it, and Healthcare City has a concentration of them in one place. An orthodontist can judge whether aligners alone will achieve the bite you need or whether attachments, elastics or a period of fixed braces will be required. They can also spot jaw-growth issues in teenagers that a general dentist might not.',
       'Licensing works differently inside the free zone. The Authority that runs the zone also licenses its dentists, so check the orthodontist\'s specialist title with the Authority. Ask too whether the person you see at the consultation will run your reviews, or whether a different dentist will.',
-      'Fees here tend to be towards the upper part of the Dubai range, though not always. Compare what is included: refinements, emergency visits for a lost tray, and the first set of retainers, which otherwise cost AED 800 to 2,500. Your insurer can tell you whether the practice is a network provider.',
+      'Compare what is included: refinements, emergency visits for a lost tray, and the first set of retainers, which otherwise cost AED 800 to 2,500. Your insurer can tell you whether the practice is a network provider.',
       'The Green Line has its own stop inside the zone, and Oud Metha station is a short walk from the western buildings. Visits every six to ten weeks are easy to fit around work in Deira, Bur Dubai or Al Jaddaf.',
     ],
     tips: [
@@ -811,7 +811,7 @@ export const notesD: AreaServiceNote[] = [
       'Ask whether the practice is in your insurance network.',
     ],
     faqs: [
-      { q: 'How much is Invisalign in Dubai Healthcare City?', a: 'Clinics across Dubai charge from about AED 6,000 for a minor case to as much as AED 25,000 for complex treatment. Specialist fees here often sit in the upper part of the range.' },
+      { q: 'How much is Invisalign in Dubai Healthcare City?', a: 'Clinics across Dubai charge from about AED 6,000 for a minor case to as much as AED 25,000 for complex treatment.' },
       { q: 'Should an orthodontist do my Invisalign?', a: 'For complex crowding or bite problems, yes. For minor corrections, a certified general dentist may be enough.' },
       { q: 'Which metro station serves Dubai Healthcare City?', a: 'The Green Line stop named after the zone sits inside it. Oud Metha station is close to its western side.' },
     ],
@@ -827,7 +827,7 @@ export const notesD: AreaServiceNote[] = [
     local: [
       'Implants that need extra work, such as a sinus lift, a large bone graft or full-arch replacement, are often referred to Healthcare City. The zone has specialist dental practices next to hospitals, so a case that needs sedation or a hospital setting can be arranged without leaving the area. A sinus lift typically adds AED 3,000 to 8,000 per side and full-arch fixed teeth cost AED 25,000 to 65,000 per arch.',
       'For a single implant in good bone, you do not necessarily need a free-zone specialist; an experienced general dentist elsewhere can do it well. The case for Healthcare City is strongest when the planning is complicated, when you have had a failed implant before, or when you have medical conditions that make surgery more involved.',
-      'Specialist fees here tend to sit in the upper half of the range. Ask for an itemised quote that names the implant system and covers the CBCT scan, surgery, abutment, crown and reviews. Licences are issued by the Dubai Healthcare City Authority, not the DHA, so check the surgeon\'s title there. Find out if your insurer recognises the practice, since many Dubai plans exclude implants or need pre-approval. The metro reaches the zone, but take a taxi home after surgery.',
+      'Ask for an itemised quote that names the implant system and covers the CBCT scan, surgery, abutment, crown and reviews. Licences are issued by the Dubai Healthcare City Authority, not the DHA, so check the surgeon\'s title there. Find out if your insurer recognises the practice, since many Dubai plans exclude implants or need pre-approval. The metro reaches the zone, but take a taxi home after surgery.',
     ],
     tips: [
       'Consider Healthcare City mainly for complex or previously failed cases.',
@@ -836,7 +836,7 @@ export const notesD: AreaServiceNote[] = [
       'Arrange a lift home on surgery day.',
     ],
     faqs: [
-      { q: 'How much does a dental implant cost in Dubai Healthcare City?', a: 'Dubai clinics generally ask AED 5,000 to 12,000 for one tooth, abutment and crown included. Specialist practices here often quote in the upper half, and grafts are extra.' },
+      { q: 'How much does a dental implant cost in Dubai Healthcare City?', a: 'Dubai clinics generally ask AED 5,000 to 12,000 for one tooth, abutment and crown included. Grafts are extra.' },
       { q: 'What is a sinus lift?', a: 'A procedure that adds bone under the sinus floor so an implant can be placed in the upper back jaw. It adds cost and healing time.' },
       { q: 'Can I have implants under sedation?', a: 'Yes, many specialists offer sedation. Ask who gives and monitors it and what it costs on top.' },
     ],
@@ -861,7 +861,7 @@ export const notesD: AreaServiceNote[] = [
       'Drive or take a taxi if your child will be sedated.',
     ],
     faqs: [
-      { q: 'How much is a pediatric dentist in Dubai Healthcare City?', a: 'The Dubai range for a check-up is AED 200 to 500, and specialist practices here often charge towards the upper end.' },
+      { q: 'How much is a pediatric dentist in Dubai Healthcare City?', a: 'The Dubai range for a check-up is AED 200 to 500.' },
       { q: 'When is general anaesthetic used for children\'s teeth?', a: 'For extensive treatment in very young or very anxious children, or children with certain medical needs, when it cannot be done safely in the chair.' },
       { q: 'Do I need a referral to see a pediatric dentist?', a: 'Usually not, but your insurer may require one for cover. Check your policy.' },
     ],
@@ -887,7 +887,7 @@ export const notesD: AreaServiceNote[] = [
       'Check the specialist title with the Dubai Healthcare City Authority.',
     ],
     faqs: [
-      { q: 'How much do braces cost in Dubai Healthcare City?', a: 'Dubai clinics usually charge AED 6,000 to 12,000 for metal brackets, AED 9,000 to 16,000 for ceramic, and AED 18,000 to 35,000 for lingual. Specialist fees here are often in the upper part of each band.' },
+      { q: 'How much do braces cost in Dubai Healthcare City?', a: 'Dubai clinics usually charge AED 6,000 to 12,000 for metal brackets, AED 9,000 to 16,000 for ceramic, and AED 18,000 to 35,000 for lingual.' },
       { q: 'What are lingual braces?', a: 'Braces bonded to the back of the teeth so they cannot be seen. They cost more and take some getting used to.' },
       { q: 'Do I need jaw surgery with braces?', a: 'Only for some skeletal bite problems. An orthodontist will assess this and refer you to a surgeon if needed.' },
     ],
@@ -902,8 +902,8 @@ export const notesD: AreaServiceNote[] = [
       'Dubai Healthcare City is where many endodontists, the root canal specialists, practise in Dubai. The Dubai range is AED 1,000 to 2,500 for an incisor, AED 1,800 to 4,500 for a molar, and AED 2,500 to 6,000 to retreat an old root canal; the crown is separate. Licensing sits with the Dubai Healthcare City Authority. It suits difficult or previously treated teeth.',
     local: [
       'General dentists refer patients to Healthcare City for root canals they would rather not attempt: molars with curved or calcified canals, teeth with a failed previous root canal, teeth with a broken instrument inside, or cases where the diagnosis is unclear. Endodontists usually work with a dental microscope and often a CBCT scan, which helps them find and treat canals that are easy to miss.',
-      'If you are referred, the endodontist normally does the root canal and sends you back to your own dentist for the crown. Ask both clinics for their part of the cost so you know the total. A crown on a molar adds AED 1,500 to 4,500. If you came straight to a Healthcare City practice, ask whether they will fit the crown too.',
-      'Specialist fees tend to be in the upper part of the range, but saving a tooth is usually cheaper than an extraction followed by an implant at AED 5,000 to 12,000. Look up the endodontist\'s specialist registration with the free zone\'s regulator. Insurance pre-approval is common, and some plans need a referral letter. The Green Line station inside the zone keeps follow-up visits easy.',
+      'If you are referred, the endodontist normally does the root canal and sends you back to your own dentist for the crown. Ask both clinics for their part of the cost so you know the total. A crown on a molar adds AED 1,200 to 4,500. If you came straight to a Healthcare City practice, ask whether they will fit the crown too.',
+      'Saving a tooth is usually cheaper than an extraction followed by an implant at AED 5,000 to 12,000. Look up the endodontist\'s specialist registration with the free zone\'s regulator. Insurance pre-approval is common, and some plans need a referral letter. The Green Line station inside the zone keeps follow-up visits easy.',
     ],
     tips: [
       'Ask your dentist for a referral letter and recent X-rays.',
@@ -927,7 +927,7 @@ export const notesD: AreaServiceNote[] = [
       'Cosmetic dental practices in Dubai Healthcare City offer in-clinic and take-home whitening, often as part of wider smile planning. The Dubai range is AED 1,200 to 3,000 for a chairside session and AED 700 to 1,800 for custom trays used at home. The free zone\'s own authority, not the DHA, licenses these clinics. Ask for a check-up first and a realistic shade goal.',
     local: [
       'Whitening on its own does not need a specialist, and you can have it done well at most general clinics in Dubai. Healthcare City makes more sense if whitening is the first step in a bigger plan, for example before veneers, crowns or bonding on the front teeth. The shade of any new restoration is matched to your teeth after whitening, so doing it in the right order avoids replacing work later.',
-      'Practices in the free zone tend to price whitening towards the upper end of the Dubai range, often bundling it with photographs, shade records and custom trays for top-ups. Ask which system is used, what concentration of gel, and how sensitivity is managed. A light or "laser" does not do the whitening; the peroxide does.',
+      'Some practices in the free zone bundle whitening with photographs, shade records and custom trays for top-ups; ask what the price covers. Ask which system is used, what concentration of gel, and how sensitivity is managed. A light or "laser" does not do the whitening; the peroxide does.',
       'If your teeth are already sensitive, or you have gum recession, tell the dentist before treatment. Take-home trays used over one to two weeks are usually gentler than a single in-clinic session. Expect a follow-up visit a week or two later to check the shade and record it, which matters if veneers or crowns are planned next. The metro stops inside the zone, and building car parks are paid.',
     ],
     tips: [
@@ -937,7 +937,7 @@ export const notesD: AreaServiceNote[] = [
       'Do not expect insurance to cover whitening.',
     ],
     faqs: [
-      { q: 'How much is teeth whitening in Dubai Healthcare City?', a: 'Chairside sessions in Dubai usually cost AED 1,200 to 3,000, and home trays AED 700 to 1,800. Practices here often price in the upper half.' },
+      { q: 'How much is teeth whitening in Dubai Healthcare City?', a: 'Chairside sessions in Dubai usually cost AED 1,200 to 3,000, and home trays AED 700 to 1,800.' },
       { q: 'Should I whiten before getting veneers?', a: 'Usually yes, if you want the surrounding natural teeth lighter. The veneers are then matched to the new shade.' },
       { q: 'How white will my teeth get?', a: 'It depends on your natural shade and the type of stain. Yellow stains respond better than grey ones. The dentist can give a realistic goal.' },
     ],
@@ -952,7 +952,7 @@ export const notesD: AreaServiceNote[] = [
       'In Dubai Healthcare City, Hollywood smile treatment is often planned by prosthodontists and cosmetic dentists in specialist practices. The Dubai range for 16 to 20 teeth is AED 32,000 to 100,000 in porcelain or E.max, and AED 12,000 to 40,000 in composite. Check licences with the Dubai Healthcare City Authority. Ask for a digital design and mock-up first.',
     local: [
       'A full smile makeover touches your bite, gums and jaw joints as well as how your teeth look. That is why some people choose a prosthodontist in Healthcare City to plan it. The planning stage usually involves photographs, scans, a digital smile design and a temporary mock-up you can wear for a short time. If gum contouring, aligners or a bite adjustment are needed first, a specialist practice can often coordinate them.',
-      'Expect specialist fees towards the upper part of the range. What you should get for that is a clear explanation of why each tooth needs a veneer or a crown, how much enamel will be removed, which lab will make the restorations, and what the practice does if one chips or debonds. If full zirconia crowns are suggested instead, which take off more enamel and cost AED 24,000 to 90,000 for a full set, ask for the reason.',
+      'What you should get for that is a clear explanation of why each tooth needs a veneer or a crown, how much enamel will be removed, which lab will make the restorations, and what the practice does if one chips or debonds. If full zirconia crowns are suggested instead, which take off more enamel and cost AED 24,000 to 90,000 for a full set, ask for the reason.',
       'Confirm the prosthodontist\'s specialist registration with the zone\'s regulator; Sheryan will not list them. The work takes two to four weeks after planning. The Green Line and the paid car parks in each clinic building make the several visits easy.',
     ],
     tips: [
@@ -962,7 +962,7 @@ export const notesD: AreaServiceNote[] = [
       'Ask what maintenance and repairs cost after the first year.',
     ],
     faqs: [
-      { q: 'How much does a Hollywood smile cost in Dubai Healthcare City?', a: 'For 16 to 20 teeth, Dubai clinics usually charge AED 32,000 to 100,000 in porcelain or E.max and AED 12,000 to 40,000 in composite. Specialist practices often quote in the upper part of the range.' },
+      { q: 'How much does a Hollywood smile cost in Dubai Healthcare City?', a: 'For 16 to 20 teeth, Dubai clinics usually charge AED 32,000 to 100,000 in porcelain or E.max and AED 12,000 to 40,000 in composite.' },
       { q: 'Veneers or crowns for a Hollywood smile?', a: 'Veneers keep more natural tooth. Crowns suit teeth that are already heavily filled or broken. Ask why each is proposed.' },
       { q: 'How long does a Hollywood smile last?', a: 'Porcelain can last ten years or more with care. Composite usually needs polishing or repair within five to seven years.' },
     ],
@@ -977,8 +977,9 @@ export const notesD: AreaServiceNote[] = [
       'In Dubai Healthcare City, cleaning is often done by hygienists working alongside periodontists, the gum specialists, which helps if you have bleeding gums or gum disease. The Dubai range for a scale and polish is AED 250 to 800, rising to AED 1,000 with an examination and X-rays. Hygienists and dentists here are registered with the Dubai Healthcare City Authority.',
     local: [
       'For a straightforward six-monthly cleaning, a local clinic near your home or office is usually the easiest choice. Healthcare City becomes useful when your gums need more attention: bleeding when you brush, gum recession, loose teeth, or a dentist mentioning pockets. Periodontists here can measure and chart your gums, carry out deep cleaning under local anaesthetic, and set a maintenance plan, sometimes every three to four months.',
-      'Several practices offer AirFlow or guided biofilm therapy, which uses a fine powder and water spray, at around AED 400 to 1,000 a visit. Deep cleaning for gum disease is priced per quarter of the mouth, typically AED 200 to 750 per quarter, and a periodontist may charge more. Ask for a written plan with the number of sessions.',
+      'If you want AirFlow or guided biofilm therapy, which uses a fine powder and water spray, ask whether the practice offers it; it usually costs around AED 400 to 1,000 a visit. Deep cleaning for gum disease is priced per quarter of the mouth, typically AED 200 to 750 per quarter, and a periodontist may charge more. Ask for a written plan with the number of sessions.',
       'Many people working in or near the zone, in Al Jaddaf, Oud Metha or Umm Hurair, book a cleaning during the working day. The Green Line station inside Healthcare City and the paid car parks in clinic buildings help. Before booking, ask your insurer whether the practice is on its provider list.',
+      'Not every practice in the zone employs a hygienist; in some, the dentist does the cleaning. If you want a hygienist, say so when you book and ask which days they work. Because clinics inside Healthcare City are licensed by the Dubai Healthcare City Authority rather than the DHA, look up the hygienist or dentist on the authority\'s own register of licensed professionals, not the DHA search.',
     ],
     tips: [
       'Choose a periodontist-led practice if you have bleeding gums or recession.',
@@ -1155,7 +1156,7 @@ export const notesD: AreaServiceNote[] = [
     local: [
       'For people living or working in Silicon Oasis, the practical benefit of a local clinic for a root canal is not having to drive across Dubai with a throbbing tooth. Most community clinics will fit in a sore tooth quickly, settle the pain and begin the work, then finish it at a second appointment.',
       'Front teeth and premolars are usually straightforward for an experienced general dentist. Multi-rooted molars, previously treated teeth and suspected cracks may be referred to an endodontist, often in a specialist area such as Dubai Healthcare City. Ask your dentist early whether a referral is likely, so you can plan the trip.',
-      'Molars nearly always need a crown afterwards to stop them cracking, adding AED 1,500 to 4,500. Ask for the root canal and crown quoted together. Insurers normally want to approve the treatment first, and the dentist can ease the pain while you wait. Sheryan, the DHA portal, shows whether the dentist is licensed. If swelling spreads to your eye or neck, or you have trouble swallowing, call 998 rather than waiting for a clinic appointment.',
+      'Molars nearly always need a crown afterwards to stop them cracking, adding AED 1,200 to 4,500. Ask for the root canal and crown quoted together. Insurers normally want to approve the treatment first, and the dentist can ease the pain while you wait. Sheryan, the DHA portal, shows whether the dentist is licensed. If swelling spreads to your eye or neck, or you have trouble swallowing, call 998 rather than waiting for a clinic appointment.',
     ],
     tips: [
       'Ask early whether your tooth may need a specialist referral.',

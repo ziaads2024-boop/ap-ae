@@ -14,7 +14,7 @@ export const notesC: AreaServiceNote[] = [
     local: [
       "Deira is one of Dubai's older clinic districts, and it shows in the layout. Many dental practices sit one or two floors up in mixed-use buildings along Al Rigga Road, Al Muraqqabat and the streets around Union metro, often inside a medical centre with a GP and a pharmacy on the same floor. For veneers, that density helps: you can walk between clinics and compare how each one plans the work, not just the headline price.",
       "The people who use these clinics are a broad mix: traders and shop staff from the souks, families who have lived in Al Muraqqabat or Hor Al Anz for years, and visitors staying in hotels near the Creek. Clinics often have staff who speak Arabic, Hindi, Urdu, Malayalam, Tagalog or Farsi. That matters more for veneers than for most treatments, because shade, length and shape are personal choices you need to explain clearly.",
-      "Prices in Deira tend to be more competitive than in the coastal and Downtown areas, but the spread is wide. A low quote may be for composite rather than porcelain, or may leave out the mock-up. Ask whether a general dentist or a prosthodontist does the preparation, and check that title on the DHA Sheryan register. Insurance almost never pays for cosmetic veneers, so expect to self-fund.",
+      "The spread between Deira quotes is wide. A low quote may be for composite rather than porcelain, or may leave out the mock-up. Ask whether a general dentist or a prosthodontist does the preparation, and check that title on the DHA Sheryan register. Insurance almost never pays for cosmetic veneers, so expect to self-fund.",
       "Porcelain veneers need two or three visits over one to three weeks. Union and Al Rigga stations are on both metro lines, which saves fighting for paid street parking on each trip.",
     ],
     tips: [
@@ -24,7 +24,7 @@ export const notesC: AreaServiceNote[] = [
       "Look up the dentist's name and specialist title on the DHA Sheryan portal.",
     ],
     faqs: [
-      { q: 'How much do veneers cost in Deira?', a: 'Deira clinics generally work within the usual Dubai ranges: about AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. Prices here often sit towards the lower half, but these are indicative ranges, not quotes.' },
+      { q: 'How much do veneers cost in Deira?', a: 'Deira clinics generally work within the usual Dubai ranges: about AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. Treat these as a guide, not a quote.' },
       { q: 'Can I get veneers in Deira in one visit?', a: 'Composite veneers are built in the chair and are often finished in one long appointment. Porcelain and E.max veneers are made in a lab, so they need at least two visits, usually one to three weeks apart.' },
       { q: 'Will my insurance pay for veneers?', a: 'Rarely. Veneers placed for appearance are treated as cosmetic by most Dubai policies. If a veneer repairs a broken tooth, ask the clinic to send a pre-approval request anyway, but plan for paying yourself.' },
     ],
@@ -73,7 +73,7 @@ export const notesC: AreaServiceNote[] = [
       "Ask whether a temporary tooth is provided while the implant heals.",
     ],
     faqs: [
-      { q: 'How much is a dental implant in Deira?', a: 'Usually AED 5,000 to 12,000 per tooth for implant, abutment and crown, with a CBCT scan, bone graft or sinus lift on top. Quotes in Deira often sit in the lower half, but compare what each one covers.' },
+      { q: 'How much is a dental implant in Deira?', a: 'Usually AED 5,000 to 12,000 per tooth for implant, abutment and crown, with a CBCT scan, bone graft or sinus lift on top. Compare what each quote covers.' },
       { q: 'Can I get an implant the same day as an extraction?', a: 'Sometimes, if the bone and gum are healthy and there is no active infection. Many cases need a few months of healing first. Only a scan and an examination can tell.' },
       { q: 'Will my insurance cover an implant?', a: 'Basic mandatory plans generally do not. Some employer plans pay part of it up to an annual dental cap; ask the clinic to seek pre-approval before treatment starts.' },
     ],
@@ -97,7 +97,7 @@ export const notesC: AreaServiceNote[] = [
       "Check that your child is added to your insurance card before the visit.",
     ],
     faqs: [
-      { q: 'How much is a child dental check-up in Deira?', a: 'Typically AED 200 to 500, which is the normal Dubai range. Deira clinics often charge towards the lower end. X-rays, fluoride and sealants are charged separately.' },
+      { q: 'How much is a child dental check-up in Deira?', a: 'Typically AED 200 to 500, which is the normal Dubai range. X-rays, fluoride and sealants are charged separately.' },
       { q: 'Is there a paediatric specialist in Deira?', a: 'Some Deira clinics have one, often on set days. Search the dentist on the DHA Sheryan register to see if their title is specialist paediatric dentist.' },
       { q: 'When should my child first see a dentist?', a: 'When the first tooth appears or by the first birthday. Early visits are short and mostly about checking teeth and giving brushing and diet advice.' },
     ],
@@ -110,7 +110,7 @@ export const notesC: AreaServiceNote[] = [
     answer: "Braces are brackets bonded to the teeth and linked by a wire that an orthodontist adjusts every four to eight weeks. In Dubai, metal braces usually cost AED 6,000 to 12,000 and ceramic AED 9,000 to 16,000 for the full course. Deira suits fixed braces well because clinics are close to the metro, which makes the many short adjustment visits easier.",
     local: [
       "Braces mean a visit roughly once a month for a year or two, so getting there matters as much as price. Deira is one of the few areas where that is easy without a car: Union, Al Rigga, Salah Al Din and Abu Baker Al Siddique stations are all within walking distance of rows of clinics, and many teenagers here get to appointments on the metro after school.",
-      "Price tends to be one reason people come to Deira for orthodontics, as metal braces here often sit in the lower half of the Dubai range. Ceramic brackets cost more, and lingual braces fitted behind the teeth (AED 18,000 to 35,000) are offered by fewer clinics in the area. Check what happens if a bracket breaks: some clinics re-bond it free, others charge per visit.",
+      "Ceramic brackets cost more, and lingual braces fitted behind the teeth (AED 18,000 to 35,000) are offered by fewer clinics in the area. Check what happens if a bracket breaks: some clinics re-bond it free, others charge per visit.",
       "The bigger question is who does the work. In a busy medical centre, braces may be fitted by an orthodontist who visits on fixed days, or by a general dentist. Specialist orthodontists are listed with that title on the DHA Sheryan register. For a teenager with a deep bite or crossbite, a specialist is the sensible choice.",
       "Insurance rarely covers adult braces in Dubai, and children's cover varies by plan. A pre-approval request costs nothing and settles the question. Retainers after treatment (AED 800 to 2,500) are sometimes extra.",
     ],
@@ -121,7 +121,7 @@ export const notesC: AreaServiceNote[] = [
       "Keep a written record of your monthly payments if paying in instalments.",
     ],
     faqs: [
-      { q: 'What do braces cost in Deira?', a: 'Metal braces usually run AED 6,000 to 12,000 and ceramic AED 9,000 to 16,000 for the whole treatment. Deira clinics often price towards the lower end, though only an assessment gives you a real figure.' },
+      { q: 'What do braces cost in Deira?', a: 'Metal braces usually run AED 6,000 to 12,000 and ceramic AED 9,000 to 16,000 for the whole treatment. Only an assessment gives you a real figure.' },
       { q: 'Can I pay for braces monthly in Deira?', a: 'Many clinics accept an upfront deposit followed by monthly payments across the treatment. Ask for the payment plan in writing.' },
       { q: 'How long do braces take?', a: 'Most cases take 12 to 24 months. Complex bites or adult cases can take longer. Wearing elastics as instructed keeps treatment on track.' },
     ],
@@ -136,7 +136,7 @@ export const notesC: AreaServiceNote[] = [
       "Toothache rarely waits for a convenient day, and that is one reason Deira works well for root canal treatment. Many medical centres along Al Rigga Road, in Port Saeed and around Naif stay open into the late evening, and some open on weekends, so you can often be examined and X-rayed the same day.",
       "A general dentist usually handles straightforward root canals on front teeth and premolars. Molars with curved canals, and teeth that already had a root canal that failed, are better treated by an endodontist; retreatment costs AED 2,500 to 6,000. Ask which you are seeing, and look the name up on the DHA Sheryan register. Not every Deira clinic has an endodontist on site, but they are not hard to find in the area.",
       "Price is where Deira tends to differ from the coastal areas. Fees here are often below what Jumeirah or Downtown clinics charge, and many practices work with a wide range of insurers, including basic plans. Root canal treatment is one of the procedures insurers most often cover in part, but it usually needs pre-approval, which can take a day or two. If you are in severe pain, ask the clinic to open and dress the tooth first.",
-      "Remember the crown. A back tooth that has had a root canal is brittle, and a crown (AED 1,500 to 4,500) is usually advised within a few weeks. Ask for both prices together.",
+      "Remember the crown. A back tooth that has had a root canal is brittle, and a crown (AED 1,200 to 4,500) is usually advised within a few weeks. Ask for both prices together.",
     ],
     tips: [
       "Ask for the root canal and the crown price together before treatment starts.",
@@ -145,7 +145,7 @@ export const notesC: AreaServiceNote[] = [
       "Use Union or Al Rigga metro if you are in pain and do not want to drive.",
     ],
     faqs: [
-      { q: 'How much is a root canal in Deira?', a: 'Usually AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, crown extra. Deira clinics often charge in the lower part of that range.' },
+      { q: 'How much is a root canal in Deira?', a: 'Usually AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, crown extra.' },
       { q: 'Can I get a root canal on the same day in Deira?', a: 'Often yes for the first stage. Many Deira clinics open late and can clean out the tooth on the day, finishing at a second visit.' },
       { q: 'Does insurance cover root canal treatment?', a: 'Many plans cover part of it after pre-approval. The crown afterwards is sometimes covered at a lower rate or not at all, so ask the clinic to check both.' },
       { q: 'Is a root canal painful?', a: 'It is done under local anaesthetic and usually feels like a long filling. The tooth may be tender for a few days afterwards.' },
@@ -180,7 +180,7 @@ export const notesC: AreaServiceNote[] = [
     service: 'hollywood-smile',
     metaTitle: 'Hollywood Smile in Deira, Dubai: Cost',
     metaDescription: 'Hollywood smile in Deira, Dubai: composite versus porcelain prices for 16 to 20 teeth, why quotes vary so much, and what to ask before committing.',
-    answer: "A Hollywood smile is a full makeover with veneers or crowns on the teeth that show when you smile. In Dubai, composite on 16 to 20 teeth usually costs AED 12,000 to 40,000 and porcelain or E.max AED 32,000 to 100,000. Deira clinics often quote towards the lower end, so check the material, the number of teeth and who designs the smile.",
+    answer: "A Hollywood smile is a full makeover with veneers or crowns on the teeth that show when you smile. In Dubai, composite on 16 to 20 teeth usually costs AED 12,000 to 40,000 and porcelain or E.max AED 32,000 to 100,000. Check the material, the number of teeth and who designs the smile.",
     local: [
       "Hollywood smile packages are heavily promoted in Deira, and quotes can differ by tens of thousands of dirhams. Most of that gap comes from three things: whether the teeth are covered with composite, porcelain veneers or full crowns; how many teeth are included; and whether the price covers the design stage. Ask for the cost per tooth, then multiply it yourself.",
       "Crowns on every tooth remove far more tooth structure than veneers. Some low-priced offers use zirconia crowns on healthy teeth because they are quicker to fit. If your teeth are sound and mainly discoloured or uneven, ask whether veneers, or whitening plus bonding on a few teeth, would do the job with less drilling. A prosthodontist, listed with that specialist title on the DHA Sheryan register, is well placed to answer that.",
@@ -194,7 +194,7 @@ export const notesC: AreaServiceNote[] = [
       "Ask what the clinic charges if a veneer chips in the first year.",
     ],
     faqs: [
-      { q: 'How much is a Hollywood smile in Deira?', a: 'Indicative Dubai prices run from about AED 12,000 for composite on 16 to 20 teeth to AED 32,000 to 100,000 for porcelain or E.max. Deira quotes often fall in the lower part of each range.' },
+      { q: 'How much is a Hollywood smile in Deira?', a: 'Indicative Dubai prices run from about AED 12,000 for composite on 16 to 20 teeth to AED 32,000 to 100,000 for porcelain or E.max.' },
       { q: 'Why are some Hollywood smile offers so cheap?', a: 'Lower prices may mean composite instead of porcelain, fewer teeth, or crowns instead of veneers. Ask exactly what is included and how much tooth will be removed.' },
       { q: 'Can I do a Hollywood smile in one week?', a: 'Composite can sometimes be done in a few days. Porcelain normally needs two to four weeks for design, lab work and fitting.' },
     ],
@@ -231,7 +231,7 @@ export const notesC: AreaServiceNote[] = [
     local: [
       "Deira's density works in your favour in an emergency. Medical centres along Al Rigga Road, Al Muraqqabat, Naif and Port Saeed often keep long hours, and some open late at night, so there is usually somewhere within a short taxi ride. Phone before you set off to confirm a dentist, not only a GP, is on duty, as some centres run dental hours shorter than their medical hours.",
       "For dental pain alone, a dental clinic is usually quicker than a hospital. For facial swelling that is spreading, a high fever with a swollen jaw, or a face injury from a fall or road accident, go to a hospital emergency department; Dubai Hospital in Al Baraha is in Deira itself. Call 998 for an ambulance if breathing or swallowing is affected.",
-      "Fees in Deira tend to sit in the lower part of the Dubai range, but check for an out-of-hours surcharge (AED 100 to 500 where charged) before you agree to treatment at night. Common emergency work includes opening and dressing a painful tooth (AED 300 to 1,500), a temporary filling or a simple extraction. Insurance usually covers pain relief and infection control better than any other dental work, so bring your card.",
+      "Check for an out-of-hours surcharge (AED 100 to 500 where charged) before you agree to treatment at night. Common emergency work includes opening and dressing a painful tooth (AED 300 to 1,500), a temporary filling or a simple extraction. Insurance usually covers pain relief and infection control better than any other dental work, so bring your card.",
       "A knocked-out adult tooth has the best chance if it is put back within 30 minutes. Hold it by the crown, keep it in milk, and take a taxi rather than looking for parking near the souks.",
     ],
     tips: [
@@ -257,7 +257,7 @@ export const notesC: AreaServiceNote[] = [
     local: [
       "Al Qusais sits right at the Sharjah border, and a lot of the people who use its clinics either live in Al Qusais 1, 2 or 3 and work across Dubai, or live in Sharjah and work in the Al Qusais Industrial Area or Dubai Airport Free Zone. For cosmetic work like veneers, that usually means booking after work. Several clinics along Damascus Street and Amman Street keep evening hours with this in mind.",
       "Some residents compare veneer quotes on both sides of the border. That is reasonable, but know what changes: clinics in Dubai are licensed by the DHA, while Sharjah clinics fall under MOHAP. If something goes wrong, the complaint route differs, and insurance networks are not always the same. A Dubai dentist's licence and any prosthodontist title can be checked on the DHA Sheryan register.",
-      "Prices in Al Qusais tend to be more moderate than in the newer coastal districts. Composite veneers are a popular choice here for chipped or slightly uneven front teeth, as they can be done in a single long appointment. Porcelain or E.max lasts longer, but the lab stage means two or three visits spread over one to three weeks.",
+      "Composite veneers are a popular choice here for chipped or slightly uneven front teeth, as they can be done in a single long appointment. Porcelain or E.max lasts longer, but the lab stage means two or three visits spread over one to three weeks.",
       "Al Qusais and Dubai Airport Free Zone metro stations are on the Green Line. Street parking in the residential blocks is tight after 6pm, so arrive ten minutes early.",
     ],
     tips: [
@@ -290,7 +290,7 @@ export const notesC: AreaServiceNote[] = [
       "Wear your trays on the commute; take them out only to eat and drink anything but water.",
     ],
     faqs: [
-      { q: 'How much is Invisalign in Al Qusais?', a: 'Typically AED 6,000 to 12,000 for a short course and AED 14,000 to 25,000 for comprehensive treatment, as across Dubai. Al Qusais clinics often price towards the middle or lower end.' },
+      { q: 'How much is Invisalign in Al Qusais?', a: 'Typically AED 6,000 to 12,000 for a short course and AED 14,000 to 25,000 for comprehensive treatment, as across Dubai.' },
       { q: 'Can I get Invisalign appointments after work in Al Qusais?', a: 'Many clinics in Al Qusais open into the evening. Ask for a regular late slot when you start treatment.' },
       { q: 'Is Invisalign in Dubai covered if my insurance is from Sharjah?', a: 'It depends on the plan and its network. Most plans exclude adult aligners either way. Ask the clinic to check your card and send a pre-approval request.' },
     ],
@@ -300,7 +300,7 @@ export const notesC: AreaServiceNote[] = [
     service: 'dental-implants',
     metaTitle: 'Dental Implants in Al Qusais: Prices',
     metaDescription: 'Dental implants in Al Qusais, Dubai: per-tooth costs, scans and grafts, specialist checks, and fitting several visits around a Sharjah or Dubai commute.',
-    answer: "A dental implant replaces a missing tooth root with a titanium or zirconia post, which then carries a crown. In Dubai, the post, abutment and crown together usually come to AED 5,000 to 12,000, with CBCT scans and bone grafts added where needed. Al Qusais clinics tend to price moderately, and evening hours help with the four to six visits involved.",
+    answer: "A dental implant replaces a missing tooth root with a titanium or zirconia post, which then carries a crown. In Dubai, the post, abutment and crown together usually come to AED 5,000 to 12,000, with CBCT scans and bone grafts added where needed. Ask about evening hours, which help with the four to six visits involved.",
     local: [
       "Implant treatment stretches over three to nine months, and for many Al Qusais residents the challenge is fitting those visits around long days at work. The surgical visit usually needs a morning or a quiet afternoon, plus a day of rest afterwards. The follow-up checks and crown fittings can often be done in the evening, which several clinics around Damascus Street and the Al Qusais metro area offer.",
       "Not every neighbourhood practice here places implants itself. Some bring in an oral surgeon or periodontist on set days; others refer you to a sister clinic in Deira or elsewhere. Ask where the surgery will take place and who does it, then look the dentist up on the DHA Sheryan register for their specialist title. Then ask who fits the crown.",
@@ -376,7 +376,7 @@ export const notesC: AreaServiceNote[] = [
     local: [
       "Toothache that keeps you awake usually means the nerve is inflamed or infected, and many people in Al Qusais only get to a dentist after a long day at work. That is why evening opening matters here. Several local clinics see urgent cases until late, X-ray the tooth and, if needed, start the root canal straight away to relieve the pain.",
       "Simple root canals are often done by the general dentist at your local practice. For a molar, a tooth with a previous root canal, or a case the dentist describes as calcified, ask about referral to an endodontist. Redoing an old root canal is priced higher, at AED 2,500 to 6,000. Specialist endodontists hold that title on the DHA Sheryan register, and some visit Al Qusais clinics on set days.",
-      "Insurance often contributes to root canal treatment, but the insurer usually has to approve it first, which may take a day or two. If you live in Sharjah and your plan was issued there, check the Dubai clinic is in your network. Ask the clinic to request approval for the crown at the same time, as crowns (AED 1,500 to 4,500) are often covered at a lower rate.",
+      "Insurance often contributes to root canal treatment, but the insurer usually has to approve it first, which may take a day or two. If you live in Sharjah and your plan was issued there, check the Dubai clinic is in your network. Ask the clinic to request approval for the crown at the same time, as crowns (AED 1,200 to 4,500) are often covered at a lower rate.",
       "Al Qusais metro station on the Green Line is a short walk from many clinics, and evening traffic towards the Sharjah border on Al Ittihad Road is heavy, so plan the drive home.",
     ],
     tips: [
@@ -418,7 +418,7 @@ export const notesC: AreaServiceNote[] = [
     service: 'hollywood-smile',
     metaTitle: 'Hollywood Smile in Al Qusais: Costs',
     metaDescription: 'Hollywood smile in Al Qusais, Dubai: composite and porcelain makeover prices, veneers versus crowns, DHA licensing and planning several evening visits.',
-    answer: "A Hollywood smile covers the visible teeth with veneers or crowns to change their colour and shape. For 16 to 20 teeth, Dubai clinics typically charge AED 12,000 to 40,000 in composite and porcelain or E.max AED 32,000 to 100,000. Al Qusais clinics often price towards the lower end, but the material, number of teeth and amount of drilling matter more than the headline.",
+    answer: "A Hollywood smile covers the visible teeth with veneers or crowns to change their colour and shape. For 16 to 20 teeth, Dubai clinics typically charge AED 12,000 to 40,000 in composite and porcelain or E.max AED 32,000 to 100,000. The material, number of teeth and amount of drilling matter more than the headline price.",
     local: [
       "Hollywood smile offers reach Al Qusais residents through social media, clinic flyers and word of mouth, and many quote a single package price. Before you compare, ask each clinic to break the package into a per-tooth price and to name the material. A composite smile can look good at first but stains and chips sooner than porcelain, and needs polishing or repairs every few years.",
       "The other big difference is veneers versus crowns. A crown covers the whole tooth and removes much more structure. If your teeth are healthy, ask whether veneers on the six to ten teeth that show when you smile would be enough. Some people also find that whitening with a little bonding gets close to what they want for a fraction of the cost.",
@@ -442,7 +442,7 @@ export const notesC: AreaServiceNote[] = [
     service: 'teeth-cleaning',
     metaTitle: 'Teeth Cleaning in Al Qusais: Cost',
     metaDescription: 'Scale and polish in Al Qusais, Dubai: typical prices, what basic insurance plans cover, how long it takes and convenient evening slots near the metro.',
-    answer: "A professional scale and polish removes hardened tartar and surface staining, and it is the main way to keep gum disease away. In Dubai, it usually costs AED 250 to 800, or AED 350 to 1,000 if an examination and X-rays are added. Al Qusais clinics often charge moderately and keep evening hours, so a routine cleaning fits after work.",
+    answer: "A professional scale and polish removes hardened tartar and surface staining, and it is the main way to keep gum disease away. In Dubai, it usually costs AED 250 to 800, or AED 350 to 1,000 if an examination and X-rays are added. If the clinic keeps evening hours, a routine cleaning fits after work.",
     local: [
       "A cleaning is short, usually 30 to 60 minutes, which makes it one of the easiest appointments to fit after work in Al Qusais. Local clinics around Damascus Street, Amman Street and the metro tend to have evening availability, and many people combine a family visit, with parents and children booked back to back.",
       "Cleaning is also where insurance makes the biggest difference. Some employer plans in Dubai include one scale and polish a year; many basic plans do not. If you work in Dubai but your policy was issued in Sharjah, or the other way round, ask the clinic to check your network and benefits before the appointment rather than at the desk.",
@@ -470,7 +470,7 @@ export const notesC: AreaServiceNote[] = [
       "Al Qusais has a busy mix of residents, factory and warehouse workers in the industrial area, and office staff at Dubai Airport Free Zone. Dental emergencies here range from toothache that has built up over weeks to broken teeth from workplace accidents. For a tooth that is hurting but your face is not swollen, a local clinic is the right first stop.",
       "Several clinics in Al Qusais stay open until late in the evening and some open on weekends. Fewer are open overnight. Phone before you travel, and ask whether a dentist, not only a doctor, is on site. If nobody local is open, clinics in Deira, a short drive west on Al Ittihad Road or a few stops on the Green Line, tend to keep longer hours.",
       "Some cases are beyond a dental chair. Swelling creeping up towards the eye or into the neck, a high temperature with a puffy face, or a jaw hurt in a workplace fall or road accident all belong in a hospital emergency department, and 998 is the number if breathing is affected.",
-      "Treatment on the night is usually one of three things: relieving pressure by opening the tooth or draining an abscess (AED 300 to 1,500), a temporary filling (AED 200 to 600), or taking the tooth out (AED 400 to 1,200). Insurance usually covers pain relief, so bring your card and Emirates ID.",
+      "Treatment on the night is usually one of three things: relieving pressure by opening the tooth or draining an abscess (AED 300 to 1,500), a temporary filling (AED 200 to 600), or taking the tooth out (AED 300 to 1,000). Insurance usually covers pain relief, so bring your card and Emirates ID.",
     ],
     tips: [
       "Phone first to check a dentist is on duty.",
@@ -731,7 +731,7 @@ export const notesC: AreaServiceNote[] = [
     local: [
       "Veneers are one of the treatments Mirdif residents look up most, often alongside aligners. A common pattern here is a parent finishing a child's orthodontic treatment and then deciding to fix their own chipped or worn front teeth. If your teeth are crooked, ask whether a short course of aligners first would mean fewer or thinner veneers. Many Mirdif clinics offer both, so the conversation is easy to have in one place.",
       "Clinics in Mirdif come in two main forms: converted villas along the main roads, usually with a small car park out front, and units in or near Mirdif City Centre and Uptown Mirdif. Villa clinics tend to be calmer for long appointments; mall clinics suit people who prefer to combine the visit with errands.",
-      "Composite veneers, at AED 800 to 2,000 per tooth, are sculpted in the chair in one session. Porcelain and E.max, at AED 2,000 to 5,000, are made in a lab and take one to three weeks. Prices in Mirdif tend to sit between the lower Deira levels and the higher coastal ones. Ask whether the lab is in Dubai or overseas, as that affects how quickly a remake can be done.",
+      "Composite veneers, at AED 800 to 2,000 per tooth, are sculpted in the chair in one session. Porcelain and E.max, at AED 2,000 to 5,000, are made in a lab and take one to three weeks. Ask whether the lab is in Dubai or overseas, as that affects how quickly a remake can be done.",
       "Before preparation, ask to see a wax-up or digital design and a trial smile in your mouth. Check the dentist's title on the DHA Sheryan register; a prosthodontist has specialist training in this kind of work.",
     ],
     tips: [
@@ -774,13 +774,13 @@ export const notesC: AreaServiceNote[] = [
   {
     area: 'mirdif',
     service: 'dental-implants',
-    metaTitle: 'Dental Implants in Mirdif, Dubai: Cost',
+    metaTitle: 'Dental Implants in Mirdif: Implantologists & Cost',
     metaDescription: 'Dental implants in Mirdif: per-tooth costs, CBCT scans and bone grafts, finding an implantologist, and why parking and calm clinics help here.',
-    answer: "An implant is a small titanium or zirconia screw that replaces a lost tooth root and supports a crown. In Dubai, the full implant, abutment and crown typically come to AED 5,000 to 12,000 per tooth, with scans and grafts added where needed. Mirdif has several clinics placing implants, often in villa practices with parking close to the door.",
+    answer: "An implant is a small titanium or zirconia screw that replaces a lost tooth root and supports a crown. In Dubai, the full implant, abutment and crown typically come to AED 5,000 to 12,000 per tooth, with scans and grafts added where needed. Ask any Mirdif clinic whether it places implants itself; villa practices here usually have parking close to the door.",
     local: [
       "People in Mirdif search for an implantologist by name more often than for implants in general, which reflects how they choose: by the person doing the surgery. That is the right instinct. Ask who places the implant and how long they have done so, then check their DHA licence and any specialist title, such as oral surgeon, periodontist or prosthodontist, on the Sheryan register.",
       "Implant work in Mirdif often comes alongside other family dentistry, with a parent replacing a back tooth lost years ago while the children are in braces at the same clinic. That convenience is real. Even so, a general family practice may bring in a visiting implant surgeon. Ask whether surgery is on site and on which days.",
-      "It starts with a 3D CBCT scan of the jaw, which costs AED 300 to 1,000 when not bundled in. Upper back teeth near the sinus sometimes need a sinus lift (AED 3,000 to 8,000 per side), and thin bone needs a graft (AED 1,500 to 5,000). Prices in Mirdif generally sit in the middle of the Dubai range. Ask for the implant brand and what the warranty covers.",
+      "It starts with a 3D CBCT scan of the jaw, which costs AED 300 to 1,000 when not bundled in. Upper back teeth near the sinus sometimes need a sinus lift (AED 3,000 to 8,000 per side), and thin bone needs a graft (AED 1,500 to 5,000). Ask for the implant brand and what the warranty covers.",
       "Surgery day is easier with parking right outside, which many villa clinics in Mirdif have. Arrange for someone to drive you home, and plan a quiet day afterwards.",
     ],
     tips: [
@@ -791,14 +791,14 @@ export const notesC: AreaServiceNote[] = [
     ],
     faqs: [
       { q: 'How much do dental implants cost in Mirdif?', a: 'Typically AED 5,000 to 12,000 per tooth including abutment and crown. A scan, bone graft or sinus lift is extra. These are indicative ranges.' },
-      { q: 'Is there an implantologist in Mirdif?', a: 'Several Mirdif clinics place implants, some with a specialist on set days. Ask who does the surgery and check their DHA title.' },
+      { q: 'Is there an implantologist in Mirdif?', a: 'Ask the clinic directly: some practices have an implant surgeon on set days and others refer. Ask who does the surgery and check their DHA title.' },
       { q: 'How long do dental implants last?', a: 'With good cleaning and regular checks, implants often last many years. The crown on top may need replacing sooner.' },
     ],
   },
   {
     area: 'mirdif',
     service: 'pediatric-dentistry',
-    metaTitle: 'Pediatric Dentist in Mirdif: Family Guide',
+    metaTitle: 'Pediatric Dentist in Mirdif: Clinics & Prices',
     metaDescription: 'Pediatric dentistry in Mirdif, Dubai: children’s check-up costs, finding a paediatric specialist, weekend appointments and calm first visits.',
     answer: "A pediatric dentist specialises in children's teeth, from the first tooth through the teenage years, and focuses on prevention and gentle treatment. In Dubai, a child's check-up generally costs AED 200 to 500, with sealants AED 150 to 400 per tooth. Mirdif is one of Dubai's most family-focused areas, so child-friendly clinics are easy to find and weekend slots book up early.",
     local: [
@@ -828,7 +828,7 @@ export const notesC: AreaServiceNote[] = [
     local: [
       "Plenty of children in Mirdif get braces between about 11 and 14, and the orthodontic waiting rooms after school show it. For parents, the practical side matters: a clinic five minutes from home with parking outside turns a monthly adjustment into a short trip rather than an afternoon. Many villa clinics in Mirdif offer exactly that.",
       "The clinical side matters more. Children with crossbites, deep bites, crowded canines or a jaw that is growing unevenly should be seen by a specialist orthodontist, a title shown against their name on the DHA's Sheryan register. Some Mirdif clinics have one full-time; others have one visiting a few days a week, which fixes your appointment days for the whole treatment.",
-      "Metal braces remain the most common choice for teenagers. Ceramic brackets are less visible and cost more. A handful of clinics fit lingual braces on the inside of the teeth, costing AED 18,000 to 35,000. Mirdif prices tend to sit in the mid-range for Dubai. Many clinics spread payments monthly; check what happens to the cost if treatment takes longer than planned.",
+      "Metal braces remain the most common choice for teenagers. Ceramic brackets are less visible and cost more. A handful of clinics fit lingual braces on the inside of the teeth, costing AED 18,000 to 35,000. Many clinics spread payments monthly; check what happens to the cost if treatment takes longer than planned.",
       "Ask about retainers at the start. They cost AED 800 to 2,500 a set if not included, and teenagers lose them. Insurance rarely covers braces, but a pre-approval request for children with a clear need is worth making.",
     ],
     tips: [
@@ -852,7 +852,7 @@ export const notesC: AreaServiceNote[] = [
     local: [
       "Root canal treatment is one of the dental searches people in Mirdif make most often, usually when a tooth is already hurting. The good news is that the area has enough clinics that same-day or next-day examination is often possible, including at weekends. The dentist will X-ray the tooth and may test it with cold to see whether the nerve is still alive.",
       "Many Mirdif clinics handle routine root canals with a general dentist. For molars with three or four canals, teeth with an old root canal that has failed, or cases where a file has broken, an endodontist is the specialist to see. Some Mirdif practices have one; ask, and confirm the specialist listing on Sheryan. A retreatment costs AED 2,500 to 6,000.",
-      "Most back teeth need a crown afterwards (AED 1,500 to 4,500) because a root-treated molar becomes brittle. Ask the clinic to include it in the quote and in the insurance pre-approval request, since some plans cover the root canal more generously than the crown.",
+      "Most back teeth need a crown afterwards (AED 1,200 to 4,500) because a root-treated molar becomes brittle. Ask the clinic to include it in the quote and in the insurance pre-approval request, since some plans cover the root canal more generously than the crown.",
       "Mirdif's villa clinics usually have parking, which helps when you are in pain and want to get in and out. If you use the metro, Centrepoint is the nearest station, with a short taxi ride from there. Expect the tooth to feel tender for a few days after each visit.",
     ],
     tips: [
@@ -869,12 +869,12 @@ export const notesC: AreaServiceNote[] = [
   {
     area: 'mirdif',
     service: 'teeth-whitening',
-    metaTitle: 'Teeth Whitening in Mirdif: Costs & Options',
-    metaDescription: 'Teeth whitening in Mirdif, Dubai: home trays and in-clinic prices, results to expect, clinics near Mirdif City Centre, and safety checks.',
+    metaTitle: 'Laser & Home Teeth Whitening in Mirdif: Cost',
+    metaDescription: 'Laser and home teeth whitening in Mirdif, Dubai: in-clinic and tray prices, results to expect, clinics near City Centre Mirdif, and safety checks.',
     answer: "Professional whitening lightens natural teeth with a dentist-controlled peroxide gel, either in one clinic session or using custom trays at home for one to two weeks. Typical Dubai prices are AED 700 to 1,800 for home trays and AED 1,200 to 3,000 for an in-clinic session. In Mirdif, clinics near the malls and in villas offer both, often with weekend appointments.",
     local: [
       "Whitening requests in Mirdif tend to cluster before weddings, graduations and the start of the school year, when parents finally get time for themselves. If you have a date in mind, start two to three weeks ahead. That allows a check-up, a cleaning, and time for any sensitivity to settle before photos.",
-      "Clinics in and around Mirdif City Centre and Uptown Mirdif are convenient for a quick in-chair session combined with shopping. Villa clinics are quieter for the 60 to 90 minutes a session takes. Either way, a licensed dentist should examine you first; their DHA licence is easy to look up on Sheryan. Whitening gel on an untreated cavity or exposed root can be painful.",
+      "Clinics in and around City Centre Mirdif and Uptown Mirdif are convenient for a quick in-chair session combined with shopping. Villa clinics are quieter for the 60 to 90 minutes a session takes. If a clinic advertises laser whitening, that is an in-chair session where a laser or lamp warms the gel; ask what system it is and what the price includes, since the gel matters more than the light. Either way, a licensed dentist should examine you first; their DHA licence is easy to look up on Sheryan. Whitening gel on an untreated cavity or exposed root can be painful.",
       "Take-home trays are often the better value for families. The trays last for years, and top-up gel (AED 150 to 400 a pack) keeps the shade before an event. In-clinic plus trays, at up to AED 4,000, gives the fastest result.",
       "Know the limits. Whitening does not change crowns, veneers or fillings, and grey or banded staining responds poorly. If you have visible front fillings, your dentist may suggest replacing them after whitening to match the new shade.",
     ],
@@ -886,6 +886,7 @@ export const notesC: AreaServiceNote[] = [
     ],
     faqs: [
       { q: 'What does teeth whitening cost in Mirdif?', a: 'About AED 700 to 1,800 for home trays and AED 1,200 to 3,000 for an in-clinic session, or up to AED 4,000 for both.' },
+      { q: 'Is laser whitening in Mirdif better than home trays?', a: 'It is faster, not necessarily whiter. Laser or light-activated sessions cost about AED 1,200 to 3,000 and show a change the same day; trays take one to two weeks and are often gentler on sensitive teeth.' },
       { q: 'Is mall whitening in Mirdif safe?', a: 'If it is done in a licensed dental clinic after an examination, yes. Avoid kiosk offers with no dentist involved.' },
       { q: 'Can teenagers whiten their teeth?', a: 'Dentists usually advise waiting until the late teens or adulthood. Ask your dentist about your child’s case.' },
     ],
@@ -946,7 +947,7 @@ export const notesC: AreaServiceNote[] = [
       "In a family suburb like Mirdif, many dental emergencies involve children: a front tooth knocked on a scooter, a fall in the park, or a toothache that appears on a Friday evening. Knowing in advance which nearby clinic opens late or at weekends saves panic. Several Mirdif clinics keep evening and weekend hours; phone before you drive to confirm a dentist is in.",
       "For a knocked-out adult tooth, rinse it briefly in milk, hold it by the crown, put it back in the socket if you can, and aim to reach a dentist inside half an hour. Do not replant a baby tooth; bring the child in for a check instead.",
       "Head and jaw injuries, swelling that is moving up towards an eye, and any difficulty breathing or swallowing are hospital problems. Call 998 or go to the nearest emergency department.",
-      "Costs in Mirdif are in line with the rest of Dubai. After the examination fee, pain relief inside the tooth costs AED 300 to 1,500, a temporary dressing AED 200 to 600, and an extraction AED 400 to 1,200. Ask about any out-of-hours surcharge. Insurance usually covers emergency pain relief, so bring the card. Villa clinics with parking at the door make an urgent visit easier.",
+      "Costs in Mirdif are in line with the rest of Dubai. After the examination fee, pain relief inside the tooth costs AED 300 to 1,500, a temporary dressing AED 200 to 600, and taking out a straightforward tooth AED 300 to 1,000. Ask about any out-of-hours surcharge. Insurance usually covers emergency pain relief, so bring the card. Villa clinics with parking at the door make an urgent visit easier.",
     ],
     tips: [
       "Save the number of a Mirdif clinic that opens late or at weekends.",
@@ -964,13 +965,13 @@ export const notesC: AreaServiceNote[] = [
   {
     area: 'al-warqa',
     service: 'veneers',
-    metaTitle: 'Veneers in Al Warqa, Dubai: What They Cost',
+    metaTitle: 'Veneers in Al Warqa: Porcelain & Composite Cost',
     metaDescription: 'Veneers in Al Warqa, Dubai: composite and porcelain price ranges, local community clinics versus Mirdif, and questions to ask before preparation.',
     answer: "Veneers are custom facings, in resin or porcelain, fixed over the front of teeth to change their colour, shape or length. Dubai prices are in the AED 800 to 2,000 per tooth range for composite and the AED 2,000 to 5,000 range for porcelain or E.max. Al Warqa has a small number of community clinics, so many residents compare a local quote with one from nearby Mirdif.",
     local: [
       "Al Warqa is a quiet residential area of villas and low-rise apartments, mostly families, and its dental clinics are small community practices in neighbourhood shopping strips rather than big medical centres. For a single chipped tooth or a small gap, a local composite veneer is often the easiest answer, finished in one visit without leaving the area.",
       "For a set of porcelain veneers, more people look further afield. Mirdif is next door, and Silicon Oasis and Deira are a short drive. That is reasonable for cosmetic work, which depends heavily on the dentist's eye and the lab they use. Look for a dentist who shows you photos of their own cases and makes a mock-up first, and check their title on the DHA Sheryan register.",
-      "Prices in community clinics like those in Al Warqa tend to be more moderate than in central or coastal Dubai. Ask exactly which material is quoted and whether the trial smile and temporary veneers are included. Six upper porcelain veneers usually fall in the AED 12,000 to 30,000 range.",
+      "Ask exactly which material is quoted and whether the trial smile and temporary veneers are included. Six upper porcelain veneers usually fall in the AED 12,000 to 30,000 range.",
       "Al Warqa has no metro station, so most people drive, using Tripoli Street or Sheikh Mohammed Bin Zayed Road. Parking at local clinics is usually easy, which helps for the two or three porcelain appointments spread over one to three weeks.",
     ],
     tips: [
@@ -987,7 +988,7 @@ export const notesC: AreaServiceNote[] = [
   {
     area: 'al-warqa',
     service: 'invisalign',
-    metaTitle: 'Invisalign in Al Warqa: Price & Access',
+    metaTitle: 'Invisalign & Clear Aligners in Al Warqa: Cost',
     metaDescription: 'Invisalign in Al Warqa, Dubai: aligner price ranges, local clinics versus orthodontists in Mirdif, check-up frequency and driving to appointments.',
     answer: "Invisalign is a clear aligner system: a set of removable trays, each worn for one to two weeks, that gradually straighten teeth. Dubai prices start at about AED 6,000 for a short course and reach about AED 25,000 for comprehensive treatment. Al Warqa has few local clinics, so many residents start with a nearby practice and compare it with an orthodontist in Mirdif.",
     local: [
@@ -1017,7 +1018,7 @@ export const notesC: AreaServiceNote[] = [
     local: [
       "Implant treatment has distinct stages: scan and planning, surgery, healing, and then the crown. In Al Warqa, it is common for these not all to happen in the same place. A local clinic may do the assessment and fit the final crown while an oral surgeon or periodontist in Mirdif, Silicon Oasis or Deira places the implant. That arrangement can work well, as long as you know who is responsible for what and the quote covers every stage.",
       "Ask for the implant brand and keep a note of it. If you need a repair years later, the clinic will need compatible parts. Check the surgeon's credentials and specialist title on the DHA Sheryan register.",
-      "A CBCT scan (in the AED 300 to 1,000 range) shows whether there is enough bone. Teeth lost long ago often leave thin bone that needs grafting, which adds AED 1,500 to 5,000 per site. Community clinics in areas like Al Warqa tend to price more moderately than central clinics, but the implant system makes the bigger difference.",
+      "A CBCT scan (in the AED 300 to 1,000 range) shows whether there is enough bone. Teeth lost long ago often leave thin bone that needs grafting, which adds AED 1,500 to 5,000 per site. The implant system makes a big difference to the price.",
       "Plan transport for surgery day. With no metro in Al Warqa, most people drive, and you should not drive after sedation. Arrange a lift or a taxi, and allow a quiet day at home afterwards.",
     ],
     tips: [
@@ -1051,7 +1052,7 @@ export const notesC: AreaServiceNote[] = [
     ],
     faqs: [
       { q: 'How much is a kids dentist visit in Al Warqa?', a: 'A check-up generally costs in the AED 200 to 500 range, with X-rays, fluoride and sealants extra. Family insurance often covers check-ups.' },
-      { q: 'Is there a pediatric dentist near Al Warqa?', a: 'Some local clinics may have one; Mirdif, next door, has a wider choice of paediatric specialists.' },
+      { q: 'Is there a pediatric dentist near Al Warqa?', a: 'Ask local clinics whether a specialist paediatric dentist works there and on which days. If not, Mirdif is next door and has more clinics to choose from.' },
       { q: 'Are baby teeth worth filling?', a: 'Yes. Decayed baby teeth can cause pain and infection and affect the adult teeth developing underneath.' },
     ],
   },
@@ -1064,7 +1065,7 @@ export const notesC: AreaServiceNote[] = [
     local: [
       "With braces, you trade a lot of short visits for a good result, so distance matters more than it does for one-off treatment. In Al Warqa, families often choose between a local community clinic a few minutes away and a specialist orthodontist ten to fifteen minutes' drive away in Mirdif or Silicon Oasis. For a child with a significant bite problem, the specialist is worth the drive. For mild crowding in an older teen or adult, a local general dentist may be suitable.",
       "Ask any clinic how many braces cases they handle and whether an orthodontist, confirmed by title on the DHA Sheryan register, plans and supervises treatment. Ask also whether the orthodontist works there daily or only some days, because that decides your appointment days for up to two years.",
-      "Community clinics like those in Al Warqa often price moderately. Ask for the full-course price, including retainers (AED 800 to 2,500 if extra) and repairs for broken brackets. Many clinics offer monthly instalments.",
+      "Ask for the full-course price, including retainers (AED 800 to 2,500 if extra) and repairs for broken brackets. Many clinics offer monthly instalments.",
       "School timing is the main practical issue for children. Late-afternoon and weekend appointments go first. Book the next adjustment at the end of each visit. Tripoli Street and Sheikh Mohammed Bin Zayed Road are the main routes out of Al Warqa; allow extra time at school-run hours.",
     ],
     tips: [
@@ -1082,13 +1083,13 @@ export const notesC: AreaServiceNote[] = [
   {
     area: 'al-warqa',
     service: 'root-canal',
-    metaTitle: 'Root Canal in Al Warqa, Dubai: Cost',
+    metaTitle: 'Root Canal Treatment Al Warqa: Endodontists & Cost',
     metaDescription: 'Root canal treatment in Al Warqa, Dubai: indicative prices for front teeth and molars, when local clinics refer to an endodontist, and the crown after.',
     answer: "Root canal treatment clears infection from inside a tooth and seals it, relieving pain and saving the tooth. In Dubai, it is typically in the AED 1,000 to 2,500 range for a front tooth and AED 1,800 to 4,500 for a molar, crown extra. Al Warqa's community clinics can usually examine you quickly and start treatment, referring harder cases to an endodontist nearby.",
     local: [
       "When toothache strikes in Al Warqa, a local community clinic is the natural first stop, and it will usually be able to see you within a day or two. The dentist will X-ray the tooth, check whether the nerve is inflamed or dead, and either start the root canal or, if the pain is severe, clean and dress the tooth first to settle it.",
       "General dentists in Al Warqa handle many straightforward root canals. For a molar with complex canals, a tooth already root-treated, or one with a crack, you may be referred to an endodontist, more often found in Mirdif, Deira or Silicon Oasis. A retreatment runs AED 2,500 to 6,000. Check the specialist's title on the DHA Sheryan register.",
-      "Insurers often pay part of a root canal once they have approved it, and the paperwork may need a working day. Ask the clinic to include the crown in the same request; a root-treated back tooth usually needs one (AED 1,500 to 4,500) within a few weeks to prevent fracture.",
+      "Insurers often pay part of a root canal once they have approved it, and the paperwork may need a working day. Ask the clinic to include the crown in the same request; a root-treated back tooth usually needs one (AED 1,200 to 4,500) within a few weeks to prevent fracture.",
       "Al Warqa is car-dependent, and local clinics generally have easy parking. If you are in a lot of pain or have had sedation, ask someone to drive you. A face that keeps swelling needs hospital care straight away.",
     ],
     tips: [
@@ -1107,10 +1108,10 @@ export const notesC: AreaServiceNote[] = [
     service: 'teeth-whitening',
     metaTitle: 'Teeth Whitening Al Warqa: Prices & Tips',
     metaDescription: 'Teeth whitening in Al Warqa, Dubai: home tray and in-clinic price ranges, what local clinics offer, sensitivity, and how long results last.',
-    answer: "Teeth whitening lightens the natural shade of teeth using a peroxide gel under a dentist's supervision, in the clinic or at home with custom trays. In Dubai, home trays sit in the AED 700 to 1,800 range and in-clinic sessions in the AED 1,200 to 3,000 range. Al Warqa's community clinics commonly offer take-home kits, with in-chair options more widely available in Mirdif.",
+    answer: "Teeth whitening lightens the natural shade of teeth using a peroxide gel under a dentist's supervision, in the clinic or at home with custom trays. In Dubai, home trays sit in the AED 700 to 1,800 range and in-clinic sessions in the AED 1,200 to 3,000 range. Ask an Al Warqa clinic whether it offers take-home trays, in-chair whitening or both.",
     local: [
       "Take-home whitening is the option most Al Warqa residents use, and it suits the area. You visit a local clinic once for a check-up and impressions or a scan, collect custom trays a few days later, and whiten at home in the evenings for one to two weeks. No long drives, no extended sessions.",
-      "In-chair whitening with light-activated systems is more widely available in Mirdif and around Mirdif City Centre, a short drive away. It is faster and useful before an event, but it can cause more sensitivity for a day or two.",
+      "If your local clinic does not offer in-chair whitening with a light-activated system, Mirdif is a short drive away. It is faster and useful before an event, but it can cause more sensitivity for a day or two.",
       "Whatever method, a licensed dentist should check your teeth first. Whitening over a cavity, a leaking filling or exposed roots can be painful, and staining from old fillings or medicines may not respond at all. You can confirm the dentist's licence on the DHA Sheryan register. A scale and polish beforehand (AED 250 to 800) removes surface stain and lets the gel work evenly.",
       "Results usually last one to three years. Keep your trays; a top-up pack of gel (AED 150 to 400) refreshes the shade when needed. Insurance does not cover whitening.",
     ],
@@ -1122,7 +1123,7 @@ export const notesC: AreaServiceNote[] = [
     ],
     faqs: [
       { q: 'How much is teeth whitening in Al Warqa?', a: 'Home trays are in the AED 700 to 1,800 range and in-clinic sessions in the AED 1,200 to 3,000 range, as across Dubai.' },
-      { q: 'Can I get same-day whitening near Al Warqa?', a: 'In-chair whitening is more widely offered in nearby Mirdif. Call ahead to check availability.' },
+      { q: 'Can I get same-day whitening near Al Warqa?', a: 'Ask the clinic whether it offers an in-chair session; if not, Mirdif is a short drive away. Call ahead to check availability.' },
       { q: 'Does whitening damage enamel?', a: 'Professional whitening used as directed does not damage enamel. Overuse can cause sensitivity, so follow your dentist’s instructions.' },
     ],
   },

@@ -16,7 +16,7 @@ export const notesA: AreaServiceNote[] = [
     answer: "Veneers in Jumeirah are mostly placed at cosmetic and family practices along Jumeirah Beach Road and Al Wasl Road. Across Dubai, composite veneers typically cost AED 800 to 2,000 per tooth and porcelain or E.max AED 2,000 to 5,000, with porcelain needing two or three visits over one to three weeks. Ask for a mock-up and a written per-tooth quote before any tooth is prepared.",
     local: [
       "Cosmetic work makes up a large share of what Jumeirah's villa clinics do. A converted villa has room for a photography corner, a quiet consultation room and longer appointment slots, so many practices here present veneers as part of a smile plan that may also include whitening first and gum reshaping on one or two teeth.",
-      "Prices on this stretch of coast tend to sit in the middle to upper part of the Dubai range, which reflects rents and the fact that many clinics send porcelain work to external labs. When a Jumeirah quote lands near the bottom of the range, it is usually for composite. If two clinics give very different figures for six upper veneers, ask each one which material, which lab and whether the trial smile is included.",
+      "Porcelain work is often made by an external lab, so ask which one and how long a remake takes. When a Jumeirah quote lands near the bottom of the range, it is usually for composite. If two clinics give very different figures for six upper veneers, ask each one which material, which lab and whether the trial smile is included.",
       "Porcelain veneers mean at least a preparation visit and a fitting visit, sometimes a third for adjustments. Here the private car parks of villa clinics earn their keep: no mall parking fees and no circling the side streets of Jumeirah 1. Remember the area is long. A clinic near Mercato Mall and one at the Jumeirah 3 end, past Sunset Mall, can be fifteen or twenty minutes apart at rush hour.",
       "Look the dentist up on the DHA Sheryan registry before you commit. A prosthodontist or a general dentist with cosmetic training can both place veneers; more telling is whether they show you their own before-and-after cases and explain how much enamel they intend to remove. Veneers are classed as cosmetic by almost every insurer, so plan to pay yourself.",
     ],
@@ -27,7 +27,7 @@ export const notesA: AreaServiceNote[] = [
       "Ask what the clinic charges to repair or replace a chipped veneer in the first year.",
     ],
     faqs: [
-      { q: "How much do veneers cost in Jumeirah?", a: "Indicative Dubai private-clinic prices are AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. Jumeirah clinics often quote towards the middle or upper end. A written quote after an examination is the only figure to rely on." },
+      { q: "How much do veneers cost in Jumeirah?", a: "Indicative Dubai private-clinic prices are AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. A written quote after an examination is the only figure to rely on." },
       { q: "Can I get veneers in one visit in Jumeirah?", a: "Composite veneers are built up in the chair and are often finished in one long visit. Porcelain is usually made by a lab and needs two or three visits. A few clinics mill ceramic in-house; ask if that applies and what material they use." },
       { q: "Do villa dental clinics in Jumeirah have parking?", a: "Many have a small private car park or spaces in front of the villa, which is one reason families use them. Spaces fill at peak times, so ask when you book." },
     ],
@@ -35,7 +35,7 @@ export const notesA: AreaServiceNote[] = [
   {
     area: "jumeirah",
     service: "invisalign",
-    metaTitle: "Invisalign in Jumeirah: Prices & Providers",
+    metaTitle: "Invisalign Dentist in Jumeirah: Clinics & Prices",
     metaDescription: "Invisalign in Jumeirah, Dubai: AED prices by case type, who supervises aligners at villa clinics, review visits and what to check before you start.",
     answer: "Invisalign in Jumeirah is offered by orthodontists and general dentists in clinics on Al Wasl Road and Jumeirah Beach Road. In Dubai, a short course for minor crowding typically costs AED 6,000 to 12,000 and comprehensive treatment AED 14,000 to 25,000, over roughly 6 to 18 months. Check who designs the plan, how many refinements are included and whether retainers are in the price.",
     local: [
@@ -138,7 +138,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "People usually search for a root canal in Jumeirah after a few days of toothache that painkillers no longer settle, or after a dentist has told them a deep filling has reached the nerve. Many of the area's family practices can see an existing patient within a day or two for pain, and some keep same-day slots for it.",
       "An endodontist is a specialist in root canals, listed with that title on the DHA Sheryan registry. A general dentist handles many straightforward front teeth and premolars well. Molars with curved canals, a tooth that has already had a root canal, or a case with a broken instrument are where a specialist earns the higher fee. Ask whether the clinic uses a microscope and rubber dam; both are signs of careful technique.",
-      "Jumeirah prices tend to sit around the middle of the Dubai range for root canals. Remember to budget for the crown: a back tooth that has had a root canal usually needs one, and it can cost as much again as the root canal itself. Ask for both to be quoted together, and for the clinic to submit both for insurance pre-approval at the same time, since many plans cover root canals but limit crowns.",
+      "Remember to budget for the crown: a back tooth that has had a root canal usually needs one, and it can cost as much again as the root canal itself. Ask for both to be quoted together, and for the clinic to submit both for insurance pre-approval at the same time, since many plans cover root canals but limit crowns.",
       "If the tooth is throbbing in the evening, call before you drive. Clinics along Al Wasl Road often stay open into the evening on weekdays, while Jumeirah Beach Road traffic towards the beaches can make a short distance slow.",
     ],
     tips: [
@@ -196,7 +196,7 @@ export const notesA: AreaServiceNote[] = [
       "Ask whether whitening of the lower teeth could replace veneers there.",
     ],
     faqs: [
-      { q: "How much is a Hollywood smile in Jumeirah?", a: "Typical Dubai prices are AED 12,000 to 40,000 for composite on 16 to 20 teeth and AED 32,000 to 100,000 for porcelain or E.max. Jumeirah quotes often fall in the middle to upper part of those ranges." },
+      { q: "How much is a Hollywood smile in Jumeirah?", a: "Typical Dubai prices are AED 12,000 to 40,000 for composite on 16 to 20 teeth and AED 32,000 to 100,000 for porcelain or E.max." },
       { q: "How long does a Hollywood smile take?", a: "Usually two to four weeks from preparation to fitting, after a planning stage. Whitening or aligners beforehand add time." },
       { q: "Do I need all 20 teeth done?", a: "Not always. Many people only show 8 to 10 upper teeth when they smile. Ask the dentist to explain why each tooth is included." },
     ],
@@ -210,7 +210,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "Routine cleaning is the bread and butter of Jumeirah's family dental practices. Many of them have a dental hygienist, which is a separate DHA-licensed role, and book cleanings as a hygiene appointment rather than squeezing them into a dentist's check-up. Ask which you are getting, since a hygienist slot is often longer.",
       "Some clinics here offer AirFlow or guided biofilm therapy, which uses a fine jet of powder, air and water to lift stain and plaque, then a scaler only where tartar is hard. It tends to cost a little more than a traditional scale and polish. People who drink a lot of coffee or karak tea, or smoke, often notice the difference most.",
-      "Insurance makes a real difference to the cost. If your plan has a dental benefit, ask the clinic to check eligibility before the visit, and ask whether X-rays are included or billed separately. Without insurance, Jumeirah prices for a clean usually sit near the middle of the Dubai range, and many practices run a check-up and clean as one package.",
+      "Insurance makes a real difference to the cost. If your plan has a dental benefit, ask the clinic to check eligibility before the visit, and ask whether X-rays are included or billed separately. Without insurance, ask whether the clinic runs the check-up and clean as one package, which is often simpler to compare.",
       "Mid-morning on a weekday is the easiest time to get in and out, before afternoon traffic on the coast road. If you live near Jumeirah 1, Al Wasl Road clinics are often quicker to reach than those on the beach road.",
     ],
     tips: [
@@ -253,7 +253,7 @@ export const notesA: AreaServiceNote[] = [
   {
     area: "umm-suqeim",
     service: "veneers",
-    metaTitle: "Veneers Umm Suqeim: Prices & What to Ask",
+    metaTitle: "Dental Veneers in Umm Suqeim: Clinics & Prices",
     metaDescription: "Veneers in Umm Suqeim, Dubai: composite vs porcelain costs in AED, small family clinics near Al Wasl Road, and why a mock-up matters before preparation.",
     answer: "Veneers in Umm Suqeim are fitted at family and cosmetic practices in the villa streets between Al Wasl Road and Jumeirah Beach Road. A porcelain or E.max veneer at a Dubai private clinic is typically AED 2,000 to 5,000 per tooth; composite, built up in the chair, runs about AED 800 to 2,000. Porcelain is a lab job of two or three visits, so a nearby clinic helps.",
     local: [
@@ -389,7 +389,7 @@ export const notesA: AreaServiceNote[] = [
       "Keep chewing off the treated tooth until the crown is fitted.",
     ],
     faqs: [
-      { q: "How much is a root canal in Umm Suqeim?", a: "A molar is the dearest at roughly AED 1,800 to 4,500 in Dubai, while a front tooth is usually AED 1,000 to 2,500. Budget AED 1,500 to 4,500 more for the crown." },
+      { q: "How much is a root canal in Umm Suqeim?", a: "A molar is the dearest at roughly AED 1,800 to 4,500 in Dubai, while a front tooth is usually AED 1,000 to 2,500. Budget AED 1,200 to 4,500 more for the crown." },
       { q: "Do I need a crown after a root canal?", a: "Back teeth usually do, because they become brittle. Front teeth with little damage can sometimes be restored with a filling instead." },
       { q: "Can a root canal be done in one visit?", a: "Often, yes. An infected or complicated tooth may need two visits with medicine placed inside between them." },
     ],
@@ -397,13 +397,13 @@ export const notesA: AreaServiceNote[] = [
   {
     area: "umm-suqeim",
     service: "teeth-whitening",
-    metaTitle: "Teeth Whitening Umm Suqeim: Options & Cost",
-    metaDescription: "Teeth whitening in Umm Suqeim, Dubai: take-home trays vs in-clinic sessions in AED, who suits each, sensitivity and why a check-up comes first.",
+    metaTitle: "Laser Teeth Whitening in Umm Suqeim: Cost",
+    metaDescription: "Laser and in-clinic teeth whitening in Umm Suqeim, Dubai, versus take-home trays: AED prices, who suits each, sensitivity and why a check-up comes first.",
     answer: "Teeth whitening in Umm Suqeim is mostly done through local family dentists, using custom take-home trays or an in-clinic session. Custom trays cost about AED 700 to 1,800 at Dubai clinics, a single in-clinic session AED 1,200 to 3,000, and a combined package AED 1,800 to 4,000. Results show in one visit or over one to two weeks. Existing crowns and fillings will not change colour.",
     local: [
       "Take-home trays suit Umm Suqeim's residential pattern well. You visit once for impressions or a scan, collect the trays a few days later and whiten at home in the evening over one to two weeks. It is cheaper than an in-clinic session, the shade can be built up gradually, and the same trays can be used for top-ups before an event years later.",
-      "An in-clinic session gives a faster result in about 60 to 90 minutes, which appeals to people with a date in mind. It uses a stronger gel, so sensitivity for a day or two is common. Many local dentists suggest one in-clinic session followed by a week of trays to make the result last.",
-      "A family dentist will usually want a check-up and cleaning before whitening. Tartar, cavities and receding gums all cause problems with peroxide gel, and the cleaning sometimes removes more stain than people expect. Prices in Umm Suqeim are generally around the middle of the Dubai range. Insurance plans treat it as cosmetic and do not cover it.",
+      "An in-clinic session gives a faster result in about 60 to 90 minutes, which appeals to people with a date in mind. What people search for as laser whitening is this kind of session: the light or laser helps activate the gel, but the peroxide does the bleaching, so the result is similar to other chairside systems and the word laser alone is not worth a premium. The gel is stronger, so sensitivity for a day or two is common. Many local dentists suggest one in-clinic session followed by a week of trays to make the result last.",
+      "A family dentist will usually want a check-up and cleaning before whitening. Tartar, cavities and receding gums all cause problems with peroxide gel, and the cleaning sometimes removes more stain than people expect. Ask for the price in writing before the session. Insurance plans treat it as cosmetic and do not cover it.",
       "Children and teenagers should not whiten unless a dentist advises it. If a teenager has white or brown marks after braces, ask the dentist about other options first.",
     ],
     tips: [
@@ -414,6 +414,7 @@ export const notesA: AreaServiceNote[] = [
     ],
     faqs: [
       { q: "How much does teeth whitening cost in Umm Suqeim?", a: "Trays, the usual choice for home whitening, typically cost AED 700 to 1,800 in Dubai; a chairside session is AED 1,200 to 3,000." },
+      { q: "How much is laser teeth whitening in Umm Suqeim?", a: "Laser whitening is one kind of chairside session, so expect the Dubai in-clinic range of about AED 1,200 to 3,000. Ask whether the cleaning and any take-home trays are included." },
       { q: "Is home whitening as good as in-clinic?", a: "Custom trays from a dentist can give similar results over one to two weeks. In-clinic is faster. Over-the-counter strips are weaker and do not fit as well." },
       { q: "Does whitening damage enamel?", a: "Professional whitening used as directed does not remove enamel, but it can cause temporary sensitivity. A dentist can adjust the gel strength." },
     ],
@@ -451,7 +452,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "For many Umm Suqeim households the six-monthly clean is the main reason they see a dentist. Practices here often book the whole family on the same morning: children for a check-up and fluoride, parents for a scale and polish with the hygienist. If you want that, ask when booking, because it needs two chairs or a long block of time.",
       "A routine clean removes tartar above and just below the gum. If your gums bleed heavily, pockets are deep or you have not had a clean in several years, the dentist may suggest a deep cleaning, called scaling and root planing, done in sections over more than one visit. That is a different treatment with a different price, usually charged per quarter of the mouth.",
-      "Cleaning prices in Umm Suqeim tend to sit around the Dubai middle. Insurance is the bigger variable. Some employer plans include dental with a set number of cleanings, others exclude dental entirely. Ask the clinic to check eligibility with your card in advance and to confirm whether X-rays are included.",
+      "Insurance is the bigger variable. Some employer plans include dental with a set number of cleanings, others exclude dental entirely. Ask the clinic to check eligibility with your card in advance and to confirm whether X-rays are included.",
       "This is one appointment that is easy to fit around traffic. A 9:30 am or 10 am slot, after the school rush on Al Wasl Road, is usually quick to reach, and most villa clinics have parking at the door.",
     ],
     tips: [
@@ -494,9 +495,9 @@ export const notesA: AreaServiceNote[] = [
   {
     area: "palm-jumeirah",
     service: "veneers",
-    metaTitle: "Veneers on Palm Jumeirah: Cost & Clinics",
+    metaTitle: "Dental Veneers in Palm Jumeirah: Clinics & Cost",
     metaDescription: "Dental veneers at Palm Jumeirah: composite and porcelain prices in AED, the few clinics on the island, Marina comparisons and lab timelines for visitors.",
-    answer: "Veneers on Palm Jumeirah are offered by the small number of clinics on the trunk and in the island's malls. Composite runs about AED 800 to 2,000 a tooth at Dubai private clinics and porcelain or E.max about AED 2,000 to 5,000; island clinics usually quote towards the top of both. Porcelain involves a lab and two or three appointments over up to three weeks, which matters for visitors.",
+    answer: "Veneers on Palm Jumeirah are offered by the small number of clinics on the trunk and in the island's malls. Composite runs about AED 800 to 2,000 a tooth at Dubai private clinics and porcelain or E.max about AED 2,000 to 5,000. Porcelain involves a lab and two or three appointments over up to three weeks, which matters for visitors.",
     local: [
       "Only a handful of dental clinics operate on the Palm itself, most of them in Nakheel Mall, around The Pointe and in the trunk's residential buildings. Residents who want veneers often get one quote on the island and another in Dubai Marina or Jumeirah, ten to twenty minutes away by car. That comparison is worth making, because island rents tend to push cosmetic fees up.",
       "The Palm also draws hotel guests and short-stay visitors who want veneers during a trip. Porcelain veneers made by a lab need at least a preparation visit and a fitting visit, usually a week or more apart, plus time for adjustments. If your stay is shorter than about two weeks, ask the dentist honestly whether composite now and porcelain later at home is wiser than rushing a lab case.",
@@ -510,7 +511,7 @@ export const notesA: AreaServiceNote[] = [
       "Use Nakheel Mall parking or the monorail rather than hunting for trunk parking.",
     ],
     faqs: [
-      { q: "How much do veneers cost at Palm Jumeirah?", a: "Expect island quotes towards the higher end of Dubai's usual spread, which runs from around AED 800 per composite tooth to AED 5,000 for a single E.max veneer. A Marina quote gives you a benchmark." },
+      { q: "How much do veneers cost at Palm Jumeirah?", a: "Dubai's usual spread runs from around AED 800 per composite tooth to AED 5,000 for a single E.max veneer; island clinics set their own prices, so compare two written quotes. A Marina quote gives you a benchmark." },
       { q: "Can I get veneers during a holiday on the Palm?", a: "Composite veneers can often be done in one long visit. Porcelain usually needs one to three weeks for the lab and fitting. Ask how follow-up would work once you leave Dubai." },
       { q: "Is there a veneers clinic near Palm Jumeirah?", a: "There are a few clinics on the island and many more in neighbouring Dubai Marina, JBR and Jumeirah. AppointPanda lists clinics in each area so you can compare." },
     ],
@@ -524,7 +525,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "People on the Palm often search for an Invisalign dentist close to home because the alternative, crossing onto Sheikh Zayed Road or King Salman bin Abdulaziz Al Saud Street at peak hour, can turn a 15-minute review into an hour round trip. A clinic in Nakheel Mall or on the trunk solves that, though the choice on the island is limited to a few practices.",
       "Many Palm residents travel frequently or spend summers abroad. Aligners suit that lifestyle better than braces, since several sets of trays can be issued at once, and some clinics use remote monitoring, where you scan your teeth with a phone between visits. Ask whether the clinic offers this and how it handles a lost tray when you are out of the country.",
-      "Prices on the island tend to sit towards the upper end of the Dubai range, partly because of rent and partly because some practices only offer premium packages. Compare the total package, including the number of refinements and retainers, with a clinic in the Marina or Jumeirah. An orthodontist should plan cases involving the bite; the DHA Sheryan registry shows each dentist's title.",
+      "Some practices sell aligners only as an all-inclusive package, so ask what a basic course without extras would cost. Compare the total package, including the number of refinements and retainers, with a clinic in the Marina or Jumeirah. An orthodontist should plan cases involving the bite; the DHA Sheryan registry shows each dentist's title.",
       "Villa residents on the Fronds can reach the trunk quickly, while those on the crescent face the tunnel and the hotel traffic near Atlantis. Morning slots before 9 am or around midday are easiest.",
     ],
     tips: [
@@ -534,7 +535,7 @@ export const notesA: AreaServiceNote[] = [
       "Ask what a replacement tray costs and how fast it can be made.",
     ],
     faqs: [
-      { q: "How much is Invisalign in Palm Jumeirah?", a: "Island clinics often quote towards the higher end of Dubai's spread, which runs from about AED 6,000 to 12,000 for minor crowding to AED 14,000 to 25,000 when both arches and the bite are treated." },
+      { q: "How much is Invisalign in Palm Jumeirah?", a: "Dubai's spread runs from about AED 6,000 to 12,000 for minor crowding to AED 14,000 to 25,000 when both arches and the bite are treated." },
       { q: "Can I do Invisalign if I travel a lot?", a: "Often, yes. Many clinics give several sets of trays at once and use remote check-ins. You will still need in-person visits at key stages." },
       { q: "Where can I find an Invisalign orthodontist near the Palm?", a: "There are a few practices on the island and many more in Dubai Marina, JBR and Jumeirah. Check the dentist's title on the DHA Sheryan registry." },
     ],
@@ -548,7 +549,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "Implant treatment is spread over months: a consultation and 3D scan, surgery, a healing period of roughly two to six months, then the crown. For Palm residents who spend summers away, the timing of surgery matters. Starting in spring means healing can happen while you travel, with the crown fitted on your return. Tell the clinic your travel dates at the first visit.",
       "On the island itself the choice is small, so ask each clinic who places the implant. It may be an oral surgeon, a periodontist or a general dentist with implant training, sometimes visiting on set days. If a graft or sinus lift is needed, ask whether that is done in the same clinic or referred elsewhere.",
-      "Palm clinics tend to quote implants at the upper end of the Dubai range, which often reflects premium implant brands as well as rent. A quote from Dubai Marina or Jumeirah will help you judge it. Make sure every quote covers the same things: scan, implant, abutment, crown, temporary tooth and review visits. Few insurance plans pay for implants.",
+      "The implant brand explains much of the spread between quotes, so ask which system each clinic uses. A quote from Dubai Marina or Jumeirah will help you judge it. Make sure every quote covers the same things: scan, implant, abutment, crown, temporary tooth and review visits. Few insurance plans pay for implants.",
       "After surgery you will want to go straight home. Island residents have an advantage here if they use a local clinic; the alternative is a drive back over the trunk in traffic with a numb mouth. If sedation is used, arrange a driver.",
     ],
     tips: [
@@ -558,7 +559,7 @@ export const notesA: AreaServiceNote[] = [
       "Arrange to be driven home if you have sedation.",
     ],
     faqs: [
-      { q: "How much are dental implants in Palm Jumeirah?", a: "Palm clinics tend to sit towards the upper end of Dubai's AED 5,000 to 12,000 range for an implant, abutment and crown. Grafts and scans are often quoted separately." },
+      { q: "How much are dental implants in Palm Jumeirah?", a: "The Dubai range for an implant, abutment and crown is AED 5,000 to 12,000; ask for the brand in writing. Grafts and scans are often quoted separately." },
       { q: "Can I start implant treatment before travelling?", a: "Often, yes. Healing after the implant is placed takes several months and can happen while you are away. Discuss the timing with your dentist." },
       { q: "Are there implant specialists on Palm Jumeirah?", a: "Some island clinics have an oral surgeon or periodontist on the team or visiting. Check titles on the DHA Sheryan registry, or compare clinics in Dubai Marina and Jumeirah." },
     ],
@@ -596,7 +597,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "Fixed braces need regular adjustments, and a poking wire or loose bracket can need a quick extra visit. For a Palm family, the question is whether the orthodontist is on the island or a drive away. With only a few clinics on the Palm, many families use an orthodontist on the mainland near school and keep a local dentist for check-ups.",
       "Lingual braces, fixed behind the teeth, appeal to adults on the Palm who want straighter teeth without visible brackets, and they cost considerably more. Ceramic braces are another option. For teenagers, metal braces remain common because they do not depend on wearing trays and are cheaper. Ask the orthodontist to explain why they recommend one type for your case.",
-      "Orthodontic fees vary less by area than cosmetic fees do, but island clinics still tend to sit towards the upper end. When comparing, check what is in the course fee: adjustments, emergency repairs, X-rays and retainers. Family insurance sometimes contributes to children's braces after pre-approval.",
+      "When comparing, check what is in the course fee: adjustments, emergency repairs, X-rays and retainers. Family insurance sometimes contributes to children's braces after pre-approval.",
       "If you travel in summer, tell the orthodontist. Braces can usually be adjusted to allow a longer gap, and the clinic can tell you what to do if a bracket comes off abroad.",
     ],
     tips: [
@@ -606,7 +607,7 @@ export const notesA: AreaServiceNote[] = [
       "Ask for a list of foods to avoid; sticky and hard foods break brackets.",
     ],
     faqs: [
-      { q: "How much are braces near Palm Jumeirah?", a: "Island orthodontic fees often sit towards the upper end. As a guide, Dubai clinics charge from about AED 6,000 for a metal course to AED 35,000 for the most complex lingual cases." },
+      { q: "How much are braces near Palm Jumeirah?", a: "As a guide, Dubai clinics charge from about AED 6,000 for a metal course to AED 35,000 for the most complex lingual cases." },
       { q: "Are lingual braces available near the Palm?", a: "Some orthodontists in Dubai Marina and Jumeirah offer lingual braces. Not every orthodontist does, so ask when booking." },
       { q: "What happens if a bracket breaks while travelling?", a: "Call your orthodontist for advice. Usually it can wait until you are back; orthodontic wax helps with sharp edges." },
     ],
@@ -620,7 +621,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "A toothache on the Palm usually starts with a call to the nearest island clinic. General dentists there can examine the tooth, take an X-ray and relieve pain by opening and dressing it, which often settles things within a day. Whether they finish the root canal themselves or refer you depends on the tooth: molars with curved canals and teeth that have had a root canal before often go to an endodontist.",
       "People searching for a root canal specialist here usually want one of two things: someone who can see them quickly, and someone skilled enough that the tooth will not need treating twice. Both are fair. Ask whether the clinic has an endodontist on the team or visiting, whether they use a microscope, and how they approach teeth that have been treated before. The DHA Sheryan registry shows who holds the specialist title.",
-      "Palm prices tend towards the upper part of the Dubai range. Budget for the crown on a back tooth, which can add AED 1,500 to 4,500, and ask for pre-approval of both if you have insurance with a dental benefit.",
+      "Budget for the crown on a back tooth, which can add AED 1,200 to 4,500, and ask for pre-approval of both if you have insurance with a dental benefit.",
       "Hotel guests with toothache should call the hotel's front desk or doctor first, then a clinic. If the face is swelling towards the eye or neck, go to a hospital emergency department or call 998 rather than waiting for a dental slot.",
     ],
     tips: [
@@ -631,7 +632,7 @@ export const notesA: AreaServiceNote[] = [
     ],
     faqs: [
       { q: "Is there a root canal specialist in Palm Jumeirah?", a: "The island has a few general clinics, some with visiting specialists. Endodontists are more common in nearby Dubai Marina, Jumeirah and Healthcare City. Check the title on the DHA Sheryan registry." },
-      { q: "How much is a root canal near the Palm?", a: "Island clinics tend to quote in the upper part of Dubai's range: about AED 1,800 to 4,500 for a molar and AED 1,000 to 2,500 for a front tooth. Redoing an old root canal costs AED 2,500 to 6,000." },
+      { q: "How much is a root canal near the Palm?", a: "Dubai's range is about AED 1,800 to 4,500 for a molar and AED 1,000 to 2,500 for a front tooth. Redoing an old root canal costs AED 2,500 to 6,000." },
       { q: "Can I finish a root canal after I fly home?", a: "Often the dentist can relieve the pain and place a dressing, and the root canal can be finished at home. Ask for your X-rays and notes." },
     ],
   },
@@ -644,7 +645,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "Whitening on the Palm is often tied to a date: a wedding at one of the crescent hotels, a photo shoot or a holiday. An in-clinic session gives the quickest result, and the island's clinics in Nakheel Mall and around the trunk can usually fit one in within a few days. Book at least a week before the event so any sensitivity has time to settle.",
       "Beach clubs and spas sometimes promote whitening. Clinical-strength peroxide whitening in Dubai should be carried out or supervised by a DHA-licensed dentist, who can spot cavities, cracks or gum recession that would make it painful. Cosmetic light treatments without a dentist's examination are not the same thing.",
-      "Island prices tend to sit at the upper part of the Dubai range. Take-home trays are cheaper and can be used again for top-ups, which suits residents. Visitors with a short stay may prefer an in-clinic session, since trays take a few days to make. Whitening is cosmetic, so insurance will not pay.",
+      "Take-home trays are cheaper and can be used again for top-ups, which suits residents. Visitors with a short stay may prefer an in-clinic session, since trays take a few days to make. Whitening is cosmetic, so insurance will not pay.",
       "After whitening, avoid coffee, red wine, tea and curries for 24 to 48 hours. That is worth planning if your event involves a dinner the same evening.",
     ],
     tips: [
@@ -654,7 +655,7 @@ export const notesA: AreaServiceNote[] = [
       "Avoid dark food and drink for a day or two afterwards.",
     ],
     faqs: [
-      { q: "How much is teeth whitening on Palm Jumeirah?", a: "Island clinics tend to sit in the upper part of Dubai's usual spread, which runs from about AED 700 for take-home trays to AED 3,000 for a single in-clinic session." },
+      { q: "How much is teeth whitening on Palm Jumeirah?", a: "Dubai's usual spread runs from about AED 700 for take-home trays to AED 3,000 for a single in-clinic session." },
       { q: "Can I whiten my teeth while on holiday in Dubai?", a: "Usually, yes. A chairside session lasts up to an hour and a half after a quick dental check; book it a few days before any event. Trays take a few days to make." },
       { q: "Will whitening make my teeth sensitive?", a: "Temporary sensitivity is common, especially after in-clinic sessions. It usually fades within a day or two. Mention any existing sensitivity so the dentist can choose a gentler gel." },
     ],
@@ -664,11 +665,11 @@ export const notesA: AreaServiceNote[] = [
     service: "hollywood-smile",
     metaTitle: "Hollywood Smile Palm Jumeirah: Price Guide",
     metaDescription: "Hollywood smile at Palm Jumeirah: AED price ranges by material and number of teeth, timelines for visitors, and checks before a full smile makeover.",
-    answer: "A Hollywood smile reshapes and recolours your smile using porcelain, E.max or composite on most of the visible teeth. For 16 to 20 teeth, Dubai clinics typically charge AED 32,000 to 100,000 in porcelain or E.max and AED 12,000 to 40,000 in composite. Palm Jumeirah clinics tend to quote at the higher end. Allow two to four weeks after planning, and longer if you are travelling.",
+    answer: "A Hollywood smile reshapes and recolours your smile using porcelain, E.max or composite on most of the visible teeth. For 16 to 20 teeth, Dubai clinics typically charge AED 32,000 to 100,000 in porcelain or E.max and AED 12,000 to 40,000 in composite. Allow two to four weeks after planning, and longer if you are travelling.",
     local: [
       "The Palm attracts people who come to Dubai specifically for a smile makeover and stay in a hotel or holiday apartment during treatment. That can work, but a full set of porcelain veneers involves planning, preparation, a lab stage and fitting, with temporaries in between. Rushing it into a ten-day stay increases the chance of a poor fit or a shade you dislike. Ask the clinic for a written timeline before booking flights.",
       "A Hollywood smile also needs aftercare. Veneers can chip, and gums can recede around them over the years. If you live abroad, ask what happens if a veneer breaks after you leave: will the clinic remake it, and who pays for the return trip? A plan that makes sense in Dubai should also make sense from home.",
-      "Palm clinic prices tend to sit at the upper end of Dubai's range. Compare by per-tooth price, material and number of teeth with a clinic in Dubai Marina or Jumeirah. Ask for a digital design and a trial smile in the mouth, and ask why crowns rather than veneers if crowns are suggested on healthy teeth.",
+      "Compare by per-tooth price, material and number of teeth with a clinic in Dubai Marina or Jumeirah. Ask for a digital design and a trial smile in the mouth, and ask why crowns rather than veneers if crowns are suggested on healthy teeth.",
       "Sheryan, the DHA registry, will confirm the dentist's licence and whether they are a prosthodontist. If you use a payment plan, read the terms on refunds and remakes.",
     ],
     tips: [
@@ -678,7 +679,7 @@ export const notesA: AreaServiceNote[] = [
       "Wear the mock-up for a day before agreeing to preparation.",
     ],
     faqs: [
-      { q: "How much is a Hollywood smile at Palm Jumeirah?", a: "Typical Dubai prices are AED 32,000 to 100,000 for porcelain or E.max on 16 to 20 teeth, and AED 12,000 to 40,000 for composite. Palm clinics tend to quote towards the upper end." },
+      { q: "How much is a Hollywood smile at Palm Jumeirah?", a: "Typical Dubai prices are AED 32,000 to 100,000 for porcelain or E.max on 16 to 20 teeth, and AED 12,000 to 40,000 for composite." },
       { q: "Can I get a Hollywood smile in one week in Dubai?", a: "Composite can sometimes be done within days. Porcelain usually needs two to four weeks after planning. Rushing it increases the risk of problems." },
       { q: "What if a veneer breaks after I go home?", a: "Ask before treatment what the clinic offers. A local dentist abroad can often repair a chip, but remaking a porcelain veneer usually needs the original lab or a new one." },
     ],
@@ -735,13 +736,13 @@ export const notesA: AreaServiceNote[] = [
   {
     area: "dubai-marina",
     service: "veneers",
-    metaTitle: "Veneers Dubai Marina: Composite vs Porcelain",
+    metaTitle: "Dental Veneers in Dubai Marina: Clinics & Cost",
     metaDescription: "Veneers in Dubai Marina: AED prices per tooth, tower podium clinics with evening slots, building parking and how to compare quotes before treatment.",
     answer: "Veneers in Dubai Marina are fitted at cosmetic and general clinics in tower podiums and around Dubai Marina Mall. Expect roughly AED 2,000 to 5,000 per tooth for porcelain or E.max in Dubai, and AED 800 to 2,000 for composite. Lab-made porcelain means at least two appointments, usually within three weeks. Many Marina clinics open into the evening, which suits people working nearby.",
     local: [
       "The Marina's residents are mostly working professionals in apartments, many of them employed in Media City, Internet City or JLT. For veneers that means evening and weekend slots disappear first. A preparation appointment can take two to three hours, so ask whether the clinic can start it at 6 pm or on a Saturday morning rather than assuming you will need a day off.",
       "Clinics here are typically on the ground or podium floor of a residential tower. They are compact, often modern, and many market cosmetic work heavily on social media. Photos online are no substitute for an examination. Ask to see the dentist's own before-and-after cases, ask how much enamel they plan to remove, and ask for a mock-up before preparation.",
-      "Marina veneer prices are mid-market to premium for Dubai, and the number of competing clinics keeps quotes varied. Compare by material, lab and number of teeth, and check whether the trial smile, temporaries and adjustment visit are included. Insurance treats veneers as cosmetic.",
+      "With many clinics in the towers, quotes vary, so compare the material and lab rather than the headline price. Compare by material, lab and number of teeth, and check whether the trial smile, temporaries and adjustment visit are included. Insurance treats veneers as cosmetic.",
       "Getting there without a car is easy: the tram runs through the Marina and two Red Line stations sit on Sheikh Zayed Road at its edge. If you drive, ask whether the building has visitor parking or validates tickets, because street parking near Marina Walk is scarce in the evening.",
     ],
     tips: [
@@ -823,7 +824,7 @@ export const notesA: AreaServiceNote[] = [
       "Check your family insurance covers children's check-ups.",
     ],
     faqs: [
-      { q: "Is there a pediatric dentist in Dubai Marina?", a: "Several Marina clinics see children, and some have a specialist paediatric dentist. Check the title on the DHA Sheryan registry or ask the clinic." },
+      { q: "Is there a pediatric dentist in Dubai Marina?", a: "Ask the clinic whether children are seen every day and whether a specialist paediatric dentist works there. Check the title on the DHA Sheryan registry or ask the clinic." },
       { q: "How much is a kids' dental check-up in Dubai Marina?", a: "Usually AED 200 to 500 at a Dubai private clinic, often less if your family plan covers routine visits." },
       { q: "My child is scared of the dentist. What helps?", a: "A short first visit with no treatment, a dentist used to children, and calm timing all help. Paediatric dentists are trained in managing anxiety." },
     ],
@@ -861,7 +862,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "Toothache rarely picks a convenient time, and the Marina's later opening hours help. Several clinics here see patients until 9 pm or later, so pain that starts during the working day can often be seen that evening. The first visit is usually about relief: the dentist opens the tooth, removes the inflamed nerve and places a dressing.",
       "Whether the same dentist finishes the treatment depends on the tooth. Front teeth and premolars are often straightforward. Molars, especially lower second molars and upper molars with extra canals, and re-treatments of old root canals are better with an endodontist. Ask whether the clinic has one, and check the specialist title on the DHA Sheryan registry. A microscope and a rubber dam are good signs.",
-      "Marina prices generally sit around the middle of the Dubai range. Many employer insurance plans cover root canals with pre-approval; ask the clinic to submit the crown at the same time, since crown cover is often limited. Without insurance, ask for the root canal and crown quoted together.",
+      "Many employer insurance plans cover root canals with pre-approval; ask the clinic to submit the crown at the same time, since crown cover is often limited. Without insurance, ask for the root canal and crown quoted together.",
       "If you rent in the Marina and might leave Dubai soon, finish the crown before you go. A root-treated back tooth without a crown can crack.",
     ],
     tips: [
@@ -871,7 +872,7 @@ export const notesA: AreaServiceNote[] = [
       "Finish the crown before moving away from Dubai.",
     ],
     faqs: [
-      { q: "How much is a root canal in Dubai Marina?", a: "Marina fees usually sit near the middle of Dubai's spread, which goes from roughly AED 1,000 for a front tooth up to AED 4,500 for a difficult molar. Add AED 1,500 to 4,500 if a crown is needed." },
+      { q: "How much is a root canal in Dubai Marina?", a: "Marina fees usually sit near the middle of Dubai's spread, which goes from roughly AED 1,000 for a front tooth up to AED 4,500 for a difficult molar. Add AED 1,200 to 4,500 if a crown is needed." },
       { q: "Can I get a root canal in the evening in the Marina?", a: "Many Marina clinics open late and can start treatment or relieve pain in the evening. Call ahead to check." },
       { q: "Does insurance cover root canal treatment in Dubai?", a: "Plans with a dental benefit often do, after pre-approval. Crowns may be limited. Basic plans may not include dental at all." },
     ],
@@ -909,7 +910,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "The Marina has plenty of clinics promoting smile makeovers, often with striking before-and-after photos online. Competition can mean good prices, but it can also mean pressure to treat more teeth than needed. A full set of 20 crowns on healthy teeth is very different from 10 thin porcelain veneers, and the long-term cost to your teeth differs too.",
       "Good planning means clinical photos, a digital smile design and then a trial smile in temporary material that you wear for a day or two. Show it to friends, look at it in daylight on Marina Walk, and decide whether the shape and shade suit you. Very bright, very square teeth can look out of place in natural light.",
-      "Expect Marina fees to be mid-range or above by Dubai standards. Ask for the material, lab, number of teeth and per-tooth price in writing, and ask what happens if a veneer chips. Many clinics offer payment plans; check the terms. Insurance will not pay.",
+      "Ask for the material, lab, number of teeth and per-tooth price in writing, and ask what happens if a veneer chips. Many clinics offer payment plans; check the terms. Insurance will not pay.",
       "Preparation can take several hours. Ask for a weekend slot if you work, and plan a quiet evening afterwards. Check the dentist's licence and any prosthodontist title on the DHA Sheryan registry.",
     ],
     tips: [
@@ -919,7 +920,7 @@ export const notesA: AreaServiceNote[] = [
       "Book long preparation visits on a weekend.",
     ],
     faqs: [
-      { q: "How much is a Hollywood smile in Dubai Marina?", a: "Marina quotes usually sit in the middle to upper part of Dubai's spread: roughly AED 12,000 to 40,000 if composite is used, and AED 32,000 to 100,000 for 16 to 20 porcelain or E.max veneers." },
+      { q: "How much is a Hollywood smile in Dubai Marina?", a: "Dubai's spread is roughly AED 12,000 to 40,000 if composite is used, and AED 32,000 to 100,000 for 16 to 20 porcelain or E.max veneers." },
       { q: "How many teeth are included in a Hollywood smile?", a: "Usually 16 to 20, but some people only need 8 to 10 upper teeth. Ask the dentist to explain the number." },
       { q: "Will a Hollywood smile look natural?", a: "It can, if the shape, length and shade are planned carefully. A mock-up lets you see the result before teeth are prepared." },
     ],
@@ -992,7 +993,7 @@ export const notesA: AreaServiceNote[] = [
       "Take the tram rather than parking near The Walk at weekends.",
     ],
     faqs: [
-      { q: "How much are dental veneers in JBR?", a: "A JBR clinic will typically ask somewhere in the middle or upper part of Dubai's spread: about AED 800 to 2,000 a tooth for composite, AED 2,000 to 5,000 for E.max or porcelain. Self-pay visitors should ask whether the mock-up is included." },
+      { q: "How much are dental veneers in JBR?", a: "Dubai clinics typically charge about AED 2,000 to 5,000 per tooth for E.max or porcelain, and from AED 800 for composite. Self-pay visitors should ask whether the mock-up is included." },
       { q: "Can tourists get veneers at The Walk, JBR?", a: "Yes, clinics here see visitors and quote self-pay prices. Composite can be done in a day; porcelain needs one to three weeks. Plan follow-up before you fly home." },
       { q: "Is there a veneers clinic near JBR?", a: "There are clinics in JBR itself and many more in neighbouring Dubai Marina. Compare at least two before deciding." },
     ],
@@ -1000,7 +1001,7 @@ export const notesA: AreaServiceNote[] = [
   {
     area: "jumeirah-beach-residence",
     service: "invisalign",
-    metaTitle: "Invisalign in JBR, Dubai: Cost & Reviews",
+    metaTitle: "Invisalign in JBR, Dubai: Clinics & Cost",
     metaDescription: "Invisalign in JBR: indicative AED price ranges, reviews every few weeks from your tower, clinics on The Walk and in the Marina, and what to compare.",
     answer: "Invisalign in JBR is available from a few clinics on The Walk and in the JBR towers, with more in neighbouring Dubai Marina. Aligner treatment in Dubai typically runs AED 6,000 to 12,000 for minor corrections and AED 14,000 to 25,000 for full cases, over 6 to 18 months. Choose a clinic you can reach easily every six to ten weeks, and ask who plans the trays.",
     local: [
@@ -1030,7 +1031,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "Visitors to JBR sometimes ask about implants during a holiday. An implant can be placed in one visit, but the bone usually needs two to six months to heal before the crown goes on. That means either returning to Dubai or having the crown made elsewhere, which is not always possible with every implant system. Ask about this before surgery, not after.",
       "Residents have more flexibility. A clinic in your own tower cluster or a short walk along The Walk makes the series of visits easier. Find out who does the surgery and how often, and whether grafting happens in the same clinic; the surgeon's title is on the DHA Sheryan registry.",
-      "Prices in JBR generally fall within the Dubai range, with premium implant brands at the upper end. Ask for an itemised quote covering scan, post, abutment, crown, temporary tooth and any graft. Few insurance plans pay for implants; some contribute to the extraction or crown.",
+      "Premium implant brands cost more than value systems, so ask which one a quote is based on. Ask for an itemised quote covering scan, post, abutment, crown, temporary tooth and any graft. Few insurance plans pay for implants; some contribute to the extraction or crown.",
       "Book surgery when you can rest for a day or two. Avoid swimming and strenuous exercise for a few days afterwards, which is worth knowing if your weekends are spent at the beach.",
     ],
     tips: [
@@ -1102,7 +1103,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "Toothache that needs a root canal often comes on suddenly, and for JBR's visitors it can arrive mid-holiday. The first visit usually relieves the pain by opening the tooth and removing the inflamed nerve. The full root canal can be finished in Dubai if you have time, or at home with the X-rays and notes you take with you.",
       "Residents should think about who finishes the job. A general dentist in JBR may handle front teeth well. Molars and re-treatments are often better with an endodontist; the Marina has more of them within a short tram ride. Check the specialist title on the DHA Sheryan registry, and ask whether the clinic uses a microscope and rubber dam.",
-      "JBR prices tend to sit around the Dubai middle. Insurance with a dental benefit often covers root canals after pre-approval, though crowns may be limited. Visitors should ask for a self-pay price and keep receipts for travel insurance.",
+      "Insurance with a dental benefit often covers root canals after pre-approval, though crowns may be limited. Visitors should ask for a self-pay price and keep receipts for travel insurance.",
       "Do not leave a root-treated back tooth without a crown for long. It can crack, sometimes beyond repair. If you are leaving Dubai, ask how long the temporary filling will last.",
     ],
     tips: [
@@ -1127,7 +1128,7 @@ export const notesA: AreaServiceNote[] = [
       "Whitening is one of the cosmetic treatments JBR visitors fit into a trip, often alongside a cleaning. An in-clinic session can be booked within a few days and finished in under two hours. Take-home trays take a few days to make, which suits residents better than short-stay guests. A resident can whiten over a week or two of evenings at home and keep the trays for top-ups later.",
       "Make sure whitening is done at a DHA-licensed dental clinic, not a beach kiosk or beauty salon. A dentist will check for cavities, cracks and gum recession first, which reduces the chance of painful sensitivity.",
       "After whitening, teeth absorb stain more easily for a day or two. Avoid coffee, cola, red wine and dark sauces, and expect some sensitivity to cold drinks. Booking whitening early in a trip, not the day before a big dinner, gives teeth time to settle.",
-      "JBR prices tend to sit around the middle to upper Dubai range. Ask what is included: cleaning, number of cycles, trays and gel. Expect to self-fund it; whitening is not covered by insurance.",
+      "Ask what is included: cleaning, number of cycles, trays and gel. Expect to self-fund it; whitening is not covered by insurance.",
     ],
     tips: [
       "Book whitening early in your trip, not just before a big dinner.",
@@ -1151,7 +1152,7 @@ export const notesA: AreaServiceNote[] = [
       "JBR sits next to the Marina's cluster of cosmetic clinics, and a Hollywood smile is something visitors sometimes plan around a stay here. A full porcelain makeover involves planning, preparation, temporaries, lab work and fitting. Two to four weeks is a realistic timeline; trying to compress it into a short holiday raises the risk of shade mismatches and poor fit.",
       "Composite makeovers are quicker and cheaper, sometimes finished in a few long days, but they stain and chip sooner and need maintenance. Ask the dentist to explain both options honestly, and ask what will happen if something breaks once you are home.",
       "Before any preparation, ask for a digital plan and a temporary trial smile. Look at it outdoors in the strong JBR sunlight; very bright shades can look artificial in daylight. Ask for the material, number of teeth and per-tooth price in writing, and compare with a clinic in the Marina.",
-      "Fees here tend to land in the middle to upper band for Dubai. Before paying a deposit, look the dentist up on Sheryan, and read any instalment plan's clauses on remakes.",
+      "Before paying a deposit, look the dentist up on Sheryan, and read any instalment plan's clauses on remakes.",
     ],
     tips: [
       "Allow two to four weeks for porcelain; do not book a short trip around it.",
@@ -1174,7 +1175,7 @@ export const notesA: AreaServiceNote[] = [
     local: [
       "For JBR residents, a routine clean is one of the easiest appointments to fit in: a clinic in your cluster or a short walk along The Walk, and back home within the hour. Weekday mornings are quiet; evenings and weekends are busier as visitors fill The Walk.",
       "Sun, sea and frequent iced coffees can stain teeth and dry the mouth, and a dry mouth makes plaque build faster. Many JBR clinics offer AirFlow, which removes stain with a fine powder spray, followed by scaling where needed.",
-      "Insurance makes the biggest difference to the cost, so have the clinic check what your policy pays before the appointment. Without insurance, JBR prices are generally around the Dubai middle.",
+      "Insurance makes the biggest difference to the cost, so have the clinic check what your policy pays before the appointment.",
       "Gums that bleed on brushing or flossing are worth mentioning when you book, because gum disease needs more than a standard clean and is planned as a separate treatment. Residents who swim daily in chlorinated pools sometimes notice brown or yellow surface stain on the front teeth. It usually comes off with a professional clean and is not decay, though it tends to return if you swim often, so a six-monthly visit keeps it in check.",
     ],
     tips: [

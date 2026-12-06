@@ -1,6 +1,6 @@
 import type { BlogRewrite } from './types';
 
-// Rewrites of nine older recovery, symptom and cost posts. Prices follow the
+// Rewrites of eight older recovery, symptom and cost posts. Prices follow the
 // treatment guides in src/content/services.ts and servicesExtra.ts.
 
 const NHS_WISDOM = { title: 'NHS: Wisdom tooth removal', url: 'https://www.nhs.uk/tests-and-treatments/wisdom-tooth-removal/' };
@@ -256,89 +256,6 @@ export const postsB: BlogRewrite[] = [
     relatedGuides: ['pediatric-dentistry'],
   },
 
-  // 4. Full mouth implants cost
-  {
-    slug: 'how-much-full-mouth-dental-implants',
-    title: 'How much do full mouth dental implants cost in Dubai?',
-    metaTitle: 'Full Mouth Dental Implants Cost in Dubai (AED)',
-    metaDescription:
-      'Indicative Dubai prices for full mouth dental implants: All-on-4 per arch and both arches, overdentures, what quotes include and what pushes the cost up.',
-    excerpt:
-      'Fixed full-arch implants such as All-on-4 typically cost AED 25,000 to 65,000 per arch in Dubai. Here is what drives the price, what a fair quote includes and the cheaper alternatives.',
-    dateModified: '2026-12-06',
-    html: `<p>At private clinics in Dubai, full mouth dental implants with a fixed bridge (All-on-4 or a similar full-arch approach) typically cost AED 25,000 to 65,000 per arch. Replacing both upper and lower teeth therefore comes to roughly AED 50,000 to 130,000. A removable implant-retained overdenture is cheaper, at around AED 15,000 to 35,000 per arch including the implants. These are indicative ranges, not quotes; your price depends on your bone, the number of implants and what the final teeth are made of.</p>
-
-<h2>What "full mouth implants" usually means</h2>
-<p>Very few people have an implant placed for every missing tooth. Replacing a full arch tooth by tooth would mean 12 to 14 implants and crowns per jaw, and at AED 5,000 to 12,000 per single implant that quickly runs far beyond the cost of a full-arch bridge. It also usually needs more bone grafting.</p>
-<p>Instead, most full mouth treatment uses a small number of implants to hold a whole set of teeth:</p>
-<ul>
-<li><strong>All-on-4 or All-on-6:</strong> four to six implants per arch carrying a fixed bridge that only the dentist can remove. All-on-4 is a Nobel Biocare brand name; most implant systems offer the same idea.</li>
-<li><strong>Implant-retained overdenture:</strong> two to four implants with a denture that clips on and comes out for cleaning.</li>
-<li><strong>Implant bridges in sections:</strong> six to eight implants carrying several shorter bridges. This can suit people with good bone who want sections that can be repaired separately.</li>
-</ul>
-<p>Our <a href="/services/all-on-4-implants/">All-on-4 and full-arch implants guide</a> explains who each option suits.</p>
-
-<h2>Indicative prices in Dubai</h2>
-<table>
-<thead><tr><th>Option</th><th>Typical range (AED)</th><th>Notes</th></tr></thead>
-<tbody>
-<tr><td>Fixed full-arch bridge (All-on-4 style), one arch</td><td>25,000 to 65,000</td><td>Should include the temporary and final bridge; check</td></tr>
-<tr><td>Fixed full-arch bridges, both arches</td><td>50,000 to 130,000</td><td>Some clinics price both arches as a package</td></tr>
-<tr><td>Implant-retained overdenture, one arch</td><td>15,000 to 35,000</td><td>Removable; lower cost</td></tr>
-<tr><td>Conventional full denture, one arch</td><td>1,500 to 8,000</td><td>No surgery; least stable, particularly on the lower jaw</td></tr>
-<tr><td>Single implant with crown, per tooth</td><td>5,000 to 12,000</td><td>For one or a few missing teeth</td></tr>
-<tr><td>Bone graft, per site</td><td>1,500 to 5,000</td><td>Only if needed</td></tr>
-<tr><td>Sinus lift, per side</td><td>3,000 to 8,000</td><td>Upper back jaw only, if needed</td></tr>
-</tbody>
-</table>
-<p>Indicative private-clinic ranges, not quotes. The <a href="/tools/dental-cost-calculator/">dental cost calculator</a> can help you build a rough budget before you see a dentist.</p>
-
-<h2>Why one quote is AED 30,000 and another AED 60,000</h2>
-<h3>The final bridge material</h3>
-<p>This is the biggest single factor. A bridge made of acrylic or composite teeth on a metal frame costs less. Full zirconia costs more and is harder wearing, though it can chip. Some low quotes cover only the temporary acrylic bridge fitted on surgery day, with the final bridge charged later.</p>
-<h3>Number of implants and the brand</h3>
-<p>Six implants cost more than four. Upper jaws often get five or six because the bone is softer. Well-known implant brands generally cost more than value systems, and it helps to choose one that other clinics can service if you move.</p>
-<h3>Extractions, sedation and grafting</h3>
-<p>If you still have teeth to remove, or need IV sedation, grafting or a sinus lift, each can be quoted separately.</p>
-<h3>What happens if something goes wrong</h3>
-<p>Ask what the clinic charges if an implant does not fuse with the bone or the bridge cracks. A slightly higher quote that covers these situations can work out cheaper.</p>
-
-<h2>What a complete quote should list</h2>
-<ul>
-<li>consultation, CBCT (3D) scan and planning</li>
-<li>extractions, if any</li>
-<li>the number of implants, the brand and the abutments</li>
-<li>sedation, and who provides it</li>
-<li>the temporary bridge or denture</li>
-<li>the final bridge, with the material named</li>
-<li>review visits and the first professional cleaning under the bridge</li>
-</ul>
-<p>Ask for it in writing. Comparing two quotes line by line is far easier than comparing two headline prices.</p>
-
-<h2>Does insurance cover full mouth implants?</h2>
-<p>Usually not. Basic plans exclude implants, and employer plans with dental cover tend to have annual limits far below the cost of a full arch. Some policies contribute towards extractions or the denture element. Ask the clinic to request pre-approval from your insurer so you know your share before anything starts. Many clinics in Dubai offer staged payments across the treatment; ask whether there is any extra charge for paying in instalments.</p>
-
-<h2>How long the treatment takes</h2>
-<p>On surgery day, remaining teeth are removed and the implants are placed, usually taking 2 to 4 hours per arch. If the implants are stable, a fixed temporary bridge is often fitted within 1 to 3 days. The final bridge follows 3 to 6 months later, once the implants have fused with the bone. Plan for 2 to 5 days off work after surgery and a soft diet for several weeks.</p>
-
-<h2>Is it worth it?</h2>
-<p>That is a personal decision. People who have struggled with a loose lower denture often describe fixed teeth as the biggest difference, since they can bite into food again. Against that are the cost, surgery, and a commitment to hygiene visits every 3 to 6 months for life. An overdenture is a reasonable middle ground for many people, and a good dentist will discuss it rather than steering everyone to the most expensive option.</p>
-<p>To compare, see the <a href="/dubai/services/dental-implants/">dental implant clinics in Dubai</a> and send requests for consultations. Each clinic will contact you to arrange a time, and you can bring both written plans to compare.</p>`,
-    faqs: [
-      { q: 'How much is All-on-4 for both arches in Dubai?', a: 'At indicative private-clinic prices of AED 25,000 to 65,000 per arch, both arches typically come to about AED 50,000 to 130,000. Some clinics offer a package price for both. Check that the final bridges are included.' },
-      { q: 'Why are some full mouth implant quotes much cheaper?', a: 'Often because they include only the temporary acrylic bridge, fewer implants, or leave out extractions, sedation and the scan. Ask for an itemised written quote that names the final bridge material.' },
-      { q: 'Are full mouth implants cheaper than single implants for every tooth?', a: 'Yes, in almost all cases. Replacing 12 to 14 teeth per jaw with individual implants at AED 5,000 to 12,000 each costs far more than a full-arch bridge on four to six implants.' },
-      { q: 'Does insurance in Dubai cover full mouth implants?', a: 'Rarely. Basic plans exclude implants and most dental benefits have annual limits much lower than the treatment cost. Ask the clinic to request pre-approval to find out what, if anything, is covered.' },
-      { q: 'What is the cheapest way to replace all my teeth?', a: 'A conventional full denture, at around AED 1,500 to 8,000 per arch. An implant-retained overdenture, around AED 15,000 to 35,000 per arch, is the next step up and is much more stable.' },
-    ],
-    sources: [
-      { title: 'American Dental Association (MouthHealthy): Dental implants', url: 'https://www.mouthhealthy.org/all-topics-a-z/implants' },
-      { title: 'NHS: Dentures', url: 'https://www.nhs.uk/tests-and-treatments/dentures/' },
-      { title: 'Dubai Health Authority (DHA)', url: 'https://www.dha.gov.ae/' },
-    ],
-    relatedGuides: ['all-on-4-implants', 'dental-implants', 'dentures'],
-  },
-
   // 5. Signs of infection after root canal
   {
     slug: 'signs-infection-root-canal',
@@ -394,7 +311,7 @@ export const postsB: BlogRewrite[] = [
 <p>Antibiotics may be prescribed if infection is spreading, but they do not cure the source on their own. The bacteria inside the tooth are out of reach of the bloodstream, so symptoms tend to return unless the tooth is treated.</p>
 
 <h2>What retreatment costs in Dubai</h2>
-<p>At private clinics in Dubai, retreatment of an old root canal typically costs AED 2,500 to 6,000 per tooth, and a new crown afterwards AED 1,500 to 4,500. An emergency visit with an X-ray is typically AED 200 to 800. These are indicative ranges, not quotes. The <a href="/services/root-canal/">root canal treatment guide</a> has the full table. Plans with dental cover often treat retreatment as restorative care, subject to a co-payment and annual limit; ask the clinic to request pre-approval.</p>
+<p>At private clinics in Dubai, retreatment of an old root canal typically costs AED 2,500 to 6,000 per tooth, and a new crown afterwards AED 1,200 to 4,500. An emergency visit with an X-ray is typically AED 200 to 800. These are indicative ranges, not quotes. The <a href="/services/root-canal/">root canal treatment guide</a> has the full table. Plans with dental cover often treat retreatment as restorative care, subject to a co-payment and annual limit; ask the clinic to request pre-approval.</p>
 
 <h2>When it is an emergency</h2>
 <p>Go to a hospital emergency department or call 998 if you have swelling spreading to your eye or down your neck, difficulty swallowing or breathing, or a high temperature with spreading facial swelling. These are signs that a dental infection is spreading and needs treatment the same day.</p>

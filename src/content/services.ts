@@ -8,7 +8,7 @@ import { extraServices } from './servicesExtra';
 // of teeth).
 
 /** Date the guide content and price tables in this file were last updated. */
-export const GUIDES_UPDATED = '2026-11-15';
+export const GUIDES_UPDATED = '2026-12-06';
 
 const DHA: Source = { label: 'Dubai Health Authority (DHA)', url: 'https://www.dha.gov.ae/' };
 const MH = (topic: string, label: string): Source => ({ label: `American Dental Association (MouthHealthy): ${label}`, url: `https://www.mouthhealthy.org/all-topics-a-z/${topic}` });
@@ -28,7 +28,7 @@ const coreServices: ServiceContent[] = [
       'A dental implant is a titanium or zirconia post placed in the jawbone to replace a tooth root, topped with a crown. At private clinics in Dubai, one implant with abutment and crown typically costs AED 5,000 to 12,000. It takes 3 to 9 months over 4 to 6 visits and suits adults with healthy gums and enough bone.',
     metaTitle: 'Dental Implants: Procedure, Bone Grafts, Risks & Cost',
     metaDescription:
-      'What a dental implant is, each step from CBCT scan to crown, when a bone graft or sinus lift is needed, implant vs bridge vs denture, lifespan, risks and aftercare.',
+      'What a dental implant is, each step from CBCT scan to crown, when a bone graft or sinus lift is needed, implant vs bridge vs denture, lifespan and risks.',
     alternateName: ['tooth implant', 'implant crown', 'dental implant surgery', 'dental implantology', 'endosseous implant'],
     schemaType: 'SurgicalProcedure',
     bodyLocation: 'Jaw bone and teeth',
@@ -164,7 +164,7 @@ const coreServices: ServiceContent[] = [
       { q: 'How successful are dental implants?', a: 'Implants have a long track record and most integrate well when planning, hygiene and health factors are right. Ask your dentist what could make failure more likely in your case and what happens, and what it costs, if the implant does not fuse.' },
       { q: 'How much is a dental implant in Dubai?', a: 'At private clinics, a single implant with abutment and crown usually costs AED 5,000 to 12,000. The Dubai implant guide lists every line, including scans, grafts and full-arch options.' },
     ],
-    related: ['dental-crowns', 'wisdom-tooth-removal', 'veneers'],
+    related: ['all-on-4-implants', 'dental-crowns', 'dental-bridges', 'wisdom-tooth-removal'],
     insuranceCategory: 'surgical',
     tone: 'sky',
   },
@@ -182,7 +182,7 @@ const coreServices: ServiceContent[] = [
       'Invisalign is a brand of clear, removable aligners that straighten teeth with a series of custom trays worn 20 to 22 hours a day. At private clinics in Dubai, a short course for minor crowding typically costs AED 6,000 to 12,000 and comprehensive treatment AED 14,000 to 25,000. Most adult cases take 6 to 18 months.',
     metaTitle: 'Invisalign: How It Works, Timeline & Invisalign vs Braces',
     metaDescription:
-      'How Invisalign and clear aligners work: attachments, ClinCheck, wear time, Lite vs Comprehensive, how long treatment takes, Invisalign vs braces and retainers.',
+      'How Invisalign and clear aligners work: attachments, ClinCheck, wear time, Lite vs Comprehensive, treatment length, Invisalign vs braces and retainers.',
     alternateName: ['clear aligners', 'invisible braces', 'aligner treatment'],
     schemaType: 'TherapeuticProcedure',
     procedureType: 'NoninvasiveProcedure',
@@ -294,6 +294,7 @@ const coreServices: ServiceContent[] = [
       { q: 'Do I need a retainer after Invisalign?', a: 'Yes. Teeth tend to move back without one. Most people wear a removable retainer at night, and some also have a thin wire bonded behind the front teeth.' },
       { q: 'Can I drink coffee with aligners in?', a: 'Plain water is fine. Coffee, tea and juices are best taken with trays out, followed by rinsing or brushing, to avoid staining the trays and trapping sugar against the teeth.' },
       { q: 'How much does Invisalign cost in Dubai?', a: 'Indicative private-clinic prices run from AED 6,000 to 12,000 for a short course to AED 14,000 to 25,000 for comprehensive treatment. The Dubai Invisalign guide compares packages and what quotes include.' },
+      { q: 'How many hours a day do you wear Invisalign?', a: 'About 20 to 22 hours a day. Take the aligners out only to eat, drink anything other than water, and brush. Shorter wear slows tooth movement and can leave the next set of trays not fitting.' },
     ],
     related: ['braces', 'teeth-whitening', 'veneers'],
     insuranceCategory: 'orthodontic',
@@ -527,7 +528,7 @@ const coreServices: ServiceContent[] = [
       title: 'Composite vs porcelain vs E.max veneers vs bonding',
       columns: ['Option', 'How it is made', 'Lasts about', 'Enamel removed', 'Indicative Dubai cost'],
       rows: [
-        { label: 'Composite bonding', slug: 'dental-bonding', cells: ['Resin added to part of the tooth in one visit', '4 to 8 years, with repairs', 'Usually none', 'AED 400 to 1,500 per tooth'] },
+        { label: 'Composite bonding', slug: 'dental-bonding', cells: ['Resin added to part of the tooth in one visit', '4 to 8 years, with repairs', 'Usually none', 'AED 400 to 2,000 per tooth'] },
         { label: 'Composite veneer', cells: ['Resin covering the whole front surface, built in the chair', '5 to 7 years', 'Little or none', 'AED 800 to 2,000 per tooth'] },
         { label: 'Porcelain veneer', cells: ['Lab-made ceramic shell bonded on', '10 to 15 years', 'A thin layer, usually', 'AED 2,000 to 4,500 per tooth'] },
         { label: 'E.max veneer', cells: ['Lab-made lithium disilicate shell; strong and translucent', '10 to 15 years', 'A thin layer, sometimes very little', 'AED 2,000 to 5,000 per tooth'] },
@@ -573,7 +574,7 @@ const coreServices: ServiceContent[] = [
       'A Hollywood smile is a makeover with veneers or crowns on the teeth that show when you smile. At private clinics in Dubai, porcelain or E.max on 16 to 20 teeth typically costs AED 32,000 to 100,000, and composite AED 12,000 to 40,000. It takes 2 to 4 weeks after planning and suits several worn or discoloured teeth.',
     metaTitle: 'Hollywood Smile: What It Involves, Veneers vs Crowns, Risks',
     metaDescription:
-      'What a Hollywood smile involves: how many teeth are treated, veneers vs crowns, composite vs porcelain, how long it lasts, over-preparation risks and going abroad.',
+      'What a Hollywood smile involves: how many teeth are treated, veneers vs crowns, composite vs porcelain, how long it lasts and over-preparation risks.',
     alternateName: ['smile makeover', 'full-mouth veneers'],
     schemaType: 'MedicalProcedure',
     bodyLocation: 'Front teeth',
@@ -655,7 +656,7 @@ const coreServices: ServiceContent[] = [
       title: 'Veneers vs crowns vs whitening and bonding for a smile makeover',
       columns: ['Approach', 'Suits', 'Tooth removed', 'Indicative Dubai cost'],
       rows: [
-        { label: 'Whitening plus bonding', slug: 'dental-bonding', cells: ['Mostly healthy teeth with small chips or gaps', 'None or very little', 'AED 700 to 4,000 whitening, plus AED 400 to 1,500 per bonded tooth'] },
+        { label: 'Whitening plus bonding', slug: 'dental-bonding', cells: ['Mostly healthy teeth with small chips or gaps', 'None or very little', 'AED 700 to 4,000 whitening, plus AED 400 to 2,000 per bonded tooth'] },
         { label: 'Composite veneers (16 to 20 teeth)', cells: ['A full change at lower cost; more upkeep', 'Little or none', 'AED 12,000 to 40,000'] },
         { label: 'Porcelain or E.max veneers', slug: 'veneers', cells: ['Worn, chipped or discoloured front teeth with good structure', 'A thin layer of enamel', 'AED 32,000 to 100,000 for 16 to 20 teeth'] },
         { label: 'Zirconia crowns', slug: 'dental-crowns', cells: ['Heavily filled or broken teeth', 'Much more, all round the tooth', 'AED 24,000 to 90,000 for 16 to 20 teeth'] },
@@ -681,7 +682,7 @@ const coreServices: ServiceContent[] = [
       { q: 'Will it look fake?', a: 'Not if the shade, length and shape suit your face. Very white "BL" shades and thick, flat teeth are what make a smile look artificial. Ask for a mock-up and look at it in daylight.' },
       { q: 'How much is a Hollywood smile in Dubai?', a: 'Indicative private-clinic prices run from about AED 12,000 for composite on 16 to 20 teeth to AED 32,000 to 100,000 for porcelain or E.max. The Dubai guide compares quotes by number of teeth and material.' },
     ],
-    related: ['veneers', 'teeth-whitening', 'dental-crowns'],
+    related: ['veneers', 'teeth-whitening', 'dental-crowns', 'dental-bonding'],
     insuranceCategory: 'cosmetic',
     tone: 'blush',
   },
@@ -699,7 +700,7 @@ const coreServices: ServiceContent[] = [
       'Professional teeth whitening lightens natural teeth with a peroxide gel, in the clinic or with custom trays at home. At private clinics in Dubai, take-home trays typically cost AED 700 to 1,800 and an in-clinic session AED 1,200 to 3,000. A session takes 60 to 90 minutes; trays take 1 to 2 weeks. It suits yellowing from age or coffee.',
     metaTitle: 'Teeth Whitening: In-Clinic vs Home Trays, Results & Safety',
     metaDescription:
-      'In-clinic, take-home and shop whitening compared: how peroxide works, Zoom and laser, sensitivity, safety, how long results last and why crowns do not whiten.',
+      'In-clinic, take-home and shop whitening compared: how peroxide works, Zoom and laser, sensitivity, how long results last and why crowns do not whiten.',
     alternateName: ['tooth whitening', 'teeth bleaching', 'laser teeth whitening'],
     schemaType: 'MedicalProcedure',
     procedureType: 'NoninvasiveProcedure',
@@ -808,6 +809,7 @@ const coreServices: ServiceContent[] = [
       { q: 'Does whitening damage enamel?', a: 'Used as directed, professional whitening does not damage enamel. Follow your dentist\'s schedule rather than adding extra sessions.' },
       { q: 'Are whitening kits from shops safe?', a: 'Over-the-counter products are weaker and generic trays can let gel touch the gums. Professional whitening is supervised and more predictable.' },
       { q: 'How much is teeth whitening in Dubai?', a: 'Indicative private-clinic prices are AED 700 to 1,800 for take-home trays and AED 1,200 to 3,000 for an in-clinic session. The Dubai whitening guide compares what packages include.' },
+      { q: 'How many shades whiter can teeth get?', a: 'It varies from person to person. Yellow or brown tones usually respond well; grey staining, banding and tetracycline stains respond less. Your dentist records your starting shade so you can see the change, and can tell you before you pay what is realistic for your teeth.' },
     ],
     related: ['teeth-cleaning', 'veneers', 'hollywood-smile'],
     insuranceCategory: 'cosmetic',
@@ -825,9 +827,9 @@ const coreServices: ServiceContent[] = [
       'Root canal treatment (endodontic treatment) removes infected or inflamed pulp from inside a tooth, cleans and seals the canals, and lets you keep the tooth instead of extracting it.',
     answer:
       'Root canal treatment removes infected pulp from inside a tooth and seals the canals so the tooth can be kept. At private clinics in Dubai, it typically costs AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, with the crown extra. It takes 1 to 2 visits and suits a painful, restorable tooth.',
-    metaTitle: 'Root Canal Treatment: Steps, Pain, Recovery & Crowns',
+    metaTitle: 'Root Canal Treatment: Steps, Does It Hurt & Crowns',
     metaDescription:
-      'Signs you need a root canal, what happens at each visit, whether it hurts, recovery, crowns afterwards, how long the tooth lasts and root canal vs extraction.',
+      'Signs you need a root canal, what happens at each visit, whether it hurts, crowns afterwards, how long the tooth lasts and root canal vs extraction.',
     alternateName: ['endodontic treatment', 'root canal therapy'],
     schemaType: 'TherapeuticProcedure',
     bodyLocation: 'Tooth pulp and root canals',
@@ -838,7 +840,7 @@ const coreServices: ServiceContent[] = [
         { item: 'Premolar (one or two canals)', from: 1300, to: 3000, unit: 'per tooth' },
         { item: 'Molar (three or four canals)', from: 1800, to: 4500, unit: 'per tooth' },
         { item: 'Retreatment of an old root canal', from: 2500, to: 6000, unit: 'per tooth', note: 'Often done by an endodontist' },
-        { item: 'Crown afterwards (usually back teeth)', from: 1500, to: 4500, unit: 'per crown' },
+        { item: 'Crown afterwards (usually back teeth)', from: 1200, to: 4500, unit: 'per crown' },
       ],
       note: 'X-rays and a temporary filling are sometimes charged separately. Ask for the root canal and the crown to be quoted together.',
     },
@@ -889,7 +891,7 @@ const coreServices: ServiceContent[] = [
     ],
     overviewTitle: 'What is root canal treatment?',
     preparation: 'Tests and a periapical X-ray, sometimes a CBCT scan, to confirm which tooth is affected and how many canals it has; antibiotics are only needed for spreading infection.',
-    costSummary: 'At private clinics in Dubai, root canal treatment typically costs AED 1,000 to 2,500 for a front tooth, AED 1,300 to 3,000 for a premolar and AED 1,800 to 4,500 for a molar. Retreatment of an old root canal runs AED 2,500 to 6,000, and the crown afterwards AED 1,500 to 4,500.',
+    costSummary: 'At private clinics in Dubai, root canal treatment typically costs AED 1,000 to 2,500 for a front tooth, AED 1,300 to 3,000 for a premolar and AED 1,800 to 4,500 for a molar. Retreatment of an old root canal runs AED 2,500 to 6,000, and the crown afterwards AED 1,200 to 4,500.',
     dubaiLinkLabel: 'Root canal prices and endodontists in Dubai',
     aftercare: [
       'Wait until the numbness wears off before eating, so you do not bite your cheek or tongue.',
@@ -941,6 +943,7 @@ const coreServices: ServiceContent[] = [
       { q: 'Is it better to pull the tooth?', a: 'Keeping a restorable tooth is usually best. Extraction is quicker, but replacing the tooth with an implant or bridge costs more over time, and leaving a gap can let teeth drift.' },
       { q: 'What is an endodontist?', a: 'A dentist with specialist training in root canal treatment. General dentists do many root canals; endodontists usually take on curved or calcified canals, retreatments and surgery at the root tip.' },
       { q: 'How much is a root canal in Dubai?', a: 'Indicative private-clinic prices are AED 1,000 to 2,500 for a front tooth and AED 1,800 to 4,500 for a molar, with the crown extra. The Dubai root canal guide lists what quotes include.' },
+      { q: 'How long does a root-canal-treated tooth last?', a: 'Often many years, and frequently for life, if the canals were well sealed and the tooth is protected. Back teeth last much longer with a crown, because a root-treated molar becomes brittle. Decay under a leaking filling or crown is the usual reason a treated tooth fails.' },
     ],
     related: ['dental-crowns', 'emergency-dentist', 'dental-implants'],
     insuranceCategory: 'restorative',
@@ -958,7 +961,7 @@ const coreServices: ServiceContent[] = [
       'A professional scale and polish (also called a dental cleaning or hygiene visit) removes hardened plaque (tartar) and surface stains that brushing cannot shift, helping prevent gum disease and decay.',
     answer:
       'A scale and polish is a professional cleaning that removes tartar and surface stain that brushing misses, helping prevent gum disease. At private clinics in Dubai, it typically costs AED 250 to 800, or AED 350 to 1,000 with a check-up and X-rays. A visit takes 30 to 60 minutes, and most adults need one every 6 to 12 months.',
-    metaTitle: 'Teeth Cleaning: Scale & Polish vs Deep Clean, How Often',
+    metaTitle: 'Teeth Cleaning: Scale & Polish, AirFlow & How Often',
     metaDescription:
       'What happens at a scale and polish, AirFlow vs scaling vs deep cleaning for gum disease, whether it hurts, how often to go and aftercare.',
     alternateName: ['scale and polish', 'dental cleaning', 'hygienist appointment', 'dental prophylaxis'],
@@ -1061,8 +1064,10 @@ const coreServices: ServiceContent[] = [
       { q: 'How long does a dental cleaning take?', a: 'About 30 to 60 minutes. A first visit with a check-up and X-rays takes longer.' },
       { q: 'Does cleaning damage enamel?', a: 'No. Professional scaling removes tartar, not enamel. Teeth can feel different afterwards simply because the tartar has gone.' },
       { q: 'How much is teeth cleaning in Dubai?', a: 'Indicative private-clinic prices are AED 250 to 800 for a scale and polish and AED 400 to 1,000 for AirFlow. The Dubai cleaning guide compares check-up packages.' },
+      { q: 'Is air polishing better than scaling?', a: 'They do different jobs. Air polishing (AirFlow) sprays fine powder and water to lift plaque and stain and many people find it gentler. Hard tartar still needs an ultrasonic scaler or hand instruments. Many clinics use both in one visit.' },
+      { q: 'Is teeth cleaning covered by insurance?', a: 'Often, if your plan includes a dental benefit: many cover one or two scale and polish visits a year, sometimes with a co-payment. Basic plans usually exclude routine cleaning. Ask the clinic to check your cover before the appointment.' },
     ],
-    related: ['teeth-whitening', 'pediatric-dentistry', 'root-canal'],
+    related: ['gum-treatment', 'teeth-whitening', 'pediatric-dentistry', 'root-canal'],
     insuranceCategory: 'preventive',
     tone: 'lime',
   },
@@ -1091,7 +1096,7 @@ const coreServices: ServiceContent[] = [
         { item: 'Out-of-hours surcharge', from: 100, to: 500, unit: 'where charged' },
         { item: 'Pain relief: opening the tooth or draining an abscess', from: 300, to: 1500, unit: 'per tooth' },
         { item: 'Temporary filling', from: 200, to: 600, unit: 'per tooth' },
-        { item: 'Simple extraction', from: 400, to: 1200, unit: 'per tooth' },
+        { item: 'Simple extraction', from: 300, to: 1000, unit: 'per tooth' },
       ],
       note: 'The first visit aims to relieve pain and control infection. A root canal, crown or implant is quoted separately.',
     },
@@ -1134,7 +1139,7 @@ const coreServices: ServiceContent[] = [
     ],
     overviewTitle: 'What counts as a dental emergency?',
     preparation: 'Phone the clinic first and describe the problem; bring a knocked-out tooth in milk, a list of your medicines and your insurance card.',
-    costSummary: 'At private clinics in Dubai, an emergency consultation with an X-ray typically costs AED 200 to 800, plus an out-of-hours surcharge of AED 100 to 500 where one applies. Pain relief such as draining an abscess costs AED 300 to 1,500, a temporary filling AED 200 to 600 and a simple extraction AED 400 to 1,200.',
+    costSummary: 'At private clinics in Dubai, an emergency consultation with an X-ray typically costs AED 200 to 800, plus an out-of-hours surcharge of AED 100 to 500 where one applies. Pain relief such as draining an abscess costs AED 300 to 1,500, a temporary filling AED 200 to 600 and a simple extraction AED 300 to 1,000.',
     dubaiLinkLabel: 'Emergency dentists in Dubai: hours and costs',
     aftercare: [
       'Take painkillers only as directed and finish any antibiotics you are prescribed.',
@@ -1176,6 +1181,7 @@ const coreServices: ServiceContent[] = [
       { q: 'How do I get rid of tooth pain fast?', a: 'Paracetamol or ibuprofen, if suitable for you, and avoiding very hot, cold or sweet food can ease it for a while. Pain that comes back needs a dentist to find and treat the cause.' },
       { q: 'Does insurance cover emergency dental treatment?', a: 'Emergency treatment to relieve pain or control infection is the dental care most often covered, but what a basic plan pays depends on its wording. Follow-up work such as a crown is usually assessed separately.' },
       { q: 'How much does an emergency dentist cost in Dubai?', a: 'Indicative private-clinic prices are AED 200 to 800 for the consultation and X-ray, with any treatment on the day charged on top. The Dubai emergency guide covers late-night options.' },
+      { q: 'What counts as a dental emergency?', a: 'Severe toothache that painkillers do not control, a knocked-out adult tooth, a broken tooth with pain or a sharp edge, bleeding that will not stop, and swelling of the gum or face. Swelling spreading towards the eye or neck, or trouble breathing or swallowing, needs a hospital emergency department or 998.' },
     ],
     related: ['root-canal', 'wisdom-tooth-removal', 'dental-crowns'],
     insuranceCategory: 'emergency',
@@ -1193,9 +1199,9 @@ const coreServices: ServiceContent[] = [
       'Pediatric dentistry is dental care for babies, children and teens, focused on prevention, gentle treatment and keeping young patients comfortable.',
     answer:
       'A pediatric dentist looks after babies, children and teens, with a focus on prevention. At private clinics in Dubai, a child\'s check-up typically costs AED 200 to 500 and a fissure sealant AED 150 to 400 per tooth. Check-ups take 20 to 45 minutes. The first visit is advised when the first tooth appears or by age one.',
-    metaTitle: 'Pediatric Dentistry: First Visits, Sealants & Fluoride',
+    metaTitle: 'Pediatric Dentistry: First Visits, Prevention & Treatment',
     metaDescription:
-      'When to book a child\'s first dental visit, what happens at each age, fluoride varnish and sealants, pediatric vs family dentist and help for nervous children.',
+      'When to book a child\'s first dental visit, what happens at each age, fluoride varnish, pediatric vs family dentist and help for nervous children.',
     alternateName: ['pediatric dentistry', 'paediatric dentist', 'kids dentist'],
     schemaType: 'MedicalProcedure',
     bodyLocation: 'Teeth and gums',
@@ -1232,7 +1238,7 @@ const coreServices: ServiceContent[] = [
       { title: 'Prevention', detail: 'Fluoride varnish and fissure sealants where needed.' },
       { title: 'Treatment if needed', detail: 'Fillings or extractions with child-appropriate techniques, sometimes with sedation for extensive work.' },
     ],
-    price: { from: 200, to: 600, unit: 'per check-up', note: 'Fillings, sealants and sedation are priced separately.' },
+    price: { from: 200, to: 500, unit: 'per check-up', note: 'Fillings, sealants and sedation are priced separately.' },
     priceFactors: ['Specialist pediatric dentist versus general dentist', 'Treatment needed', 'Sedation or general anaesthetic'],
     duration: '20 to 45 minutes for a check-up',
     recovery: 'None for check-ups.',
@@ -1296,7 +1302,7 @@ const coreServices: ServiceContent[] = [
       { q: 'How do I prepare my child for the dentist?', a: 'Keep it matter-of-fact, read a picture book about a dental visit, let them practise opening wide, and avoid promising that nothing will happen. Dentists often use "tell-show-do" to explain each step.' },
       { q: 'How much is a children\'s dentist in Dubai?', a: 'Indicative private-clinic prices are AED 200 to 500 for a check-up and AED 150 to 400 per tooth for sealants. The Dubai children\'s dentist guide lists clinics and family insurance points.' },
     ],
-    related: ['teeth-cleaning', 'braces', 'emergency-dentist'],
+    related: ['teeth-cleaning', 'dental-sealants', 'braces', 'emergency-dentist'],
     insuranceCategory: 'pediatric',
     tone: 'lime',
   },
@@ -1312,7 +1318,7 @@ const coreServices: ServiceContent[] = [
       'Wisdom tooth removal is the extraction of one or more third molars, usually because they are impacted, infected or damaging neighbouring teeth.',
     answer:
       'Wisdom tooth removal takes out a third molar that is impacted, infected or damaging the tooth in front. At private clinics in Dubai, a simple extraction typically costs AED 500 to 1,500 and a surgical removal AED 1,200 to 4,500 per tooth, with sedation extra. It takes 20 to 60 minutes per tooth, plus 1 to 3 days off.',
-    metaTitle: 'Wisdom Tooth Removal: Surgery, Recovery & Dry Socket',
+    metaTitle: "Wisdom Tooth Removal: When It's Needed, Surgery & Cost",
     metaDescription:
       'When wisdom teeth need removing, simple vs surgical extraction, sedation, recovery time, what to eat, aftercare and how to avoid dry socket.',
     alternateName: ['wisdom teeth extraction', 'third molar removal'],
@@ -1321,7 +1327,7 @@ const coreServices: ServiceContent[] = [
     costTable: {
       caption: 'Indicative wisdom tooth removal prices at private clinics in Dubai',
       rows: [
-        { item: 'Simple extraction (fully erupted tooth)', from: 500, to: 1500, unit: 'per tooth' },
+        { item: 'Simple wisdom tooth extraction (fully erupted)', from: 500, to: 1500, unit: 'per tooth' },
         { item: 'Surgical removal, partly erupted or under the gum', from: 1200, to: 3000, unit: 'per tooth' },
         { item: 'Surgical removal, impacted in bone', from: 2000, to: 4500, unit: 'per tooth' },
         { item: 'IV sedation', from: 1000, to: 3000, unit: 'per session' },
@@ -1403,7 +1409,7 @@ const coreServices: ServiceContent[] = [
       title: 'Simple vs surgical removal, and local anaesthetic vs sedation',
       columns: ['Option', 'When it is used', 'Indicative Dubai cost'],
       rows: [
-        { label: 'Simple extraction', cells: ['Wisdom tooth fully through the gum', 'AED 500 to 1,500 per tooth'] },
+        { label: 'Simple wisdom tooth extraction', cells: ['Wisdom tooth fully through the gum', 'AED 500 to 1,500 per tooth'] },
         { label: 'Surgical, under the gum', cells: ['Tooth partly erupted; a small cut in the gum is needed', 'AED 1,200 to 3,000 per tooth'] },
         { label: 'Surgical, impacted in bone', cells: ['Tooth fully buried or angled into the tooth in front; bone removed and tooth sectioned', 'AED 2,000 to 4,500 per tooth'] },
         { label: 'IV sedation', slug: 'sedation-dentistry', cells: ['Anxiety, several teeth in one session, longer surgery', 'AED 1,000 to 3,000 per session'] },
@@ -1419,7 +1425,7 @@ const coreServices: ServiceContent[] = [
       { q: 'What can I eat after wisdom tooth extraction?', a: 'Soft, lukewarm food such as yoghurt, soup, scrambled eggs, rice and mashed potato. Avoid crunchy, spicy and very hot food until the sockets have closed over.' },
       { q: 'How much does wisdom tooth removal cost in Dubai?', a: 'Indicative private-clinic prices are AED 500 to 1,500 for a simple extraction and AED 1,200 to 4,500 for surgical removal per tooth, with sedation extra. The Dubai guide lists what quotes include.' },
     ],
-    related: ['emergency-dentist', 'dental-implants', 'root-canal'],
+    related: ['tooth-extraction', 'sedation-dentistry', 'emergency-dentist', 'dental-implants'],
     insuranceCategory: 'surgical',
     tone: 'sky',
   },
@@ -1540,16 +1546,17 @@ const coreServices: ServiceContent[] = [
 const extraEnrichment: Record<string, Partial<ServiceContent> & { costTable: CostTable }> = {
   'all-on-4-implants': {
     headingName: 'All-on-4 Implants',
-    h1: 'All-on-4 implants in Dubai: process, cost per arch and recovery',
+    h1: 'Full mouth implants (All-on-4) in Dubai: cost per arch, process and recovery',
     phrase: 'All-on-4 implants',
     costQuestion: 'How much do All-on-4 implants cost in Dubai?',
-    alternateName: ['full-arch implants', 'All-on-6', 'implant-supported bridge', 'teeth in a day'],
+    alternateName: ['full mouth dental implants', 'full-arch implants', 'All-on-6', 'implant-supported bridge', 'teeth in a day'],
     schemaType: 'SurgicalProcedure',
     bodyLocation: 'Jaw bone',
     costTable: {
       caption: 'Indicative All-on-4 and full-arch implant prices at private clinics in Dubai',
       rows: [
         { item: 'Full arch on four to six implants, temporary and final bridge', from: 25000, to: 65000, unit: 'per arch' },
+        { item: 'Fixed full-arch bridges on both jaws', from: 50000, to: 130000, unit: 'upper and lower together' },
         { item: 'Implant-retained overdenture (removable, clips on)', from: 15000, to: 35000, unit: 'per arch, including implants' },
         { item: 'CBCT (3D) scan', from: 300, to: 1000, unit: 'per scan' },
         { item: 'IV sedation', from: 1000, to: 3000, unit: 'per session' },
@@ -1684,7 +1691,7 @@ const extraEnrichment: Record<string, Partial<ServiceContent> & { costTable: Cos
       rows: [
         { item: 'Small chip repair', from: 400, to: 800, unit: 'per tooth' },
         { item: 'Gap closing or edge reshaping', from: 600, to: 1200, unit: 'per tooth' },
-        { item: 'Full-coverage composite (composite veneer)', from: 800, to: 1500, unit: 'per tooth', note: 'See the veneers guide for lab-made options' },
+        { item: 'Full-coverage composite (composite veneer)', from: 800, to: 2000, unit: 'per tooth', note: 'Same range as composite veneers in the veneers guide' },
       ],
       note: 'Bonding usually needs polishing or repair after a few years. Ask whether a review and polish visit is included.',
     },

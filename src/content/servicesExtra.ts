@@ -15,9 +15,9 @@ export const extraServices: ServiceContent[] = [
     shortName: 'All-on-4',
     summary:
       'All-on-4 replaces a full arch of teeth with a fixed bridge held on four to six implants. Dubai private clinics typically charge AED 25,000 to 65,000 per arch. A temporary bridge is often fitted within days of surgery and the final bridge 3 to 6 months later. It suits adults who have lost most teeth in one jaw.',
-    metaTitle: 'All-on-4 Implants in Dubai: Cost per Arch & Recovery',
+    metaTitle: 'Full Mouth Implants (All-on-4) in Dubai: Cost per Arch',
     metaDescription:
-      'All-on-4 full-arch implants in Dubai: indicative AED cost per arch, surgery day, teeth in a day, All-on-4 vs All-on-6 vs overdentures, recovery and lifespan.',
+      'Full mouth dental implants (All-on-4) in Dubai: AED cost per arch and for both arches, what a quote should list, All-on-6 and overdentures compared.',
     intro: [
       'All-on-4 (also called full-arch implants, fixed implant dentures or "teeth in a day") replaces every tooth in the upper or lower jaw with one fixed bridge. The bridge is screwed onto four implants: two straight at the front and two angled at the back. Angling the back implants lets the surgeon use the denser bone at the front of the jaw, so a bone graft or sinus lift is needed less often than when each tooth gets its own implant.',
       'All-on-4 is a brand name from Nobel Biocare, but most implant systems offer a similar concept. Some clinics place five or six implants per arch, especially in the upper jaw where bone is softer. The bridge cannot be removed at home; only the dentist can unscrew it.',
@@ -103,6 +103,45 @@ export const extraServices: ServiceContent[] = [
     },
     sections: [
       {
+        id: 'full-mouth-meaning',
+        title: 'What "full mouth dental implants" usually means',
+        after: 'overview',
+        paragraphs: [
+          'Very few people have an implant placed for every missing tooth. Replacing a whole arch tooth by tooth would mean 12 to 14 implants and crowns per jaw; at AED 5,000 to 12,000 per single implant, that runs far beyond the cost of a full-arch bridge and usually needs more bone grafting.',
+          'So when a Dubai clinic quotes for full mouth implants, it normally means one of three set-ups: a fixed bridge on four to six implants per arch (All-on-4 or All-on-6), a removable overdenture that clips onto two to four implants, or six to eight implants carrying several shorter bridges, which suits people with good bone who want sections that can be repaired separately. Replacing both jaws with fixed bridges typically comes to about AED 50,000 to 130,000.',
+        ],
+      },
+      {
+        id: 'quote-difference',
+        title: 'Why one quote is AED 30,000 and another AED 60,000',
+        paragraphs: [
+          'Two full-arch quotes can differ by tens of thousands of dirhams for what sounds like the same treatment. The gap usually comes from a handful of choices, and a slightly higher quote that covers more of them can work out cheaper.',
+        ],
+        bullets: [
+          'The final bridge material: acrylic or composite teeth on a metal frame cost less; full zirconia costs more and wears better, though it can chip.',
+          'What is actually priced: some low quotes cover only the temporary acrylic bridge fitted after surgery, with the final bridge charged later.',
+          'Number of implants and the brand: six cost more than four, and upper jaws often get five or six because the bone is softer. Choose a system other clinics can service if you move.',
+          'Extras quoted separately: extractions, IV sedation, bone grafts and sinus lifts (AED 3,000 to 8,000 per side).',
+          'What happens if something goes wrong: ask what you pay if an implant does not fuse or the bridge cracks.',
+        ],
+      },
+      {
+        id: 'complete-quote',
+        title: 'What a complete full-arch quote should list',
+        paragraphs: [
+          'Ask for the quote in writing. Comparing two plans line by line is far easier than comparing two headline prices, and it shows straight away whether the final teeth are included.',
+        ],
+        bullets: [
+          'Consultation, CBCT (3D) scan and digital planning',
+          'Extractions, if any teeth remain',
+          'The number of implants, the brand and the abutments',
+          'Sedation, and who gives it',
+          'The temporary bridge or denture',
+          'The final bridge, with the material named',
+          'Review visits and the first professional clean under the bridge',
+        ],
+      },
+      {
         id: 'choosing-dubai',
         title: 'Choosing a clinic for All-on-4 in Dubai',
         paragraphs: [
@@ -113,6 +152,8 @@ export const extraServices: ServiceContent[] = [
     ],
     faqs: [
       { q: 'How much does All-on-4 cost in Dubai?', a: 'At private clinics, indicative prices are around AED 25,000 to 65,000 per arch. Lower quotes often cover only the temporary acrylic bridge, so ask whether the final bridge, extractions, sedation and scans are included.' },
+      { q: 'How much is All-on-4 for both arches in Dubai?', a: 'At indicative private-clinic prices of AED 25,000 to 65,000 per arch, fixed bridges on both jaws typically come to about AED 50,000 to 130,000. Some clinics price both arches as a package; check that both final bridges are included.' },
+      { q: 'Who is a candidate for All-on-4?', a: 'Adults who have lost, or are about to lose, most teeth in one jaw and are healthy enough for minor surgery. Smoking and uncontrolled diabetes raise the risk of implants failing, so they need managing first. A CBCT scan shows whether there is enough bone.' },
       { q: 'All-on-4 vs All-on-6: which is better?', a: 'All-on-6 uses six implants per arch. The extra implants spread the load, which some dentists prefer in the upper jaw or for people with a strong bite. It costs more. Neither is better for everyone.' },
       { q: 'Do I really get teeth on the same day?', a: 'Often, but not always. A temporary bridge is attached within 1 to 3 days only if the implants are firmly anchored at surgery. If they are not, you wear a denture while they heal.' },
       { q: 'How long does an All-on-4 bridge last?', a: 'The implants can last many years with good care. Acrylic bridges commonly need replacing or relining after several years; zirconia bridges are harder wearing but can chip.' },
@@ -133,7 +174,7 @@ export const extraServices: ServiceContent[] = [
       'Gum disease treatment removes the plaque and tartar that inflame the gums (gingivitis) or destroy the bone around teeth (periodontitis). In Dubai, a full-mouth deep clean typically costs AED 600 to 3,000 at private clinics, over 1 to 4 visits. It suits anyone with bleeding gums, gum pockets or loose teeth.',
     metaTitle: 'Gum Disease Treatment in Dubai: Periodontist & Cost',
     metaDescription:
-      'Gum disease treatment in Dubai: stages of gingivitis and periodontitis, deep cleaning vs gum surgery, seeing a periodontist, aftercare and indicative AED costs.',
+      'Gum disease treatment in Dubai: gingivitis vs periodontitis, deep cleaning vs gum surgery, seeing a periodontist, aftercare and indicative AED costs.',
     intro: [
       'Gum disease starts as gingivitis: red, swollen gums that bleed when you brush. At this stage it can be reversed with a professional clean and better brushing. Left alone, it can progress to periodontitis, where the gum pulls away from the tooth to form pockets, the supporting bone is slowly lost and teeth can become loose.',
       'The main treatment for periodontitis is non-surgical periodontal therapy, often called a deep clean or scaling and root planing. Under local anaesthetic, the dentist or hygienist cleans below the gum line to remove hardened tartar and bacteria from the root surfaces. This is more thorough than a routine scale and polish.',
@@ -245,6 +286,8 @@ export const extraServices: ServiceContent[] = [
       { q: 'Why do my gums bleed when I brush?', a: 'Bleeding is usually a sign of gum inflammation caused by plaque. Keep brushing gently and see a dentist; bleeding that does not settle should be checked.' },
       { q: 'What is the difference between a scale and polish and a deep clean?', a: 'A scale and polish removes tartar above and just below the gum line. A deep clean reaches further down the root surface inside gum pockets and usually needs anaesthetic.' },
       { q: 'Is gum treatment covered by insurance in Dubai?', a: 'Plans that include a dental benefit often cover periodontal treatment as basic care, subject to a co-payment and an annual limit. Basic plans usually exclude it. Ask the clinic to request pre-approval with your periodontal chart.' },
+      { q: 'What is a gum graft?', a: 'A periodontist takes a thin piece of tissue, usually from the roof of the mouth, or uses a donor material, and attaches it where the gum has receded. It covers exposed roots, reduces sensitivity and protects the tooth from further recession.' },
+      { q: 'How much is a gum graft in Dubai?', a: 'Gum surgery or grafting by a periodontist typically costs AED 2,000 to 8,000 per area at private clinics in Dubai. The number of teeth treated and the graft material explain most of the spread.' },
     ],
     related: ['teeth-cleaning', 'tooth-extraction', 'dental-implants', 'dentures'],
     insuranceCategory: 'preventive',
@@ -472,6 +515,7 @@ export const extraServices: ServiceContent[] = [
       { q: 'Why does my tooth hurt after a filling?', a: 'Some sensitivity after a deep filling is normal and settles over days or weeks. Pain on biting often means the filling is high. Throbbing or lingering pain should be checked, as the nerve may be inflamed.' },
       { q: 'Should I replace my old amalgam fillings?', a: 'If they are intact and decay-free, most dental bodies do not recommend replacing them routinely. Removing sound fillings also removes some healthy tooth.' },
       { q: 'Are fillings covered by insurance in Dubai?', a: 'Plans with dental cover usually treat fillings as basic restorative care, often with a co-payment and an annual limit. Some policies only pay the amalgam rate for back teeth. Basic plans often exclude routine dental work.' },
+      { q: 'Can you get an abscess after a filling?', a: 'Occasionally. If decay was very deep, the nerve can die months later and an abscess can form, often with throbbing pain, a bad taste or a swelling on the gum. See a dentist; the tooth may need a root canal. Pain on biting soon after a filling is more often a high filling, which is a quick fix.' },
     ],
     related: ['root-canal', 'dental-crowns', 'dental-bonding', 'teeth-cleaning'],
     insuranceCategory: 'restorative',
@@ -597,7 +641,7 @@ export const extraServices: ServiceContent[] = [
       'A dental bridge is a fixed replacement for one or more missing teeth, made of a false tooth joined to crowns on the neighbouring teeth or on implants. In Dubai, private clinics typically charge AED 1,200 to 4,000 per unit, so a three-unit bridge is around AED 3,600 to 12,000. It takes 2 to 3 visits.',
     metaTitle: 'Dental Bridges in Dubai: Cost per Unit, Types & Options',
     metaDescription:
-      'Dental bridges in Dubai: indicative AED cost per unit, traditional vs Maryland vs implant bridges, bridge vs implant vs denture, fitting, cleaning and lifespan.',
+      'Dental bridges in Dubai: AED cost per unit, traditional vs Maryland vs implant bridges, bridge vs implant vs denture, fitting, cleaning and lifespan.',
     intro: [
       'A bridge "bridges" a gap left by a missing tooth. In a traditional bridge, the teeth on either side of the gap are shaped and covered with crowns, and a false tooth (called a pontic) is attached between them. The whole piece is cemented and cannot be removed at home.',
       'A resin-bonded or Maryland bridge is more conservative: the false tooth has a thin wing glued to the back of a neighbouring tooth, so little or no drilling is needed. It suits front teeth with a light bite. A cantilever bridge is held by a crown on one side only. An implant-supported bridge uses implants instead of natural teeth and is used for longer gaps.',
@@ -693,7 +737,7 @@ export const extraServices: ServiceContent[] = [
     name: 'Dental Bonding',
     shortName: 'Bonding',
     summary:
-      'Dental bonding uses tooth-coloured composite resin, shaped by hand and hardened with a light, to repair chips, close small gaps or reshape teeth. In Dubai, private clinics typically charge AED 400 to 1,500 per tooth. Most cases are done in one visit with little or no drilling. It suits minor cosmetic changes.',
+      'Dental bonding uses tooth-coloured composite resin, shaped by hand and hardened with a light, to repair chips, close small gaps or reshape teeth. In Dubai, private clinics typically charge AED 400 to 2,000 per tooth. Most cases are done in one visit with little or no drilling. It suits minor cosmetic changes.',
     metaTitle: 'Composite Bonding in Dubai: Cost per Tooth & Lifespan',
     metaDescription:
       'Composite and edge bonding in Dubai: what it fixes, indicative AED cost per tooth, bonding vs veneers, how long it lasts, aftercare and whitening first.',
@@ -721,7 +765,7 @@ export const extraServices: ServiceContent[] = [
       { title: 'Building and curing', detail: 'Composite is applied in layers, shaped and set with a curing light.' },
       { title: 'Shaping and polishing', detail: 'The final shape is refined, the bite checked and the surface polished to a natural shine.' },
     ],
-    price: { from: 400, to: 1500, unit: 'per tooth', note: 'Indicative only. Repairing a small chip sits at the lower end; full-coverage composite veneers at the upper end.' },
+    price: { from: 400, to: 2000, unit: 'per tooth', note: 'Indicative only. Repairing a small chip sits at the lower end; full-coverage composite veneers at the upper end.' },
     priceFactors: [
       'Amount of composite: a small edge repair versus full coverage',
       'Number of teeth treated',
@@ -771,7 +815,7 @@ export const extraServices: ServiceContent[] = [
         { label: 'Enamel removed', cells: ['Usually none', 'Usually a thin layer'] },
         { label: 'Stain resistance', cells: ['Stains and dulls over time', 'Keeps its colour'] },
         { label: 'Lasts about', cells: ['4 to 8 years, with repairs', '10 to 15 years'] },
-        { label: 'Indicative Dubai cost', cells: ['AED 400 to 1,500 per tooth', 'AED 2,000 to 5,000 per tooth'] },
+        { label: 'Indicative Dubai cost', cells: ['AED 400 to 2,000 per tooth', 'AED 2,000 to 5,000 per tooth'] },
       ],
       note: 'Bonding suits small changes on healthy teeth. For large changes in shape or colour, porcelain is more durable.',
     },
@@ -792,7 +836,7 @@ export const extraServices: ServiceContent[] = [
       },
     ],
     faqs: [
-      { q: 'How much does dental bonding cost in Dubai?', a: 'Indicative private-clinic prices are about AED 400 to 1,500 per tooth, depending on how much composite is used. Ask for a per-tooth price if several teeth are involved.' },
+      { q: 'How much does dental bonding cost in Dubai?', a: 'Indicative private-clinic prices are about AED 400 to 2,000 per tooth, depending on how much composite is used. Ask for a per-tooth price if several teeth are involved.' },
       { q: 'How long does tooth bonding last?', a: 'Often about 4 to 8 years, with polishing and small repairs along the way. Diet, grinding and smoking make the biggest difference.' },
       { q: 'Bonding or veneers: which is better?', a: 'Bonding is cheaper, done in one visit and usually removes no enamel. Porcelain veneers cost more but resist staining and chipping better.' },
       { q: 'Does bonding damage your teeth?', a: 'Usually no enamel is drilled away, only lightly roughened. The composite can be removed or replaced later.' },
@@ -902,6 +946,8 @@ export const extraServices: ServiceContent[] = [
       { q: 'Can I drive after dental sedation?', a: 'After laughing gas you can usually drive once you feel normal. After oral or IV sedation you should not drive for the rest of the day and need an adult to take you home.' },
       { q: 'Can children have dental sedation?', a: 'Laughing gas is often used for children. Deeper sedation or general anaesthesia for children is handled by paediatric dentists and anaesthetists in suitable settings.' },
       { q: 'Is dental sedation covered by insurance in Dubai?', a: 'Sometimes, when it is medically necessary for covered treatment such as surgical extractions, and usually only with pre-approval. Sedation for anxiety alone is often excluded.' },
+      { q: 'How much is IV sedation in Dubai?', a: 'Usually AED 1,000 to 3,000 per session at private clinics, on top of the dental treatment. Longer sessions and an anaesthetist attending cost more. Ask for the sedation fee to be listed separately in the quote.' },
+      { q: 'Who gives IV sedation: an anaesthetist or a dentist?', a: 'Either, depending on the clinic. Some use an anaesthetist; others have a dentist trained and licensed to give sedation, with a second trained person monitoring you. Ask who will give it, how you will be monitored and what equipment the clinic has for emergencies.' },
     ],
     related: ['emergency-dentist', 'wisdom-tooth-removal', 'all-on-4-implants', 'pediatric-dentistry'],
     insuranceCategory: 'surgical',
@@ -1065,7 +1111,7 @@ export const extraServices: ServiceContent[] = [
       'Dental X-rays show decay between teeth, roots, bone and teeth still under the gum. In Dubai, private clinics typically charge AED 50 to 200 for a small X-ray, AED 150 to 500 for a panoramic OPG and AED 300 to 1,000 for a 3D CBCT scan. Each takes seconds to a few minutes, at a low radiation dose.',
     metaTitle: 'Dental X-Rays in Dubai: OPG, CBCT, Cost & Safety',
     metaDescription:
-      'Bitewing, periapical, panoramic (OPG) and 3D CBCT dental X-rays explained: when each is used, radiation safety, pregnancy and indicative AED prices in Dubai.',
+      'Bitewing, periapical, panoramic (OPG) and 3D CBCT dental X-rays: when each is used, radiation safety, pregnancy and indicative AED prices in Dubai.',
     alternateName: ['dental radiograph', 'OPG', 'panoramic dental X-ray', 'orthopantomogram', 'CBCT scan', 'cone beam CT', 'bitewing X-ray'],
     schemaType: 'DiagnosticProcedure',
     procedureType: 'NoninvasiveProcedure',

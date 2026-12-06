@@ -94,7 +94,7 @@ export const notesB: AreaServiceNote[] = [
       "Bring the insurance card and Emirates ID of the parent who holds the policy.",
     ],
     faqs: [
-      { q: "Is there a pediatric dentist in JLT?", a: "Several JLT clinics list children's dentistry. Whether a specialist is present varies by clinic and day, so check the dentist's licence title on Sheryan and ask when booking." },
+      { q: "Is there a pediatric dentist in JLT?", a: "Ask the clinic whether it sees children and on which days. Whether a specialist is present varies by clinic and day, so check the dentist's licence title on Sheryan and ask when booking." },
       { q: "How much does a child's dental check-up cost in JLT?", a: "Typically AED 200 to 500 in Dubai for the check-up. Fluoride, sealants and fillings are priced separately." },
       { q: "When should my child first see a dentist?", a: "When the first tooth comes through or by age one. Early visits are mostly a quick look and advice, which helps children get used to the clinic." },
     ],
@@ -133,7 +133,7 @@ export const notesB: AreaServiceNote[] = [
       "A tooth that needs a root canal rarely waits politely for the weekend. Pain at night, sensitivity to hot drinks that lingers, or a gum swelling near one tooth are common triggers. JLT has a dense spread of clinics across its clusters, which makes it realistic to call two or three in a morning and find one that can see you the same or next day.",
       "Root canal work takes one or two visits of about an hour to ninety minutes each. For someone working in a DMCC tower, the first appointment is usually about relieving pain: opening the tooth, cleaning out the infected pulp and placing a dressing. The canals are then shaped and sealed, sometimes at a second visit a week or two later. A temporary filling holds until a crown is made.",
       "Molar root canals and retreatments of old fillings are more technical. If you are told the canals are curved, calcified or previously treated, ask whether an endodontist (a root canal specialist) works at the clinic or nearby. You can check the title on the DHA register through Sheryan. Retreatment usually costs AED 2,500 to 6,000.",
-      "The crown is the part people forget to budget for. Back teeth treated with a root canal usually need one, at AED 1,500 to 4,500. Many Dubai insurance plans cover root canals as necessary treatment but need pre-approval with an X-ray, which the clinic submits; allow a day or two for the answer.",
+      "The crown is the part people forget to budget for. Back teeth treated with a root canal usually need one, at AED 1,200 to 4,500. Many Dubai insurance plans cover root canals as necessary treatment but need pre-approval with an X-ray, which the clinic submits; allow a day or two for the answer.",
     ],
     tips: [
       "Call clinics early in the morning; same-day slots tend to go quickly.",
@@ -238,7 +238,7 @@ export const notesB: AreaServiceNote[] = [
       "Call 998 or go to hospital for swelling near the eye, under the tongue or affecting breathing.",
     ],
     faqs: [
-      { q: "Is there an emergency dentist open now in JLT?", a: "Several JLT clinics take same-day emergencies during working hours, and some open late. Opening times vary, so call ahead. For severe swelling or breathing problems, go to a hospital." },
+      { q: "Is there an emergency dentist open now in JLT?", a: "Opening times and same-day capacity vary from clinic to clinic, so call ahead and say it is urgent. For severe swelling or breathing problems, go to a hospital." },
       { q: "How much is an emergency dentist visit in JLT?", a: "A consultation with an X-ray typically costs AED 200 to 800 in Dubai. Pain relief treatment, temporary fillings or extractions are extra." },
       { q: "What should I do with a broken tooth until I get to the clinic?", a: "Rinse with warm water, keep any pieces, and use a cold compress on your cheek if it is swollen. Avoid chewing on that side." },
     ],
@@ -297,7 +297,7 @@ export const notesB: AreaServiceNote[] = [
     service: "dental-implants",
     metaTitle: "Dental Implants Al Barsha: Cost & Planning",
     metaDescription: "Dental implants in Al Barsha, Dubai: price per tooth, CBCT scans, grafts and specialist planning, plus how to compare implant quotes across the area.",
-    answer: "A dental implant replaces a missing tooth root with a titanium or zirconia post that later carries a crown. At Dubai private clinics a single implant with abutment and crown typically costs AED 5,000 to 12,000, with scans and grafts often extra. Al Barsha's multi-specialty medical centres make it a practical place to find an implant team with an on-site 3D scanner.",
+    answer: "A dental implant replaces a missing tooth root with a titanium or zirconia post that later carries a crown. At Dubai private clinics a single implant with abutment and crown typically costs AED 5,000 to 12,000, with scans and grafts often extra. Al Barsha has large medical centres as well as small practices; ask which centre does the CBCT scan and who places the implant.",
     local: [
       "Implants are a planned treatment, and Al Barsha's larger medical centres suit that planning. Some combine a general dentist, an oral surgeon or periodontist and a prosthodontist under one roof, with a CBCT scanner in the building. That means fewer referrals and fewer trips across the city, which counts when you need four to six visits over several months.",
       "Smaller clinics in Al Barsha can also do implants well, often with a visiting surgeon. Ask who places the implant, who makes the crown and whether the same team follows you through. If the scan has to be done at a radiology centre, ask where and how much it costs.",
@@ -321,7 +321,7 @@ export const notesB: AreaServiceNote[] = [
     service: "pediatric-dentistry",
     metaTitle: "Pediatric Dentist in Al Barsha: Family Guide",
     metaDescription: "Children's dentist in Al Barsha, Dubai: check-up fees, sealants, choosing a clinic near home or school, and asking about paediatric specialists.",
-    answer: "A pediatric dentist looks after children's teeth from the first tooth to the teenage years, with the focus on preventing decay. In Dubai a child's check-up typically costs AED 200 to 500. Al Barsha has many families in its villa streets and apartment blocks, and several clinics close to schools and to Mall of the Emirates, which helps with after-school appointments.",
+    answer: "A pediatric dentist looks after children's teeth from the first tooth to the teenage years, with the focus on preventing decay. In Dubai a child's check-up typically costs AED 200 to 500. Al Barsha has many families in its villa streets and apartment blocks, and clinics close to schools and to Mall of the Emirates, which helps with after-school appointments.",
     local: [
       "Al Barsha is a family area with schools spread through all three of its sub-districts, and parents here usually want a dentist close to home or to the school gate. A clinic that sees children every week tends to handle a first visit better: short appointments, an explanation before every step and no rush to treat at the first sign of nervousness.",
       "Ask whether the clinic has a specialist paediatric dentist or a general dentist who sees children. Both can do check-ups. For a child with several cavities, strong anxiety or additional needs, a specialist is a better fit. The DHA licence lookup on Sheryan shows the title.",
@@ -335,7 +335,7 @@ export const notesB: AreaServiceNote[] = [
       "Bring the child's insurance card and any previous X-rays.",
     ],
     faqs: [
-      { q: "Where can I find a pediatric dentist in Al Barsha?", a: "Several Al Barsha clinics treat children, and some have specialist paediatric dentists. Compare the clinics listed here, then check the dentist's title on Sheryan." },
+      { q: "Where can I find a pediatric dentist in Al Barsha?", a: "Ask each clinic whether a specialist paediatric dentist sees children there and on which days. Compare the clinics listed here, then check the dentist's title on Sheryan." },
       { q: "How much is a child's dental check-up in Al Barsha?", a: "Most Al Barsha clinics charge within Dubai's usual AED 200 to 500 for a child's check-up. Fluoride, sealants and fillings are added separately." },
       { q: "My child is scared of the dentist. What can I do?", a: "Ask for a short first visit with no treatment, just a look and a chat. Paediatric dentists are trained to work with anxious children." },
     ],
@@ -373,7 +373,7 @@ export const notesB: AreaServiceNote[] = [
     local: [
       "Al Barsha's size works in your favour when a tooth starts throbbing. Between the medical centres near Mall of the Emirates and the smaller practices in Al Barsha 1, 2 and 3, there is usually somewhere able to see you the same or next day. Call ahead, describe the pain and ask whether the dentist can start treatment at the first visit or only assess it.",
       "Larger centres in Al Barsha sometimes have an endodontist, a dentist with specialist training in root canals. That helps with molars that have curved canals, teeth that have already had a root canal and failed, or cases where a general dentist is unsure the tooth can be saved. Redoing an old root canal usually costs AED 2,500 to 6,000. You can confirm a specialist title on Sheryan.",
-      "Most root canals take one or two visits of about an hour or so. After the canals are sealed, back teeth usually need a crown, at AED 1,500 to 4,500, to protect them from cracking. Ask whether the clinic quotes the crown with the root canal so you know the full cost.",
+      "Most root canals take one or two visits of about an hour or so. After the canals are sealed, back teeth usually need a crown, at AED 1,200 to 4,500, to protect them from cracking. Ask whether the clinic quotes the crown with the root canal so you know the full cost.",
       "Many Dubai insurance plans cover root canal treatment as necessary care, within an annual dental limit. The clinic sends an X-ray and a treatment code for pre-approval, which can take a day or two. If the pain is severe, the dentist can usually relieve it first while the approval comes through.",
     ],
     tips: [
@@ -479,7 +479,7 @@ export const notesB: AreaServiceNote[] = [
       "Call 998 for spreading swelling or breathing problems.",
     ],
     faqs: [
-      { q: "Where can I find an emergency dentist in Al Barsha?", a: "Several Al Barsha clinics take same-day emergencies, and some near the mall open late. Call to confirm before travelling." },
+      { q: "Where can I find an emergency dentist in Al Barsha?", a: "Check the opening hours listed for each clinic on this page, then call to confirm a dentist can see you before travelling." },
       { q: "How much does an emergency dentist cost in Al Barsha?", a: "Typically AED 200 to 800 in Dubai for the consultation and X-ray, with treatment charged on top." },
       { q: "What should I do about a toothache at night?", a: "Take over-the-counter pain relief as directed, use a cold compress and call a clinic in the morning. Go to hospital if swelling spreads or you have trouble breathing." },
     ],
@@ -560,7 +560,7 @@ export const notesB: AreaServiceNote[] = [
   {
     area: "motor-city",
     service: "pediatric-dentistry",
-    metaTitle: "Kids' Dentist in Motor City, Dubai",
+    metaTitle: "Children's Dentistry in Motor City, Dubai",
     metaDescription: "Children's dentistry in Motor City, Dubai: check-up fees, sealants, family clinics with easy parking, and how to prepare your child for the first visit.",
     answer: "Children's dentistry covers check-ups, cleaning, fluoride, sealants and fillings for babies through to teenagers, with a focus on stopping decay early. Check-ups for children usually cost AED 200 to 500 at Dubai clinics. Motor City is full of young families, and its community clinics, with parking near the door, make visits with small children much less stressful.",
     local: [
@@ -584,7 +584,7 @@ export const notesB: AreaServiceNote[] = [
   {
     area: "motor-city",
     service: "braces",
-    metaTitle: "Braces in Motor City: Costs for Children",
+    metaTitle: "Orthodontic Braces in Motor City: Cost",
     metaDescription: "Braces in Motor City, Dubai: metal and ceramic brace costs, orthodontic assessments for children, adjustment visits and what to ask the orthodontist.",
     answer: "Braces are fixed brackets joined by a wire that moves teeth into place over 12 to 24 months. In Dubai, metal braces typically cost AED 6,000 to 12,000 and ceramic braces AED 9,000 to 16,000. With many school-age children living in Motor City, local clinics regularly assess for braces, and a short drive matters for adjustments every four to eight weeks.",
     local: [
@@ -615,7 +615,7 @@ export const notesB: AreaServiceNote[] = [
       "A sore tooth is miserable anywhere, but in Motor City the drive adds to it. Most residents would rather be treated in the community than cross Sheikh Mohammed Bin Zayed Road to a clinic they do not know. Local clinics often have same-day or next-day slots, and if they cannot fit you in, one in Arabian Ranches or Dubai Sports City is usually ten to fifteen minutes away.",
       "At the first visit, the dentist takes an X-ray and decides whether the tooth can be saved. If it can, they may start the root canal immediately to relieve pain, then complete it at a second visit. Molars have three or four canals and take longer; front teeth are usually simpler.",
       "For difficult cases, such as a previous root canal that has failed or canals that are blocked, a general dentist may refer you to an endodontist. Some Motor City clinics have a visiting specialist; others refer to clinics in Al Barsha or central Dubai. Ask early so you know where you will go. Specialist titles appear on Sheryan.",
-      "A back tooth usually needs a crown after a root canal, typically AED 1,500 to 4,500. Many insurance plans in Dubai cover root canals after pre-approval, within the annual limit. Ask the clinic to submit the X-ray and treatment code as soon as possible.",
+      "A back tooth usually needs a crown after a root canal, typically AED 1,200 to 4,500. Many insurance plans in Dubai cover root canals after pre-approval, within the annual limit. Ask the clinic to submit the X-ray and treatment code as soon as possible.",
     ],
     tips: [
       "Ask whether the dentist can relieve pain at the first visit.",
@@ -680,7 +680,7 @@ export const notesB: AreaServiceNote[] = [
   {
     area: "motor-city",
     service: "teeth-cleaning",
-    metaTitle: "Teeth Cleaning in Motor City, Dubai",
+    metaTitle: "Teeth Cleaning & Dental Hygiene in Motor City",
     metaDescription: "Dental hygiene and teeth cleaning in Motor City, Dubai: scale and polish prices, AirFlow, family booking tips and what insurance usually covers.",
     answer: "A scale and polish is a professional clean that removes hardened tartar and stain and checks the health of your gums. In Dubai the clean alone usually costs AED 250 to 800, and AED 350 to 1,000 with a check-up and X-rays. Motor City residents often search for dental hygiene close to home, and local clinics usually have hygiene slots most days.",
     local: [
@@ -779,7 +779,7 @@ export const notesB: AreaServiceNote[] = [
     service: "dental-implants",
     metaTitle: "Dental Implants in JVC: Costs & Checks",
     metaDescription: "Dental implants in JVC, Dubai: typical price per tooth, scans and grafts, neighbourhood clinics versus specialist centres, and insurance tips for renters.",
-    answer: "A dental implant is a screw-like post fixed in the jaw that supports a crown once the bone has healed around it. Dubai private clinics typically charge AED 5,000 to 12,000 for one implant with abutment and crown, with grafts and scans extra. JVC neighbourhood clinics often work with visiting implant surgeons, so ask who places it.",
+    answer: "A dental implant is a screw-like post fixed in the jaw that supports a crown once the bone has healed around it. Dubai private clinics typically charge AED 5,000 to 12,000 for one implant with abutment and crown, with grafts and scans extra. Ask whether the implant is placed by a dentist on the clinic's own team or by a visiting surgeon.",
     local: [
       "Implants in JVC are usually done in one of two ways: in a neighbourhood clinic with a visiting surgeon, or by referral to a larger centre in Al Barsha or elsewhere. Either can work. Ask who places the implant, who makes the crown, and where the CBCT scan is taken. If the scan is done at an outside centre, it may cost AED 300 to 1,000 extra.",
       "Because JVC is car-dependent and its circle roads get congested, the number of visits matters. Implants take four to six visits over three to nine months. A clinic in your own district, with parking in front of the building, makes that much easier.",
@@ -803,7 +803,7 @@ export const notesB: AreaServiceNote[] = [
     service: "pediatric-dentistry",
     metaTitle: "Pediatric Dentist in JVC, Dubai: Guide",
     metaDescription: "Children's dentist in JVC, Dubai: check-up fees, sealants and fluoride, finding a family clinic in your district, and insurance tips for new families.",
-    answer: "Pediatric dentistry is dental care for children, from a baby's first tooth to the teenage years, focused on prevention and gentle treatment. Dubai clinics typically charge AED 200 to 500 for a child's check-up. JVC has many young families in its townhouses and apartments, and several neighbourhood clinics see children, which helps with short, regular visits.",
+    answer: "Pediatric dentistry is dental care for children, from a baby's first tooth to the teenage years, focused on prevention and gentle treatment. Dubai clinics typically charge AED 200 to 500 for a child's check-up. JVC has many young families in its townhouses and apartments, and a neighbourhood clinic close to home helps with short, regular visits.",
     local: [
       "JVC has a large population of young families, many of them new to Dubai. Parents here usually want to know two things: does the clinic downstairs see children regularly, and does it accept their insurance? Ask both when you call. Networks vary widely between plans, and the clinic in your own building may not be on yours.",
       "Find out whether a specialist paediatric dentist works at the clinic and which days they attend. Some JVC practices have one part-time; others rely on general dentists who see children. Both can handle check-ups and simple fillings. For a very anxious child or a mouth needing a lot of work, a specialist is the better fit, and Sheryan will confirm the title.",
@@ -817,7 +817,7 @@ export const notesB: AreaServiceNote[] = [
       "Avoid booking at school pick-up time.",
     ],
     faqs: [
-      { q: "Where can I find a pediatric dentist in JVC?", a: "Several JVC clinics see children. Check the dentist's title on Sheryan and ask about insurance when booking." },
+      { q: "Where can I find a pediatric dentist in JVC?", a: "Ask how often children are booked in and whether a paediatric specialist is ever on the rota. Check the dentist's title on Sheryan and ask about insurance when booking." },
       { q: "How much is a child's dental check-up in JVC?", a: "A routine check-up for a child usually falls between AED 200 and 500 across Dubai, and JVC clinics follow that pattern. Fluoride and sealants are added per item." },
       { q: "Are children's dental visits covered by insurance in Dubai?", a: "Many family plans cover check-ups. Some basic plans do not. Ask the clinic to check before the visit." },
     ],
@@ -856,7 +856,7 @@ export const notesB: AreaServiceNote[] = [
       "When a tooth flares up in JVC, the clinic on the ground floor of a nearby building is the natural first call. Many neighbourhood practices keep a little space in the day for people in pain. Phone rather than turning up, because a small clinic may have only one or two dentists working and they may be in the middle of long appointments.",
       "Expect an X-ray at the first visit and a frank answer about whether the tooth can be saved. If it can, the dentist often opens it straight away to release pressure, places a medicated dressing and books you back to finish. That second appointment cleans, shapes and seals the canals. Molars, with three or four canals, take longer than front teeth.",
       "Some teeth are harder: a molar with curved or narrow canals, a tooth that already had a root canal years ago, or one with a crack. A general dentist may refer you to an endodontist, possibly a visiting one or at a clinic in Al Barsha or central Dubai. Ask where before you need to go, and look up the title on Sheryan.",
-      "Plenty of JVC residents hold the basic insurance that comes with a residence visa. Those plans can limit dental cover, so ask the clinic to check yours and send the X-ray for pre-approval. Remember the crown afterwards for a back tooth, typically AED 1,500 to 4,500, which some plans treat as a separate claim.",
+      "Plenty of JVC residents hold the basic insurance that comes with a residence visa. Those plans can limit dental cover, so ask the clinic to check yours and send the X-ray for pre-approval. Remember the crown afterwards for a back tooth, typically AED 1,200 to 4,500, which some plans treat as a separate claim.",
     ],
     tips: [
       "Phone before going; small clinics may have only one dentist on duty.",
@@ -961,7 +961,7 @@ export const notesB: AreaServiceNote[] = [
       "Call 998 for spreading swelling, breathing problems or jaw injuries.",
     ],
     faqs: [
-      { q: "Is there an emergency dentist in JVC?", a: "Several JVC clinics take same-day urgent cases in working hours. Call first. Late at night you may need a clinic elsewhere in Dubai or a hospital." },
+      { q: "Is there an emergency dentist in JVC?", a: "Call a clinic first and say it is urgent; same-day slots depend on the day. Late at night you may need a clinic elsewhere in Dubai or a hospital." },
       { q: "How much does an emergency dentist cost in JVC?", a: "The first emergency consultation with an X-ray is usually AED 200 to 800 in Dubai. Draining an abscess, a temporary filling or an extraction is charged on top." },
       { q: "When should I go to hospital instead of a dentist?", a: "For swelling spreading to the eye, neck or under the tongue, difficulty breathing or swallowing, high fever, or a jaw injury. Call 998." },
     ],
@@ -986,7 +986,7 @@ export const notesB: AreaServiceNote[] = [
       "Check whether the mock-up and follow-up visits are in the price.",
     ],
     faqs: [
-      { q: "What do veneers cost in Business Bay?", a: "Typical Dubai ranges are AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max. Central-district clinics often sit in the middle or upper part of those ranges." },
+      { q: "What do veneers cost in Business Bay?", a: "Typical Dubai ranges are AED 800 to 2,000 per tooth for composite and AED 2,000 to 5,000 for porcelain or E.max." },
       { q: "Will people at work notice the temporary veneers?", a: "Well-made temporaries look reasonably natural, though they are bulkier than the final veneers. Ask the clinic to show you before you leave." },
       { q: "Can I have veneers fitted in the evening?", a: "Plenty of clinics in the district work late. Ask whether the long preparation visit can be booked at the end of the day." },
     ],
@@ -1034,7 +1034,7 @@ export const notesB: AreaServiceNote[] = [
       "Check your corporate dental cover.",
     ],
     faqs: [
-      { q: "How much is a dental implant in Business Bay?", a: "Clinics in Business Bay usually quote inside the Dubai range of AED 5,000 to 12,000 per tooth, often towards the middle or top. Scans and grafts are commonly extra." },
+      { q: "How much is a dental implant in Business Bay?", a: "The Dubai range is AED 5,000 to 12,000 per tooth; get two itemised quotes before you choose. Scans and grafts are commonly extra." },
       { q: "Will I need time off work for an implant?", a: "Usually only the surgery day itself. Plan for two to four days of swelling and soreness, which most people manage at their desk." },
       { q: "How long does an implant last?", a: "With good care and regular check-ups, implants can last many years. Smoking and gum disease increase the risk of problems." },
     ],
@@ -1097,7 +1097,7 @@ export const notesB: AreaServiceNote[] = [
       "Toothache rarely picks a convenient week. For people working in Business Bay, the advantage is that there are clinics in many of the towers along Marasi Drive and around Bay Avenue, and several hold back slots for urgent cases. Ring early in the morning, explain the pain and ask whether the dentist can relieve it at the first visit rather than only examining.",
       "A typical pattern is two appointments. The first opens the tooth, removes the infected pulp and leaves a dressing; the second, a week or two later, finishes the cleaning and seals the canals. Book that second visit for the end of the working day if you can, since it may run to 90 minutes and leave your jaw tired and numb.",
       "Ask whether an endodontist practises at the clinic or nearby. They take on the harder cases: retreatment of an old root canal, blocked or curved canals, or a tooth where saving it is in doubt. Expect AED 2,500 to 6,000 for a retreatment. Sheryan shows whether a dentist is licensed as a specialist.",
-      "Corporate health plans held by many Business Bay employees often cover root canal treatment within an annual dental limit, after pre-approval. The clinic submits the X-ray and procedure code. Ask whether the crown is covered as well, since a molar usually needs one at AED 1,500 to 4,500, and some policies treat it differently.",
+      "Corporate health plans held by many Business Bay employees often cover root canal treatment within an annual dental limit, after pre-approval. The clinic submits the X-ray and procedure code. Ask whether the crown is covered as well, since a molar usually needs one at AED 1,200 to 4,500, and some policies treat it differently.",
     ],
     tips: [
       "Call early in the morning to catch a same-day slot.",
@@ -1154,7 +1154,7 @@ export const notesB: AreaServiceNote[] = [
       "Book the fitting at least a week before any big event.",
     ],
     faqs: [
-      { q: "How much is a Hollywood smile in Business Bay?", a: "Across Dubai, composite makeovers usually cost AED 12,000 to 40,000 and porcelain or E.max on 16 to 20 teeth AED 32,000 to 100,000. Business Bay quotes are often in the middle to upper part of those ranges." },
+      { q: "How much is a Hollywood smile in Business Bay?", a: "Across Dubai, composite makeovers usually cost AED 12,000 to 40,000 and porcelain or E.max on 16 to 20 teeth AED 32,000 to 100,000." },
       { q: "How much time off work do I need?", a: "Usually one long preparation day. Other visits are shorter. Temporary veneers are worn for one to three weeks in between." },
       { q: "Does a Hollywood smile need upkeep?", a: "Yes. Regular check-ups, cleaning and sometimes a night guard help the veneers last. Composite needs polishing and repairs more often than porcelain." },
     ],
@@ -1202,7 +1202,7 @@ export const notesB: AreaServiceNote[] = [
       "Call 998 for swelling that spreads or affects breathing.",
     ],
     faqs: [
-      { q: "Is there an emergency dentist in Business Bay?", a: "Several Business Bay clinics see urgent cases the same day, and many open into the evening. Call first." },
+      { q: "Is there an emergency dentist in Business Bay?", a: "Call first and say it is urgent; opening hours for each clinic are listed above." },
       { q: "How much is an emergency dental visit in Business Bay?", a: "In Dubai, the urgent consultation and X-ray usually cost AED 200 to 800, and any treatment, such as re-cementing a crown or draining an abscess, is extra." },
       { q: "My crown fell off. Is that an emergency?", a: "Not usually, unless it hurts or is a front tooth you need for work. Keep the crown and book the next available appointment." },
     ],
