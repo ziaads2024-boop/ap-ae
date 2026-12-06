@@ -37,16 +37,20 @@ export default function SitemapPage() {
       />
 
       <div className="max-w-5xl mx-auto px-5 py-12 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 [&>div]:rounded-3xl [&>div]:bg-white/85 [&>div]:p-6 [&>div]:shadow-sm [&>div]:ring-1 [&>div]:ring-black/5">
           <div>
             <h2 className="mb-3 text-sm font-semibold text-ink">Find care</h2>
             <ul className="space-y-2 text-sm">
               {[
                 { label: 'Find a dentist', href: '/find-clinics/' },
                 { label: 'Dentists near me', href: '/find-clinics/?near=me' },
+                { label: 'Dentists in Dubai', href: '/dubai/' },
+                { label: 'All Dubai dental clinics A–Z', href: '/clinics/' },
+                { label: 'Dental problems: what to do', href: '/dubai/reasons/' },
                 { label: 'All treatments', href: urls.services },
                 { label: 'All emirates', href: urls.emirates },
                 { label: 'Insurance', href: '/insurance/' },
+                { label: 'Dental cost calculator', href: '/tools/dental-cost-calculator/' },
                 { label: 'Guides and articles', href: '/blog/' },
               ].map((l) => (
                 <li key={l.href}><Link href={l.href} className="inline-block py-0.5 text-zinc-700 hover:text-ink hover:underline">{l.label}</Link></li>
