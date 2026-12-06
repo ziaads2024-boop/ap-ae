@@ -16,7 +16,8 @@ import {
 import { CreditedImage } from './CreditedImage';
 import { COST_CALCULATOR, CostTableBlock, SourceList } from './ServiceGuide';
 import { imageForEmirate, imageForService } from '@/content/images';
-import { areaServiceNotes } from '@/content/areaService';
+import { areaServiceNote, areaServiceNotes } from '@/content/areaService';
+import type { DubaiServiceEmirateContent } from '@/content/serviceEmirates';
 import { RelatedArticles } from './RelatedArticles';
 
 export function serviceEmirateMeta(service: ServiceContent, emirate: EmirateContent, local?: ServiceEmirateContent) {
@@ -32,7 +33,10 @@ export function ServiceEmirateGuide({
   service, emirate, local, clinics,
 }: { service: ServiceContent; emirate: EmirateContent; local: ServiceEmirateContent; clinics: ClinicSummary[] }) {
   const path = urls.serviceEmirate(emirate.slug, service.slug);
-  const heading = headingOf(service);
+  // Dubai guides carry extra, optional fields (H1, tiered price table, quote checklist,
+  // "how to choose" and treatment-specific sections). Other emirates leave them unset.
+  const extra = local as DubaiServiceEmirateContent;
+  const heading = extra.heading ?? headingOf(service);
   const phrase = phraseOf(service);
   const { title, description } = serviceEmirateMeta(service, emirate, local);
   const isDubai = emirate.slug === 'dubai';
@@ -42,6 +46,7 @@ export function ServiceEmirateGuide({
     { name: `${heading} in ${emirate.name}`, path },
   ];
   // Treatment-specific FAQs only (no sitewide question repeated on every page).
+  // These same FAQs feed the FAQPage schema below.
   const faqs = local.faqs;
   const otherEmirates = emirates.filter((e) => e.slug !== emirate.slug && isLiveEmirate(e.slug) && hasLocalGuide(service.slug, e.slug));
   const otherServices = services.filter((s) => s.slug !== service.slug && hasLocalGuide(s.slug, emirate.slug));
@@ -53,7 +58,7 @@ export function ServiceEmirateGuide({
   const reasons = isDubai ? reasonsForService(service.slug) : [];
   const heroImage = imageForEmirate(emirate.slug);
   const treatmentImage = imageForService(service.slug);
-  const table = costTableOf(service);
+  const table = extra.costTable ?? costTableOf(service);
   const finder = isDubai ? `/find-clinics/?specialty=${service.slug}` : `/find-clinics/?emirate=${emirate.slug}&specialty=${service.slug}`;
   const regulation = local.regulation ?? [emirate.regulator.note, emirate.regulator.checkLicence];
   const insurance = local.insurance ?? [insuranceNote(service, emirate)];
@@ -75,7 +80,7 @@ export function ServiceEmirateGuide({
         tone={service.tone}
         crumbs={crumbs}
         label={`Local guide · ${emirate.name}`}
-        title={<>{heading} in{' '}<br />{emirate.name}</>}
+        title={extra.h1 ?? <>{heading} in{' '}<br />{emirate.name}</>}
         answer={local.answer ?? answerOf(service)}
         image={heroImage}
         badge={{ label: 'Licensed by', value: isDubai ? 'DHA or DHCC' : emirate.regulator.name }}
@@ -104,7 +109,7 @@ export function ServiceEmirateGuide({
           </div>
         </Section>
 
-        <Section id="cost" eyebrow="Cost" title={isDubai ? costQuestionOf(service) : `${heading} prices in ${emirate.name}`}>
+        <Section id="cost" eyebrow="Cost" title={extra.costTitle ?? (isDubai ? costQuestionOf(service) : `${heading} prices in ${emirate.name}`)}>
           <CostTableBlock table={table} place={emirate.name} />
           {local.costNote && <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-zinc-700">{local.costNote}</p>}
           <Link prefetch={false} href={COST_CALCULATOR} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink underline">
@@ -112,11 +117,14 @@ export function ServiceEmirateGuide({
           </Link>
         </Section>
 
-        <Section id="licensing" eyebrow="Regulation" title={`Who licenses dentists for ${phrase} in ${emirate.name}?`}>
-          <div className="prose-guide max-w-3xl">
-            {regulation.map((p) => <p key={p}>{p}</p>)}
-          </div>
-        </Section>
+        {extra.quote && (
+          <Section id="quote" eyebrow="Quotes" title={extra.quote.title}>
+            <p className="mb-4 max-w-3xl text-[15px] leading-relaxed text-zinc-700">{extra.quote.intro}</p>
+            <BulletList items={extra.quote.include} tone={emirate.tone} />
+            <h3 className="mt-8 text-lg font-semibold text-ink">{extra.quote.redFlagsTitle}</h3>
+            <div className="mt-3"><BulletList items={extra.quote.redFlags} tone="blush" /></div>
+          </Section>
+        )}
 
         <Section id="insurance" eyebrow="Insurance" title={`Does insurance cover ${phrase} in ${emirate.name}?`}>
           <div className="rounded-3xl bg-ink p-7 text-[15px] leading-relaxed text-zinc-200">
@@ -125,6 +133,45 @@ export function ServiceEmirateGuide({
           </div>
         </Section>
 
+        <Section id="licensing" eyebrow="Regulation" title={extra.regulationTitle ?? `Who licenses dentists for ${phrase} in ${emirate.name}?`}>
+          <div className="prose-guide max-w-3xl">
+            {regulation.map((p) => <p key={p}>{p}</p>)}
+          </div>
+        </Section>
+
+        {extra.choose && (
+          <Section id="how-to-choose" eyebrow="How to choose" title={extra.choose.title}>
+            <div className="prose-guide max-w-3xl">
+              {extra.choose.paragraphs.map((p) => <p key={p}>{p}</p>)}
+            </div>
+            <h3 className="mt-8 text-lg font-semibold text-ink">Questions to ask at the consultation</h3>
+            <div className="mt-3"><BulletList items={extra.choose.questions} tone={emirate.tone} /></div>
+            {extra.choose.redFlags && extra.choose.redFlags.length > 0 && (
+              <>
+                <h3 className="mt-8 text-lg font-semibold text-ink">Red flags</h3>
+                <div className="mt-3"><BulletList items={extra.choose.redFlags} tone="blush" /></div>
+              </>
+            )}
+          </Section>
+        )}
+
+        {(extra.sections ?? []).map((s) => (
+          <Section key={s.id} id={s.id} eyebrow={s.eyebrow} title={s.title}>
+            {s.paragraphs && (
+              <div className="prose-guide mb-6 max-w-3xl">
+                {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
+              </div>
+            )}
+            {s.table && <div className="mb-6"><CostTableBlock table={s.table} place={emirate.name} /></div>}
+            {s.bullets && <BulletList items={s.bullets} tone={emirate.tone} />}
+            {s.after && (
+              <div className="prose-guide mt-6 max-w-3xl">
+                {s.after.map((p) => <p key={p}>{p}</p>)}
+              </div>
+            )}
+          </Section>
+        ))}
+
         {areas.length > 0 && (
           <Section id="areas" eyebrow="Where to look" title={`Where to look in ${emirate.name}`}>
             <ul className="grid gap-3 sm:grid-cols-2">
@@ -132,9 +179,11 @@ export function ServiceEmirateGuide({
                 <li key={slug} className="rounded-2xl border border-black/10 bg-white p-5">
                   <Link prefetch={false} href={urls.dubaiArea(slug)} className="font-semibold text-ink underline">Dentists in {area!.name}</Link>
                   <p className="mt-1 text-sm leading-relaxed text-zinc-600">{note}</p>
-                  <Link prefetch={false} href={urls.dubaiAreaService(slug, service.slug)} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-                    {heading} in {area!.name} <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  {areaServiceNote(slug, service.slug) && (
+                    <Link prefetch={false} href={urls.dubaiAreaService(slug, service.slug)} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                      {heading} in {area!.name} <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -181,9 +230,11 @@ export function ServiceEmirateGuide({
           </Link>
         </Section>
 
-        <Section id="questions" eyebrow="Your consultation" title="Questions to ask the clinic">
-          <BulletList items={service.questionsToAsk} tone={emirate.tone} />
-        </Section>
+        {!extra.choose && (
+          <Section id="questions" eyebrow="Your consultation" title="Questions to ask the clinic">
+            <BulletList items={service.questionsToAsk} tone={emirate.tone} />
+          </Section>
+        )}
 
         <Section id="clinics" eyebrow="Clinics" title={`Clinics offering ${phrase} in ${emirate.name}`}>
           <ClinicList
