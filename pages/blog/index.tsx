@@ -2,6 +2,7 @@ import { GetStaticProps } from 'next';
 import { createServerSupabaseAdmin } from '@/lib/supabaseServer';
 import BlogPageComponent from '@/pages/BlogPage';
 import retiredPosts from '@/lib/retiredPosts.json';
+import { canonicalTreatment, serviceBySlug } from '@/content';
 
 const BASE_URL = 'https://www.appointpanda.ae';
 
@@ -69,7 +70,11 @@ export const getStaticProps: GetStaticProps<BlogIndexPageProps> = async () => {
       posts: (postsResult.data || []).filter((p: any) => !(p.slug in retiredPosts)),
       featuredPosts: (featuredResult.data || []).filter((p: any) => !(p.slug in retiredPosts)),
       popularStates: statesResult.data || [],
-      popularTreatments: treatmentsResult.data || [],
+      // Link only to live guides, under their current slugs (old database slugs redirect)
+      popularTreatments: Array.from(new Map((treatmentsResult.data || [])
+        .map((t: any) => serviceBySlug(canonicalTreatment(t.slug)))
+        .filter(Boolean)
+        .map((g: any) => [g.slug, { name: g.name, slug: g.slug }])).values()),
     },
     revalidate: 86400,
   };

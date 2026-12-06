@@ -3,7 +3,7 @@ import { dubaiAreaBySlug, dubaiAreas } from '@/content/dubai';
 import { dbSlugsFor, guideSlugForDb } from '@/content';
 import type { ClinicResult } from '@/components/search/ClinicResults';
 import { liveImage } from '@/lib/liveImage';
-import { isNonDental } from '@/lib/clinicQuality';
+import { isListable } from '@/lib/clinicQuality';
 
 // Live data for the Dubai area pages. Duplicate slugs in the database
 // (e.g. jbr / jumeirah-beach-residence, veneers / dental-veneers) are merged so
@@ -36,8 +36,7 @@ const CLINIC_SELECT = 'id, name, slug, phone, rating, review_count, cover_image_
 const AREA_SELECT = `${CLINIC_SELECT}, latitude, longitude, is_likely_dental, clinic_hours(day_of_week, open_time, close_time, is_closed)`;
 
 /** A dental practice a patient can book (not a pharmacy, lab, salon or a listing flagged as non-dental). */
-export const isDentalListing = (c: { name?: string | null; is_likely_dental?: boolean | null }) =>
-  !isNonDental(c.name) && c.is_likely_dental !== false;
+export const isDentalListing = (c: { name?: string | null; slug?: string | null; is_likely_dental?: boolean | null }) => isListable(c);
 
 function toResult(c: any, priceFrom?: number | null): ClinicResult {
   return {

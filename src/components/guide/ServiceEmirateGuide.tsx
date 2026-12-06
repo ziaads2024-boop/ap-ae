@@ -17,6 +17,7 @@ import { CreditedImage } from './CreditedImage';
 import { COST_CALCULATOR, CostTableBlock, SourceList } from './ServiceGuide';
 import { imageForEmirate, imageForService } from '@/content/images';
 import { areaServiceNotes } from '@/content/areaService';
+import { RelatedArticles } from './RelatedArticles';
 
 export function serviceEmirateMeta(service: ServiceContent, emirate: EmirateContent, local?: ServiceEmirateContent) {
   const heading = headingOf(service);
@@ -191,6 +192,8 @@ export function ServiceEmirateGuide({
             moreHref={finder}
           />
         </Section>
+
+        <RelatedArticles service={service.slug} title={`Further reading on ${heading.toLowerCase()}`} />
 
         <Section id="faq" eyebrow="FAQ" title={`${heading} in ${emirate.name}: common questions`}>
           <FaqList faqs={faqs} />

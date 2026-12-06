@@ -1,6 +1,7 @@
 import { createServerSupabaseAdmin } from '@/lib/supabaseServer';
 import type { ClinicSummary } from '@/components/guide/GuideBlocks';
 import { dbSlugsFor } from '@/content';
+import { isListable } from '@/lib/clinicQuality';
 
 // Live clinic listings for the editorial guide pages. The guide content itself
 // lives in src/content; this only adds real listings when the database is
@@ -40,7 +41,7 @@ export async function fetchGuideClinics({ emirateSlug, treatmentSlug, limit = 10
         .limit(200);
       if (cityIds) query = query.in('clinic.city_id', cityIds);
     } else {
-      query = supabase.from('clinics').select(select).eq('is_active', true).order('review_count', { ascending: false }).limit(limit);
+      query = supabase.from('clinics').select(select).eq('is_active', true).order('review_count', { ascending: false }).limit(limit * 2);
       if (cityIds) query = query.in('city_id', cityIds);
     }
 
@@ -52,7 +53,7 @@ export async function fetchGuideClinics({ emirateSlug, treatmentSlug, limit = 10
           .slice(0, limit)
       : (data as any[]);
 
-    return rows.map((c: any) => {
+    return rows.filter((c: any) => isListable(c)).slice(0, limit).map((c: any) => {
       const rating = Number(c.rating || c.average_rating) || null;
       const reviewCount = Number(c.review_count || c.total_reviews) || null;
       return {

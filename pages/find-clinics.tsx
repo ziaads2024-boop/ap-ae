@@ -13,7 +13,7 @@ import { dbSlugsFor, emirates, isLiveEmirate, services, urls } from '@/content';
 import { dubaiAreas, dubaiAreaBySlug, visitReasons, visitReasonBySlug } from '@/content/dubai';
 import { cn } from '@/lib/utils';
 import { liveImage } from '@/lib/liveImage';
-import { isNonDental } from '@/lib/clinicQuality';
+import { isListable } from '@/lib/clinicQuality';
 
 // Zocdoc-style clinic search, Dubai first. Results are live directory data
 // (public, RLS-protected reads); filter URLs canonicalise to /find-clinics/.
@@ -66,7 +66,7 @@ async function insuranceFilter(slug: string): Promise<{ id: string; hasData: boo
   return { id: ins.id, hasData: (count || 0) > 0 };
 }
 
-const dedupe = (rows: ClinicRow[]) => Array.from(new Map(rows.filter((r) => !isNonDental(r.name)).map((r) => [r.id, r])).values());
+const dedupe = (rows: ClinicRow[]) => Array.from(new Map(rows.filter((r) => isListable(r)).map((r) => [r.id, r])).values());
 
 export interface SearchResult {
   rows: ClinicRow[];

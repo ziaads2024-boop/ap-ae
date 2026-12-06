@@ -2,7 +2,7 @@ import { GetStaticProps, GetStaticPaths } from 'next';
 import { createServerSupabaseAdmin } from '@/lib/supabaseServer';
 import { ClinicProfile, type ClinicProfileProps } from '@/components/profile/ClinicProfile';
 import { liveImage } from '@/lib/liveImage';
-import { isJunkSlug, isNonDental } from '@/lib/clinicQuality';
+import { isJunkSlug, isListable, isNonDental } from '@/lib/clinicQuality';
 
 // Public clinic profile. Only public listing fields are selected: the clinics
 // table also holds scraped claim emails, owner ids and raw GMB data, which must
@@ -30,7 +30,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 export const getStaticProps: GetStaticProps<ClinicProfileProps> = async (ctx) => {
   const supabase = createServerSupabaseAdmin();
   const clinicSlug = ctx.params?.clinicSlug as string;
-  if (!clinicSlug || !supabase || isJunkSlug(clinicSlug) || clinicSlug.length > 120) return { notFound: true, revalidate: 86400 };
+  if (!clinicSlug || !supabase || isJunkSlug(clinicSlug) || clinicSlug.length > 200) return { notFound: true, revalidate: 86400 };
 
   const { data: clinic, error } = await supabase
     .from('clinics')
@@ -103,7 +103,7 @@ export const getStaticProps: GetStaticProps<ClinicProfileProps> = async (ctx) =>
       hours: (hours.data || []).map((h: any) => ({ day: h.day_of_week, open: h.open_time, close: h.close_time, closed: !!h.is_closed })),
       insurances: (insurances.data || []).map((i: any) => i.insurance).filter(Boolean).map((i: any) => ({ name: i.name, slug: i.slug || null })),
       faqs,
-      nearby: (nearby.data || []).filter((n: any) => !isNonDental(n.name)).slice(0, 6).map((n: any) => ({ name: n.name, slug: n.slug, rating: Number(n.rating) || null, reviewCount: Number(n.review_count) || null, imageUrl: liveImage(n.cover_image_url) })),
+      nearby: (nearby.data || []).filter((n: any) => isListable(n)).slice(0, 6).map((n: any) => ({ name: n.name, slug: n.slug, rating: Number(n.rating) || null, reviewCount: Number(n.review_count) || null, imageUrl: liveImage(n.cover_image_url) })),
     },
     revalidate: 86400,
   };

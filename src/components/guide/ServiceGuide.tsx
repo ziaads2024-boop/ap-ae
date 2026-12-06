@@ -14,6 +14,7 @@ import {
   type ClinicSummary,
 } from './GuideBlocks';
 import { imageForEmirate, imageForService } from '@/content/images';
+import { RelatedArticles } from './RelatedArticles';
 
 export const COST_CALCULATOR = '/tools/dental-cost-calculator/';
 
@@ -247,6 +248,8 @@ export function ServiceGuide({ service, clinics }: { service: ServiceContent; cl
             moreHref={`/find-clinics/?specialty=${service.slug}`}
           />
         </Section>
+
+        <RelatedArticles service={service.slug} title={`Articles about ${phrase}`} />
 
         <Section id="faq" eyebrow="FAQ" title={`Common questions about ${phrase}`}>
           <FaqList faqs={service.faqs} />

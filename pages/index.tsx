@@ -2,6 +2,7 @@ import { GetStaticProps } from 'next';
 import IndexPage from '@/pages/Index';
 import { createServerSupabaseAdmin } from '@/lib/supabaseServer';
 import { liveImage } from '@/lib/liveImage';
+import { isListable } from '@/lib/clinicQuality';
 
 export interface HomePageData {
   clinicCount: number;
@@ -99,7 +100,7 @@ export const getStaticProps: GetStaticProps = async () => {
     const avgRating = Math.round(avgR * 10) / 10;
 
     // Build top clinics with city/state names
-    const topDentalClinics = (topClinics || []).map(c => ({
+    const topDentalClinics = (topClinics || []).filter((c) => isListable(c)).map(c => ({
       id: c.id,
       name: c.name,
       slug: c.slug,

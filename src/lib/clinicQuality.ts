@@ -20,6 +20,10 @@ export function isNonDental(name: string | null | undefined): boolean {
 /** Slugs that cannot be a real listing ("-1", "-2" left over from imports). */
 export const isJunkSlug = (slug: string) => !/^[a-z0-9][a-z0-9-]{2,}$/i.test(slug) || /^-?\d+$/.test(slug);
 
+/** Can this listing appear in lists and links (dental, real slug, not flagged non-dental)? */
+export const isListable = (c: { name?: string | null; slug?: string | null; is_likely_dental?: boolean | null }) =>
+  !isNonDental(c.name) && c.is_likely_dental !== false && (!c.slug || !isJunkSlug(c.slug));
+
 /** Dental signal in the name (used to soften wording for multi-specialty centres). */
 export const hasDentalName = (name: string) => DENTAL_SIGNAL.test(name);
 
@@ -31,7 +35,7 @@ export function uaePhone(raw: string | null | undefined): string | null {
   if (d.startsWith('00')) d = d.slice(2);
   if (d.startsWith('971')) d = d.slice(3);
   if (d.startsWith('0')) d = d.slice(1);
-  if (/^800\d{3,7}$/.test(d)) return `+971${d}`; // toll-free
+  if (/^(800\d{3,7}|600\d{6})$/.test(d)) return `+971${d}`; // toll-free and 600 shared numbers
   if (/^(5\d{8}|[2-9]\d{7})$/.test(d)) return `+971${d}`;
   return null;
 }

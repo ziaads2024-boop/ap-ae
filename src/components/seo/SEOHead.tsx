@@ -2,6 +2,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { classifyPath } from '@/config/pageRegistry';
 import { INDEX_COMING_SOON, isComingSoonPath } from '@/content';
+import { clip } from '@/lib/metaText';
 
 export interface SEOHeadProps {
   title: string;
@@ -64,7 +65,8 @@ export const SEOHead = ({
   const fullTitle = safeTitle.includes(SITE_NAME) ? safeTitle : `${safeTitle} | ${SITE_NAME}`;
   
   // Ensure description is not empty
-  const safeDescription = description || 'Find a dentist in Dubai: compare listed clinics by area, treatment and insurance, and request an appointment.';
+  // Search results show about 155 characters; longer descriptions are cut at a word
+  const safeDescription = clip(description || 'Find a dentist in Dubai: compare listed clinics by area, treatment and insurance, and request an appointment.', 158);
 
   // CRITICAL: Always generate canonical URL - use provided or derive from current path
   // Don't add trailing slash - Next.js trailingSlash: true handles redirects
