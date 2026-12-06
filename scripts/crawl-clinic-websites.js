@@ -229,4 +229,5 @@ async function main() {
   console.log(`Staged: ${OUT}`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
+module.exports = { crawl, get, allowed, jsonLd, pageFacts, text, abs };

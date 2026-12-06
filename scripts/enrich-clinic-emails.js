@@ -240,4 +240,5 @@ async function main() {
   console.log(`Saved ${saved} emails.`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
+module.exports = { enrich, extractEmails, rootDomain };
