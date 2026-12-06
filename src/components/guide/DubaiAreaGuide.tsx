@@ -241,7 +241,7 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
 
   return (
     <PageLayout>
-      <SEOHead title={title} description={description} canonical={path} noindex={thin} ogImage={`${SITE_URL}/og-image.png`} />
+      <SEOHead title={title} description={description} canonical={path} noindex={thin || !!area.mixedAssignments} ogImage={`${SITE_URL}/og-image.png`} />
       <JsonLd data={[pageSchema, breadcrumbSchema(crumbs), faqSchema(faqs)]} />
 
       <LocationHero

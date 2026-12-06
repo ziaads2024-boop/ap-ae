@@ -271,7 +271,6 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
             <span className="icon-btn shrink-0" aria-hidden="true"><TrainFront className="h-5 w-5" /></span>
             <div className="prose-guide max-w-3xl">
               <p>{area.gettingThere}</p>
-              <p>{area.notes[0]}</p>
             </div>
           </div>
         </Section>

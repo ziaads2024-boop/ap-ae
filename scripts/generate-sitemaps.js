@@ -60,7 +60,7 @@ function buildGuideUrls(content, areaCounts = null) {
   }
   // Dubai area hubs and visit-reason pages
   for (const area of content.dubai.dubaiAreas) {
-    if (areaCounts && (areaCounts[area.slug] || 0) < content.dubai.MIN_AREA_CLINICS_TO_INDEX) continue;
+    if (area.mixedAssignments || (areaCounts && (areaCounts[area.slug] || 0) < content.dubai.MIN_AREA_CLINICS_TO_INDEX)) continue;
     urls.push({ loc: normalizeUrl(content.urls.dubaiArea(area.slug)), priority: 0.85, changefreq: 'weekly' });
   }
   urls.push({ loc: normalizeUrl(content.urls.dubaiReasons), lastmod, priority: 0.7, changefreq: 'monthly' });
@@ -93,7 +93,7 @@ function buildLlmsTxt(content, areaCounts) {
     `- [Find a dentist in Dubai](${abs('/find-clinics/')}): search by area, reason for visit, treatment or insurance; patients request an appointment and the clinic confirms the time.`,
     `- [All dental clinics in Dubai, A-Z](${abs('/clinics/')}): every listed Dubai clinic grouped by area.`,
     ...content.dubai.dubaiAreas
-      .filter((a) => !areaCounts || (areaCounts[a.slug] || 0) >= content.dubai.MIN_AREA_CLINICS_TO_INDEX)
+      .filter((a) => !a.mixedAssignments && (!areaCounts || (areaCounts[a.slug] || 0) >= content.dubai.MIN_AREA_CLINICS_TO_INDEX))
       .map((a) => `- [Dentists in ${a.name}](${abs(content.urls.dubaiArea(a.slug))})${areaCounts ? ` (${areaCounts[a.slug]} dental clinics listed)` : ''}: ${a.summary}`),
     '',
     '## Reasons for a dental visit (Dubai)',
