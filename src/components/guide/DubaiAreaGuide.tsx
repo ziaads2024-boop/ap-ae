@@ -10,6 +10,7 @@ import { imageForService } from '@/content/images';
 import type { AreaData, AreaStats, LateClinic } from '@/lib/dubaiData';
 import { FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, PageImageCredits, Section } from './GuideBlocks';
 import { clip, fitTitle } from '@/lib/metaText';
+import { areaServiceNote } from '@/content/areaService';
 
 /** Area name for titles: drop the ", Dubai" when the name already says Dubai. */
 const withCity = (name: string) => (/dubai/i.test(name) || name.length > 34 ? name : `${name}, Dubai`);
@@ -105,9 +106,11 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
   // Figures are hidden where the database mixes in clinics from elsewhere (see dubai.ts)
   const stats = area.mixedAssignments ? null : data.stats;
   const thin = data.loaded !== false && data.clinicCount < MIN_AREA_CLINICS_TO_INDEX;
+  // Treatments with a written local page for this area come first, then by confirmed clinics
   const treatmentLinks = services
-    .map((s) => ({ s, n: data.treatmentCounts[s.slug] || 0 }))
-    .sort((a, b) => b.n - a.n);
+    .map((s) => ({ s, n: data.treatmentCounts[s.slug] || 0, note: !!areaServiceNote(area.slug, s.slug) }))
+    .sort((a, b) => Number(b.note) - Number(a.note) || b.n - a.n);
+  const tileCount = Math.max(6, treatmentLinks.filter((t) => t.note).length);
   const nearby = neighboursOf(area.slug);
   const allListed = [...data.clinics, ...data.moreClinics];
   const faqs = [
@@ -243,7 +246,7 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
         <Section id="treatments" eyebrow="Treatments" title={`Treatments in ${area.name}`}>
           <LinkTiles
             columns={4}
-            links={treatmentLinks.slice(0, 6).map(({ s, n }) => ({
+            links={treatmentLinks.slice(0, tileCount).map(({ s, n }) => ({
               href: urls.dubaiAreaService(area.slug, s.slug),
               title: `${s.name} in ${area.name}`,
               text: n ? `${plural(n, 'listed clinic')}` : 'Clinics and prices',
@@ -279,7 +282,7 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
           </Section>
         )}
 
-        <PageImageCredits images={treatmentLinks.slice(0, 6).map(({ s }) => imageForService(s.slug))} />
+        <PageImageCredits images={Array.from(new Set(treatmentLinks.slice(0, tileCount).map(({ s }) => imageForService(s.slug))))} />
       </div>
 
       <GuideCta

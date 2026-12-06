@@ -16,6 +16,7 @@ import {
 import { CreditedImage } from './CreditedImage';
 import { COST_CALCULATOR, CostTableBlock, SourceList } from './ServiceGuide';
 import { imageForEmirate, imageForService } from '@/content/images';
+import { areaServiceNotes } from '@/content/areaService';
 
 export function serviceEmirateMeta(service: ServiceContent, emirate: EmirateContent, local?: ServiceEmirateContent) {
   const heading = headingOf(service);
@@ -43,6 +44,8 @@ export function ServiceEmirateGuide({
   const faqs = local.faqs;
   const otherEmirates = emirates.filter((e) => e.slug !== emirate.slug && isLiveEmirate(e.slug) && hasLocalGuide(service.slug, e.slug));
   const otherServices = services.filter((s) => s.slug !== service.slug && hasLocalGuide(s.slug, emirate.slug));
+  // Every Dubai area with a written page for this treatment (src/content/areaService)
+  const areaPages = areaServiceNotes.filter((n) => n.service === service.slug && dubaiAreaBySlug(n.area));
   const areas = isDubai
     ? (local.areas ?? []).map((a) => ({ ...a, area: dubaiAreaBySlug(a.slug) })).filter((a) => a.area)
     : [];
@@ -134,6 +137,18 @@ export function ServiceEmirateGuide({
                 </li>
               ))}
             </ul>
+          </Section>
+        )}
+
+        {isDubai && areaPages.length > 0 && (
+          <Section id="by-area" eyebrow="By area" title={`${heading} by area in Dubai`}>
+            <div className="flex flex-wrap gap-2">
+              {areaPages.map((n) => (
+                <Link prefetch={false} key={n.area} href={urls.dubaiAreaService(n.area, service.slug)} className="chip rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink hover:border-ink">
+                  {heading} in {dubaiAreaBySlug(n.area)?.name}
+                </Link>
+              ))}
+            </div>
           </Section>
         )}
 

@@ -377,6 +377,17 @@ async function buildServiceLocationUrls(supabase, content) {
     if (!content.dubai.isAreaServiceIndexable({ areaClinics: counts[area] || 0, treatmentClinics: clinics.size, uniqueBlocks })) continue;
     urls.push({ loc: normalizeUrl(content.urls.dubaiAreaService(area, guide)), priority: 0.7, changefreq: 'weekly' });
   }
+  // Pages with a hand-written local note (src/content/areaService) are indexable
+  // once the area has enough dental clinics (same rule as DubaiAreaServiceGuide)
+  const notes = require('jiti')(__filename)(path.join(process.cwd(), 'src/content/areaService/index.ts')).areaServiceNotes;
+  const listed = new Set(urls.map((u) => u.loc));
+  for (const n of notes) {
+    const areaInfo = content.dubai.dubaiAreaBySlug(n.area);
+    if (!areaInfo || areaInfo.mixedAssignments || !content.serviceBySlug(n.service)) continue;
+    if ((counts[n.area] || 0) < content.dubai.MIN_AREA_CLINICS_TO_INDEX) continue;
+    const loc = normalizeUrl(content.urls.dubaiAreaService(n.area, n.service));
+    if (!listed.has(loc)) urls.push({ loc, priority: 0.7, changefreq: 'monthly' });
+  }
   return urls;
 }
 

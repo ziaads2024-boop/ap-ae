@@ -4,27 +4,31 @@ import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { ClinicResults } from '@/components/search/ClinicResults';
 import { emirateBySlug, formatAed, hasLocalGuide, insuranceNote, services, SITE_URL, urls, type ServiceContent } from '@/content';
-import { isAreaServiceIndexable, neighboursOf, reasonsForService, type DubaiArea } from '@/content/dubai';
+import { isAreaServiceIndexable, MIN_AREA_CLINICS_TO_INDEX, neighboursOf, reasonsForService, type DubaiArea } from '@/content/dubai';
 import { breadcrumbSchema, clinicListSchema, faqSchema } from '@/content/schema';
 import { imageForService } from '@/content/images';
 import type { AreaServiceData } from '@/lib/dubaiData';
 import { AreaFacts, LateWeekendList } from './DubaiAreaGuide';
 import { BulletList, FaqList, GuideCta, GuideHero, JsonLd, MedicalNote, PageImageCredits, Section } from './GuideBlocks';
 import { clip, fitTitle } from '@/lib/metaText';
+import { areaServiceNote } from '@/content/areaService';
 
 export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea; service: ServiceContent; data: AreaServiceData }) {
   const dubai = emirateBySlug('dubai')!;
   const path = urls.dubaiAreaService(area.slug, service.slug);
   // Figures are hidden where the database mixes in clinics from elsewhere (see dubai.ts)
   const areaStats = area.mixedAssignments ? null : data.areaStats;
-  const indexable = !area.mixedAssignments && isAreaServiceIndexable({
-    areaClinics: data.areaStats?.clinicCount || 0,
-    treatmentClinics: data.clinicCount,
-    uniqueBlocks: data.uniqueBlocks,
-  });
+  // Hand-written local note for this area and treatment (src/content/areaService)
+  const note = areaServiceNote(area.slug, service.slug);
+  const areaClinicCount = data.areaStats?.clinicCount || 0;
+  const indexable = !area.mixedAssignments && (
+    isAreaServiceIndexable({ areaClinics: areaClinicCount, treatmentClinics: data.clinicCount, uniqueBlocks: data.uniqueBlocks })
+    // A local note makes the page useful on its own once the area has real clinics to show
+    || (!!note && areaClinicCount >= MIN_AREA_CLINICS_TO_INDEX)
+  );
   const placeName = /dubai/i.test(area.name) || `${service.name} in ${area.name}, Dubai`.length > 50 ? area.name : `${area.name}, Dubai`;
-  const title = fitTitle(`${service.name} in ${placeName}`, ': Clinics & Prices', 50);
-  const description = clip(`${data.clinicCount ? `${data.clinicCount} listed clinics offer ${service.name.toLowerCase()} in ${area.name}. ` : areaStats ? `${areaStats.clinicCount} dental clinics are listed in ${area.name}. ` : ''}Compare clinic-listed prices, Google ratings and insurance, and request an appointment in ${area.name}, Dubai.`);
+  const title = note?.metaTitle || fitTitle(`${service.name} in ${placeName}`, ': Clinics & Prices', 50);
+  const description = note ? clip(note.metaDescription) : clip(`${data.clinicCount ? `${data.clinicCount} listed clinics offer ${service.name.toLowerCase()} in ${area.name}. ` : areaStats ? `${areaStats.clinicCount} dental clinics are listed in ${area.name}. ` : ''}Compare clinic-listed prices, Google ratings and insurance, and request an appointment in ${area.name}, Dubai.`);
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: 'Dubai', path: urls.emirate('dubai') },
@@ -36,18 +40,18 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
   const nearby = neighboursOf(area.slug);
   const related = service.related.map((r) => services.find((s) => s.slug === r)).filter(Boolean) as ServiceContent[];
 
-  const answer = data.clinicCount
+  const answer = note ? note.answer : data.clinicCount
     ? `${data.clinicCount} clinic${data.clinicCount === 1 ? '' : 's'} listed on AppointPanda offer ${service.name.toLowerCase()} in ${area.name}${
         data.priceRange ? `, with clinic-listed prices starting from ${formatAed(data.priceRange.min)} to ${formatAed(data.priceRange.max)}` : ''
       }. ${service.summary}`
     : `${areaStats ? `${areaStats.clinicCount} dental clinic${areaStats.clinicCount === 1 ? ' is' : 's are'} listed in ${area.name}; none has yet confirmed ${service.name.toLowerCase()} on AppointPanda, so ask when you contact a clinic. ` : ''}${service.summary}`;
 
-  const faqs = [
+  const baseFaqs = [
     {
       q: `How much does ${service.name.toLowerCase()} cost in ${area.name}?`,
       a: data.priceRange
         ? `Among ${data.priceRange.n} clinics in ${area.name} that list a price, starting prices range from ${formatAed(data.priceRange.min)} to ${formatAed(data.priceRange.max)} ${service.price.unit}. Ask each clinic for an itemised quote, because prices depend on your case.`
-        : `Across private clinics in the UAE, ${service.name.toLowerCase()} usually costs ${formatAed(service.price.from)} to ${formatAed(service.price.to)} ${service.price.unit}. Clinics in ${area.name} set their own prices; ask for an itemised quote.`,
+        : `Across private clinics in Dubai, ${service.name.toLowerCase()} usually costs ${formatAed(service.price.from)} to ${formatAed(service.price.to)} ${service.price.unit}. Clinics in ${area.name} set their own prices; ask for an itemised quote.`,
     },
     {
       q: `Does insurance cover ${service.name.toLowerCase()} in Dubai?`,
@@ -60,6 +64,8 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
         : `No clinic in ${area.name} has confirmed this treatment on AppointPanda yet. You can contact dental clinics in ${area.name} or nearby areas such as ${nearby.map((n) => n.name).join(', ')} and ask.`,
     },
   ];
+  // The note's questions are written for this area; keep the insurance and clinics answers too
+  const faqs = note ? [...note.faqs, baseFaqs[1], baseFaqs[2]] : baseFaqs;
 
   return (
     <PageLayout>
@@ -73,7 +79,7 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
         title={<>{service.name} in{' '}<br />{area.name}</>}
         answer={answer}
         image={image}
-        badge={data.priceRange ? { label: `Clinic-listed prices in ${area.name}`, value: `${formatAed(data.priceRange.min)} – ${formatAed(data.priceRange.max)}` } : { label: 'Typical UAE range', value: `${formatAed(service.price.from)} – ${formatAed(service.price.to)}` }}
+        badge={data.priceRange ? { label: `Clinic-listed prices in ${area.name}`, value: `${formatAed(data.priceRange.min)} – ${formatAed(data.priceRange.max)}` } : { label: 'Typical Dubai range', value: `${formatAed(service.price.from)} – ${formatAed(service.price.to)}` }}
       >
         <a href="#clinics" className="btn-ink">See clinics <ArrowRight className="h-4 w-4" /></a>
         <Link prefetch={false} href={urls.dubaiArea(area.slug)} className="btn-ghost">All dentists in {area.name}</Link>
@@ -88,6 +94,20 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
         {areaStats && (
           <Section id="at-a-glance" eyebrow="At a glance" title={`Dental clinics in ${area.name}`}>
             <AreaFacts areaName={area.name} stats={areaStats} />
+          </Section>
+        )}
+
+        {note && (
+          <Section id="local" eyebrow={area.name} title={`${service.name} in ${area.name}: what to know`}>
+            <div className="prose-guide max-w-3xl">
+              {note.local.map((para, i) => <p key={i}>{para}</p>)}
+            </div>
+            {note.tips.length > 0 && (
+              <div className="mt-6 max-w-3xl rounded-3xl border border-black/10 bg-white p-6">
+                <h3 className="mb-3 font-semibold text-ink">Tips if you live or work in {area.name}</h3>
+                <BulletList items={note.tips} tone={service.tone} />
+              </div>
+            )}
           </Section>
         )}
 
@@ -125,7 +145,7 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
               ) : (
                 <>
                   <p className="display mt-3 text-5xl">{formatAed(service.price.from)} – {formatAed(service.price.to)}</p>
-                  <p className="mt-2 text-sm text-zinc-300">Typical private-clinic range in the UAE, {service.price.unit}</p>
+                  <p className="mt-2 text-sm text-zinc-300">Typical private-clinic range in Dubai, {service.price.unit}</p>
                 </>
               )}
             </div>

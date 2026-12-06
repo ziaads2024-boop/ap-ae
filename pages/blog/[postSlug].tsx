@@ -4,6 +4,7 @@ import { createServerSupabaseAdmin } from '@/lib/supabaseServer';
 import BlogPostPageComponent from '@/pages/BlogPostPage';
 import { liveImage } from '@/lib/liveImage';
 import { displayTitle } from '@/lib/displayTitle';
+import { blogRewriteBySlug } from '@/content/blog';
 
 const BASE_URL = 'https://www.appointpanda.ae';
 
@@ -56,6 +57,20 @@ const BlogPostPageWithSEO = ({ postSlug, postData, seoData, authorData }: {
                         ]
                     }) }}
                 />
+                {Array.isArray(postData?.faqs) && postData.faqs.length > 0 && (
+                    <script
+                        type="application/ld+json"
+                        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+                            "@context": "https://schema.org",
+                            "@type": "FAQPage",
+                            mainEntity: postData.faqs.map((f: { q: string; a: string }) => ({
+                                "@type": "Question",
+                                name: f.q,
+                                acceptedAnswer: { "@type": "Answer", text: f.a },
+                            })),
+                        }) }}
+                    />
+                )}
             </Head>
             <BlogPostPageComponent
                 postSlugProp={postSlug}
@@ -127,6 +142,35 @@ export const getStaticProps: GetStaticProps = async (ctx) => {
     
     if (!postData) {
         return { notFound: true };
+    }
+
+    // Edited rewrite (src/content/blog) replaces the generated database copy
+    const rewrite = blogRewriteBySlug(postSlug);
+    if (rewrite) {
+        const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const faqHtml = rewrite.faqs.length
+            ? `<h2>Frequently asked questions</h2>${rewrite.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}`
+            : '';
+        const sourcesHtml = rewrite.sources.length
+            ? `<h2>Sources</h2><ul>${rewrite.sources.map((x) => `<li><a href="${x.url}" rel="noopener noreferrer nofollow" target="_blank">${esc(x.title)}</a></li>`).join('')}</ul>`
+            : '';
+        Object.assign(postData, {
+            title: rewrite.title,
+            meta_title: rewrite.metaTitle,
+            meta_description: rewrite.metaDescription,
+            seo_title: rewrite.metaTitle,
+            seo_description: rewrite.metaDescription,
+            excerpt: rewrite.excerpt,
+            content: `${rewrite.html}${faqHtml}${sourcesHtml}`,
+            updated_at: rewrite.dateModified,
+            // Generated hero images are not used with rewrites
+            featured_image_url: null,
+            tags: rewrite.relatedGuides,
+            faqs: rewrite.faqs,
+            // Rewrites are by the editorial team, not the imported author profile
+            author_id: null,
+            author_name: 'AppointPanda editorial team',
+        });
     }
 
     const metaTitle = postData.meta_title || postData.title || 'Blog Post';
