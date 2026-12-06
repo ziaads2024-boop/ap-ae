@@ -106,7 +106,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 // Static Site Generation with SSR FAQ data for Googlebot
 export const getStaticProps: GetStaticProps = async (ctx) => {
-    const stateParam = normalizeStateSlug(ctx.params?.stateSlug as string);
+    const rawStateSlug = ctx.params?.stateSlug as string;
+    const stateParam = normalizeStateSlug(rawStateSlug);
     const cityParam = ctx.params?.citySlug as string;
     // Unknown emirates (scanner probes such as /wp-admin/setup-config/) end here, before any query
     if (!emirateBySlug(stateParam) || !/^[a-z0-9-]{1,80}$/.test(cityParam || '')) return { notFound: true, revalidate: 86400 };
@@ -121,7 +122,7 @@ export const getStaticProps: GetStaticProps = async (ctx) => {
     if (stateParam === 'dubai' && cityParam) {
         const area = dubaiAreaBySlug(cityParam);
         if (area) {
-            if (area.slug !== cityParam) {
+            if (rawStateSlug !== stateParam || area.slug !== cityParam) {
                 return { redirect: { destination: urls.dubaiArea(area.slug), permanent: true } };
             }
             const areaData = await fetchAreaData(area.slug);

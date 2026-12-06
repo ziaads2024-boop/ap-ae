@@ -5,7 +5,7 @@ import { PageHero } from '@/components/layout/PageHero';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { BulletList, ClinicList, FaqList, JsonLd, Section } from '@/components/guide/GuideBlocks';
 import type { ClinicSummary } from '@/components/guide/GuideBlocks';
-import { insuranceBasics, insuranceQuestions, insurerFaqs } from '@/content/insurance';
+import { insuranceQuestions, insurerFaqs } from '@/content/insurance';
 import { breadcrumbSchema, faqSchema } from '@/content/schema';
 import { fetchInsurer, fetchInsurers, MIN_CLINICS_FOR_INSURER_INDEX } from '@/lib/insuranceData';
 
@@ -19,28 +19,34 @@ export default function InsurerPage({ insurer, others }: Props) {
   const indexable = insurer.clinicCount >= MIN_CLINICS_FOR_INSURER_INDEX;
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Insurance', path: '/insurance/' }, { name: insurer.name, path }];
   const faqs = insurerFaqs(insurer.name);
-  const searchHref = `/find-clinics/?insurance=${insurer.slug}`;
+  const searchHref = `/find-clinics/?emirate=dubai&insurance=${insurer.slug}`;
   return (
     <PageLayout>
       <SEOHead
-        title={`Dentists Accepting ${insurer.name} in Dubai`}
-        description={`${insurer.clinicCount ? `${insurer.clinicCount} clinics have confirmed they accept ${insurer.name}. ` : ''}How to check your ${insurer.name} dental cover, pre-approval and co-payments before treatment in the UAE.`}
+        title={`${insurer.name} Dental Insurance in Dubai | AppointPanda`}
+        description={`Check ${insurer.name} dental cover in Dubai. Review available clinic listings and confirm your network, pre-approval and co-payment with your insurer.`}
         canonical={path}
         noindex={!indexable}
       />
       <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(faqs)]} />
       <PageHero
         kicker="Insurance"
-        title={`Dentists accepting ${insurer.name}`}
+        title={`${insurer.name} dental cover in Dubai`}
         subtitle={`Whether ${insurer.name} pays for dental treatment depends on your plan. Check your dental benefit and network, then confirm with the clinic before treatment.`}
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Insurance', href: '/insurance/' }, { label: insurer.name }]}
         tone="lime"
       >
-        <Link href={searchHref} className="btn-ink">Search clinics</Link>
+        <div className="flex flex-wrap gap-3">
+          <Link href="#clinics" className="btn-ink">See clinic listings</Link>
+          <Link href={searchHref} className="btn-ghost">Search Dubai clinics</Link>
+        </div>
       </PageHero>
 
       <div className="mx-auto max-w-5xl px-5">
-        <Section id="clinics" eyebrow="Clinics" title={`Clinics that confirmed ${insurer.name}`}>
+        <Section id="clinics" title={`Clinics listing ${insurer.name}`}>
+          <p className="mb-5 max-w-3xl text-sm leading-relaxed text-slate-700">
+            Listings show the insurer recorded by the clinic. Confirm that the branch and treating dentist are in your plan’s network before requesting treatment.
+          </p>
           <ClinicList
             clinics={insurer.clinics}
             emptyText={`No clinic has confirmed ${insurer.name} on AppointPanda yet. Your insurer's provider list is the most reliable source; you can also ask any clinic when you request an appointment.`}
@@ -52,16 +58,10 @@ export default function InsurerPage({ insurer, others }: Props) {
           <BulletList items={insuranceQuestions} tone="lime" />
         </Section>
 
-        <Section eyebrow="The basics" title="How dental insurance usually works">
-          <div className="grid gap-4 md:grid-cols-2">
-            {insuranceBasics.map((b) => (
-              <div key={b.title} className="rounded-3xl border border-black/10 bg-white p-6">
-                <h3 className="font-semibold text-ink">{b.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-zinc-700">{b.text}</p>
-              </div>
-            ))}
-          </div>
-        </Section>
+        <p className="rounded-2xl bg-tone-lime p-5 text-sm text-ink">
+          <Link href="/insurance/#check-cover" className="font-semibold underline">Read the Dubai dental insurance checklist</Link>{' '}
+          for help with direct billing, exclusions and annual limits.
+        </p>
 
         <Section id="faq" eyebrow="FAQ" title="Common questions">
           <FaqList faqs={faqs} />
@@ -92,10 +92,12 @@ export const getStaticPaths: GetStaticPaths = async () => {
 export const getStaticProps: GetStaticProps<Props> = async (ctx) => {
   const segs = (ctx.params?.slug as string[]) || [];
   if (!segs[0]) return { notFound: true };
-  // Old /insurance/{insurer}/{emirate}/{city}/ pages are consolidated into one page per insurer
-  if (segs.length > 1) return { redirect: { destination: `/insurance/${segs[0]}/`, permanent: true } };
   const insurer = await fetchInsurer(segs[0]);
   if (!insurer) return { notFound: true, revalidate: 86400 };
+  if (segs.length > 1) {
+    if (segs.length !== 2 || !['dubai', 'dxb'].includes(segs[1])) return { notFound: true };
+    return { redirect: { destination: `/insurance/${insurer.slug}/`, permanent: true } };
+  }
   const others = (await fetchInsurers().catch(() => [])).filter((i) => i.slug !== insurer.slug).slice(0, 12).map((i) => ({ name: i.name, slug: i.slug }));
   return { props: { insurer, others }, revalidate: 86400 };
 };

@@ -28,8 +28,8 @@ export const organizationSchema = () => ({
   name: 'AppointPanda',
   url: `${SITE_URL}/`,
   logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
-  description: 'AppointPanda is a directory that helps people in the UAE find and compare licensed dental clinics and understand dental treatments.',
-  areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
+  description: 'AppointPanda is a directory that helps people in Dubai find and compare licensed dental clinics and understand dental treatments.',
+  areaServed: { '@type': 'City', name: 'Dubai' },
 });
 
 export const websiteSchema = () => ({

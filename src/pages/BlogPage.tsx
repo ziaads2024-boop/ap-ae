@@ -1,383 +1,86 @@
-import Link from "next/link";
-import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
-import { PageLayout } from "@/components/layout/PageLayout";
-import { Section } from "@/components/layout/Section";
-import { SectionHeader } from "@/components/layout/SectionHeader";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
-import { PageHero } from "@/components/layout/PageHero";
-import { SEOHead } from "@/components/seo/SEOHead";
-import { StructuredData } from "@/components/seo/StructuredData";
-import { useRealCounts } from "@/hooks/useRealCounts";
-import { Calendar, User, ArrowRight, Clock, Tag, MapPin, Search, Star, Sparkles, BookOpen, TrendingUp } from "lucide-react";
-import { format } from "date-fns";
-import { liveImage } from '@/lib/liveImage';
-import { displayTitle } from '@/lib/displayTitle';
+import { useState } from 'react';
+import Link from 'next/link';
+import { ArticleCard } from '@/components/blog/ArticleCard';
+import { PageLayout } from '@/components/layout/PageLayout';
+import { PageHero } from '@/components/layout/PageHero';
+import { JsonLd } from '@/components/guide/GuideBlocks';
+import { SEOHead } from '@/components/seo/SEOHead';
+import { breadcrumbSchema } from '@/content/schema';
+import { urls } from '@/content';
+import type { BlogSummary } from '@/lib/blog/publicPosts';
+import { cn } from '@/lib/utils';
 
-interface BlogPageProps {
-  posts?: any[];
-  featuredPosts?: any[];
-  popularStates?: { name: string; slug: string }[];
-  popularTreatments?: { name: string; slug: string }[];
+export interface BlogPageProps {
+  posts: BlogSummary[];
+  featuredSlugs: string[];
 }
 
-const BlogPage = ({
-  posts: postsProp = [],
-  featuredPosts: featuredPostsProp = [],
-  popularStates: popularStatesProp = [],
-  popularTreatments: popularTreatmentsProp = [],
-}: BlogPageProps) => {
-  const { data: counts } = useRealCounts();
-
-  const { data: posts, isLoading } = useQuery({
-    queryKey: ["blog-posts"],
-    queryFn: async () => {
-      const { data } = await supabase
-        .from("blog_posts")
-        .select("*")
-        .eq("status", "published")
-        .order("published_at", { ascending: false })
-        .order("created_at", { ascending: false });
-      return data || [];
-    },
-    initialData: postsProp,
-  });
-
-  const { data: featuredPosts } = useQuery({
-    queryKey: ["featured-posts"],
-    queryFn: async () => {
-      const { data } = await (supabase as any)
-        .from("blog_posts")
-        .select("*")
-        .eq("status", "published")
-        .eq("is_featured", true)
-        .order("published_at", { ascending: false })
-        .limit(3);
-      return data || [];
-    },
-    initialData: featuredPostsProp,
-  });
-
-  const { data: popularStates } = useQuery({
-    queryKey: ["popular-states-blog"],
-    queryFn: async () => {
-      const { data } = await supabase
-        .from("states")
-        .select("name, slug")
-        .eq("is_active", true)
-        .order("display_order")
-        .limit(5);
-      return data || [];
-    },
-    initialData: popularStatesProp,
-  });
-
-  const { data: popularTreatments } = useQuery({
-    queryKey: ["popular-treatments-blog"],
-    queryFn: async () => {
-      const { data } = await supabase
-        .from("treatments")
-        .select("name, slug")
-        .eq("is_active", true)
-        .order("display_order")
-        .limit(8);
-      return data || [];
-    },
-    initialData: popularTreatmentsProp,
-  });
-
-  const categories = ["Dental Health", "Cosmetic Dentistry", "Oral Hygiene", "Treatments", "Industry News"];
-
-  const breadcrumbs = [
-    { label: "Home", href: "/" },
-    { label: "Blog" },
-  ];
+export default function BlogPage({ posts, featuredSlugs }: BlogPageProps) {
+  const [category, setCategory] = useState('');
+  const categories = [...new Set(posts.map((post) => post.category).filter(Boolean))].sort();
+  const featured = new Set(featuredSlugs);
+  const featuredPosts = posts.filter((post) => featured.has(post.slug));
+  const shownPosts = posts.filter((post) => category ? post.category === category : !featured.has(post.slug));
 
   return (
     <PageLayout>
       <SEOHead
-        title="Dental Health Blog - Tips, Advice & News"
-        description="Articles on dental care in the UAE: treatment costs in AED, insurance, oral hygiene and how to choose a dentist in Dubai."
+        title="Dental Health Articles and Patient Guides"
+        description="Read about dental symptoms, treatment, recovery and costs for Dubai patients. Find patient guides and links to dental clinics in Dubai."
         canonical="/blog/"
-        keywords={['dental health blog', 'oral hygiene tips', 'dental advice', 'dentist blog', 'dental care tips']}
       />
-      <StructuredData
-        data={{
-          type: 'breadcrumb',
-          items: breadcrumbs.map(b => ({ name: b.label, url: b.href })),
-        }}
-      />
-
+      <JsonLd data={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Dental articles', path: '/blog/' }])]} />
       <PageHero
-        badge="Blog"
-        title="Dental Health"
-        highlight="Insights & Guides"
-        description="Articles on dental care, treatment costs, oral hygiene and finding a dentist in Dubai and the UAE."
-      />
-
-      {/* Featured Posts */}
-      {featuredPosts && featuredPosts.length > 0 && (
-        <Section size="md" className="-mt-8 relative z-10">
-          <div className="grid md:grid-cols-3 gap-6">
-            {featuredPosts.map((post, i) => (
-              <Link
-                key={post.id}
-                href={`/blog/${post.slug}/`}
-                className={`card-modern overflow-hidden group ${i === 0 ? "md:col-span-2 md:row-span-2" : ""}`}
-              >
-                <div className={`relative ${i === 0 ? "h-80 md:h-full" : "h-48"}`}>
-                  {liveImage(post.featured_image_url) ? (
-                    <img
-                      src={liveImage(post.featured_image_url)!}
-                      alt={displayTitle(post.title)}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-primary/20 via-accent/10 to-gold/20" />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                  <div className="absolute top-4 left-4">
-                    <Badge className="bg-primary text-primary-foreground rounded-full">
-                      <Sparkles className="h-3 w-3 mr-1" />
-                      Featured
-                    </Badge>
-                  </div>
-                  <div className="absolute inset-0 p-6 flex flex-col justify-end">
-                    <Badge className="w-fit bg-white/20 backdrop-blur-sm text-white rounded-full mb-3">
-                      {post.category || "Dental Health"}
-                    </Badge>
-                    <h3 className={`font-display font-bold text-white group-hover:text-primary transition-colors ${i === 0 ? "text-2xl md:text-3xl" : "text-lg"}`}>
-                      {displayTitle(post.title)}
-                    </h3>
-                    <div className="flex items-center gap-4 mt-3 text-sm text-white/60">
-                      {post.author_name && (
-                        <span className="flex items-center gap-1">
-                          <User className="h-3 w-3" />
-                          {post.author_name}
-                        </span>
-                      )}
-                      {post.published_at && (
-                        <span className="flex items-center gap-1">
-                          <Calendar className="h-3 w-3" />
-                          {format(new Date(post.published_at), "MMM d, yyyy")}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </Section>
-      )}
-
-      {/* Categories */}
-      <Section variant="muted" size="sm">
-        <div className="flex flex-wrap justify-center gap-3">
-          <Button variant="default" className="rounded-full font-bold">
-            All Posts
-          </Button>
-          {categories.map((cat) => (
-            <Button key={cat} variant="outline" className="rounded-full font-bold">
-              {cat}
-            </Button>
-          ))}
+        title="Dental health articles"
+        subtitle="Understand dental symptoms, compare treatment options and know what to ask at your next visit."
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Dental articles' }]}
+        tone="sky"
+      >
+        <div className="flex flex-wrap gap-3 text-sm font-semibold">
+          <Link prefetch={false} href={urls.services} className="btn-ink">Browse treatment guides</Link>
+          <Link prefetch={false} href="/editorial-policy/" className="btn-ghost">How we write our guides</Link>
         </div>
-      </Section>
+      </PageHero>
 
-      {/* Main Content Grid */}
-      <Section size="lg">
-        <div className="grid lg:grid-cols-3 gap-8">
-          {/* Posts Grid */}
-          <div className="lg:col-span-2">
-            <SectionHeader
-              label="Latest Articles"
-              title="All Blog"
-              highlight="Posts"
-            />
-
-            {isLoading ? (
-              <div className="grid md:grid-cols-2 gap-6">
-                {[...Array(6)].map((_, i) => (
-                  <div key={i} className="card-modern p-0">
-                    <Skeleton className="h-48 rounded-t-3xl" />
-                    <div className="p-5 space-y-3">
-                      <Skeleton className="h-4 w-24" />
-                      <Skeleton className="h-6 w-full" />
-                      <Skeleton className="h-4 w-3/4" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : posts && posts.length > 0 ? (
-              <div className="grid md:grid-cols-2 gap-6">
-                {posts.map((post) => (
-                  <Link
-                    key={post.id}
-                    href={`/blog/${post.slug}/`}
-                    className="card-modern overflow-hidden group card-hover"
-                  >
-                    <div className="h-48 relative overflow-hidden">
-                      {liveImage(post.featured_image_url) ? (
-                        <img
-                          src={liveImage(post.featured_image_url)!}
-                          alt={displayTitle(post.title)}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-primary/20 via-accent/10 to-gold/20 flex items-center justify-center">
-                          <BookOpen className="h-12 w-12 text-primary/40" />
-                        </div>
-                      )}
-                    </div>
-                    <div className="p-5">
-                      <div className="flex items-center gap-2 mb-3">
-                        {post.category && (
-                          <Badge variant="secondary" className="rounded-full text-xs">
-                            <Tag className="h-3 w-3 mr-1" />
-                            {post.category}
-                          </Badge>
-                        )}
-                        {post.published_at && (
-                          <span className="text-xs text-muted-foreground flex items-center gap-1">
-                            <Clock className="h-3 w-3" />
-                            {format(new Date(post.published_at), "MMM d, yyyy")}
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="font-display text-lg font-bold group-hover:text-primary transition-colors line-clamp-2">
-                        {displayTitle(post.title)}
-                      </h3>
-                      <div className="flex items-center gap-2 mt-4 text-sm font-bold text-primary">
-                        Read More
-                        <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-12 card-modern">
-                <BookOpen className="h-16 w-16 text-muted-foreground/50 mx-auto mb-4" />
-                <h3 className="font-display text-xl font-bold mb-2">No posts yet</h3>
-                <p className="text-muted-foreground">
-                  We're working on bringing you great dental content. Check back soon!
-                </p>
-              </div>
-            )}
-
-            {posts && posts.length > 9 && (
-              <div className="text-center mt-8">
-                <Button variant="outline" size="lg" className="rounded-2xl font-bold">
-                  Load More Posts
-                </Button>
-              </div>
-            )}
-          </div>
-
-          {/* Sidebar */}
-          <aside className="space-y-6">
-            {/* Search CTA */}
-            <div className="card-modern p-6 bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="h-12 w-12 rounded-2xl bg-primary/20 flex items-center justify-center">
-                  <Search className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg">Find a Dentist</h3>
-                  <p className="text-sm text-muted-foreground">In your city</p>
-                </div>
-              </div>
-              <p className="text-sm text-muted-foreground mb-4">
-                Compare {counts?.clinics ? `${counts.clinics.toLocaleString()} ` : ''}listed dental clinics and request an appointment.
-              </p>
-              <Button asChild className="w-full rounded-xl font-bold">
-                <Link prefetch={false} href="/find-clinics/">
-                  Search Now
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
+      <div className="mx-auto max-w-6xl space-y-12 px-5 py-10 sm:py-14">
+        {!category && featuredPosts.length > 0 && (
+          <section aria-labelledby="featured-articles">
+            <h2 id="featured-articles" className="display mb-5 text-3xl text-ink sm:text-4xl">Featured articles</h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {featuredPosts.map((post, index) => <ArticleCard key={post.id} post={post} lead={index === 0} />)}
             </div>
+          </section>
+        )}
 
-            {/* Browse by State */}
-            <div className="card-modern p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <MapPin className="h-5 w-5 text-primary" />
-                <h3 className="font-bold">Find by Location</h3>
-              </div>
-              <div className="space-y-2">
-                {popularStates?.map((state) => (
-                  <Link
-                    key={state.slug}
-                    href={`/${state.slug}/`}
-                    className="flex items-center justify-between p-3 rounded-xl bg-muted/50 hover:bg-primary/10 transition-colors group"
-                  >
-                    <span className="font-medium group-hover:text-primary">{state.name}</span>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
-                  </Link>
-                ))}
-                <Link prefetch={false} href="/find-clinics/"
-                  className="flex items-center justify-center p-3 rounded-xl border border-dashed border-border hover:border-primary hover:text-primary transition-colors text-sm font-medium"
+        <section aria-labelledby="all-articles">
+          <h2 id="all-articles" className="display mb-5 text-3xl text-ink sm:text-4xl">Browse articles</h2>
+          {categories.length > 0 && (
+            <div role="group" aria-label="Filter by topic" className="mb-6 flex flex-wrap gap-2">
+              {['', ...categories].map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={category === item}
+                  onClick={() => setCategory(item || '')}
+                  className={cn('min-h-11 rounded-full border border-black/15 px-4 text-sm font-semibold', category === item ? 'bg-ink text-white' : 'bg-white text-ink hover:border-primary')}
                 >
-                  View All Locations
-                </Link>
-              </div>
+                  {item || 'All topics'}
+                </button>
+              ))}
             </div>
-
-            {/* Popular Services */}
-            <div className="card-modern p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <Star className="h-5 w-5 text-gold" />
-                <h3 className="font-bold">Popular Services</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {popularTreatments?.map((treatment) => (
-                  <Link
-                    key={treatment.slug}
-                    href={`/services/${treatment.slug}/`}
-                    className="px-3 py-1.5 text-sm rounded-full bg-muted hover:bg-primary/10 hover:text-primary transition-colors"
-                  >
-                    {treatment.name}
-                  </Link>
-                ))}
-              </div>
+          )}
+          <p role="status" className="sr-only">{(category ? shownPosts.length : posts.length)} articles</p>
+          {shownPosts.length > 0 ? (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {shownPosts.map((post) => <ArticleCard key={post.id} post={post} />)}
             </div>
-
-            {/* Newsletter CTA */}
-            <div className="card-modern p-6 bg-gradient-to-br from-gold/10 to-gold/5 border-gold/20">
-              <h3 className="font-bold text-lg mb-2">Stay Updated</h3>
-              <p className="text-sm text-muted-foreground mb-4">
-                Get the latest dental health tips and news delivered to your inbox.
-              </p>
-              <Button asChild variant="outline" className="w-full rounded-xl font-bold border-gold/30 hover:bg-gold/10">
-                <Link prefetch={false} href="/contact/">Subscribe</Link>
-              </Button>
-            </div>
-          </aside>
-        </div>
-      </Section>
-
-      {/* CTA */}
-      <Section variant="primary" size="md">
-        <div className="text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
-            Ready to Find Your Dentist?
-          </h2>
-          <p className="text-primary-foreground/80 mb-8 max-w-xl mx-auto">
-            Browse listed dental clinics in Dubai by area, treatment and insurance.
-          </p>
-          <Button asChild size="lg" variant="secondary" className="rounded-2xl font-bold">
-            <Link prefetch={false} href="/find-clinics/">
-              Find a Dentist
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
-        </div>
-      </Section>
+          ) : posts.length === 0 && (
+            <p className="rounded-2xl border border-black/10 bg-white p-5 text-zinc-700">
+              The article library is unavailable at the moment. You can still browse our <Link href={urls.services} className="font-semibold underline">treatment guides</Link>.
+            </p>
+          )}
+        </section>
+      </div>
     </PageLayout>
   );
-};
-
-export default BlogPage;
+}

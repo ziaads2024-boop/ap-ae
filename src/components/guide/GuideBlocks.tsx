@@ -14,7 +14,7 @@ export function JsonLd({ data }: { data: (object | null)[] }) {
   return (
     <Head>
       {data.filter(Boolean).map((d, i) => (
-        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d).replace(/</g, '\\u003c') }} />
       ))}
     </Head>
   );
@@ -54,17 +54,15 @@ export function GuideHero({
 }) {
   return (
     <section className="px-3 pt-4 lg:px-6">
-      <div className={cn('relative mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] px-6 pb-12 pt-10 lg:px-14 lg:pb-16 lg:pt-14', toneClass[tone])}>
-        <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-white/25" />
-        <div className={cn('relative mx-auto', image ? 'grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]' : 'max-w-5xl')}>
+      <div className={cn('mx-auto max-w-6xl rounded-[2rem] border border-emerald-900/10 px-5 py-7 sm:px-9 lg:px-11 lg:py-10', toneClass[tone])}>
+        <div className={cn('relative mx-auto', image ? 'grid items-center gap-7 lg:grid-cols-[1.14fr_0.86fr] lg:gap-10' : 'max-w-5xl')}>
           <div>
             <Crumbs items={crumbs} />
             <span className="chip-label">{label}</span>
-            <h1 className="display mt-5 text-[clamp(2.6rem,7vw,5.75rem)] text-ink">{title}</h1>
-            {/* The quick answer: a self-contained summary that search and AI answers can quote */}
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/80 md:text-xl">{answer}</p>
+            <h1 className="display mt-4 max-w-[20ch] text-[clamp(2.5rem,5.2vw,4.5rem)] text-ink">{title}</h1>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink/80 md:text-lg">{answer}</p>
             <p className="mt-5 text-xs text-ink/60">
-              Written by the AppointPanda editorial team · Last reviewed{' '}
+              Written by the AppointPanda editorial team · Editorial review{' '}
               <time dateTime={CONTENT_REVIEWED}>{CONTENT_REVIEWED_LABEL}</time> ·{' '}
               <Link prefetch={false} href="/editorial-policy/" className="underline">How we write our guides</Link>
             </p>
@@ -72,15 +70,14 @@ export function GuideHero({
           </div>
           {image && (
             <div className="relative mx-auto w-full max-w-xl">
-              <div aria-hidden="true" className="absolute -right-3 -top-3 h-full w-full rotate-3 rounded-[2.25rem] bg-ink/90" />
               <CreditedImage
                 image={image}
                 priority
                 sizes="(min-width: 1024px) 560px, 92vw"
-                className="aspect-[4/3] rounded-[2.25rem] ring-4 ring-white"
+                className="aspect-[16/9] rounded-2xl lg:aspect-[4/3]"
               />
               {badge && (
-                <div className="absolute -bottom-5 left-5 rounded-2xl bg-white px-4 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.15)]">
+                <div className="absolute bottom-3 left-3 right-3 max-w-fit rounded-2xl bg-white px-4 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.15)]">
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">{badge.label}</p>
                   <p className="text-sm font-semibold text-ink">{badge.value}</p>
                 </div>

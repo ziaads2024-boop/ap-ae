@@ -10,9 +10,6 @@ import { liveImage } from '@/lib/liveImage';
 
 export { canonicalTreatment } from '@/content';
 
-/** Minimum number of clinics before an area + treatment page is indexable. */
-export const MIN_CLINICS_TO_INDEX = 3;
-
 async function cityIdsFor(areaSlug: string) {
   const supabase = createServerSupabaseAdmin();
   const area = dubaiAreaBySlug(areaSlug);

@@ -8,8 +8,8 @@ import { ArrowRight, LocateFixed, MapPin, Search, ShieldCheck, Star, Receipt, Me
 import { SEOHead } from '@/components/seo/SEOHead';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { FaqList, JsonLd, PageImageCredits } from '@/components/guide/GuideBlocks';
-import { images, imageForEmirate, imageForService } from '@/content/images';
-import { emirates, services, toneClass, urls, formatAed, serviceBySlug, isLiveEmirate } from '@/content';
+import { images, imageForService } from '@/content/images';
+import { services, toneClass, urls, formatAed, serviceBySlug } from '@/content';
 import { faqSchema, organizationSchema, websiteSchema } from '@/content/schema';
 import { dubaiAreas, DUBAI_AREA_GROUPS, visitReasons } from '@/content/dubai';
 import { cn } from '@/lib/utils';
@@ -18,7 +18,7 @@ import type { HomePageData } from '../../pages/index';
 const HOME_FAQS = [
   {
     q: 'How does AppointPanda choose which clinics to list?',
-    a: 'We list dental clinics operating in the UAE and show the licensing authority for each emirate so you can check a clinic yourself. Being listed is not a recommendation. Our verification policy explains what a "verified" label means.',
+    a: 'We list dental clinics in Dubai and explain how to check their licence with the relevant regulator. Being listed is not a recommendation. Our verification policy explains what a "verified" label means.',
   },
   {
     q: 'Are the prices on AppointPanda quotes?',
@@ -30,7 +30,7 @@ const HOME_FAQS = [
   },
   {
     q: 'Will my insurance cover dental treatment?',
-    a: 'It depends on your plan. Basic mandatory plans in the UAE usually cover little routine dental care; employer plans often add a dental benefit with an annual limit. Each emirate guide explains the basics, and the clinic can check cover with your insurer.',
+    a: 'It depends on your plan. Basic mandatory plans in the UAE usually cover little routine dental care; employer plans often add a dental benefit with an annual limit. Our Dubai insurance guide explains what to confirm with your clinic and insurer.',
   },
   {
     q: 'What should I do in a dental emergency?',
@@ -38,15 +38,7 @@ const HOME_FAQS = [
   },
 ];
 
-// Dubai area + treatment pairs with the most search demand (Search Console)
-const LOCAL_PICKS: [string, string][] = [
-  ['jumeirah-beach-residence', 'veneers'],
-  ['mirdif', 'invisalign'],
-  ['downtown-dubai', 'dental-implants'],
-  ['palm-jumeirah', 'veneers'],
-  ['dubai-marina', 'teeth-whitening'],
-  ['umm-suqeim', 'pediatric-dentistry'],
-];
+const DUBAI_TREATMENTS = ['invisalign', 'pediatric-dentistry', 'root-canal', 'braces', 'veneers', 'teeth-whitening'];
 
 interface IndexPageProps {
   pageData?: HomePageData | null;
@@ -59,8 +51,7 @@ export default function IndexPage({ pageData }: IndexPageProps) {
 
   const go = (near = false) => {
     const params = new URLSearchParams();
-    if (where.startsWith('e:')) params.set('emirate', where.slice(2));
-    else if (where) params.set('area', where);
+    if (where) params.set('area', where);
     if (what.startsWith('t:')) params.set('specialty', what.slice(2));
     else if (what) params.set('reason', what);
     if (near) params.set('near', 'me');
@@ -68,101 +59,76 @@ export default function IndexPage({ pageData }: IndexPageProps) {
     router.push(`/find-clinics/${qs ? `?${qs}` : ''}`);
   };
 
-  const clinicCount = pageData?.clinicCount || 0;
-  const reviewCount = pageData?.reviewCount || 0;
   const topClinics = (pageData?.topDentalClinics || []).slice(0, 6);
-  const countsByEmirate = new Map((pageData?.statesData || []).map((s) => [s.slug, s.clinicCount]));
 
   return (
     <PageLayout>
       <SEOHead
-        title="Find a Dentist in Dubai | AppointPanda"
-        description="Find a licensed dentist in Dubai by area, reason for visit or insurance. Compare Google ratings and clinic-listed prices, read plain-language treatment guides and request an appointment."
+        title="Dubai Dental Directory | AppointPanda"
+        description="Compare Dubai dental clinics by area, treatment and insurance. See Google ratings, explore typical costs in AED and request an appointment."
         canonical="/"
       />
       <JsonLd data={[organizationSchema(), websiteSchema(), faqSchema(HOME_FAQS)]} />
 
-      {/* Hero */}
-      <section className="px-3 pt-4 lg:px-6">
-        <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] bg-tone-lemon px-6 pb-12 pt-14 lg:px-14 lg:pb-16 lg:pt-20">
-          {/* Soft shapes, a nod to the inflated 3D style in the reference, done in CSS */}
-          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 size-72 rounded-full bg-tone-lime opacity-80 lg:size-[26rem]" />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-40 hidden size-56 rounded-[45%] bg-tone-sky opacity-90 lg:block" />
+      <section className="px-4 pt-5 sm:px-6 lg:pt-8" aria-labelledby="home-title">
+        <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] border border-emerald-900/10 bg-white lg:grid-cols-[1.22fr_1fr]">
+          <div className="px-5 py-8 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
+            <h1 id="home-title" className="display max-w-[13ch] text-[clamp(2.75rem,6.2vw,5.25rem)] text-ink">Find a dentist in Dubai</h1>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-600 md:text-lg">
+              Compare dental clinics by neighbourhood and treatment. Check Google reviews, explore typical costs in AED, and request an appointment.
+            </p>
 
-          {/* Photo collage (desktop only, so it never delays the mobile hero) */}
-          <div aria-hidden="true" className="pointer-events-none absolute right-10 top-14 hidden w-[360px] xl:block 2xl:right-16 2xl:w-[400px]">
-            <div className="relative h-[460px]">
-              <div className="absolute right-0 top-0 h-[300px] w-[270px] rotate-3 overflow-hidden rounded-[2.25rem] ring-4 ring-white shadow-[0_20px_40px_rgba(0,0,0,0.15)]">
-                <Image src={images.chairWhite.src} alt="" width={images.chairWhite.width} height={images.chairWhite.height} sizes="300px" priority className="h-full w-full object-cover" />
+            <form
+              className="mt-6 grid grid-cols-2 gap-2 rounded-2xl border border-emerald-900/10 bg-paper p-2 sm:mt-8"
+              onSubmit={(e) => { e.preventDefault(); go(); }}
+              role="search"
+              aria-label="Find a dental clinic"
+            >
+              <div className="col-span-2 min-w-0 sm:col-span-1">
+                <label htmlFor="home-treatment" className="sr-only">Reason for visit or treatment</label>
+                <select id="home-treatment" value={what} onChange={(e) => setWhat(e.target.value)} className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-ink">
+                  <option value="">Reason or treatment</option>
+                  <optgroup label="Reason for visit">
+                    {visitReasons.map((r) => <option key={r.slug} value={r.slug}>{r.label}</option>)}
+                  </optgroup>
+                  <optgroup label="Treatment">
+                    {services.map((s) => <option key={s.slug} value={`t:${s.slug}`}>{s.name}</option>)}
+                  </optgroup>
+                </select>
               </div>
-              <div className="absolute bottom-6 left-0 h-[190px] w-[200px] -rotate-6 overflow-hidden rounded-full ring-4 ring-white shadow-[0_20px_40px_rgba(0,0,0,0.15)]">
-                <Image src={images.braces.src} alt="" width={images.braces.width} height={images.braces.height} sizes="220px" className="h-full w-full object-cover" />
+              <div className="col-span-2 min-w-0 sm:col-span-1">
+                <label htmlFor="home-location" className="sr-only">Location</label>
+                <select id="home-location" value={where} onChange={(e) => setWhere(e.target.value)} className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-ink">
+                  <option value="">All of Dubai</option>
+                  {dubaiAreas.map((a) => <option key={a.slug} value={a.slug}>{a.name}</option>)}
+                </select>
               </div>
-              <div className="absolute bottom-0 right-6 h-[150px] w-[170px] rotate-2 overflow-hidden rounded-[1.75rem] ring-4 ring-white shadow-[0_20px_40px_rgba(0,0,0,0.15)]">
-                <Image src={images.dubai.src} alt="" width={images.dubai.width} height={images.dubai.height} sizes="180px" className="h-full w-full object-cover" />
-              </div>
-              <div className="absolute left-6 top-24 rounded-2xl bg-white px-4 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.12)]">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Dental regulators</p>
-                <p className="text-sm font-semibold text-ink">DHA · DoH · MOHAP</p>
-              </div>
+              <button type="button" onClick={() => go(true)} className="btn-ghost min-h-12 !rounded-xl !px-2">
+                <LocateFixed className="h-4 w-4" /> Near me
+              </button>
+              <button type="submit" className="btn-ink min-h-12 !rounded-xl !px-2">
+                <Search className="h-4 w-4" /> Find clinics
+              </button>
+            </form>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              {['toothache', 'checkup-and-cleaning', 'crooked-teeth', 'missing-tooth', 'broken-tooth', 'childs-first-visit'].map((slug) => {
+                const r = visitReasons.find((x) => x.slug === slug)!;
+                return (
+                  <Link prefetch={false} key={slug} href={urls.dubaiReason(slug)} className="rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-ink hover:border-primary hover:bg-tone-lime">
+                    {r.label}
+                  </Link>
+                );
+              })}
             </div>
           </div>
-
-          <div className="relative max-w-4xl xl:max-w-3xl">
-            <span className="chip-label">Dubai dental directory</span>
-            <h1 className="display mt-6 text-[clamp(3.2rem,10vw,8.5rem)] text-ink">
-              Find a Dubai dentist{' '}<br />you can trust.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80 md:text-xl">
-              Compare licensed clinics near you, understand the treatment before you go, and know what it usually costs in AED.
-            </p>
-          </div>
-
-          <form
-            className="relative mt-10 grid max-w-4xl gap-2 xl:max-w-3xl rounded-[1.75rem] bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.12)] md:grid-cols-[1fr_1fr_auto_auto]"
-            onSubmit={(e) => { e.preventDefault(); go(); }}
-            role="search"
-            aria-label="Find a dental clinic"
-          >
-            <label className="relative">
-              <span className="sr-only">Reason for visit or treatment</span>
-              <select value={what} onChange={(e) => setWhat(e.target.value)} className="h-14 w-full rounded-[1.25rem] bg-paper px-4 text-[15px] font-medium text-ink">
-                <option value="">Reason or treatment</option>
-                <optgroup label="Reason for visit">
-                  {visitReasons.map((r) => <option key={r.slug} value={r.slug}>{r.label}</option>)}
-                </optgroup>
-                <optgroup label="Treatment">
-                  {services.map((s) => <option key={s.slug} value={`t:${s.slug}`}>{s.name}</option>)}
-                </optgroup>
-              </select>
-            </label>
-            <label className="relative">
-              <span className="sr-only">Area</span>
-              <select value={where} onChange={(e) => setWhere(e.target.value)} className="h-14 w-full rounded-[1.25rem] bg-paper px-4 text-[15px] font-medium text-ink">
-                <option value="">All of Dubai</option>
-                {dubaiAreas.map((a) => <option key={a.slug} value={a.slug}>{a.name}</option>)}
-                <optgroup label="Other emirates">
-                  {emirates.filter((e) => e.slug !== 'dubai').map((e) => <option key={e.slug} value={`e:${e.slug}`}>{e.name}</option>)}
-                </optgroup>
-              </select>
-            </label>
-            <button type="button" onClick={() => go(true)} className="btn-ghost h-14 rounded-[1.25rem]">
-              <LocateFixed className="h-4 w-4" /> Near me
-            </button>
-            <button type="submit" className="btn-ink h-14 rounded-[1.25rem] px-7">
-              <Search className="h-4 w-4" /> Search
-            </button>
-          </form>
-
-          <div className="relative mt-5 flex flex-wrap gap-2">
-            {['toothache', 'checkup-and-cleaning', 'crooked-teeth', 'missing-tooth', 'broken-tooth', 'childs-first-visit'].map((slug) => {
-              const r = visitReasons.find((x) => x.slug === slug)!;
-              return (
-                <Link prefetch={false} key={slug} href={urls.dubaiReason(slug)} className="rounded-full bg-white/70 px-3.5 py-1.5 text-sm font-medium text-ink hover:bg-white">
-                  {r.label}
-                </Link>
-              );
-            })}
+          <div className="relative hidden min-h-[420px] lg:block">
+            <Image src={images.chairWhite.src} alt="" fill sizes="(min-width: 1280px) 520px, 44vw" className="object-cover object-center" />
+            <Link prefetch={false} href="/verification-policy/" className="absolute inset-x-5 bottom-5 flex items-center gap-3 rounded-2xl bg-white p-4 text-sm font-semibold text-ink shadow-lg hover:text-primary">
+              <ShieldCheck className="size-5 shrink-0 text-primary" aria-hidden="true" />
+              How to verify a dental clinic
+              <ArrowRight className="ml-auto size-4 shrink-0" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -182,19 +148,41 @@ export default function IndexPage({ pageData }: IndexPageProps) {
             <div>
               <p className="font-semibold text-ink">Ratings, unedited</p>
               <p className="mt-1 text-sm leading-relaxed text-zinc-600">
-                {reviewCount > 0
-                  ? `Google ratings and review counts for ${clinicCount.toLocaleString()} listed clinics, shown as reported.`
-                  : 'Clinic ratings come from Google and are shown as reported. We never write or edit reviews.'}
+                Clinic ratings come from Google and are shown as reported.
               </p>
             </div>
           </li>
           <li className="flex gap-4 rounded-3xl bg-white p-6 ring-1 ring-black/5">
             <Receipt className="h-6 w-6 shrink-0 text-primary" />
             <div>
-              <p className="font-semibold text-ink">Costs in AED, as a guide</p>
+              <p className="font-semibold text-ink">Typical costs in AED</p>
               <p className="mt-1 text-sm leading-relaxed text-zinc-600">Indicative price ranges for every treatment guide, plus what pushes a quote up or down.</p>
             </div>
           </li>
+        </ul>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-12" aria-labelledby="dubai-treatments">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="dubai-treatments" className="display text-[clamp(2.15rem,5vw,3.6rem)] text-ink">Dental treatments in Dubai</h2>
+            <p className="mt-3 max-w-xl text-slate-600">Find Dubai clinics and check what’s included in a treatment quote.</p>
+          </div>
+          <Link prefetch={false} href="/tools/dental-cost-calculator/" className="inline-flex items-center gap-2 text-sm font-semibold text-primary">Estimate dental costs <ArrowRight className="size-4" aria-hidden="true" /></Link>
+        </div>
+        <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {DUBAI_TREATMENTS.map((slug) => {
+            const service = serviceBySlug(slug);
+            if (!service) return null;
+            return (
+              <li key={slug}>
+                <Link prefetch={false} href={urls.serviceEmirate('dubai', slug)} className="block-card flex h-full items-center justify-between gap-4 p-5 text-ink hover:text-primary">
+                  <span className="font-semibold">{service.name} in Dubai</span>
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -220,38 +208,12 @@ export default function IndexPage({ pageData }: IndexPageProps) {
         </div>
       </section>
 
-      {/* Other emirates: not live yet */}
-      <section className="mx-auto max-w-6xl px-5 pb-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="display text-[clamp(2.4rem,6vw,4.5rem)] text-ink">Coming soon</h2>
-          <p className="max-w-md text-sm text-zinc-600">We are live in Dubai and launching across the other emirates next. Guides and listings are available for information.</p>
-        </div>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {emirates.filter((e) => !isLiveEmirate(e.slug)).map((e) => {
-            const photo = imageForEmirate(e.slug);
-            return (
-              <Link prefetch={false} key={e.slug} href={urls.emirate(e.slug)} className="group relative flex min-h-[180px] flex-col justify-end overflow-hidden rounded-[1.25rem]">
-                <Image src={photo.src} alt="" fill sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover grayscale-[40%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
-                <span className="relative p-5">
-                  <span className="flex items-baseline justify-between gap-2">
-                    <span className="display text-3xl text-white">{e.name}</span>
-                    <span className="text-sm text-white/75" lang="ar">{e.nameAr}</span>
-                  </span>
-                  <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink">Coming soon</span>
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
       {/* Treatments */}
       <section className="px-3 py-14 lg:px-6">
         <div className="mx-auto max-w-[1400px] rounded-[2rem] bg-ink px-6 py-14 lg:px-14">
           <div className="mx-auto max-w-6xl">
             <span className="chip-label !bg-tone-lemon !text-ink">Treatment guides</span>
-            <h2 className="display mt-5 text-[clamp(2.4rem,6vw,4.5rem)] text-white">Understand it{' '}<br />before you book it</h2>
+            <h2 className="display mt-5 text-[clamp(2.4rem,6vw,4.5rem)] text-white">Treatment guides and costs</h2>
             <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {services.map((s) => (
                 <Link prefetch={false} key={s.slug} href={urls.service(s.slug)} className="group overflow-hidden rounded-3xl bg-white/[0.06] ring-1 ring-white/10 transition-colors hover:bg-white/[0.12]">
@@ -272,7 +234,7 @@ export default function IndexPage({ pageData }: IndexPageProps) {
 
       {/* How it works */}
       <section className="mx-auto max-w-6xl px-5 py-10">
-        <h2 className="display text-[clamp(2.4rem,6vw,4.5rem)] text-ink">Three steps, no guesswork</h2>
+        <h2 className="display text-[clamp(2.4rem,6vw,4.5rem)] text-ink">How to compare dental clinics</h2>
         <ol className="mt-10 grid gap-3 md:grid-cols-3">
           {[
             { n: '01', t: 'Read the guide', d: 'Learn what the treatment involves, who it suits, the risks and the usual cost range in the UAE.', tone: 'lemon' },
@@ -295,7 +257,7 @@ export default function IndexPage({ pageData }: IndexPageProps) {
             <h2 className="display text-[clamp(2.4rem,6vw,4.5rem)] text-ink">Most-reviewed clinics</h2>
             <Link prefetch={false} href="/find-clinics/" className="inline-flex items-center gap-1 text-sm font-semibold text-ink">All clinics <ArrowRight className="h-4 w-4" /></Link>
           </div>
-          <p className="mt-3 max-w-2xl text-sm text-zinc-500">Sorted by number of Google reviews. This is not a ranking of quality or a recommendation.</p>
+          <p className="mt-3 max-w-2xl text-sm text-zinc-500">Listings are ordered by their number of Google reviews.</p>
           <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {topClinics.map((c) => (
               <li key={c.id}>
@@ -325,27 +287,6 @@ export default function IndexPage({ pageData }: IndexPageProps) {
         </section>
       )}
 
-      {/* Popular in Dubai */}
-      <section className="mx-auto max-w-6xl px-5 py-10">
-        <h2 className="display text-[clamp(2.4rem,6vw,4.5rem)] text-ink">Popular in Dubai</h2>
-        <p className="mt-3 max-w-2xl text-zinc-600">What people search for most, by area: clinics, clinic-listed prices and what to expect locally.</p>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {LOCAL_PICKS.map(([a, s]) => {
-            const service = serviceBySlug(s)!;
-            const area = dubaiAreas.find((x) => x.slug === a)!;
-            return (
-              <Link prefetch={false} key={`${a}-${s}`} href={urls.dubaiAreaService(a, s)} className="block-card group flex items-center justify-between gap-4 p-5">
-                <span>
-                  <span className="block font-semibold text-ink">{service.shortName} in {area.name}</span>
-                  <span className="block text-sm text-zinc-500">Typically from {formatAed(service.price.from)}</span>
-                </span>
-                <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
       {/* Before you book */}
       <section className="px-3 py-10 lg:px-6">
         <div className="mx-auto grid max-w-[1400px] gap-8 rounded-[2rem] bg-tone-sky px-6 py-14 lg:grid-cols-[1fr_1.2fr] lg:px-14">
@@ -373,18 +314,18 @@ export default function IndexPage({ pageData }: IndexPageProps) {
 
       {/* FAQ */}
       <section className="mx-auto max-w-4xl px-5 py-10">
-        <h2 className="display text-[clamp(2.4rem,6vw,4.5rem)] text-ink">Questions, answered</h2>
+        <h2 className="display text-[clamp(2.4rem,6vw,4.5rem)] text-ink">Frequently asked questions</h2>
         <div className="mt-8"><FaqList faqs={HOME_FAQS} /></div>
       </section>
 
       <div className="mx-auto max-w-6xl px-5">
-        <PageImageCredits images={[images.chairWhite, images.braces, images.dubai, ...emirates.filter((e) => !isLiveEmirate(e.slug)).map((e) => imageForEmirate(e.slug)), ...services.map((s) => imageForService(s.slug))]} />
+        <PageImageCredits images={[images.chairWhite, ...services.map((s) => imageForService(s.slug))]} />
       </div>
 
       {/* Closing CTA */}
       <section className="px-3 py-10 lg:px-6">
         <div className="mx-auto max-w-[1400px] rounded-[2rem] bg-tone-lime px-6 py-16 text-center lg:py-24">
-          <h2 className="display mx-auto text-[clamp(3rem,9vw,7.5rem)] text-ink">Find your{' '}<br />dentist.</h2>
+          <h2 className="display mx-auto text-[clamp(2.6rem,6vw,5.5rem)] text-ink">Browse dental clinics near you</h2>
           <p className="mx-auto mt-4 max-w-md text-ink/75">Use your location to see licensed clinics closest to you.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link prefetch={false} href="/find-clinics/?near=me" className="btn-ink"><LocateFixed className="h-4 w-4" /> Dentists near me</Link>

@@ -3,15 +3,16 @@ import { ArrowRight, LocateFixed } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import {
-  emirates, formatAed, hasLocalGuide, isLiveEmirate, serviceBySlug, urls,
+  hasLocalGuide, serviceBySlug, urls,
   type ServiceContent, SITE_URL,
 } from '@/content';
 import { breadcrumbSchema, faqSchema, servicePageSchema, clinicListSchema } from '@/content/schema';
 import {
-  BulletList, ClinicList, FactGrid, FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, MedicalNote, PageImageCredits, Section,
+  BulletList, ClinicList, FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, MedicalNote, PageImageCredits, Section,
   type ClinicSummary,
 } from './GuideBlocks';
-import { imageForEmirate, imageForService } from '@/content/images';
+import { imageForService } from '@/content/images';
+import { ServiceGuideCosts, ServiceGuideNavigation } from './ServiceGuideDetails';
 
 export function ServiceGuide({ service, clinics }: { service: ServiceContent; clinics: ClinicSummary[] }) {
   const path = urls.service(service.slug);
@@ -22,16 +23,20 @@ export function ServiceGuide({ service, clinics }: { service: ServiceContent; cl
   ];
   const related = service.related.map(serviceBySlug).filter(Boolean) as ServiceContent[];
   const heroImage = imageForService(service.slug);
+  const localGuide = hasLocalGuide(service.slug, 'dubai') ? urls.serviceEmirate('dubai', service.slug) : null;
+  const title = localGuide ? `${service.name}: What to Expect` : `${service.name} in Dubai: What to Expect`;
+  const description = `Learn what ${service.name.toLowerCase()} involves, what to ask about costs and risks, and how to find dental care in Dubai.`;
+  const clinicSearch = `/find-clinics/?specialty=${service.slug}`;
 
   return (
     <PageLayout>
-      <SEOHead title={service.metaTitle} description={service.metaDescription} canonical={path} ogImage={`${SITE_URL}${heroImage.src}`} />
+      <SEOHead title={title} description={description} canonical={path} ogImage={`${SITE_URL}${heroImage.src}`} />
       <JsonLd
         data={[
-          servicePageSchema(service, heroImage),
+          servicePageSchema({ ...service, metaTitle: title, metaDescription: description }, heroImage),
           breadcrumbSchema(crumbs),
           faqSchema(service.faqs),
-          clinicListSchema(`${service.name} clinics in the UAE`, clinics),
+          clinicListSchema(`${service.name} clinics in Dubai`, clinics),
         ]}
       />
 
@@ -39,25 +44,25 @@ export function ServiceGuide({ service, clinics }: { service: ServiceContent; cl
         tone={service.tone}
         crumbs={crumbs}
         label="Treatment guide"
-        title={`${service.name} in the UAE`}
+        title={localGuide ? service.name : `${service.name} in Dubai`}
         answer={service.summary}
         image={heroImage}
-        badge={{ label: 'Indicative cost', value: `From ${formatAed(service.price.from)}` }}
       >
-        <Link prefetch={false} href={`/find-clinics/?specialty=${service.slug}`} className="btn-ink">Find a clinic <ArrowRight className="h-4 w-4" /></Link>
-        <Link prefetch={false} href={`/find-clinics/?specialty=${service.slug}&near=me`} className="btn-ghost"><LocateFixed className="h-4 w-4" /> Near me</Link>
+        <Link prefetch={false} href="#clinics" className="btn-ink">Find a clinic <ArrowRight className="h-4 w-4" /></Link>
+        <Link prefetch={false} href={`${clinicSearch}&near=me`} className="btn-ghost"><LocateFixed className="h-4 w-4" /> Near me</Link>
       </GuideHero>
 
       <div className="mx-auto max-w-5xl px-5">
-        <section className="pt-10" aria-label="Key facts">
-          <FactGrid
-            facts={[
-              { label: 'Indicative cost', value: `${formatAed(service.price.from)} – ${formatAed(service.price.to)}`, note: `${service.price.unit}. ${service.price.note}` },
-              { label: 'Treatment time', value: service.duration },
-              { label: 'Recovery', value: service.recovery },
-            ]}
+        <ServiceGuideNavigation sections={[['clinics', 'Clinics'], ['cost', 'Costs'], ['overview', 'Overview'], ['process', 'Treatment steps'], ['risks', 'Risks'], ['faq', 'FAQs']]} />
+        <Section id="clinics" title={`Clinics offering ${service.name.toLowerCase()}`}>
+          <ClinicList
+            clinics={clinics}
+            emptyText="This guide has no confirmed listings for this treatment. Confirm availability directly with the clinic."
+            moreHref={clinicSearch}
           />
-        </section>
+        </Section>
+
+        <ServiceGuideCosts service={service} />
 
         <Section id="overview" eyebrow="Overview" title={`What to know about ${service.name}`}>
           <div className="prose-guide max-w-3xl">
@@ -81,6 +86,10 @@ export function ServiceGuide({ service, clinics }: { service: ServiceContent; cl
         </Section>
 
         <Section id="process" eyebrow="Step by step" title="What happens during treatment">
+          <dl className="mb-5 grid gap-3 rounded-3xl border border-ink/10 bg-white p-5 sm:grid-cols-2">
+            <div><dt className="font-semibold text-ink">Typical timeline</dt><dd className="text-sm text-zinc-600">{service.duration}</dd></div>
+            <div><dt className="font-semibold text-ink">Recovery</dt><dd className="text-sm text-zinc-600">{service.recovery}</dd></div>
+          </dl>
           <ol className="grid gap-3 md:grid-cols-2">
             {service.steps.map((step, i) => (
               <li key={step.title} className="rounded-3xl border border-black/10 bg-white p-6">
@@ -90,21 +99,6 @@ export function ServiceGuide({ service, clinics }: { service: ServiceContent; cl
               </li>
             ))}
           </ol>
-        </Section>
-
-        <Section id="cost" eyebrow="Cost" title={`How much does ${service.shortName.toLowerCase()} cost in the UAE?`}>
-          <div className="grid gap-4 md:grid-cols-[1.1fr_1fr]">
-            <div className="rounded-3xl bg-ink p-7 text-white">
-              <p className="text-xs font-semibold uppercase tracking-wider text-tone-lemon">Indicative private-clinic range</p>
-              <p className="display mt-3 text-5xl">{formatAed(service.price.from)} – {formatAed(service.price.to)}</p>
-              <p className="mt-2 text-sm text-zinc-300">{service.price.unit}</p>
-              <p className="mt-4 text-sm leading-relaxed text-zinc-400">{service.price.note} Always ask for a written, itemised quote; this range is a guide, not a price.</p>
-            </div>
-            <div className="rounded-3xl border border-black/10 bg-white p-7">
-              <h3 className="mb-4 font-semibold text-ink">What changes the price</h3>
-              <BulletList items={service.priceFactors} tone="lemon" />
-            </div>
-          </div>
         </Section>
 
         <Section id="risks" eyebrow="Know before you go" title="Risks and alternatives">
@@ -139,24 +133,11 @@ export function ServiceGuide({ service, clinics }: { service: ServiceContent; cl
           </ol>
         </Section>
 
-        <Section id="by-emirate" eyebrow="Local guides" title={`${service.shortName} in Dubai`}>
-          <LinkTiles
-            columns={4}
-            links={emirates.map((e) =>
-              hasLocalGuide(service.slug, e.slug)
-                ? { href: urls.serviceEmirate(e.slug, service.slug), title: `${service.shortName} in ${e.name}`, text: isLiveEmirate(e.slug) ? `Local guide · ${e.regulator.short}-licensed clinics` : 'Coming soon · guide for information', tone: isLiveEmirate(e.slug) ? e.tone : undefined, image: imageForEmirate(e.slug) }
-                : { href: urls.emirate(e.slug), title: `Dentists in ${e.name}`, text: isLiveEmirate(e.slug) ? 'Emirate guide' : 'Coming soon', image: imageForEmirate(e.slug) }
-            )}
-          />
-        </Section>
-
-        <Section id="clinics" eyebrow="Clinics" title={`Clinics offering ${service.shortName.toLowerCase()}`}>
-          <ClinicList
-            clinics={clinics}
-            emptyText="Clinics have not yet confirmed on AppointPanda which treatments they offer, so we do not list clinics for this treatment yet."
-            moreHref={`/find-clinics/?specialty=${service.slug}`}
-          />
-        </Section>
+        {localGuide && (
+          <Section id="dubai-guide" title="Planning your visit in Dubai">
+            <Link prefetch={false} href={localGuide} className="btn-ghost">See the Dubai clinic and cost guide</Link>
+          </Section>
+        )}
 
         <Section id="faq" eyebrow="FAQ" title="Common questions">
           <FaqList faqs={service.faqs} />
@@ -168,14 +149,14 @@ export function ServiceGuide({ service, clinics }: { service: ServiceContent; cl
 
         <div className="pb-6">
           <MedicalNote />
-          <PageImageCredits images={[heroImage, ...emirates.map((e) => imageForEmirate(e.slug)), ...related.map((r) => imageForService(r.slug))]} />
+          <PageImageCredits images={[heroImage, ...related.map((r) => imageForService(r.slug))]} />
         </div>
       </div>
 
       <GuideCta
         title="Ready to compare clinics?"
         text={`Filter licensed clinics by emirate and insurance, then ask for a written quote for ${service.shortName.toLowerCase()}.`}
-        href={`/find-clinics/?specialty=${service.slug}`}
+        href={clinicSearch}
         cta="Find a clinic"
       />
     </PageLayout>

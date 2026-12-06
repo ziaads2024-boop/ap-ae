@@ -9,10 +9,10 @@ import { Crumbs } from '@/components/guide/GuideBlocks';
 import { AppointmentRequest } from '@/components/booking/AppointmentRequest';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
-import { dbSlugsFor, emirates, isLiveEmirate, services, urls } from '@/content';
+import { dbSlugsFor, hasLocalGuide, services, urls } from '@/content';
 import { dubaiAreas, dubaiAreaBySlug, visitReasons, visitReasonBySlug } from '@/content/dubai';
-import { cn } from '@/lib/utils';
 import { liveImage } from '@/lib/liveImage';
+import { cn } from '@/lib/utils';
 
 // Zocdoc-style clinic search, Dubai first. Results are live directory data
 // (public, RLS-protected reads); filter URLs canonicalise to /find-clinics/.
@@ -27,7 +27,7 @@ interface ClinicRow {
   cover_image_url: string | null;
   latitude: number | null;
   longitude: number | null;
-  city: { name: string; slug: string } | null;
+  city: { name: string; slug: string; state: { slug: string } | null } | null;
   area: { name: string } | null;
   clinic_insurances: { insurance: { name: string } | null }[] | null;
   distanceKm?: number;
@@ -49,18 +49,22 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number) {
 /** Treatment ids for the filter, and whether any clinic has linked them yet. */
 async function treatmentFilter(slugs: string[]): Promise<{ ids: string[]; hasData: boolean } | null> {
   if (slugs.length === 0) return null;
-  const { data: treatments } = await supabase.from('treatments').select('id').in('slug', Array.from(new Set(slugs.flatMap(dbSlugsFor))));
+  const { data: treatments, error: treatmentsError } = await supabase.from('treatments').select('id').in('slug', Array.from(new Set(slugs.flatMap(dbSlugsFor))));
+  if (treatmentsError) throw treatmentsError;
   const ids = (treatments || []).map((t) => t.id);
   if (ids.length === 0) return { ids, hasData: false };
-  const { count } = await supabase.from('clinic_treatments').select('clinic_id', { count: 'exact', head: true }).in('treatment_id', ids);
+  const { count, error } = await supabase.from('clinic_treatments').select('clinic_id', { count: 'exact', head: true }).in('treatment_id', ids);
+  if (error) throw error;
   return { ids, hasData: (count || 0) > 0 };
 }
 
 async function insuranceFilter(slug: string): Promise<{ id: string; hasData: boolean } | null> {
   if (!slug) return null;
-  const { data: ins } = await supabase.from('insurances').select('id').eq('slug', slug).maybeSingle();
-  if (!ins) return null;
-  const { count } = await supabase.from('clinic_insurances').select('clinic_id', { count: 'exact', head: true }).eq('insurance_id', ins.id);
+  const { data: ins, error: lookupError } = await supabase.from('insurances').select('id').eq('slug', slug).maybeSingle();
+  if (lookupError) throw lookupError;
+  if (!ins) return { id: '', hasData: false };
+  const { count, error } = await supabase.from('clinic_insurances').select('clinic_id', { count: 'exact', head: true }).eq('insurance_id', ins.id);
+  if (error) throw error;
   return { id: ins.id, hasData: (count || 0) > 0 };
 }
 
@@ -72,21 +76,17 @@ export interface SearchResult {
   unverified: ('treatment' | 'insurance')[];
 }
 
-async function fetchClinics(opts: { emirate: string; area: string; treatments: string[]; insurance: string; q: string; sort: Sort; geo?: { lat: number; lng: number }; limit: number }): Promise<SearchResult> {
-  let cityIds: string[] | null = null;
-  if (opts.area) {
-    const area = dubaiAreaBySlug(opts.area);
-    const slugs = area ? [area.slug, ...(area.aliases || [])] : [opts.area];
-    const { data: cities } = await supabase.from('cities').select('id').in('slug', slugs);
-    cityIds = (cities || []).map((c) => c.id);
-    if (cityIds.length === 0) return { rows: [], unverified: [] };
-  } else if (opts.emirate) {
-    const { data: state } = await supabase.from('states').select('id').eq('slug', opts.emirate).maybeSingle();
-    if (!state) return { rows: [], unverified: [] };
-    const { data: cities } = await supabase.from('cities').select('id').eq('state_id', state.id);
-    cityIds = (cities || []).map((c) => c.id);
-    if (cityIds.length === 0) return { rows: [], unverified: [] };
-  }
+async function fetchClinics(opts: { area: string; treatments: string[]; insurance: string; q: string; sort: Sort; geo?: { lat: number; lng: number }; limit: number }): Promise<SearchResult> {
+  const { data: state, error: stateError } = await supabase.from('states').select('id').eq('slug', 'dubai').maybeSingle();
+  if (stateError) throw stateError;
+  if (!state) return { rows: [], unverified: [] };
+  const area = dubaiAreaBySlug(opts.area);
+  let cityQuery = supabase.from('cities').select('id').eq('state_id', state.id);
+  if (opts.area) cityQuery = cityQuery.in('slug', area ? [area.slug, ...(area.aliases || [])] : [opts.area]);
+  const { data: cities, error: cityError } = await cityQuery;
+  if (cityError) throw cityError;
+  const cityIds = (cities || []).map((city) => city.id);
+  if (!cityIds.length) return { rows: [], unverified: [] };
 
   const [tf, inf] = await Promise.all([treatmentFilter(opts.treatments), insuranceFilter(opts.insurance)]);
   const unverified: SearchResult['unverified'] = [];
@@ -98,12 +98,12 @@ async function fetchClinics(opts: { emirate: string; area: string; treatments: s
   const build = (radiusDeg?: number) => {
     // Filters are inner joins, so no long id lists go into the request URL
     const select = [
-      'id, name, slug, phone, rating, review_count, cover_image_url, latitude, longitude, city:cities(name, slug), area:areas(name), clinic_insurances(insurance:insurances(name))',
+      'id, name, slug, phone, rating, review_count, cover_image_url, latitude, longitude, city:cities(name, slug, state:states(slug)), area:areas(name), clinic_insurances(insurance:insurances(name))',
       useTreatment ? 'tf:clinic_treatments!inner(treatment_id)' : '',
       useInsurance ? 'inf:clinic_insurances!inner(insurance_id)' : '',
     ].filter(Boolean).join(', ');
     let query = supabase.from('clinics').select(select).eq('is_active', true);
-    if (cityIds) query = query.in('city_id', cityIds);
+    query = query.in('city_id', cityIds);
     if (useTreatment) query = query.in('tf.treatment_id', useTreatment);
     if (useInsurance) query = query.eq('inf.insurance_id', useInsurance);
     if (opts.q) query = query.ilike('name', `%${opts.q.replace(/[%_,()]/g, ' ')}%`);
@@ -112,12 +112,13 @@ async function fetchClinics(opts: { emirate: string; area: string; treatments: s
         .gte('latitude', opts.geo.lat - radiusDeg).lte('latitude', opts.geo.lat + radiusDeg)
         .gte('longitude', opts.geo.lng - radiusDeg).lte('longitude', opts.geo.lng + radiusDeg);
     }
-    return query.order(opts.sort === 'rating' ? 'rating' : 'review_count', { ascending: false, nullsFirst: false }).limit(opts.geo ? 300 : opts.limit);
+    return query.order(opts.sort === 'rating' ? 'rating' : 'review_count', { ascending: false, nullsFirst: false }).order('id').limit(opts.geo ? 300 : opts.limit);
   };
 
   if (opts.geo) {
     for (const radius of [0.1, 0.3, 0.75]) {
-      const { data } = await build(radius);
+      const { data, error } = await build(radius);
+      if (error) throw error;
       const rows = ((data || []) as unknown as ClinicRow[])
         .filter((c) => c.latitude != null && c.longitude != null)
         .map((c) => ({ ...c, distanceKm: haversineKm(opts.geo!.lat, opts.geo!.lng, c.latitude!, c.longitude!) }))
@@ -134,10 +135,8 @@ async function fetchClinics(opts: { emirate: string; area: string; treatments: s
 export default function FindClinicsPage() {
   const router = useRouter();
   const param = (k: string) => (typeof router.query[k] === 'string' ? (router.query[k] as string) : '');
-  // Dubai is the default market; "all" searches every emirate.
-  const emirateParam = param('emirate');
-  const emirate = emirateParam === 'all' ? '' : emirateParam || 'dubai';
-  const area = emirate === 'dubai' ? param('area') : '';
+  const emirate = 'dubai';
+  const area = param('area');
   const reasonSlug = param('reason');
   const specialty = param('specialty');
   const insurance = param('insurance');
@@ -148,7 +147,7 @@ export default function FindClinicsPage() {
   // Text search handed over from other pages (?q=)
   const initialQ = param('q');
   useEffect(() => {
-    if (initialQ) setQ(initialQ);
+    setQ(initialQ);
   }, [initialQ]);
   const [debouncedQ, setDebouncedQ] = useState('');
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -185,8 +184,11 @@ export default function FindClinicsPage() {
     router.replace({ pathname: '/find-clinics/', query }, undefined, { shallow: true, scroll: false });
   };
 
-  // Appointment requests are only open in live emirates (Dubai).
-  const requestsOpen = isLiveEmirate(emirate);
+  const clearFilters = () => {
+    setQ('');
+    setGeo({ status: 'idle' });
+    setParams({ emirate: '', area: '', specialty: '', reason: '', insurance: '', q: '', sort: '', near: '' });
+  };
   const reason = visitReasonBySlug(reasonSlug);
   const treatmentFilter = specialty ? [specialty] : reason ? reason.services : [];
   const geoCoords = geo.status === 'ready' ? { lat: geo.lat, lng: geo.lng } : undefined;
@@ -200,49 +202,58 @@ export default function FindClinicsPage() {
     staleTime: 60 * 60 * 1000,
   });
 
-  const { data: result, isLoading, isError } = useQuery({
+  const { data: result, isPending, isError, refetch } = useQuery({
     queryKey: ['find-clinics', emirate, area, treatmentFilter.join(','), insurance, debouncedQ, sort, geoCoords?.lat, geoCoords?.lng, limit],
-    queryFn: () => fetchClinics({ emirate, area, treatments: treatmentFilter, insurance, q: debouncedQ, sort, geo: geoCoords, limit }),
+    queryFn: () => fetchClinics({ area, treatments: treatmentFilter, insurance, q: debouncedQ, sort, geo: geoCoords, limit }),
     enabled: router.isReady,
     staleTime: 5 * 60 * 1000,
   });
   const clinics = result?.rows || [];
   const unverified = result?.unverified || [];
 
-  const emirateName = emirates.find((e) => e.slug === emirate)?.name;
-  const areaName = dubaiAreaBySlug(area)?.name;
+  const emirateName = 'Dubai';
+  const selectedArea = dubaiAreaBySlug(area);
+  const areaName = selectedArea?.name;
   const service = services.find((s) => s.slug === specialty);
   const heading = useMemo(() => {
-    const what = reason ? `Dentists for ${reason.label.toLowerCase()}` : service ? `${service.shortName} dentists` : 'Dentists';
+    const what = reason ? `Dentists for ${reason.label.toLowerCase()}` : service ? `Clinics for ${service.name.toLowerCase()}` : 'Dentists';
     if (geoCoords) return `${what} near you`;
     if (areaName) return `${what} in ${areaName}`;
-    return emirateName ? `${what} in ${emirateName}` : `${what} in the UAE`;
+    return `${what} in Dubai`;
   }, [reason, service, emirateName, areaName, geoCoords]);
 
-  const select = 'h-12 w-full rounded-full border border-black/10 bg-white px-4 text-sm';
+  const select = 'h-11 w-full rounded-xl border border-black/10 bg-white px-3 text-base sm:text-sm';
+  const fieldLabel = 'mb-1.5 block text-sm font-medium text-ink';
+  const hasFilters = Boolean(area || reasonSlug || specialty || insurance || q || geoCoords || wantsNear);
+  const guideHref = service && emirate && hasLocalGuide(service.slug, emirate)
+    ? urls.serviceEmirate(emirate, service.slug)
+    : service ? urls.service(service.slug) : null;
 
   return (
     <PageLayout>
       <SEOHead
-        title="Find a Dentist in Dubai: Search by Area, Treatment & Insurance"
+        title="Search Dubai Dentists by Area and Insurance"
         description="Search dentists in Dubai by area, reason for visit or insurance, compare Google ratings, and request an appointment online."
         canonical="/find-clinics/"
       />
 
       <section className="px-3 pt-4 lg:px-6">
-        <div className="mx-auto max-w-[1400px] rounded-[2rem] bg-tone-sky px-6 pb-8 pt-10 lg:px-14">
+        <div className="mx-auto max-w-[1400px] rounded-[2rem] border border-black/10 bg-tone-sky px-4 pb-7 pt-5 sm:px-7 lg:px-14">
           <div className="mx-auto max-w-6xl">
             <Crumbs items={[{ name: 'Home', path: '/' }, { name: 'Find a dentist', path: '/find-clinics/' }]} />
-            <h1 className="display text-[clamp(2.2rem,5.5vw,4.5rem)] text-ink">{heading}</h1>
+            <h1 className="text-[clamp(2rem,5.5vw,4.25rem)] font-bold leading-tight tracking-tight text-ink">{heading}</h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-700 sm:text-base">
+              Compare clinic locations and Google reviews. Confirm treatment, prices and insurance with the clinic before you visit.
+            </p>
 
-            <div className="mt-6 grid gap-2 rounded-[1.75rem] bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.1)] md:grid-cols-[1.2fr_1fr_1fr_auto]">
+            <section aria-label="Clinic search filters" className="mt-5 grid gap-3 rounded-2xl border border-black/10 bg-white p-3 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto] lg:items-end lg:p-4">
               <label>
-                <span className="sr-only">Reason for visit</span>
+                <span className={fieldLabel}>Reason or treatment</span>
                 <select value={reasonSlug || (specialty ? `t:${specialty}` : '')} onChange={(e) => {
                   const v = e.target.value;
                   if (v.startsWith('t:')) setParams({ specialty: v.slice(2), reason: '' });
                   else setParams({ reason: v, specialty: '' });
-                }} className={cn(select, 'border-0 bg-paper')}>
+                }} className={select}>
                   <option value="">Any reason or treatment</option>
                   <optgroup label="Reason for visit">
                     {visitReasons.map((r) => <option key={r.slug} value={r.slug}>{r.label}</option>)}
@@ -253,46 +264,42 @@ export default function FindClinicsPage() {
                 </select>
               </label>
               <label>
-                <span className="sr-only">Area</span>
-                <select value={emirate === 'dubai' ? area : `e:${emirate || 'all'}`} onChange={(e) => {
-                  const v = e.target.value;
-                  if (v.startsWith('e:')) setParams({ emirate: v.slice(2), area: '' });
-                  else setParams({ emirate: 'dubai', area: v });
-                }} className={cn(select, 'border-0 bg-paper')}>
+                <span className={fieldLabel}>Location</span>
+                <select value={area} onChange={(e) => {
+                  setParams({ emirate: '', area: e.target.value });
+                }} className={select}>
                   <option value="">All of Dubai</option>
                   {dubaiAreas.map((a) => <option key={a.slug} value={a.slug}>{a.name}</option>)}
-                  <optgroup label="Other emirates (coming soon)">
-                    {emirates.filter((e) => !isLiveEmirate(e.slug)).map((e) => <option key={e.slug} value={`e:${e.slug}`}>{e.name} (coming soon)</option>)}
-                    <option value="e:all">All emirates</option>
-                  </optgroup>
                 </select>
               </label>
               <label>
-                <span className="sr-only">Insurance</span>
-                <select value={insurance} onChange={(e) => setParams({ insurance: e.target.value })} className={cn(select, 'border-0 bg-paper')}>
+                <span className={fieldLabel}>Insurance</span>
+                <select value={insurance} onChange={(e) => setParams({ insurance: e.target.value })} className={select}>
                   <option value="">Any insurance or self-pay</option>
                   {insuranceOptions.map((i) => <option key={i.slug} value={i.slug}>{i.name}</option>)}
                 </select>
               </label>
-              <button type="button" onClick={locate} className="btn-ink h-12">
+              <button type="button" onClick={locate} disabled={geo.status === 'locating'} className="btn-ink h-11 disabled:opacity-70">
                 {geo.status === 'locating' ? <Loader2 className="h-4 w-4 animate-spin" /> : <LocateFixed className="h-4 w-4" />}
-                {geoCoords ? 'Update' : 'Near me'}
+                {geo.status === 'locating' ? 'Finding location' : geoCoords ? 'Update location' : 'Near me'}
               </button>
-            </div>
+            </section>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <label className="relative min-w-[220px] flex-1">
+              <label className="relative min-w-0 basis-full sm:flex-1">
                 <span className="sr-only">Search by clinic name</span>
                 <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Clinic name" className="h-10 w-full rounded-full border border-black/10 bg-white pl-10 pr-4 text-sm" />
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by clinic name" className="h-10 w-full rounded-full border border-black/10 bg-white pl-10 pr-4 text-base sm:text-sm" />
               </label>
               <label className="flex items-center gap-2 text-sm text-ink">
                 Sort
-                <select value={sort} onChange={(e) => setParams({ sort: e.target.value === 'rating' ? 'rating' : '' })} className="h-10 rounded-full border border-black/10 bg-white px-3 text-sm">
+                <select value={geoCoords ? 'distance' : sort} disabled={Boolean(geoCoords)} onChange={(e) => setParams({ sort: e.target.value === 'rating' ? 'rating' : '' })} className="h-10 rounded-full border border-black/10 bg-white px-3 text-sm">
+                  {geoCoords && <option value="distance">Nearest first</option>}
                   <option value="reviews">Most reviewed</option>
                   <option value="rating">Highest rated</option>
                 </select>
               </label>
+              {hasFilters && <button type="button" onClick={clearFilters} className="ml-auto px-2 py-2 text-sm font-semibold underline underline-offset-4">Clear filters</button>}
             </div>
 
             {reason && (
@@ -304,32 +311,40 @@ export default function FindClinicsPage() {
                 </p>
               </div>
             )}
-            {!requestsOpen && (
-              <p className="mt-4 rounded-2xl bg-ink p-4 text-sm text-white" role="status">
-                <strong className="text-tone-lemon">{emirateName ? `Coming soon to ${emirateName}.` : 'Outside Dubai, coming soon.'}</strong>{' '}
-                Online appointment requests are open for Dubai clinics only. You can still view listings and contact clinics directly.
-              </p>
-            )}
             {geo.status === 'error' && <p className="mt-3 text-sm text-ink/80" role="status">{geo.message}</p>}
             {geoCoords && (
               <p className="mt-3 flex items-center gap-2 text-sm text-ink/80" role="status">
-                <MapPin className="h-4 w-4" /> Sorted by distance. Your location stays in your browser.
-                <button type="button" onClick={() => setGeo({ status: 'idle' })} className="inline-flex items-center gap-1 font-semibold underline"><X className="h-3.5 w-3.5" /> Clear</button>
+                <MapPin className="h-4 w-4" /> Sorted by distance. Your location is used to find nearby clinics.
+                <button type="button" onClick={() => { setGeo({ status: 'idle' }); setParams({ near: '' }); }} className="inline-flex items-center gap-1 font-semibold underline"><X className="h-3.5 w-3.5" /> Clear</button>
               </p>
             )}
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-5 py-10">
-        {isLoading ? (
-          <div className="space-y-3">{Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-36 animate-pulse rounded-3xl bg-white" />)}</div>
+      <section aria-labelledby="results-heading" aria-busy={isPending} className="mx-auto max-w-6xl px-5 py-8">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="results-heading" className="text-2xl font-bold tracking-tight text-ink">Clinic listings</h2>
+          <p role="status" className="text-sm text-zinc-600">
+            {isPending ? 'Loading clinics' : isError ? 'Clinic search unavailable' : `${clinics.length} clinic${clinics.length === 1 ? '' : 's'} shown`}
+          </p>
+        </div>
+        {isPending ? (
+          <div aria-hidden="true" className="space-y-3">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-28 animate-pulse rounded-3xl bg-white" />)}</div>
         ) : isError ? (
-          <p className="rounded-3xl bg-white p-6 text-sm text-zinc-600">We could not load clinics right now. Please try again in a moment.</p>
+          <div className="rounded-3xl bg-white p-6 text-sm text-zinc-600">
+            <p>We could not load clinics right now.</p>
+            <button type="button" className="btn-ghost mt-3" onClick={() => { void refetch(); }}>Try again</button>
+          </div>
         ) : clinics.length === 0 ? (
           <div className="rounded-3xl bg-white p-8 text-center">
             <p className="font-semibold text-ink">No clinics match these filters.</p>
             <p className="mt-1 text-sm text-zinc-500">Try a nearby area, remove the insurance filter, or search all of Dubai.</p>
+            {selectedArea && (specialty || reasonSlug) && (
+              <button type="button" className="btn-ghost mt-4" onClick={() => setParams({ specialty: '', reason: '' })}>
+                Search {selectedArea.name} without a treatment filter
+              </button>
+            )}
           </div>
         ) : (
           <>
@@ -339,14 +354,14 @@ export default function FindClinicsPage() {
                 Ask the clinic when you request an appointment.
               </p>
             )}
-            <p className="mb-4 text-sm text-zinc-600">{clinics.length}{clinics.length >= limit ? '+' : ''} clinics</p>
             <ul className="space-y-3">
               {clinics.map((c) => {
                 const ins = (c.clinic_insurances || []).map((x) => x.insurance?.name).filter(Boolean) as string[];
-                const place = c.area?.name || c.city?.name || 'UAE';
+                const place = c.area?.name || c.city?.name || 'Dubai';
+                const canRequest = c.city?.state?.slug === 'dubai';
                 return (
-                  <li key={c.id} className="block-card grid gap-4 p-4 sm:grid-cols-[112px_1fr_auto] sm:items-center">
-                    <Link prefetch={false} href={`/clinic/${c.slug}/`} className="block size-28 overflow-hidden rounded-2xl bg-paper" tabIndex={-1} aria-hidden="true">
+                  <li key={c.id} className="block-card grid grid-cols-[48px_minmax(0,1fr)] gap-3 p-3 sm:grid-cols-[72px_minmax(0,1fr)] sm:p-4 lg:grid-cols-[96px_minmax(0,1fr)_auto] lg:items-center">
+                    <Link prefetch={false} href={`/clinic/${c.slug}/`} className="block size-12 overflow-hidden rounded-xl bg-paper sm:size-[72px] lg:size-24" tabIndex={-1} aria-hidden="true">
                       {liveImage(c.cover_image_url) ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={liveImage(c.cover_image_url)!} alt="" loading="lazy" width={112} height={112} className="h-full w-full object-cover" />
@@ -355,7 +370,7 @@ export default function FindClinicsPage() {
                       )}
                     </Link>
                     <div className="min-w-0">
-                      <Link prefetch={false} href={`/clinic/${c.slug}/`} className="text-lg font-semibold leading-snug text-ink hover:underline">{c.name}</Link>
+                      <h3 className="text-lg font-semibold leading-snug text-ink"><Link prefetch={false} href={`/clinic/${c.slug}/`} className="hover:underline">{c.name}</Link></h3>
                       <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-600">
                         <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /> {place}</span>
                         {c.distanceKm != null && <span className="font-medium text-ink">{c.distanceKm < 1 ? '<1' : c.distanceKm.toFixed(1)} km away</span>}
@@ -371,8 +386,8 @@ export default function FindClinicsPage() {
                         </p>
                       )}
                     </div>
-                    <div className="flex gap-2 sm:flex-col">
-                      {requestsOpen && (
+                    <div className="col-span-2 flex flex-wrap gap-2 sm:col-span-1 sm:col-start-2 lg:col-start-auto lg:flex-col">
+                      {canRequest && (
                         <button type="button" onClick={() => setRequestFor(c)} className="btn-ink flex-1 !py-2.5 text-sm"><CalendarCheck2 className="h-4 w-4" /> Request appointment</button>
                       )}
                       <Link prefetch={false} href={`/clinic/${c.slug}/`} className="btn-ghost flex-1 !py-2.5 text-sm">View profile</Link>
@@ -395,11 +410,11 @@ export default function FindClinicsPage() {
         </p>
 
         <div className="mt-8 flex flex-wrap gap-2">
-          {areaName && emirate === 'dubai' && <Link prefetch={false} href={`/dubai/${dubaiAreaBySlug(area)!.slug}/`} className="rounded-full bg-white px-4 py-2 text-sm font-medium ring-1 ring-black/10">Guide to dentists in {areaName}</Link>}
-          {service && <Link prefetch={false} href={urls.service(service.slug)} className="rounded-full bg-white px-4 py-2 text-sm font-medium ring-1 ring-black/10">Read the {service.name.toLowerCase()} guide</Link>}
+          {selectedArea && emirate === 'dubai' && <Link prefetch={false} href={urls.dubaiArea(selectedArea.slug)} className="rounded-full bg-white px-4 py-2 text-sm font-medium ring-1 ring-black/10">Guide to dentists in {areaName}</Link>}
+          {service && guideHref && <Link prefetch={false} href={guideHref} className="rounded-full bg-white px-4 py-2 text-sm font-medium ring-1 ring-black/10">Read the {service.name.toLowerCase()} guide</Link>}
           {emirateName && !areaName && <Link prefetch={false} href={urls.emirate(emirate)} className="rounded-full bg-white px-4 py-2 text-sm font-medium ring-1 ring-black/10">Guide to dentists in {emirateName}</Link>}
         </div>
-      </div>
+      </section>
 
       <Dialog open={!!requestFor} onOpenChange={(open) => !open && setRequestFor(null)}>
         <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto rounded-3xl">

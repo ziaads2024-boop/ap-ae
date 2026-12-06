@@ -4,7 +4,7 @@ import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { Crumbs, FaqList, JsonLd } from '@/components/guide/GuideBlocks';
 import { AppointmentRequest } from '@/components/booking/AppointmentRequest';
-import { canonicalTreatment, emirateBySlug, isLiveEmirate, serviceBySlug, SITE_URL, urls, formatAed, type Faq } from '@/content';
+import { canonicalTreatment, emirateBySlug, hasLocalGuide, isLiveEmirate, serviceBySlug, SITE_URL, urls, formatAed, type Faq } from '@/content';
 import { dubaiAreaBySlug } from '@/content/dubai';
 import { breadcrumbSchema, faqSchema } from '@/content/schema';
 import { cn } from '@/lib/utils';
@@ -76,20 +76,44 @@ export function ClinicProfile(props: ClinicProfileProps) {
   const inHealthcareCity = clinic.city?.slug === 'healthcare-city';
   const regulator = inHealthcareCity ? 'Dubai Healthcare City Authority' : emirate?.regulator.name;
   const path = `/clinic/${clinic.slug}/`;
-  const place = [clinic.area?.name || clinic.city?.name, clinic.emirate?.name].filter(Boolean).join(', ');
+  const areaName = clinic.area?.name || clinic.city?.name;
+  const emirateName = clinic.emirate?.name;
+  const place = [areaName === emirateName ? null : areaName, emirateName].filter(Boolean).join(', ');
+  const requestsOpen = isLiveEmirate(clinic.emirate?.slug);
+  const hasReviews = Boolean(clinic.rating && clinic.reviewCount) || googleReviews.length > 0 || internalReviews.length > 0;
+  const sections = [
+    clinic.description && { id: 'overview', label: 'Overview' },
+    treatments.length > 0 && { id: 'treatments', label: 'Treatments' },
+    { id: 'insurance', label: 'Insurance' },
+    dentists.length > 0 && { id: 'team', label: 'Dentists' },
+    (hours.length > 0 || clinic.address) && { id: 'visit', label: 'Hours and location' },
+    hasReviews && { id: 'reviews', label: 'Reviews' },
+  ];
+  const areaHref = area ? urls.dubaiArea(area.slug) : clinic.emirate ? urls.emirate(clinic.emirate.slug) : null;
   const crumbs = [
     { name: 'Home', path: '/' },
     ...(clinic.emirate ? [{ name: clinic.emirate.name, path: urls.emirate(clinic.emirate.slug) }] : []),
-    ...(clinic.city && clinic.emirate ? [{ name: clinic.city.name, path: `/${clinic.emirate.slug}/${clinic.city.slug}/` }] : []),
+    ...(area ? [{ name: area.name, path: urls.dubaiArea(area.slug) }] : []),
     { name: clinic.name, path },
   ];
   const faqs = [...props.faqs, ...dataFaqs(props)].slice(0, 8);
   const mapsHref = clinic.googleMapsUrl || (clinic.latitude && clinic.longitude ? `https://www.google.com/maps/search/?api=1&query=${clinic.latitude},${clinic.longitude}` : null);
   const whatsappHref = clinic.whatsapp ? `https://wa.me/${clinic.whatsapp.replace(/[^\d]/g, '')}` : null;
-  const title = fitTitle(`${clinic.name}${place ? ` – Dentist in ${place}` : ''}`, ': Reviews & Prices');
-  const description = clip(`${clinic.name}${place ? ` in ${place}` : ''}: ${treatments.length ? `${treatments.slice(0, 4).map((t) => t.name.toLowerCase()).join(', ')}` : 'dental care'}${insurances.length ? `, accepts ${insurances.slice(0, 3).map((i) => i.name).join(', ')}` : ''}. See hours, location and Google reviews, and request an appointment.`);
+  const titleLocation = [areaName, emirateName].find((name) => name && !clinic.name.toLowerCase().includes(name.toLowerCase()));
+  const title = fitTitle(clinic.name, titleLocation ? ` in ${titleLocation}` : '', 50);
+  const profileDetails = [
+    clinic.address && 'location',
+    hours.length > 0 && 'opening hours',
+    (Boolean(clinic.rating && clinic.reviewCount) || googleReviews.length > 0) && 'Google reviews',
+    treatments.some((treatment) => treatment.priceFrom) && 'clinic-listed prices',
+    insurances.length > 0 && 'listed insurers',
+  ].filter((detail): detail is string => Boolean(detail));
+  const details = new Intl.ListFormat('en-AE', { type: 'conjunction' }).format(profileDetails);
+  const profileName = `${clinic.name}${place ? ` in ${place}` : ''}`;
+  const listing = details ? `See ${details} for ${profileName}.` : `View the dental clinic listing for ${profileName}.`;
+  const description = clip(`${listing}${requestsOpen ? ' Request an appointment online.' : ''}`);
   const heroImage = clinic.coverImageUrl || images[0]?.url || null;
-  const avatar = clinic.logoUrl || heroImage || '';
+  const avatar = clinic.logoUrl;
 
   const dentistSchema = {
     '@context': 'https://schema.org',
@@ -116,7 +140,6 @@ export function ClinicProfile(props: ClinicProfileProps) {
           })),
         }
       : {}),
-    ...(insurances.length ? { paymentAccepted: insurances.map((i) => i.name).join(', ') } : {}),
     medicalSpecialty: 'https://schema.org/Dentistry',
     ...(treatments.length ? { availableService: treatments.slice(0, 20).map((t) => ({ '@type': 'MedicalProcedure', name: t.name })) } : {}),
     ...([clinic.website, clinic.googleMapsUrl].filter(Boolean).length ? { sameAs: [clinic.website, clinic.googleMapsUrl].filter(Boolean) } : {}),
@@ -124,7 +147,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
 
   return (
     <PageLayout>
-      <SEOHead title={title} description={description} canonical={path} ogImage={heroImage || undefined} />
+      <SEOHead title={title} description={description} canonical={path} noindex={!requestsOpen} ogImage={heroImage || undefined} />
       <JsonLd data={[dentistSchema, breadcrumbSchema(crumbs), faqSchema(faqs)]} />
 
       <div className="mx-auto max-w-6xl px-5 pt-6">
@@ -134,30 +157,30 @@ export function ClinicProfile(props: ClinicProfileProps) {
       {/* Header */}
       <section className="px-3 lg:px-6">
         <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] bg-white ring-1 ring-black/5">
-          <div className="grid gap-0 lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="p-6 lg:p-10">
+          <div className={cn('grid', heroImage && 'lg:grid-cols-[1.2fr_0.8fr]')}>
+            <div className="bg-tone-sky p-6 lg:p-10">
               <div className="flex items-start gap-4">
-                <div className="size-20 shrink-0 overflow-hidden rounded-2xl bg-paper ring-1 ring-black/5">
+                <div className="size-14 shrink-0 overflow-hidden rounded-2xl bg-white sm:size-20 ring-1 ring-black/5">
                   {avatar ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={avatar} alt={`${clinic.name} logo`} width={80} height={80} className="h-full w-full object-cover" />
+                    <img src={avatar} alt="" width={80} height={80} className="h-full w-full object-cover" />
                   ) : (
                     <div className="grid h-full w-full place-items-center text-3xl font-bold text-zinc-300">{clinic.name.charAt(0)}</div>
                   )}
                 </div>
                 <div className="min-w-0">
-                  <h1 className="text-2xl font-bold leading-tight tracking-tight text-ink md:text-4xl">{clinic.name}</h1>
-                  {place && <p className="mt-1 flex items-center gap-1.5 text-sm text-zinc-600"><MapPin className="h-4 w-4 shrink-0" /> {place}</p>}
+                  <h1 className="break-words text-3xl font-bold leading-tight tracking-tight text-ink lg:text-5xl">{clinic.name}</h1>
+                  {place && <p className="mt-1 flex items-center gap-1.5 text-sm text-zinc-600"><MapPin className="h-4 w-4 shrink-0" /> {areaHref ? <Link prefetch={false} href={areaHref} className="underline underline-offset-4">{place}</Link> : place}</p>}
                 </div>
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
                 {clinic.rating && clinic.reviewCount ? (
-                  <span className="flex items-center gap-2 rounded-full bg-paper px-3 py-1.5">
+                  <a href="#reviews" className="flex flex-wrap items-center gap-2 rounded-full bg-white px-3 py-1.5 hover:underline">
                     <Stars rating={clinic.rating} />
                     <strong>{clinic.rating.toFixed(1)}</strong>
                     <span className="text-zinc-500">{clinic.reviewCount.toLocaleString()} Google reviews</span>
-                  </span>
+                  </a>
                 ) : null}
                 {clinic.verified && (
                   <Link prefetch={false} href="/verification-policy/" className="flex items-center gap-1.5 rounded-full bg-tone-lime px-3 py-1.5 font-medium text-ink">
@@ -166,7 +189,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
                 )}
                 {regulator && (
                   <span className="flex items-center gap-1.5 rounded-full bg-tone-sky px-3 py-1.5 font-medium text-ink">
-                    <ShieldCheck className="h-4 w-4" /> Licensed by {regulator}
+                    <ShieldCheck className="h-4 w-4" /> Local regulator: {regulator}
                   </span>
                 )}
               </div>
@@ -177,30 +200,35 @@ export function ClinicProfile(props: ClinicProfileProps) {
               )}
 
               <div className="mt-6 flex flex-wrap gap-2">
-                {clinic.phone && <a href={`tel:${clinic.phone.replace(/\s/g, '')}`} className="btn-ink"><Phone className="h-4 w-4" /> Call</a>}
+                {requestsOpen && <a href="#request" className="btn-ink">Request appointment</a>}
+                {clinic.phone && <a href={`tel:${clinic.phone.replace(/\s/g, '')}`} className={requestsOpen ? 'btn-ghost' : 'btn-ink'}><Phone className="h-4 w-4" /> Call clinic</a>}
                 {whatsappHref && <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-ghost"><MessageCircle className="h-4 w-4" /> WhatsApp</a>}
                 {mapsHref && <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="btn-ghost"><Navigation className="h-4 w-4" /> Directions</a>}
                 {clinic.website && <a href={clinic.website} target="_blank" rel="noopener noreferrer nofollow" className="btn-ghost"><Globe className="h-4 w-4" /> Website</a>}
               </div>
             </div>
-            <div className="relative min-h-[240px] bg-tone-lemon">
-              {heroImage ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={heroImage} alt={`${clinic.name}`} className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
-              ) : (
-                <div className="absolute inset-0 grid place-items-center p-10 text-center">
-                  <p className="display text-5xl text-ink/80">{clinic.city?.name || 'Dentist'}</p>
-                </div>
-              )}
-            </div>
+            {heroImage && (
+              <div className="relative aspect-[2/1] bg-paper lg:aspect-auto lg:min-h-[18rem]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={heroImage} alt={`${clinic.name} clinic photo`} className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
+              </div>
+            )}
           </div>
         </div>
       </section>
 
+      <nav aria-label="Clinic profile sections" className="mx-auto mt-5 max-w-6xl px-5">
+        <ul className="flex flex-wrap gap-x-5 gap-y-3 rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm font-medium text-ink">
+          {sections.map((section) => section && (
+            <li key={section.id}><a href={`#${section.id}`} className="hover:underline">{section.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-10 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0 space-y-10">
           {clinic.description && (
-            <section>
+            <section id="overview" className="scroll-mt-28">
               <h2 className="display text-4xl text-ink">About the clinic</h2>
               <p className="mt-4 whitespace-pre-line text-[15px] leading-relaxed text-zinc-700">{clinic.description}</p>
               <p className="mt-2 text-xs text-zinc-500">Description provided by the clinic or taken from its public listing.</p>
@@ -208,14 +236,16 @@ export function ClinicProfile(props: ClinicProfileProps) {
           )}
 
           {treatments.length > 0 && (
-            <section>
+            <section id="treatments" className="scroll-mt-28">
               <h2 className="display text-4xl text-ink">Treatments</h2>
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                 {treatments.map((t) => {
                   const guide = serviceBySlug(canonicalTreatment(t.slug));
-                  const localHref = clinic.emirate && clinic.city ? `/${clinic.emirate.slug}/${clinic.city.slug}/${canonicalTreatment(t.slug)}/` : null;
+                  const localHref = guide && clinic.emirate && hasLocalGuide(guide.slug, clinic.emirate.slug)
+                    ? urls.serviceEmirate(clinic.emirate.slug, guide.slug)
+                    : null;
                   return (
-                    <li key={t.slug} className="flex items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white px-4 py-3">
+                    <li key={t.slug} className="flex flex-wrap items-start justify-between gap-2 rounded-2xl border border-black/10 bg-white px-4 py-3">
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold text-ink">{t.name}</span>
                         <span className="block text-xs text-zinc-500">
@@ -224,7 +254,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
                       </span>
                       <span className="flex shrink-0 gap-2 text-xs font-medium">
                         {guide && <Link prefetch={false} href={urls.service(guide.slug)} className="underline">Guide</Link>}
-                        {localHref && clinic.city && <Link prefetch={false} href={localHref} className="underline">More in {clinic.city.name}</Link>}
+                        {localHref && clinic.emirate && <Link prefetch={false} href={localHref} className="underline">In {clinic.emirate.name}</Link>}
                       </span>
                     </li>
                   );
@@ -233,15 +263,15 @@ export function ClinicProfile(props: ClinicProfileProps) {
             </section>
           )}
 
-          <section>
+          <section id="insurance" className="scroll-mt-28">
             <h2 className="display text-4xl text-ink">Insurance</h2>
             {insurances.length ? (
               <>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {insurances.map((i) => (
                     <li key={i.name}>
-                      {i.slug && clinic.emirate ? (
-                        <Link prefetch={false} href={`/insurance/${i.slug}/${clinic.emirate.slug}/`} className="inline-block rounded-full bg-tone-sky px-3 py-1.5 text-sm font-medium text-ink">{i.name}</Link>
+                      {i.slug && clinic.emirate?.slug === 'dubai' ? (
+                        <Link prefetch={false} href={`/insurance/${i.slug}/`} className="inline-block rounded-full bg-tone-sky px-3 py-1.5 text-sm font-medium text-ink">{i.name}</Link>
                       ) : (
                         <span className="inline-block rounded-full bg-tone-sky px-3 py-1.5 text-sm font-medium text-ink">{i.name}</span>
                       )}
@@ -256,7 +286,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
           </section>
 
           {dentists.length > 0 && (
-            <section>
+            <section id="team" className="scroll-mt-28">
               <h2 className="display text-4xl text-ink">Dentists</h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {dentists.map((d) => (
@@ -283,7 +313,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
           )}
 
           {(hours.length > 0 || clinic.address) && (
-            <section className="grid gap-4 md:grid-cols-2">
+            <section id="visit" aria-label="Hours and location" className="grid scroll-mt-28 gap-4 md:grid-cols-2">
               {hours.length > 0 && (
                 <div className="rounded-3xl border border-black/10 bg-white p-6">
                   <h2 className="flex items-center gap-2 text-lg font-semibold text-ink"><Clock className="h-5 w-5" /> Opening hours</h2>
@@ -291,7 +321,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
                     {hours.map((h) => (
                       <div key={h.day} className="flex justify-between gap-4">
                         <dt className="text-zinc-600">{DAYS[h.day]}</dt>
-                        <dd className="font-medium text-ink">{h.closed || !h.open ? 'Closed' : `${hhmm(h.open)} – ${hhmm(h.close)}`}</dd>
+                        <dd className="font-medium text-ink">{h.closed ? 'Closed' : h.open && h.close ? `${hhmm(h.open)} – ${hhmm(h.close)}` : 'Hours unavailable'}</dd>
                       </div>
                     ))}
                   </dl>
@@ -326,10 +356,13 @@ export function ClinicProfile(props: ClinicProfileProps) {
             </section>
           )}
 
-          <section>
+          <section id="reviews" className="scroll-mt-28">
             <h2 className="display text-4xl text-ink">Reviews</h2>
             {googleReviews.length === 0 && internalReviews.length === 0 ? (
-              <p className="mt-3 text-sm text-zinc-600">No reviews to show yet.</p>
+              <p className="mt-3 text-sm text-zinc-600">
+                Written reviews are currently unavailable on AppointPanda.{' '}
+                {clinic.googleMapsUrl && <a href={clinic.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">View the clinic on Google Maps</a>}
+              </p>
             ) : (
               <div className="mt-4 space-y-3">
                 {googleReviews.map((r) => (
@@ -379,7 +412,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
                   </li>
                 ))}
               </ul>
-              {clinic.emirate && <Link prefetch={false} href={`/${clinic.emirate.slug}/${clinic.city.slug}/`} className="mt-4 inline-block text-sm font-semibold text-ink underline">All dentists in {clinic.city.name}</Link>}
+              {areaHref && <Link prefetch={false} href={areaHref} className="mt-4 inline-block text-sm font-semibold text-ink underline">Browse dentists in {area?.name || clinic.emirate?.name}</Link>}
             </section>
           )}
         </div>
@@ -387,7 +420,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
         {/* Sticky request panel */}
         <aside id="request" className="min-w-0 scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-3xl border border-black/10 bg-white p-5 shadow-[0_20px_50px_rgba(0,0,0,0.06)]">
-            {!clinic.emirate || isLiveEmirate(clinic.emirate.slug) ? (
+            {requestsOpen ? (
               <AppointmentRequest clinicId={clinic.id} clinicName={clinic.name} clinicPhone={clinic.phone} clinicClaimed={clinic.claimed} compact />
             ) : (
               <div className="text-sm leading-relaxed text-zinc-700">
@@ -407,15 +440,15 @@ export function ClinicProfile(props: ClinicProfileProps) {
         </aside>
       </div>
       {/* Mobile action bar: the request form sits below the profile on small screens */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-black/10 bg-white/95 p-3 backdrop-blur lg:hidden">
-        {(!clinic.emirate || isLiveEmirate(clinic.emirate.slug)) && (
-          <a href="#request" className="btn-ink flex-1">Request appointment</a>
-        )}
-        {clinic.phone && (
-          <a href={`tel:${clinic.phone.replace(/\s/g, '')}`} className="btn-ghost flex-1"><Phone className="h-4 w-4" /> Call</a>
-        )}
-      </div>
-      <div className="h-20 lg:hidden" aria-hidden="true" />
+      {(requestsOpen || clinic.phone) && (
+        <>
+          <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-black/10 bg-white/95 p-3 backdrop-blur lg:hidden">
+            {requestsOpen && <a href="#request" className="btn-ink flex-1">Request appointment</a>}
+            {clinic.phone && <a href={`tel:${clinic.phone.replace(/\s/g, '')}`} className="btn-ghost flex-1"><Phone className="h-4 w-4" /> Call</a>}
+          </div>
+          <div className="h-20 lg:hidden" aria-hidden="true" />
+        </>
+      )}
     </PageLayout>
   );
 }

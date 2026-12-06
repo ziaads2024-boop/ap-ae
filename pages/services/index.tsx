@@ -25,8 +25,8 @@ export default function ServicesIndex() {
   return (
     <PageLayout>
       <SEOHead
-        title="Dental Treatments in the UAE: Guides, Costs & Clinics"
-        description="Plain-language guides to common dental treatments in the UAE, from cleaning and root canals to implants, aligners and veneers, with indicative AED costs and licensed clinics."
+        title="Dental Treatments in Dubai: Guides, Costs & Clinics"
+        description="Plain-language guides to common dental treatments for Dubai patients, from cleaning and root canals to implants, aligners and veneers, with indicative AED costs and licensed clinics."
         canonical={urls.services}
         ogImage={`${SITE_URL}${images.chairWhite.src}`}
       />

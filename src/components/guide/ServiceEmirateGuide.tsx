@@ -3,7 +3,7 @@ import { ArrowRight, LocateFixed } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import {
-  emirates, formatAed, hasLocalGuide, insuranceNote, services, urls,
+  hasLocalGuide, insuranceNote, services, urls,
   type EmirateContent, type ServiceContent, type ServiceEmirateContent, SITE_URL,
 } from '@/content';
 import { breadcrumbSchema, clinicListSchema, faqSchema, serviceEmiratePageSchema } from '@/content/schema';
@@ -12,12 +12,16 @@ import {
   type ClinicSummary,
 } from './GuideBlocks';
 import { CreditedImage } from './CreditedImage';
+import { ServiceGuideCosts, ServiceGuideNavigation } from './ServiceGuideDetails';
 import { imageForEmirate, imageForService } from '@/content/images';
+import { dubaiAreaBySlug } from '@/content/dubai';
+
+const dubaiAreaSlugs = ['dubai-marina', 'downtown-dubai', 'jumeirah', 'mirdif', 'healthcare-city'];
 
 export function serviceEmirateMeta(service: ServiceContent, emirate: EmirateContent) {
   return {
-    title: `${service.shortName} in ${emirate.name}: Costs, Clinics & Advice`,
-    description: `A local guide to ${service.name.toLowerCase()} in ${emirate.name}: ${emirate.regulator.short} licensing, insurance, indicative costs from ${formatAed(service.price.from)}, and licensed clinics near you.`,
+    title: `${service.name} in ${emirate.name}: Costs & Clinics`,
+    description: `Explore ${service.name.toLowerCase()} in ${emirate.name}. See indicative AED costs, what to check with your insurer, and how to compare local clinics.`,
   };
 }
 
@@ -32,10 +36,10 @@ export function ServiceEmirateGuide({
     { name: service.name, path },
   ];
   const faqs = [...local.faqs, emirate.faqs[0]].filter(Boolean);
-  const otherEmirates = emirates.filter((e) => e.slug !== emirate.slug && hasLocalGuide(service.slug, e.slug));
   const otherServices = services.filter((s) => s.slug !== service.slug && hasLocalGuide(s.slug, emirate.slug));
   const heroImage = imageForEmirate(emirate.slug);
   const treatmentImage = imageForService(service.slug);
+  const clinicSearch = `/find-clinics/?emirate=${emirate.slug}&specialty=${service.slug}`;
 
   return (
     <PageLayout>
@@ -53,29 +57,39 @@ export function ServiceEmirateGuide({
         tone={service.tone}
         crumbs={crumbs}
         label={`Local guide · ${emirate.name}`}
-        title={<>{service.shortName} in{' '}<br />{emirate.name}</>}
+        title={<>{service.name} in{' '}<br />{emirate.name}</>}
         answer={local.localNote[0]}
         image={heroImage}
-        badge={{ label: 'Licensed by', value: emirate.regulator.name }}
       >
-        <Link prefetch={false} href={`/find-clinics/?emirate=${emirate.slug}&specialty=${service.slug}`} className="btn-ink">
-          {service.shortName} clinics in {emirate.name} <ArrowRight className="h-4 w-4" />
+        <Link prefetch={false} href="#clinics" className="btn-ink">
+          Compare clinics <ArrowRight className="h-4 w-4" />
         </Link>
-        <Link prefetch={false} href={`/find-clinics/?emirate=${emirate.slug}&specialty=${service.slug}&near=me`} className="btn-ghost"><LocateFixed className="h-4 w-4" /> Near me</Link>
+        <Link prefetch={false} href={`${clinicSearch}&near=me`} className="btn-ghost"><LocateFixed className="h-4 w-4" /> Near me</Link>
       </GuideHero>
 
       <div className="mx-auto max-w-5xl px-5">
-        <section className="pt-10" aria-label="Key facts">
+        <ServiceGuideNavigation sections={[['clinics', 'Clinics'], ['cost', 'Costs'], ['insurance', 'Insurance'], ['process', 'What to expect'], ['faq', 'FAQs']]} />
+        <Section id="clinics" title={`Find clinics in ${emirate.name}`}>
+          <ClinicList
+            clinics={clinics}
+            emptyText={`This guide has no confirmed listings for ${service.name.toLowerCase()} in ${emirate.name}. Confirm availability directly with the clinic.`}
+            moreHref={clinicSearch}
+          />
+        </Section>
+
+        <ServiceGuideCosts service={service} />
+
+        <section aria-label="Planning your visit">
           <FactGrid
             facts={[
-              { label: 'Indicative cost (UAE)', value: `${formatAed(service.price.from)} – ${formatAed(service.price.to)}`, note: `${service.price.unit}. A guide only; ask for a written quote.` },
-              { label: `Licensing in ${emirate.name}`, value: emirate.regulator.name, note: emirate.regulator.checkLicence },
-              { label: 'Typical timeline', value: service.duration },
+              { label: `Licensing in ${emirate.name}`, value: emirate.regulator.name, note: emirate.regulator.note },
+              { label: 'Typical treatment timeline', value: service.duration },
+              { label: 'Recovery', value: service.recovery },
             ]}
           />
         </section>
 
-        <Section id="local" eyebrow={`${emirate.name} specifics`} title={`Getting ${service.shortName.toLowerCase()} in ${emirate.name}`}>
+        <Section id="local" eyebrow={`${emirate.name} specifics`} title={`What to know about ${service.name.toLowerCase()} in ${emirate.name}`}>
           <div className="prose-guide max-w-3xl">
             {local.localNote.slice(1).map((p) => <p key={p}>{p}</p>)}
             <p>{emirate.gettingThere}</p>
@@ -108,23 +122,30 @@ export function ServiceEmirateGuide({
           <BulletList items={service.questionsToAsk} tone={emirate.tone} />
         </Section>
 
-        <Section id="areas" eyebrow="Where to look" title={`Areas of ${emirate.name}`}>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {emirate.areas.slice(0, 4).map((a) => (
-              <div key={a.name} className="rounded-2xl border border-black/10 bg-white p-5">
-                <p className="font-semibold text-ink">{a.name}</p>
-                <p className="mt-1 text-sm leading-relaxed text-zinc-600">{a.note}</p>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="clinics" eyebrow="Clinics" title={`${service.shortName} clinics in ${emirate.name}`}>
-          <ClinicList
-            clinics={clinics}
-            emptyText={`Live listings for ${service.name.toLowerCase()} in ${emirate.name} are not available right now.`}
-            moreHref={`/find-clinics/?emirate=${emirate.slug}&specialty=${service.slug}`}
-          />
+        <Section id="areas" title={`Browse dentists by area in ${emirate.name}`}>
+          {emirate.slug === 'dubai' ? (
+            <>
+              <p className="mb-4 text-sm leading-relaxed text-zinc-600">Choose a neighbourhood, then ask the clinic whether it offers {service.name.toLowerCase()}.</p>
+              <ul className="flex flex-wrap gap-2">
+                {dubaiAreaSlugs.map(dubaiAreaBySlug).filter((area) => area !== undefined).map((area) => (
+                  <li key={area.slug}>
+                    <Link prefetch={false} href={urls.dubaiArea(area.slug)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/10 bg-white px-4 text-sm font-semibold text-ink hover:border-primary">
+                      {area.name} <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {emirate.areas.slice(0, 4).map((area) => (
+                <div key={area.name} className="rounded-2xl border border-ink/10 bg-white p-5">
+                  <h3 className="font-semibold text-ink">{area.name}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-zinc-600">{area.note}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </Section>
 
         <Section id="faq" eyebrow="FAQ" title="Common questions">
@@ -137,21 +158,6 @@ export function ServiceEmirateGuide({
           </Section>
         )}
 
-        {otherEmirates.length > 0 && (
-          <Section eyebrow="Other emirates" title={`${service.shortName} elsewhere in the UAE`}>
-            <div className="flex flex-wrap gap-2">
-              {otherEmirates.map((e) => (
-                <Link prefetch={false} key={e.slug} href={urls.serviceEmirate(e.slug, service.slug)} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink hover:border-ink">
-                  {service.shortName} in {e.name}
-                </Link>
-              ))}
-              <Link prefetch={false} href={urls.emirate(emirate.slug)} className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white">
-                All dentists in {emirate.name}
-              </Link>
-            </div>
-          </Section>
-        )}
-
         <div className="pb-6">
           <MedicalNote />
           <PageImageCredits images={[heroImage, treatmentImage, ...otherServices.map((s) => imageForService(s.slug))]} />
@@ -161,7 +167,7 @@ export function ServiceEmirateGuide({
       <GuideCta
         title={`Compare ${service.shortName.toLowerCase()} clinics in ${emirate.name}`}
         text="Shortlist two or three clinics, ask each for an itemised quote and compare what is included."
-        href={`/find-clinics/?emirate=${emirate.slug}&specialty=${service.slug}`}
+        href={clinicSearch}
         cta="Find a clinic"
       />
     </PageLayout>

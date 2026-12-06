@@ -35,9 +35,12 @@ export function PageLayout({
 }: PageLayoutProps) {
   return (
     <div className="relative min-h-screen bg-paper text-ink overflow-x-hidden" style={{ fontFamily: "'Instrument Sans', system-ui, -apple-system, sans-serif" }}>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white">
+        Skip to main content
+      </a>
       {!hideNavbar && <Navbar />}
       <ComingSoonBanner />
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1} className="scroll-mt-28">{children}</main>
       {!hideFooter && <Footer />}
     </div>
   );

@@ -10,6 +10,7 @@ import {
 } from './GuideBlocks';
 import { imageForEmirate, imageForService } from '@/content/images';
 import { dubaiAreas, DUBAI_AREA_GROUPS, visitReasons } from '@/content/dubai';
+import { DubaiGuideNav } from './DubaiGuideNav';
 
 export interface CityLink {
   name: string;
@@ -17,6 +18,8 @@ export interface CityLink {
 }
 
 export function EmirateGuide({ emirate, clinics, cities }: { emirate: EmirateContent; clinics: ClinicSummary[]; cities: CityLink[] }) {
+  const isDubai = emirate.slug === 'dubai';
+  const clinicSearch = `/find-clinics/?emirate=${emirate.slug}`;
   const path = urls.emirate(emirate.slug);
   const crumbs = [
     { name: 'Home', path: '/' },
@@ -44,34 +47,50 @@ export function EmirateGuide({ emirate, clinics, cities }: { emirate: EmirateCon
         tone={emirate.tone}
         crumbs={crumbs}
         label={`${emirate.nameAr} · ${emirate.regulator.short}`}
-        title={<>Dentists in{' '}<br />{emirate.name}</>}
+        title={`Dentists in ${emirate.name}`}
         answer={emirate.summary}
         image={heroImage}
         badge={{ label: 'Licensing', value: emirate.regulator.name }}
       >
-        <Link prefetch={false} href={`/find-clinics/?emirate=${emirate.slug}`} className="btn-ink">Browse clinics in {emirate.name} <ArrowRight className="h-4 w-4" /></Link>
-        <Link prefetch={false} href={`/find-clinics/?emirate=${emirate.slug}&near=me`} className="btn-ghost"><LocateFixed className="h-4 w-4" /> Near me</Link>
+        <Link prefetch={false} href={clinicSearch} className="btn-ink">Browse clinics in {emirate.name} <ArrowRight className="h-4 w-4" /></Link>
+        <Link prefetch={false} href={`${clinicSearch}&near=me`} className="btn-ghost"><LocateFixed className="h-4 w-4" /> Near me</Link>
       </GuideHero>
 
       <div className="mx-auto max-w-5xl px-5">
+        <DubaiGuideNav sections={[
+          { id: 'clinics', label: 'Dental clinics' },
+          { id: isDubai ? 'dubai-areas' : 'areas', label: 'Browse areas' },
+          ...(localGuides.length ? [{ id: 'treatments', label: 'Treatment guides' }] : []),
+          { id: 'licensing', label: 'Licensing' },
+          { id: 'insurance', label: 'Insurance' },
+          { id: 'faq', label: 'Questions' },
+        ]} />
         <Section id="overview" eyebrow="Overview" title={`Finding a dentist in ${emirate.name}`}>
           <div className="prose-guide max-w-3xl">
             {emirate.intro.map((p) => <p key={p}>{p}</p>)}
           </div>
         </Section>
 
-        {emirate.slug === 'dubai' && (
+        <Section id="clinics" title={`Dental clinics in ${emirate.name}`}>
+          <ClinicList
+            clinics={clinics}
+            emptyText={`Live listings for ${emirate.name} are not available right now.`}
+            moreHref={clinicSearch}
+          />
+        </Section>
+
+        {isDubai && (
           <>
             <Section id="dubai-areas" eyebrow="Dubai areas" title="Find a dentist by area">
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {DUBAI_AREA_GROUPS.map((group) => (
-                  <div key={group}>
-                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">{group}</h3>
+                  <div key={group} className="rounded-2xl border border-black/10 bg-white p-4">
+                    <h3 className="mb-3 px-2 text-base font-semibold text-ink">{group}</h3>
                     <ul className="space-y-1.5">
                       {dubaiAreas.filter((a) => a.group === group).map((a) => (
                         <li key={a.slug}>
-                          <Link prefetch={false} href={urls.dubaiArea(a.slug)} className="group flex items-center justify-between rounded-xl bg-white px-4 py-2.5 text-sm font-medium text-ink ring-1 ring-black/5 hover:ring-ink">
-                            {a.name} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                          <Link prefetch={false} href={urls.dubaiArea(a.slug)} className="group flex min-h-11 items-center justify-between gap-3 rounded-xl bg-paper px-3 py-2 text-sm font-medium text-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                            {a.name} <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
                           </Link>
                         </li>
                       ))}
@@ -126,7 +145,7 @@ export function EmirateGuide({ emirate, clinics, cities }: { emirate: EmirateCon
           <div className="mt-4 flex gap-3 rounded-2xl bg-tone-sand p-5 text-[15px] leading-relaxed text-ink">
             <Car className="mt-0.5 h-5 w-5 shrink-0" /> {emirate.gettingThere}
           </div>
-          {cities.length > 0 && emirate.slug !== 'dubai' && (
+          {cities.length > 0 && !isDubai && (
             <div className="mt-6">
               <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-500">Browse by area</h3>
               <div className="flex flex-wrap gap-2">
@@ -144,7 +163,7 @@ export function EmirateGuide({ emirate, clinics, cities }: { emirate: EmirateCon
           <Section id="treatments" eyebrow="Local treatment guides" title={`Treatments in ${emirate.name}`}>
             <LinkTiles
               columns={4}
-              links={localGuides.map((s) => ({ href: urls.serviceEmirate(emirate.slug, s.slug), title: `${s.shortName} in ${emirate.name}`, tone: s.tone, image: imageForService(s.slug) }))}
+              links={localGuides.map((s) => ({ href: urls.serviceEmirate(emirate.slug, s.slug), title: `${s.name} in ${emirate.name}`, tone: s.tone, image: imageForService(s.slug) }))}
             />
             {otherServices.length > 0 && (
               <p className="mt-4 text-sm text-zinc-600">
@@ -171,14 +190,6 @@ export function EmirateGuide({ emirate, clinics, cities }: { emirate: EmirateCon
           </ol>
         </Section>
 
-        <Section id="clinics" eyebrow="Clinics" title={`Dental clinics in ${emirate.name}`}>
-          <ClinicList
-            clinics={clinics}
-            emptyText={`Live listings for ${emirate.name} are not available right now.`}
-            moreHref={`/find-clinics/?emirate=${emirate.slug}`}
-          />
-        </Section>
-
         <Section id="faq" eyebrow="FAQ" title="Common questions">
           <FaqList faqs={emirate.faqs} />
         </Section>
@@ -195,7 +206,7 @@ export function EmirateGuide({ emirate, clinics, cities }: { emirate: EmirateCon
       <GuideCta
         title={`Find your dentist in ${emirate.name}`}
         text="Filter by area, treatment and insurance, then contact the clinic directly."
-        href={`/find-clinics/?emirate=${emirate.slug}`}
+        href={clinicSearch}
         cta="Browse clinics"
       />
     </PageLayout>
