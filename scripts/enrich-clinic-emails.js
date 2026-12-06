@@ -126,7 +126,20 @@ function contactLinks(html, base) {
   return out.slice(0, 2);
 }
 
+const STOP = new Set(['dubai', 'dental', 'clinic', 'clinics', 'center', 'centre', 'medical', 'info', 'contact', 'care', 'health', 'gmail', 'hotmail', 'yahoo', 'outlook']);
+/** True when `local` contains a 5+ letter run that also appears in `ref` (ignoring generic words). */
+function sharesWord(local, ref) {
+  const a = local.toLowerCase().replace(/[^a-z]/g, '');
+  const b = ref.toLowerCase().replace(/[^a-z]/g, '');
+  for (let i = 0; i + 5 <= a.length; i++) {
+    const piece = a.slice(i, i + 5);
+    if (b.includes(piece) && ![...STOP].some((w) => w.includes(piece))) return true;
+  }
+  return false;
+}
+
 async function enrich(clinic) {
+  const clinicName = clinic.name || '';
   let start;
   try {
     start = new URL(/^https?:\/\//i.test(clinic.website) ? clinic.website : `https://${clinic.website}`);
@@ -158,7 +171,9 @@ async function enrich(clinic) {
   const label = (d) => rootDomain(d).split('.')[0].replace(/[^a-z0-9]/g, '');
   const related = (e) => {
     const d = e.split('@')[1];
-    if (FREE_MAIL.test(d)) return true;
+    // A free-mail inbox must name the clinic or the site (pearlywhitedubai@gmail.com
+    // on pearlywhitedentalclinic.com), not a person or another business.
+    if (FREE_MAIL.test(d)) return sharesWord(e.split('@')[0], `${label(site)} ${clinicName}`);
     const a = label(d); const b = label(site);
     return a.length >= 4 && (b.includes(a) || a.includes(b));
   };
