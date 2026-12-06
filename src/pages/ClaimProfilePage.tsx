@@ -6,7 +6,6 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { Section } from "@/components/layout/Section";
 import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/seo/SEOHead";
@@ -390,22 +389,31 @@ const ClaimProfilePage = () => {
         subtitle="Verify ownership of your clinic or practice to unlock management features."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "For clinics", href: "/for-clinics/" }, { label: "Claim profile" }]}
         tone="blush"
-      />
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="segmented" aria-hidden="true">
+            <span className={step === "search" ? "is-active" : ""}>Find</span>
+            <span className={step === "choose-method" || step === "select-email" || step === "otp-verify" || step === "manual-form" ? "is-active" : ""}>Verify</span>
+            <span className={step === "success" || step === "submitted" ? "is-active" : ""}>Manage</span>
+          </span>
+          <Link href="/list-your-practice/" className="btn-ghost">Not listed yet? List your clinic</Link>
+        </div>
+      </PageHero>
 
-      <Section size="md" className="!bg-transparent">
-        <div className="grid lg:grid-cols-5 gap-8">
+      <section className="px-3 pb-16 lg:px-6 lg:pb-24">
+        <div className="glass-card mx-auto grid max-w-[1320px] gap-2.5 p-2.5 md:gap-3 md:p-3 lg:grid-cols-5">
           {/* Left - Main Content (3 cols) */}
           <div className="lg:col-span-3">
             {step === "search" && (
-              <div className="block-card-static p-6 md:p-8">
-                <h2 className="text-xl font-bold mb-5">Find Your Profile</h2>
+              <div className="h-full rounded-[22px] border border-navy-100 bg-white p-6 md:p-8">
+                <h2 className="text-[1.75rem] font-normal tracking-[-0.035em] text-ink mb-5">Find Your Profile</h2>
 
                 {/* Search Type Toggle */}
                 <div className="flex gap-2 mb-5">
                   <Button
                     variant={searchType === "clinic" ? "default" : "outline"}
                     onClick={() => setSearchType("clinic")}
-                    className="rounded-xl font-bold flex-1"
+                    className="rounded-full font-semibold min-h-11 flex-1"
                     size="sm"
                   >
                     <Building2 className="h-4 w-4 mr-2" />
@@ -414,7 +422,7 @@ const ClaimProfilePage = () => {
                   <Button
                     variant={searchType === "dentist" ? "default" : "outline"}
                     onClick={() => setSearchType("dentist")}
-                    className="rounded-xl font-bold flex-1"
+                    className="rounded-full font-semibold min-h-11 flex-1"
                     size="sm"
                   >
                     <User className="h-4 w-4 mr-2" />
@@ -424,18 +432,18 @@ const ClaimProfilePage = () => {
 
                 {/* Search Input */}
                 <div className="relative mb-5">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-zinc-600" />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-navy-700" />
                   <Input
                     placeholder={`Search by ${searchType} name...`}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-12 h-12 rounded-xl"
+                    className="pl-12 h-12 rounded-full border-navy-100"
                   />
                 </div>
 
                 {/* Search Results */}
                 {searching && (
-                  <div className="text-center py-6 text-zinc-600">
+                  <div className="text-center py-6 text-navy-700">
                     <Loader2 className="h-5 w-5 animate-spin mx-auto mb-2" />
                     Searching...
                   </div>
@@ -443,19 +451,19 @@ const ClaimProfilePage = () => {
 
                 {searchResults && searchResults.length > 0 && (
                   <div className="space-y-2 mb-5">
-                    <p className="text-sm text-zinc-600 font-medium">
+                    <p className="text-sm text-navy-700 font-medium">
                       {searchResults.length} results found
                     </p>
                     {searchResults.map((result: any) => (
                       <button
                         key={result.id}
                         onClick={() => handleSelectClinic(result)}
-                        className="w-full p-4 rounded-xl bg-paper hover:bg-zinc-100 transition-colors text-left group"
+                        className="w-full p-4 rounded-[18px] bg-mist hover:bg-navy-100 transition-colors text-left group"
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex-1 min-w-0">
-                            <p className="font-bold truncate">{result.name}</p>
-                            <p className="text-sm text-zinc-600 truncate">
+                            <p className="font-semibold text-ink truncate">{result.name}</p>
+                            <p className="text-sm text-navy-700 truncate">
                               {result.address || result.title || ""}
                             </p>
                             {result.website && (
@@ -468,7 +476,7 @@ const ClaimProfilePage = () => {
                           {result.claim_status === "claimed" ? (
                             <Badge variant="secondary" className="rounded-full ml-2">Claimed</Badge>
                           ) : (
-                            <Badge className="bg-paper text-ink rounded-full ml-2">Available</Badge>
+                            <Badge className="bg-mist text-ink rounded-full ml-2">Available</Badge>
                           )}
                         </div>
                       </button>
@@ -478,8 +486,8 @@ const ClaimProfilePage = () => {
 
                 {searchQuery.length >= 2 && searchResults?.length === 0 && !searching && (
                   <div className="text-center py-6">
-                    <p className="text-zinc-600 mb-4">No profiles found matching your search.</p>
-                    <Button asChild variant="outline" className="rounded-xl font-bold" size="sm">
+                    <p className="text-navy-700 mb-4">No profiles found matching your search.</p>
+                    <Button asChild variant="outline" className="rounded-full font-semibold min-h-11" size="sm">
                       <Link href="/list-your-practice/">
                         List Your Practice Instead
                         <ArrowRight className="ml-2 h-4 w-4" />
@@ -489,12 +497,12 @@ const ClaimProfilePage = () => {
                 )}
 
                 {/* Not Found CTA */}
-                <div className="mt-6 p-5 rounded-xl bg-paper border border-black/10">
-                  <h3 className="font-bold mb-1">Can't find your profile?</h3>
-                  <p className="text-sm text-zinc-600 mb-3">
+                <div className="mt-6 p-5 rounded-[18px] bg-mist border border-navy-100">
+                  <h3 className="font-semibold text-ink mb-1">Can't find your profile?</h3>
+                  <p className="text-sm text-navy-700 mb-3">
                     If your clinic isn't listed yet, you can add it for free.
                   </p>
-                  <Button asChild variant="outline" className="rounded-xl font-bold border-ink text-ink hover:bg-ink hover:text-white" size="sm">
+                  <Button asChild variant="outline" className="rounded-full font-semibold min-h-11 border-ink text-ink hover:bg-ink hover:text-white" size="sm">
                     <Link href="/list-your-practice/">
                       List Your Practice
                       <ArrowRight className="ml-2 h-4 w-4" />
@@ -506,19 +514,19 @@ const ClaimProfilePage = () => {
 
             {/* Choose Verification Method */}
             {step === "choose-method" && selectedClinic && (
-              <div className="block-card-static p-6 md:p-8">
+              <div className="h-full rounded-[22px] border border-navy-100 bg-white p-6 md:p-8">
                 <button
                   onClick={handleBack}
-                  className="text-sm text-zinc-600 hover:text-foreground mb-4 flex items-center gap-1"
+                  className="chip mb-4"
                 >
                   ← Back to search
                 </button>
 
-                <div className="flex items-start gap-4 mb-6 p-4 rounded-xl bg-paper">
+                <div className="flex items-start gap-4 mb-6 p-4 rounded-[18px] bg-mist">
                   <Building2 className="h-10 w-10 text-ink flex-shrink-0" />
                   <div>
-                    <h3 className="font-bold">{selectedClinic.name}</h3>
-                    <p className="text-sm text-zinc-600">{selectedClinic.address}</p>
+                    <h3 className="font-semibold text-ink">{selectedClinic.name}</h3>
+                    <p className="text-sm text-navy-700">{selectedClinic.address}</p>
                     {clinicDomain && (
                       <p className="text-xs text-ink flex items-center gap-1 mt-1">
                         <Globe className="h-3 w-3" />
@@ -528,8 +536,8 @@ const ClaimProfilePage = () => {
                   </div>
                 </div>
 
-                <h2 className="text-xl font-bold mb-2">How would you like to verify?</h2>
-                <p className="text-sm text-zinc-600 mb-5">
+                <h2 className="text-[1.75rem] font-normal tracking-[-0.035em] text-ink mb-2">How would you like to verify?</h2>
+                <p className="text-sm text-navy-700 mb-5">
                   Choose a method to prove you own this business.
                 </p>
 
@@ -538,18 +546,18 @@ const ClaimProfilePage = () => {
                   <button
                     onClick={() => handleChooseMethod("otp")}
                     disabled={!clinicDomain && !hasClaimEmails}
-                    className={`w-full p-5 rounded-xl border-2 transition-all text-left group ${(clinicDomain || hasClaimEmails)
-                      ? "border-border hover:border-ink"
-                      : "border-border/50 opacity-60 cursor-not-allowed"
+                    className={`w-full p-5 rounded-[18px] border-2 transition-all text-left group ${(clinicDomain || hasClaimEmails)
+                      ? "border-navy-100 hover:border-ink"
+                      : "border-navy-100/50 opacity-60 cursor-not-allowed"
                       }`}
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-paper flex items-center justify-center flex-shrink-0">
+                      <div className="w-12 h-12 rounded-full border-navy-100 bg-mist flex items-center justify-center flex-shrink-0">
                         <Mail className="h-6 w-6 text-ink" />
                       </div>
                       <div className="flex-1">
-                        <h3 className="font-bold mb-1">Verify via Email</h3>
-                        <p className="text-sm text-zinc-600 mb-2">
+                        <h3 className="font-semibold text-ink mb-1">Verify via Email</h3>
+                        <p className="text-sm text-navy-700 mb-2">
                           {hasClaimEmails
                             ? `We have ${claimEmails.length} email${claimEmails.length > 1 ? 's' : ''} on file for this clinic.`
                             : clinicDomain
@@ -582,38 +590,38 @@ const ClaimProfilePage = () => {
                         )}
                       </div>
                       {(clinicDomain || hasClaimEmails) && (
-                        <ArrowRight className="h-5 w-5 text-zinc-600 group-hover:text-ink transition-colors flex-shrink-0" />
+                        <ArrowRight className="h-5 w-5 text-navy-700 group-hover:text-ink transition-colors flex-shrink-0" />
                       )}
                     </div>
                   </button>
 
                   {/* Divider */}
-                  <div className="flex items-center gap-3 text-zinc-600 text-sm">
-                    <div className="flex-1 h-px bg-border" />
+                  <div className="flex items-center gap-3 text-navy-700 text-sm">
+                    <div className="flex-1 h-px bg-navy-100" />
                     <span>or</span>
-                    <div className="flex-1 h-px bg-border" />
+                    <div className="flex-1 h-px bg-navy-100" />
                   </div>
 
                   {/* Manual Review Option */}
                   <button
                     onClick={() => handleChooseMethod("manual")}
-                    className="w-full p-5 rounded-xl border-2 border-border hover:border-ink transition-all text-left group"
+                    className="w-full p-5 rounded-[18px] border-2 border-navy-100 hover:border-ink transition-all text-left group"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-paper flex items-center justify-center flex-shrink-0">
+                      <div className="w-12 h-12 rounded-full border-navy-100 bg-mist flex items-center justify-center flex-shrink-0">
                         <FileText className="h-6 w-6 text-ink" />
                       </div>
                       <div className="flex-1">
-                        <h3 className="font-bold mb-1">Don't Have Access?</h3>
-                        <p className="text-sm text-zinc-600 mb-2">
+                        <h3 className="font-semibold text-ink mb-1">Don't Have Access?</h3>
+                        <p className="text-sm text-navy-700 mb-2">
                           Request a manual review. Submit your details and our team will contact you to verify ownership.
                         </p>
-                        <div className="flex items-center gap-2 text-xs text-zinc-600">
+                        <div className="flex items-center gap-2 text-xs text-navy-700">
                           <Clock className="h-3 w-3" />
                           <span>Usually reviewed within 24-48 hours</span>
                         </div>
                       </div>
-                      <ArrowRight className="h-5 w-5 text-zinc-600 group-hover:text-ink transition-colors flex-shrink-0" />
+                      <ArrowRight className="h-5 w-5 text-navy-700 group-hover:text-ink transition-colors flex-shrink-0" />
                     </div>
                   </button>
                 </div>
@@ -622,24 +630,24 @@ const ClaimProfilePage = () => {
 
             {/* Email Selection Step */}
             {step === "select-email" && selectedClinic && (
-              <div className="block-card-static p-6 md:p-8">
+              <div className="h-full rounded-[22px] border border-navy-100 bg-white p-6 md:p-8">
                 <button
                   onClick={handleBack}
-                  className="text-sm text-zinc-600 hover:text-foreground mb-4 flex items-center gap-1"
+                  className="chip mb-4"
                 >
                   ← Back
                 </button>
 
-                <div className="flex items-start gap-4 mb-6 p-4 rounded-xl bg-paper">
+                <div className="flex items-start gap-4 mb-6 p-4 rounded-[18px] bg-mist">
                   <Building2 className="h-8 w-8 text-ink flex-shrink-0" />
                   <div>
-                    <h3 className="font-bold">{selectedClinic.name}</h3>
-                    <p className="text-sm text-zinc-600">{selectedClinic.address}</p>
+                    <h3 className="font-semibold text-ink">{selectedClinic.name}</h3>
+                    <p className="text-sm text-navy-700">{selectedClinic.address}</p>
                   </div>
                 </div>
 
-                <h2 className="text-xl font-bold mb-2">Select Verification Email</h2>
-                <p className="text-sm text-zinc-600 mb-5">
+                <h2 className="text-[1.75rem] font-normal tracking-[-0.035em] text-ink mb-2">Select Verification Email</h2>
+                <p className="text-sm text-navy-700 mb-5">
                   Choose an email address to receive your verification code. You can use any of the emails we have on file for this clinic.
                 </p>
 
@@ -649,17 +657,17 @@ const ClaimProfilePage = () => {
                     <button
                       key={i}
                       onClick={() => handleSelectEmailSource("claim_email", email)}
-                      className="w-full p-4 rounded-xl border-2 border-border hover:border-ink transition-all text-left group"
+                      className="w-full p-4 rounded-[18px] border-2 border-navy-100 hover:border-ink transition-all text-left group"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-paper flex items-center justify-center flex-shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0">
                           <Mail className="h-5 w-5 text-ink" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="font-medium truncate">{email}</p>
-                          <p className="text-xs text-zinc-600">Verified business email</p>
+                          <p className="text-xs text-navy-700">Verified business email</p>
                         </div>
-                        <ArrowRight className="h-4 w-4 text-zinc-600 group-hover:text-ink transition-colors" />
+                        <ArrowRight className="h-4 w-4 text-navy-700 group-hover:text-ink transition-colors" />
                       </div>
                     </button>
                   ))}
@@ -667,15 +675,15 @@ const ClaimProfilePage = () => {
                   {/* Website domain option if available */}
                   {clinicDomain && (
                     <>
-                      <div className="flex items-center gap-3 text-zinc-600 text-sm">
-                        <div className="flex-1 h-px bg-border" />
+                      <div className="flex items-center gap-3 text-navy-700 text-sm">
+                        <div className="flex-1 h-px bg-navy-100" />
                         <span>or use website domain</span>
-                        <div className="flex-1 h-px bg-border" />
+                        <div className="flex-1 h-px bg-navy-100" />
                       </div>
 
                       <button
                         onClick={() => handleSelectEmailSource("domain")}
-                        className="w-full p-4 rounded-xl border-2 border-border hover:border-ink transition-all text-left group"
+                        className="w-full p-4 rounded-[18px] border-2 border-navy-100 hover:border-ink transition-all text-left group"
                       >
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0">
@@ -683,9 +691,9 @@ const ClaimProfilePage = () => {
                           </div>
                           <div className="flex-1">
                             <p className="font-medium">Use any @{clinicDomain} email</p>
-                            <p className="text-xs text-zinc-600">Enter your custom email address</p>
+                            <p className="text-xs text-navy-700">Enter your custom email address</p>
                           </div>
-                          <ArrowRight className="h-4 w-4 text-zinc-600 group-hover:text-ink transition-colors" />
+                          <ArrowRight className="h-4 w-4 text-navy-700 group-hover:text-ink transition-colors" />
                         </div>
                       </button>
                     </>
@@ -694,7 +702,7 @@ const ClaimProfilePage = () => {
 
                 <button
                   onClick={() => setStep("manual-form")}
-                  className="w-full mt-5 text-sm text-zinc-600 hover:text-foreground underline"
+                  className="w-full mt-5 text-sm text-navy-700 hover:text-ink underline"
                 >
                   Don't have access to any of these? Request manual review
                 </button>
@@ -703,18 +711,18 @@ const ClaimProfilePage = () => {
 
             {/* OTP Verification */}
             {step === "otp-verify" && selectedClinic && (
-              <div className="block-card-static p-6 md:p-8">
+              <div className="h-full rounded-[22px] border border-navy-100 bg-white p-6 md:p-8">
                 <button
                   onClick={handleBack}
-                  className="text-sm text-zinc-600 hover:text-foreground mb-4 flex items-center gap-1"
+                  className="chip mb-4"
                 >
                   ← Back
                 </button>
 
-                <div className="flex items-start gap-4 mb-6 p-4 rounded-xl bg-paper">
+                <div className="flex items-start gap-4 mb-6 p-4 rounded-[18px] bg-mist">
                   <Building2 className="h-8 w-8 text-ink flex-shrink-0" />
                   <div>
-                    <h3 className="font-bold">{selectedClinic.name}</h3>
+                    <h3 className="font-semibold text-ink">{selectedClinic.name}</h3>
                     {emailSource === "claim_email" && selectedClaimEmail ? (
                       <p className="text-xs text-ink">{selectedClaimEmail}</p>
                     ) : (
@@ -723,8 +731,8 @@ const ClaimProfilePage = () => {
                   </div>
                 </div>
 
-                <h2 className="text-xl font-bold mb-2">Email Verification</h2>
-                <p className="text-sm text-zinc-600 mb-5">
+                <h2 className="text-[1.75rem] font-normal tracking-[-0.035em] text-ink mb-2">Email Verification</h2>
+                <p className="text-sm text-navy-700 mb-5">
                   {emailSource === "claim_email" && selectedClaimEmail
                     ? `We'll send a verification code to ${selectedClaimEmail}.`
                     : "Enter any email address associated with your website domain to receive a verification code."
@@ -732,10 +740,10 @@ const ClaimProfilePage = () => {
                 </p>
 
                 {!user ? (
-                  <div className="text-center py-6 bg-paper rounded-xl">
-                    <User className="h-10 w-10 mx-auto mb-3 text-zinc-600" />
-                    <p className="text-zinc-600 mb-4">Please sign in to continue</p>
-                    <Button asChild className="rounded-xl font-bold">
+                  <div className="text-center py-6 bg-mist rounded-[18px]">
+                    <User className="h-10 w-10 mx-auto mb-3 text-navy-700" />
+                    <p className="text-navy-700 mb-4">Please sign in to continue</p>
+                    <Button asChild className="rounded-full font-semibold min-h-11">
                       <Link href="/auth?redirect=/claim-profile">Sign In to Continue</Link>
                     </Button>
                   </div>
@@ -744,7 +752,7 @@ const ClaimProfilePage = () => {
                     {/* Show email input for domain-based verification */}
                     {emailSource === "domain" && clinicDomain && (
                       <div className="mb-5">
-                        <Label htmlFor="emailPrefix" className="font-bold">Your Email at {clinicDomain}</Label>
+                        <Label htmlFor="emailPrefix" className="font-semibold text-ink">Your Email at {clinicDomain}</Label>
                         <div className="flex mt-2">
                           <Input
                             id="emailPrefix"
@@ -752,15 +760,15 @@ const ClaimProfilePage = () => {
                             placeholder="info"
                             value={emailPrefix}
                             onChange={(e) => setEmailPrefix(e.target.value.replace(/[^a-zA-Z0-9._-]/g, ''))}
-                            className="h-11 rounded-l-xl rounded-r-none border-r-0"
+                            className="h-12 rounded-l-full rounded-r-none border-r-0 border-navy-100"
                           />
-                          <div className="h-11 px-4 bg-paper border border-l-0 rounded-r-xl flex items-center text-sm text-zinc-600 font-medium">
+                          <div className="h-12 px-4 bg-mist border border-navy-100 border-l-0 rounded-r-full flex items-center text-sm text-navy-700 font-medium">
                             @{clinicDomain}
                           </div>
                         </div>
                         {fullBusinessEmail && (
-                          <p className="text-xs text-zinc-600 mt-2">
-                            Code will be sent to: <span className="text-foreground font-medium">{fullBusinessEmail}</span>
+                          <p className="text-xs text-navy-700 mt-2">
+                            Code will be sent to: <span className="text-ink font-medium">{fullBusinessEmail}</span>
                           </p>
                         )}
                       </div>
@@ -768,7 +776,7 @@ const ClaimProfilePage = () => {
 
                     {/* Show selected claim email */}
                     {emailSource === "claim_email" && selectedClaimEmail && (
-                      <div className="mb-5 p-4 rounded-xl bg-paper border border-black/10">
+                      <div className="mb-5 p-4 rounded-[18px] bg-mist border border-navy-100">
                         <p className="text-sm font-medium">Verification email:</p>
                         <p className="text-lg font-bold text-ink">{selectedClaimEmail}</p>
                       </div>
@@ -776,7 +784,7 @@ const ClaimProfilePage = () => {
 
                     <Button
                       onClick={handleSendVerification}
-                      className="w-full rounded-xl font-bold mb-5"
+                      className="w-full rounded-full font-semibold min-h-11 mb-5"
                       disabled={isSendingOtp || (emailSource === "domain" && !emailPrefix)}
                     >
                       {isSendingOtp ? (
@@ -795,20 +803,20 @@ const ClaimProfilePage = () => {
                     </Button>
 
                     {otpSent && (
-                      <div className="space-y-4 p-4 rounded-xl bg-paper border border-black/10">
-                        <Label htmlFor="code" className="font-bold">Enter 6-digit code:</Label>
+                      <div className="space-y-4 p-4 rounded-[18px] bg-mist border border-navy-100">
+                        <Label htmlFor="code" className="font-semibold text-ink">Enter 6-digit code:</Label>
                         <Input
                           id="code"
                           placeholder="000000"
                           value={verificationCode}
                           onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                          className="h-12 rounded-xl text-center text-2xl tracking-widest"
+                          className="h-12 rounded-full border-navy-100 text-center text-2xl tracking-widest"
                           maxLength={6}
                         />
                         <Button
                           onClick={handleVerify}
                           disabled={verificationCode.length !== 6 || isVerifying}
-                          className="w-full rounded-xl font-bold"
+                          className="w-full rounded-full font-semibold min-h-11"
                         >
                           {isVerifying ? (
                             <>
@@ -827,7 +835,7 @@ const ClaimProfilePage = () => {
 
                     <button
                       onClick={() => setStep("manual-form")}
-                      className="w-full mt-4 text-sm text-zinc-600 hover:text-foreground underline"
+                      className="w-full mt-4 text-sm text-navy-700 hover:text-ink underline"
                     >
                       Don't have access to website email? Request manual review
                     </button>
@@ -838,74 +846,74 @@ const ClaimProfilePage = () => {
 
             {/* Manual Review Form */}
             {step === "manual-form" && selectedClinic && (
-              <div className="block-card-static p-6 md:p-8">
+              <div className="h-full rounded-[22px] border border-navy-100 bg-white p-6 md:p-8">
                 <button
                   onClick={handleBack}
-                  className="text-sm text-zinc-600 hover:text-foreground mb-4 flex items-center gap-1"
+                  className="chip mb-4"
                 >
                   ← Back
                 </button>
 
-                <div className="flex items-start gap-4 mb-6 p-4 rounded-xl bg-paper">
+                <div className="flex items-start gap-4 mb-6 p-4 rounded-[18px] bg-mist">
                   <Building2 className="h-8 w-8 text-ink flex-shrink-0" />
                   <div>
-                    <h3 className="font-bold">{selectedClinic.name}</h3>
+                    <h3 className="font-semibold text-ink">{selectedClinic.name}</h3>
                     <Badge variant="outline" className="text-xs mt-1">Manual Review</Badge>
                   </div>
                 </div>
 
-                <h2 className="text-xl font-bold mb-2">Request Manual Review</h2>
-                <p className="text-sm text-zinc-600 mb-5">
+                <h2 className="text-[1.75rem] font-normal tracking-[-0.035em] text-ink mb-2">Request Manual Review</h2>
+                <p className="text-sm text-navy-700 mb-5">
                   Submit your details and our team will contact you to verify your ownership.
                 </p>
 
                 {!user ? (
-                  <div className="text-center py-6 bg-paper rounded-xl">
-                    <User className="h-10 w-10 mx-auto mb-3 text-zinc-600" />
-                    <p className="text-zinc-600 mb-4">Please sign in to submit a request</p>
-                    <Button asChild className="rounded-xl font-bold">
+                  <div className="text-center py-6 bg-mist rounded-[18px]">
+                    <User className="h-10 w-10 mx-auto mb-3 text-navy-700" />
+                    <p className="text-navy-700 mb-4">Please sign in to submit a request</p>
+                    <Button asChild className="rounded-full font-semibold min-h-11">
                       <Link href="/auth?redirect=/claim-profile">Sign In to Continue</Link>
                     </Button>
                   </div>
                 ) : (
                   <div className="space-y-4">
                     <div>
-                      <Label htmlFor="name" className="font-bold">Your Full Name *</Label>
+                      <Label htmlFor="name" className="font-semibold text-ink">Your Full Name *</Label>
                       <Input
                         id="name"
                         placeholder="Dr. John Smith"
                         value={manualForm.name}
                         onChange={(e) => setManualForm(prev => ({ ...prev, name: e.target.value }))}
-                        className="mt-2 h-11 rounded-xl"
+                        className="mt-2 h-12 rounded-full border-navy-100"
                       />
                     </div>
 
                     <div>
-                      <Label htmlFor="email" className="font-bold">Your Email Address *</Label>
+                      <Label htmlFor="email" className="font-semibold text-ink">Your Email Address *</Label>
                       <Input
                         id="email"
                         type="email"
                         placeholder="doctor@email.com"
                         value={manualForm.email}
                         onChange={(e) => setManualForm(prev => ({ ...prev, email: e.target.value }))}
-                        className="mt-2 h-11 rounded-xl"
+                        className="mt-2 h-12 rounded-full border-navy-100"
                       />
                     </div>
 
                     <div>
-                      <Label htmlFor="phone" className="font-bold">Your Phone Number *</Label>
+                      <Label htmlFor="phone" className="font-semibold text-ink">Your Phone Number *</Label>
                       <Input
                         id="phone"
                         type="tel"
                         placeholder="+971 50 123 4567"
                         value={manualForm.phone}
                         onChange={(e) => setManualForm(prev => ({ ...prev, phone: e.target.value }))}
-                        className="mt-2 h-11 rounded-xl"
+                        className="mt-2 h-12 rounded-full border-navy-100"
                       />
                     </div>
 
                     <div>
-                      <Label htmlFor="address" className="font-bold flex items-center gap-2">
+                      <Label htmlFor="address" className="font-semibold text-ink flex items-center gap-2">
                         <MapPin className="h-4 w-4" />
                         Business Address
                       </Label>
@@ -914,25 +922,25 @@ const ClaimProfilePage = () => {
                         placeholder="123 Main St, City, State"
                         value={manualForm.address}
                         onChange={(e) => setManualForm(prev => ({ ...prev, address: e.target.value }))}
-                        className="mt-2 h-11 rounded-xl"
+                        className="mt-2 h-12 rounded-full border-navy-100"
                       />
                     </div>
 
                     <div>
-                      <Label htmlFor="notes" className="font-bold">Additional Notes (Optional)</Label>
+                      <Label htmlFor="notes" className="font-semibold text-ink">Additional Notes (Optional)</Label>
                       <Textarea
                         id="notes"
                         placeholder="Any information to help verify your ownership..."
                         value={manualForm.notes}
                         onChange={(e) => setManualForm(prev => ({ ...prev, notes: e.target.value }))}
-                        className="mt-2 rounded-xl min-h-[80px]"
+                        className="mt-2 rounded-[18px] border-navy-100 min-h-[80px]"
                       />
                     </div>
 
                     <Button
                       onClick={handleManualSubmit}
                       disabled={isSubmitting || !manualForm.name || !manualForm.email || !manualForm.phone}
-                      className="w-full rounded-xl font-bold h-11"
+                      className="w-full rounded-full font-semibold min-h-11 h-11"
                     >
                       {isSubmitting ? (
                         <>
@@ -949,7 +957,7 @@ const ClaimProfilePage = () => {
                   </div>
                 )}
 
-                <div className="mt-5 p-4 rounded-xl bg-paper border border-black/10">
+                <div className="mt-5 p-4 rounded-[18px] bg-mist border border-navy-100">
                   <p className="text-sm text-ink dark:text-ink">
                     <strong>What happens next?</strong> Our team will review your request and contact you within 24-48 hours.
                   </p>
@@ -959,19 +967,19 @@ const ClaimProfilePage = () => {
 
             {/* Success - OTP Verified */}
             {step === "success" && (
-              <div className="block-card-static p-8 text-center">
-                <div className="w-16 h-16 rounded-full bg-paper flex items-center justify-center mx-auto mb-5">
+              <div className="h-full rounded-[22px] border border-navy-100 bg-white p-8 text-center">
+                <div className="w-16 h-16 rounded-full bg-mist flex items-center justify-center mx-auto mb-5">
                   <CheckCircle className="h-8 w-8 text-ink" />
                 </div>
-                <h2 className="text-2xl font-bold mb-2">Profile Claimed!</h2>
-                <p className="text-zinc-600 mb-6">
+                <h2 className="text-[2rem] font-light tracking-[-0.045em] text-ink mb-2">Profile Claimed!</h2>
+                <p className="text-navy-700 mb-6">
                   You can now manage your profile from the dashboard.
                 </p>
                 <div className="flex flex-col gap-3">
-                  <Button asChild className="rounded-xl font-bold">
+                  <Button asChild className="rounded-full font-semibold min-h-11">
                     <Link href="/dashboard/?tab=my-dashboard">Go to Dashboard</Link>
                   </Button>
-                  <Button asChild variant="outline" className="rounded-xl font-bold">
+                  <Button asChild variant="outline" className="rounded-full font-semibold min-h-11">
                     <Link href={`/clinic/${selectedClinic?.slug}/`}>View Your Profile</Link>
                   </Button>
                 </div>
@@ -980,19 +988,19 @@ const ClaimProfilePage = () => {
 
             {/* Success - Manual Review Submitted */}
             {step === "submitted" && (
-              <div className="block-card-static p-8 text-center">
-                <div className="w-16 h-16 rounded-full bg-paper flex items-center justify-center mx-auto mb-5">
+              <div className="h-full rounded-[22px] border border-navy-100 bg-white p-8 text-center">
+                <div className="w-16 h-16 rounded-full bg-mist flex items-center justify-center mx-auto mb-5">
                   <Clock className="h-8 w-8 text-ink" />
                 </div>
-                <h2 className="text-2xl font-bold mb-2">Request Submitted!</h2>
-                <p className="text-zinc-600 mb-6">
+                <h2 className="text-[2rem] font-light tracking-[-0.045em] text-ink mb-2">Request Submitted!</h2>
+                <p className="text-navy-700 mb-6">
                   Your claim for <strong>{selectedClinic?.name}</strong> is under review. We'll contact you within 24-48 hours.
                 </p>
                 <div className="flex flex-col gap-3">
-                  <Button asChild className="rounded-xl font-bold">
+                  <Button asChild className="rounded-full font-semibold min-h-11">
                     <Link href="/">Return Home</Link>
                   </Button>
-                  <Button asChild variant="outline" className="rounded-xl font-bold">
+                  <Button asChild variant="outline" className="rounded-full font-semibold min-h-11">
                     <Link href={`/clinic/${selectedClinic?.slug}`}>View Clinic Profile</Link>
                   </Button>
                 </div>
@@ -1003,31 +1011,33 @@ const ClaimProfilePage = () => {
           {/* Right - Benefits (2 cols) */}
           <div className="lg:col-span-2">
             <div className="sticky top-24">
-              <h2 className="text-lg font-bold mb-4">Why Claim Your Profile?</h2>
-              <div className="space-y-3">
+              <div className="rounded-[22px] border border-navy-100 bg-white p-6">
+              <h2 className="module-label !text-ink mb-4"><span className="dot" aria-hidden="true" />Why Claim Your Profile?</h2>
+              <div className="space-y-2.5">
                 {benefits.map((benefit, i) => (
-                  <div key={i} className="block-card-static p-4 flex gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-paper flex items-center justify-center flex-shrink-0">
-                      <benefit.icon className="h-5 w-5 text-ink" />
+                  <div key={i} className="rounded-[18px] bg-mist p-4 flex gap-3">
+                    <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+                      <benefit.icon className="h-[18px] w-[18px] text-ink" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-sm">{benefit.title}</h3>
-                      <p className="text-xs text-zinc-600">{benefit.description}</p>
+                      <h3 className="font-semibold text-[15px] text-ink">{benefit.title}</h3>
+                      <p className="text-sm text-navy-700">{benefit.description}</p>
                     </div>
                   </div>
                 ))}
               </div>
+              </div>
 
               {/* What claiming means */}
-              <div className="mt-5 p-4 rounded-xl bg-paper text-xs leading-relaxed text-zinc-600">
-                <h3 className="font-bold text-sm mb-2 text-foreground">What claiming does</h3>
+              <div className="feature-card mt-2.5 p-6 text-sm leading-relaxed text-ink md:mt-3">
+                <h3 className="text-xl font-normal tracking-[-0.03em] mb-2 text-ink">What claiming does</h3>
                 You confirm you can receive a code at the clinic&apos;s listed email or phone, then you can edit the profile and see appointment requests.
-                Claiming is free. See our <a href="/verification-policy/" className="underline">verification policy</a> for what the verified label means.
+                Claiming is free. See our <a href="/verification-policy/" className="font-semibold underline underline-offset-2">verification policy</a> for what the verified label means.
               </div>
             </div>
           </div>
         </div>
-      </Section>
+      </section>
     </PageLayout>
   );
 };

@@ -185,10 +185,10 @@ const AppointmentManagePage = () => {
       <PageLayout>
         <div className="min-h-[60vh] flex items-center justify-center">
           <div className="text-center">
-            <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 animate-pulse">
-              <CalendarIcon className="h-8 w-8 text-primary" />
+            <div className="w-16 h-16 rounded-full bg-white shadow-card flex items-center justify-center mx-auto mb-4 animate-pulse motion-reduce:animate-none">
+              <CalendarIcon className="h-7 w-7 text-ink" aria-hidden="true" />
             </div>
-            <p className="text-muted-foreground">Loading appointment details...</p>
+            <p className="text-navy-700" role="status">Loading appointment details...</p>
           </div>
         </div>
       </PageLayout>
@@ -199,12 +199,12 @@ const AppointmentManagePage = () => {
     return (
       <PageLayout>
         <div className="min-h-[60vh] flex items-center justify-center">
-          <div className="text-center max-w-md mx-auto px-4">
-            <div className="w-20 h-20 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-6">
-              <AlertTriangle className="h-10 w-10 text-destructive" />
+          <div className="glass-card text-center max-w-md mx-4 p-8">
+            <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-6">
+              <AlertTriangle className="h-8 w-8 text-destructive" aria-hidden="true" />
             </div>
-            <h1 className="text-2xl font-bold text-foreground mb-3">Appointment Not Found</h1>
-            <p className="text-muted-foreground">
+            <h1 className="text-[2.25rem] font-light leading-tight tracking-[-0.045em] text-ink mb-3">Appointment Not Found</h1>
+            <p className="text-navy-700">
               This link may have expired or the appointment doesn't exist. Please contact the clinic directly if you need assistance.
             </p>
           </div>
@@ -231,176 +231,170 @@ const AppointmentManagePage = () => {
 
   return (
     <PageLayout>
-      <div className="min-h-[70vh] py-12">
-        <div className="container max-w-2xl mx-auto px-4">
+      <section className="px-3 pt-6 pb-16 lg:px-6 lg:pt-10 lg:pb-24">
+        <div className="mx-auto max-w-[1080px]">
+          {/* Header */}
+          <div className="px-2 lg:px-3">
+            <span className="chip-label">Manage your booking details</span>
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
+              <h1 className="text-[clamp(2.6rem,6.4vw,5rem)] font-light leading-[1.0] tracking-[-0.05em] text-ink lg:font-extralight">Your Appointment</h1>
+              {/* Status Badge */}
+              <div className={cn("inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2", currentStatus.bg, currentStatus.color)}>
+                {currentStatus.icon}
+                <span className="font-semibold">{currentStatus.label}</span>
+              </div>
+            </div>
+            <p className="mt-4 text-lg text-navy-800">Manage your booking details</p>
+          </div>
+
           {/* Success State After Action */}
           {actionCompleted && (
-            <div className="text-center mb-8">
+            <div className={cn(
+              "mt-8 flex items-start gap-4 rounded-[24px] border p-5 md:p-6",
+              actionCompleted === "cancelled" ? "border-destructive/20 bg-white" : "border-emerald-200 bg-white"
+            )} role="status">
               <div className={cn(
-                "w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6",
+                "grid size-12 shrink-0 place-items-center rounded-full",
                 actionCompleted === "cancelled" ? "bg-destructive/10" : "bg-emerald-100"
               )}>
                 {actionCompleted === "cancelled" ? (
-                  <XCircle className="h-10 w-10 text-destructive" />
+                  <XCircle className="h-6 w-6 text-destructive" aria-hidden="true" />
                 ) : (
-                  <RefreshCw className="h-10 w-10 text-emerald-600" />
+                  <RefreshCw className="h-6 w-6 text-emerald-700" aria-hidden="true" />
                 )}
               </div>
-              <h2 className="text-2xl font-bold text-foreground mb-2">
-                {actionCompleted === "cancelled" ? "Appointment Cancelled" : "Appointment Rescheduled"}
-              </h2>
-              <p className="text-muted-foreground">
-                {actionCompleted === "cancelled"
-                  ? "Your appointment has been successfully cancelled."
-                  : "Your new appointment request has been sent. The clinic will confirm your time."}
-              </p>
+              <div>
+                <h2 className="text-2xl font-normal tracking-[-0.03em] text-ink">
+                  {actionCompleted === "cancelled" ? "Appointment Cancelled" : "Appointment Rescheduled"}
+                </h2>
+                <p className="mt-1 text-navy-700">
+                  {actionCompleted === "cancelled"
+                    ? "Your appointment has been successfully cancelled."
+                    : "Your new appointment request has been sent. The clinic will confirm your time."}
+                </p>
+              </div>
             </div>
           )}
 
           {/* Main Card */}
-          <div className="bg-card border border-border rounded-3xl overflow-hidden shadow-lg">
-            {/* Header */}
-            <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent p-6 border-b border-border">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
-                  <CalendarIcon className="h-7 w-7 text-primary" />
-                </div>
-                <div>
-                  <h1 className="text-2xl font-bold text-foreground">Your Appointment</h1>
-                  <p className="text-muted-foreground">Manage your booking details</p>
-                </div>
-              </div>
-              
-              {/* Status Badge */}
-              <div className={cn("inline-flex items-center gap-2 px-4 py-2 rounded-full border", currentStatus.bg, currentStatus.color)}>
-                {currentStatus.icon}
-                <span className="font-bold">{currentStatus.label}</span>
-              </div>
-            </div>
-
+          <div className="glass-card mt-8 p-2.5 md:p-3">
             {/* Appointment Details */}
-            <div className="p-6 space-y-6">
+            <div className="grid gap-2.5 md:grid-cols-2 md:gap-3">
               {/* Date & Time */}
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="bg-muted/50 rounded-2xl p-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <CalendarIcon className="h-5 w-5 text-primary" />
-                    <span className="text-sm font-medium text-muted-foreground">Date</span>
-                  </div>
-                  <p className="text-lg font-bold text-foreground">
-                    {appointmentDate ? format(parseISO(appointmentDate), "EEEE, MMMM d, yyyy") : "Not set"}
-                  </p>
+              <div className="feature-card !rounded-[22px] p-5 md:p-6">
+                <div className="flex items-center gap-2 text-[13px] font-medium text-ink/80">
+                  <span className="grid size-8 place-items-center rounded-full bg-white/70 text-ink" aria-hidden="true"><CalendarIcon className="h-4 w-4" /></span>
+                  Date
                 </div>
-                <div className="bg-muted/50 rounded-2xl p-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Clock className="h-5 w-5 text-primary" />
-                    <span className="text-sm font-medium text-muted-foreground">Time</span>
-                  </div>
-                  <p className="text-lg font-bold text-foreground">
-                    {appointmentTime || "Not set"}
-                  </p>
+                <p className="mt-4 text-[1.75rem] font-light leading-tight tracking-[-0.04em] text-ink">
+                  {appointmentDate ? format(parseISO(appointmentDate), "EEEE, MMMM d, yyyy") : "Not set"}
+                </p>
+              </div>
+              <div className="rounded-[22px] border border-navy-100 bg-white p-5 md:p-6">
+                <div className="flex items-center gap-2 text-[13px] font-medium text-navy-700">
+                  <span className="grid size-8 place-items-center rounded-full bg-mist text-ink" aria-hidden="true"><Clock className="h-4 w-4" /></span>
+                  Time
                 </div>
+                <p className="mt-4 text-[1.75rem] font-light leading-tight tracking-[-0.04em] text-ink">
+                  {appointmentTime || "Not set"}
+                </p>
               </div>
 
               {/* Clinic Info */}
               {appointment.clinic && (
-                <div className="bg-muted/50 rounded-2xl p-4">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Building2 className="h-5 w-5 text-primary" />
-                    <span className="text-sm font-medium text-muted-foreground">Clinic</span>
+                <div className="rounded-[22px] border border-navy-100 bg-white p-5 md:p-6">
+                  <div className="flex items-center gap-2 text-[13px] font-medium text-navy-700">
+                    <span className="grid size-8 place-items-center rounded-full bg-mist text-ink" aria-hidden="true"><Building2 className="h-4 w-4" /></span>
+                    Clinic
                   </div>
-                  <p className="text-lg font-bold text-foreground mb-2">{appointment.clinic.name}</p>
+                  <p className="mt-3 text-lg font-semibold text-ink">{appointment.clinic.name}</p>
                   {appointment.clinic.address && (
-                    <div className="flex items-start gap-2 text-muted-foreground">
-                      <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
+                    <div className="mt-2 flex items-start gap-2 text-navy-700">
+                      <MapPin className="h-4 w-4 mt-0.5 shrink-0" aria-hidden="true" />
                       <span className="text-sm">{appointment.clinic.address}</span>
                     </div>
                   )}
                   {appointment.clinic.phone && (
-                    <div className="flex items-center gap-2 text-muted-foreground mt-2">
-                      <Phone className="h-4 w-4" />
-                      <a href={`tel:${appointment.clinic.phone}`} className="text-sm hover:text-primary transition-colors">
-                        {appointment.clinic.phone}
-                      </a>
-                    </div>
+                    <a href={`tel:${appointment.clinic.phone}`} className="chip mt-3">
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                      {appointment.clinic.phone}
+                    </a>
                   )}
                 </div>
               )}
 
               {/* Treatment */}
               {appointment.treatment && (
-                <div className="bg-muted/50 rounded-2xl p-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Stethoscope className="h-5 w-5 text-primary" />
-                    <span className="text-sm font-medium text-muted-foreground">Service</span>
+                <div className="rounded-[22px] border border-navy-100 bg-white p-5 md:p-6">
+                  <div className="flex items-center gap-2 text-[13px] font-medium text-navy-700">
+                    <span className="grid size-8 place-items-center rounded-full bg-mist text-ink" aria-hidden="true"><Stethoscope className="h-4 w-4" /></span>
+                    Service
                   </div>
-                  <p className="text-lg font-bold text-foreground">{appointment.treatment.name}</p>
+                  <p className="mt-3 text-lg font-semibold text-ink">{appointment.treatment.name}</p>
                 </div>
               )}
 
               {/* Patient Info */}
-              <div className="bg-muted/50 rounded-2xl p-4">
-                <div className="flex items-center gap-3 mb-3">
-                  <User className="h-5 w-5 text-primary" />
-                  <span className="text-sm font-medium text-muted-foreground">Patient Details</span>
+              <div className="rounded-[22px] border border-navy-100 bg-white p-5 md:col-span-2 md:p-6">
+                <div className="flex items-center gap-2 text-[13px] font-medium text-navy-700">
+                  <span className="grid size-8 place-items-center rounded-full bg-mist text-ink" aria-hidden="true"><User className="h-4 w-4" /></span>
+                  Patient Details
                 </div>
-                <p className="font-bold text-foreground mb-2">{appointment.patient_name}</p>
-                <div className="space-y-1 text-sm text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Phone className="h-4 w-4" />
+                <p className="mt-3 font-semibold text-ink">{appointment.patient_name}</p>
+                <div className="mt-2 flex flex-wrap gap-2 text-sm text-navy-700">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-mist px-3 py-1.5">
+                    <Phone className="h-4 w-4" aria-hidden="true" />
                     <span>{appointment.patient_phone}</span>
-                  </div>
+                  </span>
                   {appointment.patient_email && (
-                    <div className="flex items-center gap-2">
-                      <Mail className="h-4 w-4" />
+                    <span className="inline-flex items-center gap-2 rounded-full bg-mist px-3 py-1.5">
+                      <Mail className="h-4 w-4" aria-hidden="true" />
                       <span>{appointment.patient_email}</span>
-                    </div>
+                    </span>
                   )}
                 </div>
               </div>
-
-              {/* Action Buttons */}
-              {(isCancellable || isReschedulable) && !actionCompleted && (
-                <div className="pt-4 border-t border-border">
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    {isReschedulable && (
-                      <Button
-                        variant="outline"
-                        size="lg"
-                        className="flex-1 rounded-2xl font-bold h-14"
-                        onClick={() => setShowRescheduleDialog(true)}
-                      >
-                        <RefreshCw className="h-5 w-5 mr-2" />
-                        Reschedule
-                      </Button>
-                    )}
-                    {isCancellable && (
-                      <Button
-                        variant="outline"
-                        size="lg"
-                        className="flex-1 rounded-2xl font-bold h-14 border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
-                        onClick={() => setShowCancelDialog(true)}
-                      >
-                        <XCircle className="h-5 w-5 mr-2" />
-                        Cancel Appointment
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              )}
             </div>
+
+            {/* Action Buttons */}
+            {(isCancellable || isReschedulable) && !actionCompleted && (
+              <div className="mt-2.5 rounded-[22px] border border-navy-100 bg-white p-4 md:mt-3">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  {isReschedulable && (
+                    <button
+                      type="button"
+                      className="btn-ink flex-1"
+                      onClick={() => setShowRescheduleDialog(true)}
+                    >
+                      <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                      Reschedule
+                    </button>
+                  )}
+                  {isCancellable && (
+                    <button
+                      type="button"
+                      className="btn-ghost flex-1 !border-destructive/30 !text-destructive hover:!bg-destructive/5"
+                      onClick={() => setShowCancelDialog(true)}
+                    >
+                      <XCircle className="h-4 w-4" aria-hidden="true" />
+                      Cancel Appointment
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Cancel Dialog */}
       <Dialog open={showCancelDialog} onOpenChange={setShowCancelDialog}>
-        <DialogContent className="sm:max-w-md rounded-3xl">
+        <DialogContent className="sm:max-w-md rounded-[28px] border-navy-100">
           <DialogHeader>
             <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-4">
               <XCircle className="h-8 w-8 text-destructive" />
             </div>
-            <DialogTitle className="text-center text-xl">Cancel Appointment?</DialogTitle>
+            <DialogTitle className="text-center text-2xl font-normal tracking-[-0.03em]">Cancel Appointment?</DialogTitle>
             <DialogDescription className="text-center">
               Are you sure you want to cancel this appointment? This action cannot be undone.
             </DialogDescription>
@@ -408,7 +402,7 @@ const AppointmentManagePage = () => {
           <DialogFooter className="flex-col sm:flex-row gap-3 pt-4">
             <Button
               variant="outline"
-              className="flex-1 rounded-xl"
+              className="flex-1 min-h-11 rounded-full"
               onClick={() => setShowCancelDialog(false)}
               disabled={isProcessing}
             >
@@ -416,7 +410,7 @@ const AppointmentManagePage = () => {
             </Button>
             <Button
               variant="destructive"
-              className="flex-1 rounded-xl"
+              className="flex-1 min-h-11 rounded-full"
               onClick={handleCancel}
               disabled={isProcessing}
             >
@@ -428,12 +422,12 @@ const AppointmentManagePage = () => {
 
       {/* Reschedule Dialog */}
       <Dialog open={showRescheduleDialog} onOpenChange={setShowRescheduleDialog}>
-        <DialogContent className="sm:max-w-lg rounded-3xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-lg rounded-[28px] border-navy-100 max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-              <RefreshCw className="h-8 w-8 text-primary" />
+            <div className="w-16 h-16 rounded-full bg-mist flex items-center justify-center mx-auto mb-4">
+              <RefreshCw className="h-8 w-8 text-ink" />
             </div>
-            <DialogTitle className="text-center text-xl">Change your preferred time</DialogTitle>
+            <DialogTitle className="text-center text-2xl font-normal tracking-[-0.03em]">Change your preferred time</DialogTitle>
             <DialogDescription className="text-center">
               Choose a new preferred day and time of day. The clinic will call you to confirm an exact time.
             </DialogDescription>
@@ -449,7 +443,7 @@ const AppointmentManagePage = () => {
                   selected={selectedDate}
                   onSelect={setSelectedDate}
                   disabled={(date) => date < addDays(new Date(), 1)}
-                  className="rounded-2xl border border-border pointer-events-auto"
+                  className="rounded-[20px] border border-navy-100 pointer-events-auto"
                 />
               </div>
             </div>
@@ -458,7 +452,7 @@ const AppointmentManagePage = () => {
             <div>
               <label className="text-sm font-medium text-foreground mb-3 block">Preferred time of day</label>
               <Select value={selectedTime} onValueChange={setSelectedTime}>
-                <SelectTrigger className="rounded-xl h-12">
+                <SelectTrigger className="rounded-full h-12 border-navy-100 px-5">
                   <SelectValue placeholder="Choose a time of day" />
                 </SelectTrigger>
                 <SelectContent className="max-h-64">
@@ -475,14 +469,14 @@ const AppointmentManagePage = () => {
           <DialogFooter className="flex-col sm:flex-row gap-3 pt-4">
             <Button
               variant="outline"
-              className="flex-1 rounded-xl"
+              className="flex-1 min-h-11 rounded-full"
               onClick={() => setShowRescheduleDialog(false)}
               disabled={isProcessing}
             >
               Cancel
             </Button>
             <Button
-              className="flex-1 rounded-xl"
+              className="flex-1 min-h-11 rounded-full"
               onClick={handleReschedule}
               disabled={isProcessing || !selectedDate || !selectedTime}
             >

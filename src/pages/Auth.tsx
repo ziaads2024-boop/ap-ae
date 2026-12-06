@@ -161,25 +161,39 @@ export default function Auth() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-paper" role="status" aria-label="Loading">
+      <div className="min-h-screen flex items-center justify-center bg-page-wash" role="status" aria-label="Loading">
         <Loader2 className="h-8 w-8 animate-spin text-ink" aria-hidden="true" />
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-paper text-ink">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5">
+    <div className="flex min-h-screen flex-col bg-page-wash font-sans text-ink">
+      <header className="mx-auto flex w-full max-w-[1320px] items-center justify-between px-5 py-5 lg:px-9">
         <Logo />
-        <Link href="/" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink hover:underline">
+        <Link href="/" className="chip !bg-white/80 hover:!bg-white">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to site
         </Link>
       </header>
-      <main id="main" className="flex flex-1 items-start justify-center px-4 pb-12 pt-4 sm:items-center">
-      <Card className="w-full max-w-md rounded-[1.5rem] border-black/10 shadow-none">
+      <main id="main" className="flex flex-1 items-start justify-center px-3 pb-12 pt-4 sm:items-center lg:px-6">
+      <div className="glass-card grid w-full max-w-[1080px] gap-2.5 p-2.5 md:gap-3 md:p-3 lg:grid-cols-[0.95fr_1.05fr]">
+      <aside className="feature-card hidden flex-col justify-between p-8 lg:flex" aria-label="About your account">
+        <span className="chip-label self-start">AppointPanda account</span>
+        <div>
+          <p className="text-[clamp(2.4rem,4vw,3.5rem)] font-extralight leading-[1.02] tracking-[-0.05em] text-ink">One login for clinics and patients.</p>
+          <ul className="mt-6 space-y-2.5 text-[15px] text-ink">
+            <li className="flex items-center gap-2.5 rounded-full bg-white/60 px-4 py-2.5"><span className="dot" aria-hidden="true" />Manage your dental practice listing</li>
+            <li className="flex items-center gap-2.5 rounded-full bg-white/60 px-4 py-2.5"><span className="dot" aria-hidden="true" />Follow your appointment requests</li>
+          </ul>
+        </div>
+        <p className="text-sm text-ink/80">
+          New clinic? <Link href="/list-your-practice/" className="font-semibold text-ink underline underline-offset-2">List your practice</Link>
+        </p>
+      </aside>
+      <Card className="w-full rounded-[22px] border-navy-100 bg-white shadow-none">
         <CardHeader className="text-center">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink">Log in to AppointPanda</h1>
-          <CardDescription className="text-zinc-600">
+          <h1 className="text-[2rem] font-light leading-tight tracking-[-0.045em] text-ink">Log in to AppointPanda</h1>
+          <CardDescription className="text-[15px] text-navy-700">
             Sign in to manage your dental practice or your appointment requests
           </CardDescription>
         </CardHeader>
@@ -187,7 +201,7 @@ export default function Auth() {
           {/* Google Sign In Button */}
           <Button
             variant="outline"
-            className="w-full mb-6 h-12 rounded-full border-black/15 text-base font-semibold"
+            className="w-full mb-6 h-12 rounded-full border-navy-100 bg-white text-base font-semibold hover:bg-mist"
             onClick={handleGoogleSignIn}
             disabled={isGoogleLoading}
           >
@@ -205,17 +219,17 @@ export default function Auth() {
 
           <div className="relative mb-6">
             <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t" />
+              <span className="w-full border-t border-navy-100" />
             </div>
             <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-card px-3 text-zinc-600">Or continue with email</span>
+              <span className="bg-white px-3 text-navy-700">Or continue with email</span>
             </div>
           </div>
 
           <Tabs defaultValue="login" className="w-full">
-            <TabsList className="grid h-12 w-full grid-cols-2 rounded-full bg-paper p-1">
-              <TabsTrigger value="login" className="rounded-full data-[state=active]:bg-white">Sign In</TabsTrigger>
-              <TabsTrigger value="signup" className="rounded-full data-[state=active]:bg-white">Sign Up</TabsTrigger>
+            <TabsList className="grid h-12 w-full grid-cols-2 rounded-full bg-mist p-1">
+              <TabsTrigger value="login" className="rounded-full data-[state=active]:bg-ink data-[state=active]:text-white">Sign In</TabsTrigger>
+              <TabsTrigger value="signup" className="rounded-full data-[state=active]:bg-ink data-[state=active]:text-white">Sign Up</TabsTrigger>
             </TabsList>
 
             <TabsContent value="login">
@@ -227,7 +241,7 @@ export default function Auth() {
                     type="email"
                     placeholder="you@example.com"
                     autoComplete="email"
-                    className="h-12"
+                    className="h-12 rounded-full border-navy-100 px-5"
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
                     required
@@ -240,13 +254,13 @@ export default function Auth() {
                     type="password"
                     placeholder="••••••••"
                     autoComplete="current-password"
-                    className="h-12"
+                    className="h-12 rounded-full border-navy-100 px-5"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     required
                   />
                 </div>
-                <Button type="submit" className="h-12 w-full rounded-full bg-brand-700 text-base font-semibold text-white hover:bg-brand-800" disabled={isSubmitting} aria-busy={isSubmitting}>
+                <Button type="submit" className="btn-ink h-12 w-full text-base" disabled={isSubmitting} aria-busy={isSubmitting}>
                   {isSubmitting ? 'Signing in...' : 'Sign In'}
                 </Button>
               </form>
@@ -261,7 +275,7 @@ export default function Auth() {
                     type="text"
                     placeholder="Dr. John Smith"
                     autoComplete="name"
-                    className="h-12"
+                    className="h-12 rounded-full border-navy-100 px-5"
                     value={signupName}
                     onChange={(e) => setSignupName(e.target.value)}
                   />
@@ -273,7 +287,7 @@ export default function Auth() {
                     type="email"
                     placeholder="you@example.com"
                     autoComplete="email"
-                    className="h-12"
+                    className="h-12 rounded-full border-navy-100 px-5"
                     value={signupEmail}
                     onChange={(e) => setSignupEmail(e.target.value)}
                     required
@@ -286,13 +300,13 @@ export default function Auth() {
                     type="password"
                     placeholder="••••••••"
                     autoComplete="new-password"
-                    className="h-12"
+                    className="h-12 rounded-full border-navy-100 px-5"
                     value={signupPassword}
                     onChange={(e) => setSignupPassword(e.target.value)}
                     required
                   />
                 </div>
-                <Button type="submit" className="h-12 w-full rounded-full bg-brand-700 text-base font-semibold text-white hover:bg-brand-800" disabled={isSubmitting} aria-busy={isSubmitting}>
+                <Button type="submit" className="btn-ink h-12 w-full text-base" disabled={isSubmitting} aria-busy={isSubmitting}>
                   {isSubmitting ? 'Creating account...' : 'Create Account'}
                 </Button>
               </form>
@@ -300,6 +314,7 @@ export default function Auth() {
           </Tabs>
         </CardContent>
       </Card>
+      </div>
       </main>
     </div>
   );

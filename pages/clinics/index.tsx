@@ -1,9 +1,10 @@
 import type { GetStaticProps } from 'next';
 import Link from 'next/link';
 import { PageLayout } from '@/components/layout/PageLayout';
-import { PageHero } from '@/components/layout/PageHero';
+import { ArrowUpRight, MapPin, Search } from 'lucide-react';
+import { PortalHero } from '@/components/policy/PolicyPage';
 import { SEOHead } from '@/components/seo/SEOHead';
-import { JsonLd } from '@/components/guide/GuideBlocks';
+import { GuideCta, JsonLd } from '@/components/guide/GuideBlocks';
 import { breadcrumbSchema } from '@/content/schema';
 import { urls } from '@/content';
 import { dubaiAreaBySlug } from '@/content/dubai';
@@ -36,35 +37,64 @@ export default function ClinicDirectory({ groups, total }: Props) {
         canonical="/clinics/"
       />
       <JsonLd data={[breadcrumbSchema(crumbs)]} />
-      <PageHero
+      <PortalHero
         kicker="Directory"
-        title="Dental clinics in Dubai, by area"
+        live
+        title={<>Dental clinics in Dubai, <span className="text-navy-700">by area</span></>}
         subtitle={`${total.toLocaleString()} dental clinics listed on AppointPanda, A to Z within each area. Listing is not a recommendation; each profile shows the source of its rating and how to check a licence.`}
-        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Dubai', href: urls.emirate('dubai') }, { label: 'All clinics' }]}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Dubai', href: urls.emirate('dubai') }, { label: 'All clinics' }]}
+        actions={
+          <>
+            <Link prefetch={false} href="/find-clinics/" className="btn-ink"><Search className="h-4 w-4" aria-hidden="true" /> Search and filter clinics</Link>
+            <Link prefetch={false} href={urls.emirate('dubai')} className="btn-ghost">Dubai dentist guide</Link>
+          </>
+        }
+        aside={total > 0 ? (
+          <div className="glass-card grid grid-cols-2 gap-2.5 p-2.5">
+            <div className="rounded-[22px] border border-navy-100 bg-white p-5">
+              <p className="module-label"><span className="dot" aria-hidden="true" />Clinics</p>
+              <p className="kpi mt-4 text-[clamp(2.5rem,4vw,3.5rem)] text-ink">{total.toLocaleString()}</p>
+              <p className="mt-2 text-[13px] text-navy-700">listed in Dubai</p>
+            </div>
+            <div className="feature-card !rounded-[22px] p-5">
+              <p className="text-sm font-medium text-ink/80">Areas</p>
+              <p className="kpi mt-4 text-[clamp(2.5rem,4vw,3.5rem)] text-ink">{groups.length}</p>
+              <p className="mt-2 text-[13px] text-ink/80">A to Z below</p>
+            </div>
+          </div>
+        ) : undefined}
       />
-      <div className="mx-auto max-w-6xl px-5 py-10">
-        <nav aria-label="Areas" className="mb-8 flex flex-wrap gap-2">
-          {groups.map((g) => (
-            <a key={g.slug} href={`#${g.slug}`} className="chip rounded-full border border-black/10 bg-white px-3 py-1.5 text-sm text-ink">
-              {g.name} <span className="text-zinc-500">({g.clinics.length})</span>
-            </a>
-          ))}
+      <div className="mx-auto max-w-[1320px] px-5 pb-16 lg:px-9">
+        <nav aria-label="Areas" className="glass-card p-4 md:p-5">
+          <p className="module-label mb-3 px-1"><span className="dot" aria-hidden="true" />Jump to an area</p>
+          <ul className="flex flex-wrap gap-2">
+            {groups.map((g) => (
+              <li key={g.slug}>
+                <a href={`#${g.slug}`} className="chip !bg-white hover:!bg-mist">
+                  {g.name} <span className="rounded-full bg-mist px-2 py-0.5 text-xs text-navy-700">{g.clinics.length}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
-        <div className="space-y-10">
+        <div className="mt-6 gap-3 md:columns-2 xl:columns-3">
           {groups.map((g) => (
-            <section key={g.slug} id={g.slug} aria-labelledby={`h-${g.slug}`} className="scroll-mt-24">
-              <h2 id={`h-${g.slug}`} className="text-xl font-semibold text-ink">
+            <section key={g.slug} id={g.slug} aria-labelledby={`h-${g.slug}`} className="block-card-static mb-3 scroll-mt-24 break-inside-avoid p-5 md:p-6">
+              <h2 id={`h-${g.slug}`} className="flex items-start justify-between gap-3 text-lg font-semibold tracking-[-0.01em] text-ink">
                 {g.hasGuide ? (
-                  <Link prefetch={false} href={urls.dubaiArea(g.slug)} className="hover:underline">Dentists in {g.name}</Link>
+                  <Link prefetch={false} href={urls.dubaiArea(g.slug)} className="inline-flex min-h-8 items-center gap-1.5 hover:underline"><MapPin className="h-4 w-4 shrink-0 text-navy-500" aria-hidden="true" />Dentists in {g.name}</Link>
                 ) : (
-                  <>Dental clinics in {g.name}</>
+                  <span className="inline-flex min-h-8 items-center gap-1.5"><MapPin className="h-4 w-4 shrink-0 text-navy-500" aria-hidden="true" />Dental clinics in {g.name}</span>
                 )}
-                <span className="ml-2 text-sm font-normal text-zinc-500">{g.clinics.length}</span>
+                <span className="shrink-0 rounded-full bg-ink px-2.5 py-1 text-xs font-medium text-white">{g.clinics.length}</span>
               </h2>
-              <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-3 divide-y divide-navy-100/80 text-[15px]">
                 {g.clinics.map((c) => (
                   <li key={c.slug}>
-                    <Link prefetch={false} href={`/clinic/${c.slug}/`} className="text-zinc-700 hover:text-ink hover:underline">{c.name}</Link>
+                    <Link prefetch={false} href={`/clinic/${c.slug}/`} className="group flex min-h-11 items-center justify-between gap-3 py-1.5 text-navy-800 hover:text-ink">
+                      <span className="group-hover:underline group-hover:underline-offset-2">{c.name}</span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-navy-300 group-hover:text-ink" aria-hidden="true" />
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -72,6 +102,7 @@ export default function ClinicDirectory({ groups, total }: Props) {
           ))}
         </div>
       </div>
+      <GuideCta title="Not sure which clinic?" text="Filter by treatment, insurance and area, compare Google ratings, then send an appointment request." href="/find-clinics/" cta="Find a dentist" />
     </PageLayout>
   );
 }

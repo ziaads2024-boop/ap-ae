@@ -105,88 +105,110 @@ const HowItWorksPage = () => {
         description="From search to booking, here's how AppointPanda helps you find the right dentist in just a few steps."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "How it works" }]}
         tone="sky"
-      />
-
-      {/* For Patients */}
-      <section className="mx-auto max-w-6xl px-5 py-12 lg:py-16">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-600">For patients</p>
-        <h2 className="heading-section mt-2">Find your dentist</h2>
-
-        <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {patientSteps.map((item) => (
-            <li key={item.step} className="block-card-static flex h-full flex-col p-6">
-              <div className="flex items-center gap-3">
-                <span className="grid size-9 place-items-center rounded-full bg-ink text-sm font-semibold text-white" aria-hidden="true">{item.step}</span>
-                <item.icon className="h-5 w-5 text-ink" aria-hidden="true" />
-              </div>
-              <h3 className="mt-4 text-lg font-semibold text-ink">
-                <span className="sr-only">Step {item.step}: </span>{item.title}
-              </h3>
-              <p className="mt-1 text-[15px] leading-relaxed text-zinc-700">{item.description}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-6 grid items-center gap-6 rounded-[1.25rem] bg-tone-sky p-6 md:grid-cols-[1fr_auto] md:p-8">
-          <div>
-            <h3 className="text-xl font-semibold text-ink">Patient benefits</h3>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {patientBenefits.map((benefit) => (
-                <li key={benefit} className="flex items-start gap-2 text-[15px] text-ink">
-                  <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0" aria-hidden="true" />
-                  <span>{benefit}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      >
+        <div className="flex flex-wrap items-center gap-3">
           <Link href="/find-clinics/" className="btn-ink">
             Find a dentist <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
+          <Link href="/list-your-practice/" className="btn-ghost">
+            <Building2 className="h-4 w-4" aria-hidden="true" /> List your clinic
+          </Link>
+          <span className="segmented ml-1 hidden md:inline-flex" aria-hidden="true">
+            <span className="is-active">Search</span><span>Compare</span><span>Book</span><span>Feedback</span>
+          </span>
+        </div>
+      </PageHero>
+
+      {/* For Patients */}
+      <section className="px-3 lg:px-6">
+        <div className="glass-card mx-auto max-w-[1320px] p-2.5 md:p-3">
+          <div className="rounded-[22px] border border-navy-100 bg-white px-5 py-8 md:px-8 md:py-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="module-label"><span className="dot" aria-hidden="true" />For patients</p>
+                <h2 className="heading-section mt-3">Find your dentist</h2>
+              </div>
+              <span className="chip-label !bg-mist">4 steps</span>
+            </div>
+
+            <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {patientSteps.map((item) => (
+                <li key={item.step} className="flex h-full flex-col rounded-[20px] bg-mist p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="grid h-8 min-w-12 place-items-center rounded-full bg-ink px-3 text-sm font-medium text-white" aria-hidden="true">0{item.step}</span>
+                    <span className="grid size-10 place-items-center rounded-full bg-white text-ink" aria-hidden="true"><item.icon className="h-[18px] w-[18px]" /></span>
+                  </div>
+                  <h3 className="mt-6 text-xl font-normal tracking-[-0.03em] text-ink">
+                    <span className="sr-only">Step {item.step}: </span>{item.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-navy-700">{item.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="mt-2.5 grid items-center gap-6 rounded-[22px] border border-navy-100 bg-white p-6 md:mt-3 md:grid-cols-[1fr_auto] md:p-8">
+            <div>
+              <h3 className="text-xl font-normal tracking-[-0.03em] text-ink">Patient benefits</h3>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {patientBenefits.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2.5 text-[15px] text-navy-800">
+                    <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-ink" aria-hidden="true" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Link href="/find-clinics/" className="btn-ink">
+              Find a dentist <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* For Dentists */}
-      <section className="px-3 lg:px-6">
-        <div className="mx-auto max-w-[1400px] rounded-[2rem] bg-ink px-6 py-12 text-white lg:px-14 lg:py-16">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-300">For dentists</p>
-            <h2 className="heading-section mt-2 !text-white">Grow your practice</h2>
+      <section className="px-3 py-10 lg:px-6 lg:py-14">
+        <div className="mx-auto grid max-w-[1320px] gap-3 lg:grid-cols-[1.35fr_0.65fr]">
+          <div className="block-card-static px-5 py-8 md:px-8 md:py-10">
+            <p className="module-label"><span className="dot" aria-hidden="true" />For dentists</p>
+            <h2 className="heading-section mt-3">Grow your practice</h2>
 
-            <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="mt-8 grid gap-3 sm:grid-cols-2">
               {dentistSteps.map((item) => (
-                <li key={item.step} className="flex h-full flex-col rounded-[1.25rem] border border-white/10 bg-white/[0.06] p-6">
-                  <div className="flex items-center gap-3">
-                    <span className="grid size-9 place-items-center rounded-full bg-tone-lemon text-sm font-semibold text-ink" aria-hidden="true">{item.step}</span>
-                    <item.icon className="h-5 w-5 text-white" aria-hidden="true" />
+                <li key={item.step} className="flex h-full gap-4 rounded-[20px] border border-navy-100 p-5">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-mist text-ink" aria-hidden="true"><item.icon className="h-[18px] w-[18px]" /></span>
+                  <div>
+                    <p className="text-[13px] font-medium text-navy-700" aria-hidden="true">Step 0{item.step}</p>
+                    <h3 className="mt-0.5 text-lg font-semibold tracking-[-0.01em] text-ink">
+                      <span className="sr-only">Step {item.step}: </span>{item.title}
+                    </h3>
+                    <p className="mt-1 text-[15px] leading-relaxed text-navy-700">{item.description}</p>
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-white">
-                    <span className="sr-only">Step {item.step}: </span>{item.title}
-                  </h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-zinc-300">{item.description}</p>
                 </li>
               ))}
             </ol>
+          </div>
 
-            <div className="mt-6 grid items-center gap-6 rounded-[1.25rem] border border-white/10 p-6 md:grid-cols-[1fr_auto] md:p-8">
-              <div>
-                <h3 className="text-xl font-semibold text-white">Dentist benefits</h3>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {dentistBenefits.map((benefit) => (
-                    <li key={benefit} className="flex items-start gap-2 text-[15px] text-zinc-200">
-                      <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-tone-lime" aria-hidden="true" />
-                      <span>{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="space-y-3 text-center md:text-right">
-                <Link href="/list-your-practice/" className="btn-ink !bg-white !text-ink hover:!bg-zinc-100">
-                  List your practice <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <p className="text-sm text-zinc-300">
-                  Already listed? <Link href="/claim-profile/" className="font-semibold text-white underline underline-offset-2">Claim your profile</Link>
-                </p>
-              </div>
+          <div className="feature-card flex flex-col justify-between gap-8 p-6 md:p-8">
+            <div>
+              <span className="chip-label">For clinics</span>
+              <h3 className="mt-5 text-[2rem] font-light leading-[1.05] tracking-[-0.045em] text-ink">Dentist benefits</h3>
+              <ul className="mt-5 space-y-3">
+                {dentistBenefits.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2.5 text-[15px] text-ink">
+                    <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0" aria-hidden="true" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="space-y-3">
+              <Link href="/list-your-practice/" className="btn-ink w-full">
+                List your practice <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <p className="text-sm text-ink">
+                Already listed? <Link href="/claim-profile/" className="font-semibold text-ink underline underline-offset-2">Claim your profile</Link>
+              </p>
             </div>
           </div>
         </div>

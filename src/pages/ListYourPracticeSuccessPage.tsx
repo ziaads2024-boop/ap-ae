@@ -2,8 +2,6 @@
 import Link from "next/link";
 import Head from "next/head";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { Section } from "@/components/layout/Section";
-import { Button } from "@/components/ui/button";
 import { CheckCircle, Mail, Clock, ArrowRight, Phone } from "lucide-react";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 
@@ -34,110 +32,75 @@ const ListYourPracticeSuccessPage = () => {
         <link rel="alternate" hrefLang="x-default" href={`${BASE_URL}/list-your-practice/success/`} />
         <link rel="sitemap" type="application/xml" href={`${BASE_URL}/sitemap.xml`} />
       </Head>
-      <Section size="lg" className="pt-32">
-        <div className="max-w-2xl mx-auto text-center">
-          {/* Success Icon */}
-          <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-8">
-            <CheckCircle className="h-12 w-12 text-primary" />
+      <section className="px-3 pt-6 lg:px-6 lg:pt-10">
+        <div className="mx-auto max-w-[1320px] px-2 pb-6 lg:px-6">
+          <span className="chip-label">List your practice</span>
+          <div className="mt-6 flex flex-wrap items-center gap-5">
+            <span className="grid size-16 shrink-0 place-items-center rounded-full bg-ink text-white shadow-elevated" aria-hidden="true">
+              <CheckCircle className="h-8 w-8" />
+            </span>
+            <h1 className="text-[clamp(2.6rem,6.4vw,5.5rem)] font-light leading-[1.0] tracking-[-0.05em] text-ink lg:font-extralight">
+              Submission <span className="text-navy-700">Received!</span>
+            </h1>
           </div>
-
-          {/* Heading */}
-          <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
-            Submission <span className="text-gradient">Received!</span>
-          </h1>
-
-          <p className="text-xl text-muted-foreground mb-8">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-800 md:text-xl">
             Thank you for listing your practice with us. We're excited to have you on board!
           </p>
+        </div>
 
-          {/* Info Cards */}
-          <div className="grid md:grid-cols-2 gap-4 mb-8">
-            <div className="card-modern p-6 text-left">
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                <Mail className="h-6 w-6 text-primary" />
+        <div className="glass-card mx-auto mt-6 max-w-[1320px] p-2.5 md:p-3">
+          <div className="grid gap-2.5 md:gap-3 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="grid gap-2.5 md:gap-3">
+              <div className="rounded-[22px] border border-navy-100 bg-white p-6">
+                <span className="grid size-10 place-items-center rounded-full bg-mist text-ink" aria-hidden="true"><Mail className="h-[18px] w-[18px]" /></span>
+                <h3 className="mt-4 text-lg font-semibold tracking-[-0.01em] text-ink">Check Your Email</h3>
+                <p className="mt-1 text-[15px] leading-relaxed text-navy-700">
+                  We've sent a confirmation email with details about your submission and next steps.
+                </p>
               </div>
-              <h3 className="font-display font-bold text-lg mb-2">Check Your Email</h3>
-              <p className="text-sm text-muted-foreground">
-                We've sent a confirmation email with details about your submission and next steps.
-              </p>
+              <div className="feature-card p-6">
+                <span className="grid size-10 place-items-center rounded-full bg-white/70 text-ink" aria-hidden="true"><Clock className="h-[18px] w-[18px]" /></span>
+                <h3 className="mt-4 text-lg font-semibold tracking-[-0.01em] text-ink">What's Next?</h3>
+                <p className="mt-1 text-[15px] leading-relaxed text-ink/85">
+                  Our team will review your listing within 24-48 hours and reach out to complete the verification process.
+                </p>
+              </div>
             </div>
 
-            <div className="card-modern p-6 text-left">
-              <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-4">
-                <Clock className="h-6 w-6 text-gold" />
-              </div>
-              <h3 className="font-display font-bold text-lg mb-2">What's Next?</h3>
-              <p className="text-sm text-muted-foreground">
-                Our team will review your listing within 24-48 hours and reach out to complete the verification process.
-              </p>
+            <div className="rounded-[22px] border border-navy-100 bg-white p-6 md:p-8">
+              <h3 className="module-label !text-ink"><span className="dot" aria-hidden="true" />Verification Timeline</h3>
+              <ol className="mt-6 space-y-3">
+                {[
+                  { t: 'Submission Received', d: 'Your listing request is now in our queue' },
+                  { t: 'Team Review', d: "We'll verify your practice details (24-48 hours)" },
+                  { t: 'Account Setup', d: "You'll receive login credentials to manage your profile" },
+                  { t: 'Go Live', d: 'Your profile will be visible to patients searching on AppointPanda' },
+                ].map((step, i) => (
+                  <li key={step.t} className={i === 0 ? 'flex items-start gap-4 rounded-[18px] bg-mist p-4' : 'flex items-start gap-4 rounded-[18px] border border-navy-100 p-4'}>
+                    <span className={i === 0 ? 'grid h-8 min-w-12 place-items-center rounded-full bg-ink px-3 text-sm font-medium text-white' : 'grid h-8 min-w-12 place-items-center rounded-full bg-mist px-3 text-sm font-medium text-ink'} aria-hidden="true">0{i + 1}</span>
+                    <div>
+                      <p className="font-semibold text-ink">{step.t}</p>
+                      <p className="text-sm text-navy-700">{step.d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
+        </div>
 
-          {/* Timeline */}
-          <div className="card-modern p-6 mb-8">
-            <h3 className="font-display font-bold text-lg mb-4 text-left">Verification Timeline</h3>
-            <div className="space-y-4">
-              <div className="flex gap-4 items-start">
-                <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm shrink-0">
-                  1
-                </div>
-                <div className="text-left">
-                  <p className="font-bold">Submission Received</p>
-                  <p className="text-sm text-muted-foreground">Your listing request is now in our queue</p>
-                </div>
-              </div>
-              <div className="flex gap-4 items-start">
-                <div className="w-8 h-8 rounded-full bg-muted text-muted-foreground flex items-center justify-center font-bold text-sm shrink-0">
-                  2
-                </div>
-                <div className="text-left">
-                  <p className="font-bold">Team Review</p>
-                  <p className="text-sm text-muted-foreground">We'll verify your practice details (24-48 hours)</p>
-                </div>
-              </div>
-              <div className="flex gap-4 items-start">
-                <div className="w-8 h-8 rounded-full bg-muted text-muted-foreground flex items-center justify-center font-bold text-sm shrink-0">
-                  3
-                </div>
-                <div className="text-left">
-                  <p className="font-bold">Account Setup</p>
-                  <p className="text-sm text-muted-foreground">You'll receive login credentials to manage your profile</p>
-                </div>
-              </div>
-              <div className="flex gap-4 items-start">
-                <div className="w-8 h-8 rounded-full bg-muted text-muted-foreground flex items-center justify-center font-bold text-sm shrink-0">
-                  4
-                </div>
-                <div className="text-left">
-                  <p className="font-bold">Go Live</p>
-                  <p className="text-sm text-muted-foreground">Your profile will be visible to thousands of patients</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Actions */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="rounded-xl font-bold">
-              <Link href="/">
-                Back to Home
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-xl font-bold">
-              <Link href="/contact">
-                <Phone className="mr-2 h-4 w-4" />
-                Contact Support
-              </Link>
-            </Button>
-          </div>
-
-          {/* Contact Info */}
-          <p className="text-sm text-muted-foreground mt-8">
-            Questions? Email us at <a href={`mailto:${supportEmail}`} className="text-primary hover:underline">{supportEmail}</a>
+        <div className="mx-auto flex max-w-[1320px] flex-col items-start gap-4 px-2 py-10 sm:flex-row sm:items-center lg:px-6">
+          <Link href="/" className="btn-ink">
+            Back to Home <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link href="/contact" className="btn-ghost">
+            <Phone className="h-4 w-4" aria-hidden="true" /> Contact Support
+          </Link>
+          <p className="text-sm text-navy-700 sm:ml-auto">
+            Questions? Email us at <a href={`mailto:${supportEmail}`} className="font-semibold text-ink underline underline-offset-2">{supportEmail}</a>
           </p>
         </div>
-      </Section>
+      </section>
     </PageLayout>
   );
 };

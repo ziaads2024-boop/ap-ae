@@ -4,11 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
 import dynamic from 'next/dynamic';
 import { supabase } from "@/integrations/supabase/client";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { MarketplaceHero } from "@/components/marketplace/MarketplaceHero";
+import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
 import { SearchBox } from "@/components/SearchBox";
 import { BudgetFilterSidebar, useBudgetFilters } from "@/components/filters";
@@ -51,7 +50,7 @@ import {
 
 const ConversationalQABlock = dynamic(
   () => import('@/components/ai-seo/ConversationalQABlock').then(m => ({ default: m.ConversationalQABlock })),
-  { ssr: false, loading: () => <div className="animate-pulse bg-muted rounded-xl h-48" /> }
+  { ssr: false, loading: () => <div className="animate-pulse bg-mist rounded-[24px] h-48" /> }
 );
 const AIDiscoveryMeta = dynamic(
   () => import('@/components/ai-seo/AIDiscoveryMeta').then(m => ({ default: m.AIDiscoveryMeta })),
@@ -348,9 +347,9 @@ const CityPage = ({ citySlugProp, stateSlugProp, stateDataProp, cityDataProp, se
             description={seoDataProp.description}
             canonical={seoDataProp.canonical}
           />
-          <div className="container py-12">
-            <h1 className="text-2xl md:text-3xl font-display font-bold mb-2">{seoDataProp.title}</h1>
-            <p className="text-muted-foreground">{seoDataProp.description}</p>
+          <div className="mx-auto max-w-[1320px] px-5 py-12 lg:px-9">
+            <h1 className="text-[clamp(2.6rem,6.4vw,5.5rem)] font-light leading-[1.0] tracking-[-0.05em] text-ink lg:font-extralight mb-4">{seoDataProp.title}</h1>
+            <p className="text-lg text-navy-800">{seoDataProp.description}</p>
           </div>
         </PageLayout>
       );
@@ -452,48 +451,64 @@ const shouldNoIndex = false;
           id="city-page-schema"
         />
 
-      <MarketplaceHero
-        align="center"
+      <PageHero
         breadcrumbs={breadcrumbs}
         badge="Local Marketplace"
         title={pageH1 || `Find dentists in ${cityName}`}
-        description={pageDescription}
-        actions={[
-          { href: '/find-clinics/', label: 'Search All Providers' },
-          { href: `/${normalizedStateSlug}/`, label: `Browse ${stateName}`, variant: 'outline' },
-        ]}
-        stats={[
-          { label: 'Clinics listed', value: `${profiles?.length || totalClinicCount || 0}` },
-          { label: 'Emirate', value: stateAbbr },
-        ]}
+        description={pageDescription || undefined}
       >
-        <div className="mx-auto max-w-4xl">
-          <SearchBox variant="hero" stateSlug={stateSlug} defaultCity={`${citySlug}|${stateSlug}`} />
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href="/find-clinics/" className="btn-ink">Search All Providers <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link href={`/${normalizedStateSlug}/`} className="btn-ghost">Browse {stateName}</Link>
         </div>
-      </MarketplaceHero>
+      </PageHero>
+
+      {/* Search + live counts module */}
+      <section className="px-3 lg:px-6">
+        <div className="glass-card mx-auto max-w-[1320px] p-2.5 md:p-3">
+          <div className="grid gap-2.5 md:gap-3 lg:grid-cols-[1.4fr_0.6fr]">
+            <div className="rounded-[22px] border border-navy-100 bg-white p-4 md:p-6">
+              <p className="module-label"><span className="dot" aria-hidden="true" />Search dentists in {cityName}</p>
+              <div className="mt-4">
+                <SearchBox variant="hero" stateSlug={stateSlug} defaultCity={`${citySlug}|${stateSlug}`} />
+              </div>
+            </div>
+            <dl className="grid grid-cols-2 gap-2.5 md:gap-3">
+              <div className="feature-card !rounded-[22px] p-5">
+                <dt className="text-[13px] font-medium text-ink/80">Clinics listed</dt>
+                <dd className="kpi mt-3 text-[2.75rem] text-ink">{`${profiles?.length || totalClinicCount || 0}`}</dd>
+              </div>
+              <div className="rounded-[22px] border border-navy-100 bg-white p-5">
+                <dt className="text-[13px] font-medium text-navy-700">Emirate</dt>
+                <dd className="kpi mt-3 text-[2.75rem] text-ink">{stateAbbr}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
 
       {/* Hero Intro Section - CMS Content Only (no heading) */}
       {sanitizedHeroIntroHtml && (
-        <section className="py-8 px-4">
-          <div className="container max-w-5xl mx-auto">
-            <div className="rounded-3xl border border-border bg-card px-6 py-6 md:px-8 prose prose-lg max-w-none" dangerouslySetInnerHTML={{ __html: sanitizedHeroIntroHtml }} />
+        <section className="px-3 pt-3 lg:px-6">
+          <div className="mx-auto max-w-[1320px]">
+            <div className="block-card-static px-6 py-6 md:px-8 prose prose-lg max-w-none text-navy-800" dangerouslySetInnerHTML={{ __html: sanitizedHeroIntroHtml }} />
           </div>
         </section>
       )}
 
       {/* Main Content: Dentists */}
-      <Section size="lg">
-        <div className="container px-4">
+      <Section size="md">
+        <div>
           <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
             {/* Mobile Filter Button */}
             <div className="lg:hidden">
               <Sheet open={mobileFiltersOpen} onOpenChange={setMobileFiltersOpen}>
                 <SheetTrigger asChild>
-                  <Button variant="outline" className="w-full rounded-xl font-bold gap-2">
+                  <Button variant="outline" className="w-full min-h-11 rounded-full border-navy-100 bg-white font-semibold gap-2">
                     <SlidersHorizontal className="h-4 w-4" />
                     Filters
                     {hasActiveFilters && (
-                      <span className="bg-primary text-primary-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                      <span className="bg-ink text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
                         {(filters.maxBudget !== null ? 1 : 0) + (filters.minRating > 0 ? 1 : 0) + (filters.verifiedOnly ? 1 : 0)}
                       </span>
                     )}
@@ -547,28 +562,28 @@ const shouldNoIndex = false;
 
               {/* Content Sections from page_content - section_1 to section_3 */}
               {sanitizedBodyContentHtml && (
-                <div className="rounded-3xl border border-border bg-card px-6 py-6 md:px-8">
+                <div className="block-card-static px-6 py-6 md:px-8">
                   <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: sanitizedBodyContentHtml }} />
                 </div>
               )}
 
               {(section1Title && section1Content) || (section2Title && section2Content) || (section3Title && section3Content) ? (
-                <div className="rounded-3xl border border-border bg-card px-6 py-6 md:px-8 space-y-8">
+                <div className="block-card-static px-6 py-6 md:px-8 space-y-8">
                     {section1Title && section1Content && (
                       <div>
-                        <h2 className="text-2xl font-bold mb-4">{section1Title}</h2>
+                        <h2 className="heading-section mb-4">{section1Title}</h2>
                         <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: sanitizedSection1Html }} />
                       </div>
                     )}
                     {section2Title && section2Content && (
                       <div>
-                        <h2 className="text-2xl font-bold mb-4">{section2Title}</h2>
+                        <h2 className="heading-section mb-4">{section2Title}</h2>
                         <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: sanitizedSection2Html }} />
                       </div>
                     )}
                     {section3Title && section3Content && (
                       <div>
-                        <h2 className="text-2xl font-bold mb-4">{section3Title}</h2>
+                        <h2 className="heading-section mb-4">{section3Title}</h2>
                         <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: sanitizedSection3Html }} />
                       </div>
                     )}
@@ -577,13 +592,13 @@ const shouldNoIndex = false;
 
               {/* NEW: All Service-Location Pages - Premium Dark Design */}
               {(serviceLocationPages?.length || 0) > 0 ? (
-                <div className="rounded-3xl border border-border bg-card px-5 py-6 md:px-6">
-                  <div className="mb-5 flex flex-col gap-2 border-b border-border pb-4 md:flex-row md:items-end md:justify-between">
+                <div className="block-card-static px-5 py-6 md:px-6">
+                  <div className="mb-5 flex flex-col gap-2 border-b border-navy-100 pb-4 md:flex-row md:items-end md:justify-between">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Treatment Links</p>
-                      <h3 className="mt-1 text-xl font-bold text-foreground">All dental services in {cityName}</h3>
+                      <p className="module-label"><span className="dot" aria-hidden="true" />Treatment Links</p>
+                      <h3 className="mt-2 text-xl font-normal tracking-[-0.03em] text-ink">All dental services in {cityName}</h3>
                     </div>
-                    <p className="text-sm text-muted-foreground">{serviceLocationPages?.length || 0} live service pages</p>
+                    <p className="text-sm text-navy-700">{serviceLocationPages?.length || 0} live service pages</p>
                   </div>
 
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
@@ -597,7 +612,7 @@ const shouldNoIndex = false;
                           <Link
                             key={service.slug}
                             href={`/${(service.slug || '').replace(/^\/+|\/+$/g, '')}/`}
-                            className="rounded-2xl border border-border bg-background px-3 py-3 text-center text-sm font-medium text-foreground transition-colors hover:border-primary/30 hover:text-primary"
+                            className="flex min-h-11 items-center justify-center rounded-full bg-mist px-3 py-2 text-center text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-white"
                           >
                             <span className="whitespace-normal">{serviceName}</span>
                           </Link>
@@ -606,13 +621,13 @@ const shouldNoIndex = false;
                     </div>
                 </div>
               ) : popularTreatments.length > 0 ? (
-                <div className="rounded-3xl border border-border bg-card px-5 py-6 md:px-6">
-                  <div className="mb-5 flex flex-col gap-2 border-b border-border pb-4 md:flex-row md:items-end md:justify-between">
+                <div className="block-card-static px-5 py-6 md:px-6">
+                  <div className="mb-5 flex flex-col gap-2 border-b border-navy-100 pb-4 md:flex-row md:items-end md:justify-between">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Treatment Links</p>
-                      <h3 className="mt-1 text-xl font-bold text-foreground">Browse services in {cityName}</h3>
+                      <p className="module-label"><span className="dot" aria-hidden="true" />Treatment Links</p>
+                      <h3 className="mt-2 text-xl font-normal tracking-[-0.03em] text-ink">Browse services in {cityName}</h3>
                     </div>
-                    <p className="text-sm text-muted-foreground">Fallback service index</p>
+                    <p className="text-sm text-navy-700">Fallback service index</p>
                   </div>
 
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
@@ -620,7 +635,7 @@ const shouldNoIndex = false;
                         <Link
                           key={treatment.slug}
                           href={`/${normalizedStateSlug}/${citySlug}/${treatment.slug}/`}
-                          className="rounded-2xl border border-border bg-background px-3 py-3 text-center text-sm font-medium text-foreground transition-colors hover:border-primary/30 hover:text-primary"
+                          className="flex min-h-11 items-center justify-center rounded-full bg-mist px-3 py-2 text-center text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-white"
                         >
                           <span className="whitespace-normal">{treatment.name}</span>
                         </Link>
@@ -631,16 +646,16 @@ const shouldNoIndex = false;
 
               {/* NEW: All Areas in Emirate - Premium Card Design */}
               {allEmirateCities.length > 0 && (
-                <div className="rounded-3xl border border-border bg-card p-5 md:p-6">
-                  <div className="mb-4 flex items-center justify-between border-b border-border pb-4">
+                <div className="block-card-static p-5 md:p-6">
+                  <div className="mb-4 flex items-center justify-between border-b border-navy-100 pb-4">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Location Links</p>
-                      <h3 className="mt-1 text-xl font-bold text-foreground">Explore more areas in {stateName}</h3>
-                      <p className="mt-1 text-sm text-muted-foreground">{allEmirateCities.length} live area pages</p>
+                      <p className="module-label"><span className="dot" aria-hidden="true" />Location Links</p>
+                      <h3 className="mt-2 text-xl font-normal tracking-[-0.03em] text-ink">Explore more areas in {stateName}</h3>
+                      <p className="mt-1 text-sm text-navy-700">{allEmirateCities.length} live area pages</p>
                     </div>
                     <Link 
                       href={`/${normalizedStateSlug}/`}
-                      className="text-sm font-medium text-primary hover:text-primary/80 flex items-center gap-1.5"
+                      className="chip shrink-0"
                     >
                       View all <ArrowRight className="h-4 w-4" />
                     </Link>
@@ -653,10 +668,10 @@ const shouldNoIndex = false;
                         <Link
                           key={cityItem.slug}
                           href={`/${normalizedStateSlug}/${cityItem.slug}/`}
-                          className={`rounded-2xl border px-3 py-3 text-center text-sm font-medium transition-colors ${
+                          className={`flex min-h-11 items-center justify-center rounded-full border px-3 py-2 text-center text-sm font-medium transition-colors ${
                             isCurrentCity
-                              ? 'border-primary bg-primary text-primary-foreground'
-                              : 'border-border bg-background text-foreground hover:border-primary/30 hover:text-primary'
+                              ? 'border-ink bg-ink text-white'
+                              : 'border-transparent bg-mist text-ink hover:bg-navy-100'
                           }`}
                         >
                           <span className="whitespace-normal">{cityItem.name}</span>
@@ -670,11 +685,11 @@ const shouldNoIndex = false;
               {/* Removed duplicate Nearby Cities - keeping only GeographicLinkBlock if needed */}
 
               {/* Geographic Link Block - Show only parent state link, remove duplicate services/cities */}
-              <div className="rounded-3xl border border-border bg-card px-5 py-6 md:px-6">
-                <div className="mb-4 border-b border-border pb-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Navigation Support</p>
-                  <h3 className="mt-1 text-xl font-bold text-foreground">Continue exploring {stateName}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">Move between nearby area pages and supporting treatment paths without dead ends.</p>
+              <div className="block-card-static px-5 py-6 md:px-6">
+                <div className="mb-4 border-b border-navy-100 pb-4">
+                  <p className="module-label"><span className="dot" aria-hidden="true" />Navigation Support</p>
+                  <h3 className="mt-2 text-xl font-normal tracking-[-0.03em] text-ink">Continue exploring {stateName}</h3>
+                  <p className="mt-1 text-sm text-navy-700">Move between nearby area pages and supporting treatment paths without dead ends.</p>
                 </div>
                 <GeographicLinkBlock
                   pageType="city"
@@ -694,19 +709,19 @@ const shouldNoIndex = false;
 
       {/* Crawlable FAQ Section */}
       {faqs.length > 0 && (
-        <Section size="lg" className="bg-muted/30">
-          <div className="max-w-4xl mx-auto rounded-3xl border border-border bg-card px-6 py-6 md:px-8">
+        <Section size="md">
+          <div className="max-w-4xl mx-auto block-card-static px-6 py-6 md:px-8">
             <div className="mb-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Frequently Asked Questions</p>
-              <h2 className="mt-1 text-2xl font-bold text-foreground">Dental care in {cityName}</h2>
+              <p className="module-label"><span className="dot" aria-hidden="true" />Frequently Asked Questions</p>
+              <h2 className="heading-section mt-3">Dental care in {cityName}</h2>
             </div>
             <Accordion type="single" collapsible className="space-y-3">
               {faqs.map((faq, index) => (
-                <AccordionItem key={index} value={`city-faq-${index}`} className="rounded-2xl border border-border px-5">
+                <AccordionItem key={index} value={`city-faq-${index}`} className="rounded-[18px] border border-navy-100 px-5">
                   <AccordionTrigger className="text-left font-semibold hover:no-underline">
                     {faq.q || faq.question}
                   </AccordionTrigger>
-                  <AccordionContent forceMount className="pb-4 text-muted-foreground">
+                  <AccordionContent forceMount className="pb-4 text-navy-700">
                     {faq.a || faq.answer}
                   </AccordionContent>
                 </AccordionItem>
@@ -717,8 +732,8 @@ const shouldNoIndex = false;
       )}
 
       {/* AI-Optimized FAQ Section */}
-      {faqs.length === 0 && <Section size="lg" className="bg-muted/30">
-        <div className="max-w-4xl mx-auto rounded-3xl border border-border bg-card px-6 py-6 md:px-8">
+      {faqs.length === 0 && <Section size="md">
+        <div className="max-w-4xl mx-auto block-card-static px-6 py-6 md:px-8">
           <ConversationalQABlock
             title={`Dental Care in ${cityName}`}
             subtitle={`Common questions about finding a dentist in ${cityName}, ${stateAbbr}`}

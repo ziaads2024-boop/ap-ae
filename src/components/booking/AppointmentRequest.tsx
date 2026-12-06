@@ -35,9 +35,9 @@ interface Props {
 type Errors = Partial<Record<'reason' | 'day' | 'name' | 'phone' | 'email' | 'consent', string>>;
 
 const inputClass =
-  'h-12 w-full rounded-xl border border-black/15 bg-white px-3 text-base text-ink placeholder:text-zinc-400 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/20 aria-[invalid=true]:border-red-700';
-const labelClass = 'mb-1.5 block text-sm font-semibold text-ink';
-const hintClass = 'mt-1 text-xs leading-relaxed text-zinc-500';
+  'h-12 w-full rounded-full border border-navy-200 bg-white px-4 text-base text-ink placeholder:text-navy-500 transition-[border-color,box-shadow] duration-150 hover:border-navy-300 focus:border-navy-500 focus:outline-none focus:ring-4 focus:ring-navy-300/30 aria-[invalid=true]:border-red-700';
+const labelClass = 'mb-1.5 block px-1 text-sm font-semibold text-ink';
+const hintClass = 'mt-1.5 px-1 text-xs leading-relaxed text-navy-700';
 const errorClass = 'mt-1 flex items-start gap-1 text-sm font-medium text-red-700';
 
 /** Radio rendered as a large tappable card. Native radios keep arrow-key and screen-reader behaviour. */
@@ -50,8 +50,8 @@ function OptionCard({ name, value, checked, onSelect, className, children, input
       <input ref={inputRef} type="radio" name={name} value={value} checked={checked} onChange={() => onSelect(value)} className="peer sr-only" />
       <span
         className={cn(
-          'flex h-full min-h-[44px] items-center gap-2 rounded-2xl border px-3 py-2.5 text-ink transition-colors duration-150',
-          'border-black/10 bg-white hover:border-ink',
+          'flex h-full min-h-[44px] items-center gap-2 rounded-[18px] border px-3.5 py-2.5 text-ink transition-colors duration-150',
+          'border-navy-100 bg-mist/60 hover:border-navy-300 hover:bg-white',
           'peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white',
           'peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink',
         )}
@@ -265,7 +265,7 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
 
   if (state === 'sent') {
     return (
-      <div className="rounded-3xl bg-tone-lime p-5 text-ink motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 sm:p-6">
+      <div className="rounded-[22px] bg-tone-lime p-5 text-ink motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 sm:p-6">
         <CheckCircle2 className="h-9 w-9" aria-hidden />
         <h3 ref={successRef} tabIndex={-1} className="mt-3 scroll-mt-28 text-lg font-semibold leading-snug focus:outline-none">
           Request sent to {clinicName}
@@ -273,7 +273,7 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
         <p className="mt-1 text-sm text-ink/80">
           Your reference: <span className="font-mono text-base font-semibold tracking-wider text-ink">{reference}</span>
         </p>
-        <p className="mt-3 rounded-xl bg-white/70 px-3 py-2 text-sm font-medium">This is not a confirmed appointment yet.</p>
+        <p className="mt-3 rounded-full bg-white/70 px-4 py-2 text-sm font-medium">This is not a confirmed appointment yet.</p>
         <h4 className="mt-4 text-sm font-semibold">What happens next</h4>
         <ol className="mt-2 space-y-2 text-sm leading-relaxed text-ink/85">
           {(clinicClaimed
@@ -313,22 +313,22 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
     <form onSubmit={onSubmit} noValidate className="min-w-0" aria-labelledby={`${uid}-title`}>
       {/* Header + progress */}
       <div>
-        <p id={`${uid}-title`} className="flex items-center gap-2 text-base font-semibold text-ink">
-          <CalendarCheck2 className="h-5 w-5" aria-hidden /> Request an appointment
+        <p id={`${uid}-title`} className="flex items-center gap-2.5 text-base font-semibold text-ink">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-white" aria-hidden><CalendarCheck2 className="h-4 w-4" /></span> Request an appointment
         </p>
         {step === 0 && (
-          <p className="mt-1 text-xs leading-relaxed text-zinc-500">
+          <p className="mt-1 text-xs leading-relaxed text-navy-700">
             Four short steps, about a minute.{' '}
             {clinicClaimed ? `${clinicName} will call you to confirm an exact time.` : 'We pass your request to the clinic and call you to confirm an exact time.'}
           </p>
         )}
         <div className="mt-3 flex items-baseline justify-between gap-2 text-xs font-semibold text-ink" aria-hidden>
           <span>Step {step + 1} of {STEPS.length}</span>
-          <span className="truncate text-zinc-500">{current.short}</span>
+          <span className="truncate rounded-full bg-mist px-2.5 py-0.5 font-medium text-navy-800">{current.short}</span>
         </div>
         <div className="mt-1.5 grid grid-cols-4 gap-1.5" aria-hidden>
           {STEPS.map((s, i) => (
-            <span key={s.short} className={cn('h-1.5 rounded-full transition-colors duration-200', i <= step ? 'bg-ink' : 'bg-black/10')} />
+            <span key={s.short} className={cn('h-1.5 rounded-full transition-colors duration-200', i < step ? 'bg-ink' : i === step ? 'bg-ember' : 'bg-navy-100')} />
           ))}
         </div>
       </div>
@@ -362,7 +362,7 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
 
             {reason === OTHER_REASON && (
               <div>
-                <label htmlFor={ids.otherReason} className={labelClass}>Briefly, what is it for? <span className="font-normal text-zinc-500">(optional)</span></label>
+                <label htmlFor={ids.otherReason} className={labelClass}>Briefly, what is it for? <span className="font-normal text-navy-700">(optional)</span></label>
                 <input id={ids.otherReason} value={otherReason} onChange={(e) => setOtherReason(e.target.value)} maxLength={80} placeholder="e.g. a loose filling" className={inputClass} />
               </div>
             )}
@@ -373,21 +373,21 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
               aria-checked={urgent}
               onClick={toggleUrgent}
               className={cn(
-                'flex min-h-[52px] w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ink',
-                urgent ? 'border-ink bg-tone-blush' : 'border-black/10 bg-white hover:border-ink',
+                'flex min-h-[52px] w-full items-center gap-3 rounded-[18px] border px-3.5 py-2.5 text-left transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ink',
+                urgent ? 'border-ink bg-tone-blush' : 'border-navy-100 bg-mist/60 hover:border-navy-300 hover:bg-white',
               )}
             >
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold text-ink">I am in pain or it is urgent</span>
-                <span className="block text-xs text-zinc-600">We will mark your request as urgent</span>
+                <span className="block text-xs text-navy-700">We will mark your request as urgent</span>
               </span>
-              <span aria-hidden className={cn('relative h-7 w-12 shrink-0 rounded-full transition-colors duration-150', urgent ? 'bg-ink' : 'bg-black/15')}>
+              <span aria-hidden className={cn('relative h-7 w-12 shrink-0 rounded-full transition-colors duration-150', urgent ? 'bg-ink' : 'bg-navy-200')}>
                 <span className={cn('absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform duration-150', urgent ? 'translate-x-6' : 'translate-x-1')} />
               </span>
             </button>
 
             {showEmergency && (
-              <div className="rounded-2xl bg-tone-blush p-4 text-sm leading-relaxed text-ink" role="note">
+              <div className="rounded-[18px] bg-tone-blush p-4 text-sm leading-relaxed text-ink" role="note">
                 <p className="flex items-center gap-2 font-semibold"><AlertTriangle className="h-4 w-4 shrink-0" aria-hidden /> If it is severe, do not wait for a call back</p>
                 <p className="mt-1">
                   Swelling spreading to your eye or neck, trouble breathing or swallowing, or bleeding that will not stop: call 998 or go to a hospital emergency department.
@@ -425,7 +425,7 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
               </OptionCard>
               {days.length === 0 ? (
                 <div className={cn('grid gap-2', compact ? 'grid-cols-4' : 'grid-cols-4 sm:grid-cols-5')} aria-hidden>
-                  {Array.from({ length: 8 }).map((_, i) => <span key={i} className="h-16 rounded-2xl bg-black/5" />)}
+                  {Array.from({ length: 8 }).map((_, i) => <span key={i} className="h-16 rounded-[18px] bg-mist" />)}
                 </div>
               ) : (
                 <div className={cn('grid gap-2', compact ? 'grid-cols-4' : 'grid-cols-4 sm:grid-cols-5')}>
@@ -435,7 +435,7 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
                     return (
                       <label key={value} className="relative block cursor-pointer">
                         <input type="radio" name={`${uid}-day`} value={value} checked={checked} onChange={() => { setDay(value); clearError('day'); }} className="peer sr-only" aria-label={format(d, 'EEEE d MMMM')} />
-                        <span className="flex min-h-[64px] flex-col items-center justify-center rounded-2xl border border-black/10 bg-white py-2 text-ink transition-colors duration-150 hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink" aria-hidden>
+                        <span className="flex min-h-[64px] flex-col items-center justify-center rounded-[18px] border border-navy-100 bg-mist/60 py-2 text-ink transition-colors duration-150 hover:border-navy-300 hover:bg-white peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink" aria-hidden>
                           <span className="text-xs font-medium">{format(d, 'EEE')}</span>
                           <span className="text-lg font-semibold leading-tight">{format(d, 'd')}</span>
                           <span className="text-[11px] opacity-70">{format(d, 'MMM')}</span>
@@ -491,7 +491,7 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
             </div>
 
             <div>
-              <label htmlFor={ids.email} className={labelClass}>Email <span className="font-normal text-zinc-500">(optional)</span></label>
+              <label htmlFor={ids.email} className={labelClass}>Email <span className="font-normal text-navy-700">(optional)</span></label>
               <input
                 ref={emailRef} id={ids.email} value={email}
                 onChange={(e) => { setEmail(e.target.value); clearError('email'); }}
@@ -503,7 +503,7 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
             </div>
 
             <div>
-              <label htmlFor={ids.insurance} className={labelClass}>Insurance <span className="font-normal text-zinc-500">(optional)</span></label>
+              <label htmlFor={ids.insurance} className={labelClass}>Insurance <span className="font-normal text-navy-700">(optional)</span></label>
               <select id={ids.insurance} value={insurance} onChange={(e) => setInsurance(e.target.value)} className={cn(inputClass, 'pr-8')}>
                 <option value="">Choose your insurer</option>
                 {INSURERS.map((i) => <option key={i} value={i}>{i}</option>)}
@@ -520,7 +520,7 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
             </div>
 
             <fieldset className="min-w-0">
-              <legend className={labelClass}>First visit to this clinic? <span className="font-normal text-zinc-500">(optional)</span></legend>
+              <legend className={labelClass}>First visit to this clinic? <span className="font-normal text-navy-700">(optional)</span></legend>
               <div className="grid grid-cols-2 gap-2">
                 {([['yes', 'Yes, first visit'], ['no', 'No, I have been before']] as const).map(([v, l]) => (
                   <OptionCard key={v} name={ids.firstVisit} value={v} checked={firstVisit === v} onSelect={() => setFirstVisit(v)}>
@@ -532,11 +532,11 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
 
             {!compact && (
               <div>
-                <label htmlFor={ids.notes} className={labelClass}>Anything the clinic should know? <span className="font-normal text-zinc-500">(optional)</span></label>
+                <label htmlFor={ids.notes} className={labelClass}>Anything the clinic should know? <span className="font-normal text-navy-700">(optional)</span></label>
                 <textarea
                   id={ids.notes} value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} maxLength={600}
                   aria-describedby={`${ids.notes}-hint`}
-                  className="w-full rounded-xl border border-black/15 bg-white p-3 text-base text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/20"
+                  className="w-full rounded-[18px] border border-navy-200 bg-white p-3.5 text-base text-ink placeholder:text-navy-500 focus:border-navy-500 focus:outline-none focus:ring-4 focus:ring-navy-300/30"
                 />
                 <p id={`${ids.notes}-hint`} className={cn(hintClass, 'flex justify-between gap-2')}>
                   <span>Please do not include medical history.</span>
@@ -550,7 +550,7 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
         {/* Step 4: review and send */}
         {step === 3 && (
           <div className="mt-3 space-y-4">
-            <dl className="divide-y divide-black/5 rounded-2xl border border-black/10 bg-white">
+            <dl className="divide-y divide-navy-100 rounded-[18px] border border-navy-100 bg-mist/40">
               {[
                 { label: 'What', value: <>{reasonLabel}{urgent && <span className="ml-1.5 inline-block rounded-full bg-tone-blush px-2 py-0.5 text-xs font-semibold">Urgent</span>}</>, step: 0 },
                 { label: 'When', value: `${dayLabel}, ${windowLabel.toLowerCase()}`, step: 1 },
@@ -565,14 +565,14 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
                     <>
                       Insurance: {insurance === SELF_PAY ? 'self-pay' : insuranceLabel || 'not given'}
                       {firstVisit && <><br />{firstVisit === 'yes' ? 'First visit' : 'Returning patient'}</>}
-                      {notes.trim() && <><br /><span className="line-clamp-2 break-words text-zinc-600">{notes.trim()}</span></>}
+                      {notes.trim() && <><br /><span className="line-clamp-2 break-words text-navy-700">{notes.trim()}</span></>}
                     </>
                   ),
                   step: 2,
                 },
               ].map((row) => (
                 <div key={row.label} className="flex items-start gap-3 px-3 py-2.5">
-                  <dt className="w-16 shrink-0 pt-0.5 text-xs font-semibold uppercase tracking-wide text-zinc-500">{row.label}</dt>
+                  <dt className="w-16 shrink-0 pt-0.5 text-xs font-semibold uppercase tracking-wide text-navy-700">{row.label}</dt>
                   <dd className="min-w-0 flex-1 text-sm leading-relaxed text-ink">{row.value}</dd>
                   <dd className="shrink-0">
                     <button
@@ -588,12 +588,12 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
             </dl>
 
             <div>
-              <label htmlFor={ids.consent} className="flex min-h-[44px] cursor-pointer items-start gap-3 text-sm leading-relaxed text-zinc-700">
+              <label htmlFor={ids.consent} className="flex min-h-[44px] cursor-pointer items-start gap-3 text-sm leading-relaxed text-navy-800">
                 <input
                   ref={consentRef} id={ids.consent} type="checkbox" checked={consent}
                   onChange={(e) => { setConsent(e.target.checked); clearError('consent'); }}
                   aria-invalid={!!errors.consent} aria-describedby={errors.consent ? `${ids.consent}-err` : undefined}
-                  className="mt-0.5 h-5 w-5 shrink-0 rounded border-black/30 accent-ink"
+                  className="mt-0.5 h-5 w-5 shrink-0 rounded border-navy-300 accent-ink"
                 />
                 <span>
                   I agree that AppointPanda will share these details with {clinicName} so it can contact me about this request.
@@ -603,12 +603,12 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
               <FieldError id={`${ids.consent}-err`} message={errors.consent} />
             </div>
 
-            <label className="flex min-h-[44px] cursor-pointer items-start gap-3 text-sm leading-relaxed text-zinc-700">
-              <input type="checkbox" checked={allowAlternative} onChange={(e) => setAllowAlternative(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 rounded border-black/30 accent-ink" />
+            <label className="flex min-h-[44px] cursor-pointer items-start gap-3 text-sm leading-relaxed text-navy-800">
+              <input type="checkbox" checked={allowAlternative} onChange={(e) => setAllowAlternative(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 rounded border-navy-300 accent-ink" />
               <span>Optional: if {clinicName} cannot be reached, AppointPanda may suggest another licensed clinic nearby. We will ask you before sharing your details with it.</span>
             </label>
 
-            <p className="text-xs leading-relaxed text-zinc-500">
+            <p className="text-xs leading-relaxed text-navy-700">
               This sends a request, not a booking.{' '}
               {clinicClaimed ? `${clinicName} will call you to confirm a time.` : 'Our team will contact the clinic and call you to confirm a time.'}
             </p>
@@ -639,7 +639,7 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
       </div>
 
       {clinicPhone && (
-        <p className="mt-2 text-center text-sm text-zinc-600">
+        <p className="mt-2 text-center text-sm text-navy-700">
           Prefer to talk?{' '}
           <a href={telHref} className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-ink underline underline-offset-2">
             <Phone className="h-3.5 w-3.5" aria-hidden /> Call {clinicPhone}
@@ -647,7 +647,7 @@ export function AppointmentRequest({ clinicId, clinicName, dentistId, clinicPhon
         </p>
       )}
       {!showEmergency && (
-        <p className={cn('text-center text-xs text-zinc-500', !clinicPhone && 'mt-3')}>In an emergency, call the clinic directly or 998 for an ambulance.</p>
+        <p className={cn('text-center text-xs text-navy-700', !clinicPhone && 'mt-3')}>In an emergency, call the clinic directly or 998 for an ambulance.</p>
       )}
     </form>
   );

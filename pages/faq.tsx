@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PageLayout } from '@/components/layout/PageLayout';
-import { PageHero } from '@/components/layout/PageHero';
+import { ArrowDown, Building2, Info, Search, UserRound } from 'lucide-react';
+import { ConversionCard, PortalHero } from '@/components/policy/PolicyPage';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { FaqList, GuideCta, JsonLd, Section } from '@/components/guide/GuideBlocks';
 import { formatAed, serviceBySlug, urls, type Faq } from '@/content';
@@ -77,6 +78,12 @@ const general: Faq[] = [
 
 const all = [...patients, ...clinics, ...general];
 
+const TOPICS = [
+  { id: 'patients', label: 'For patients', count: patients.length, icon: UserRound },
+  { id: 'clinics', label: 'For clinics', count: clinics.length, icon: Building2 },
+  { id: 'coverage', label: 'Coverage and corrections', count: general.length, icon: Info },
+];
+
 export default function FaqPage() {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq/' }];
   return (
@@ -87,32 +94,64 @@ export default function FaqPage() {
         canonical="/faq/"
       />
       <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(all)]} />
-      <PageHero
+      <PortalHero
         kicker="FAQ"
-        title="Questions, answered"
+        title={<>Questions, <span className="text-navy-700">answered</span></>}
         subtitle="Licensing, costs, insurance and how AppointPanda works. For treatment-specific questions, see the treatment guides."
-        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
-        tone="sky"
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
+        actions={
+          <>
+            <Link href="/find-clinics/" className="btn-ink"><Search className="h-4 w-4" aria-hidden="true" /> Find a dentist</Link>
+            <Link href="/contact/" className="btn-ghost">Ask us a question</Link>
+          </>
+        }
+        aside={
+          <nav aria-label="FAQ topics" className="glass-card p-2.5">
+            <ul className="grid gap-2">
+              {TOPICS.map((t) => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`} className="group flex min-h-14 items-center justify-between gap-3 rounded-[20px] border border-navy-100 bg-white px-4 py-3 hover:border-navy-200">
+                    <span className="flex items-center gap-3">
+                      <span className="grid size-10 place-items-center rounded-full bg-mist text-ink" aria-hidden="true"><t.icon className="h-[18px] w-[18px]" /></span>
+                      <span className="font-semibold text-ink">{t.label}</span>
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <span className="rounded-full bg-mist px-2.5 py-1 text-[13px] text-navy-700">{t.count} questions</span>
+                      <ArrowDown className="h-4 w-4 text-navy-500 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        }
       />
-      <div className="mx-auto max-w-4xl px-5">
-        <Section eyebrow="Patients" title="For patients">
-          <FaqList faqs={patients} />
-        </Section>
-        <Section eyebrow="Clinics" title="For clinics">
-          <FaqList faqs={clinics} />
-        </Section>
-        <Section eyebrow="About AppointPanda" title="Coverage and corrections">
-          <FaqList faqs={general} />
-        </Section>
-        <Section eyebrow="Keep reading" title="More help">
-          <div className="flex flex-wrap gap-2 pb-14">
-            <Link href={urls.services} className="chip chip-active">Treatment guides</Link>
-            <Link href="/insurance/" className="chip">Insurance guide</Link>
-            <Link href={urls.emirate('dubai')} className="chip">Dentists in Dubai</Link>
-            <Link href="/verification-policy/" className="chip">Verification policy</Link>
-            <Link href="/contact/" className="chip">Contact us</Link>
+      <div className="mx-auto max-w-[1320px] px-5 lg:px-9">
+        <div className="grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="min-w-0">
+            <Section id="patients" eyebrow="Patients" title="For patients" className="!pt-0">
+              <FaqList faqs={patients} />
+            </Section>
+            <Section id="clinics" eyebrow="Clinics" title="For clinics">
+              <FaqList faqs={clinics} />
+            </Section>
+            <Section id="coverage" eyebrow="About AppointPanda" title="Coverage and corrections">
+              <FaqList faqs={general} />
+            </Section>
+            <Section eyebrow="Keep reading" title="More help">
+              <div className="flex flex-wrap gap-2 pb-6">
+                <Link href={urls.services} className="chip chip-active">Treatment guides</Link>
+                <Link href="/insurance/" className="chip !bg-white hover:!bg-mist">Insurance guide</Link>
+                <Link href={urls.emirate('dubai')} className="chip !bg-white hover:!bg-mist">Dentists in Dubai</Link>
+                <Link href="/verification-policy/" className="chip !bg-white hover:!bg-mist">Verification policy</Link>
+                <Link href="/contact/" className="chip !bg-white hover:!bg-mist">Contact us</Link>
+              </div>
+            </Section>
           </div>
-        </Section>
+          <aside className="hidden lg:block">
+            <ConversionCard className="sticky top-24" text="Compare licensed clinics in Dubai by area, treatment and insurance, and request an appointment." />
+          </aside>
+        </div>
       </div>
       <GuideCta title="Find your dentist" text="Compare licensed clinics in Dubai by area, treatment and insurance, and request an appointment." href="/find-clinics/" cta="Find a dentist" />
     </PageLayout>

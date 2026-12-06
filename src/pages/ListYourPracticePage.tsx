@@ -7,14 +7,11 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { buildGmbAuthCallbackUrl, setGmbFlowFlag } from '@/lib/gmbAuth';
 import { PageLayout } from "@/components/layout/PageLayout";
-import { Section } from "@/components/layout/Section";
 import { PageHero } from "@/components/layout/PageHero";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { useStates } from "@/hooks/useLocations";
@@ -80,7 +77,7 @@ const ServiceCheckbox = React.memo<ServiceCheckboxProps>(({ treatment, isSelecte
   const treatmentKey = treatment.id || (treatment as any).treatment_id || `treatment-${index}`;
   
   return (
-    <label className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${isSelected ? 'border-ink bg-paper' : 'border-border hover:border-ink'}`}>
+    <label className={`flex min-h-11 items-center gap-3 p-3 rounded-2xl border cursor-pointer transition-colors ${isSelected ? 'border-ink bg-mist' : 'border-navy-100 hover:border-navy-300'}`}>
       <input
         type="checkbox"
         checked={isSelected}
@@ -410,30 +407,42 @@ const ListYourPracticePage = () => {
         subtitle="Add your clinic to AppointPanda so patients searching for dental care in your area can find and contact you."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "For clinics", href: "/for-clinics/" }, { label: "List your practice" }]}
         tone="blush"
-      />
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <a href="#listing-form" className="btn-ink">
+            Start your free listing <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <Link href="/claim-profile/" className="btn-ghost">Claim Existing Profile</Link>
+          <span className="segmented ml-1 hidden md:inline-flex" aria-hidden="true">
+            <span className="is-active">Practice</span><span>Contact</span><span>Account</span>
+          </span>
+        </div>
+      </PageHero>
 
-      <Section size="lg" className="!bg-transparent">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-5 gap-8">
+      <section className="px-3 pb-16 lg:px-6 lg:pb-24">
+        <div id="listing-form" className="glass-card mx-auto max-w-[1320px] scroll-mt-24 p-2.5 md:p-3">
+          <div className="grid gap-2.5 md:gap-3 lg:grid-cols-5">
             {/* Form - 3 columns */}
             <div className="lg:col-span-3">
-              <div className="block-card-static p-6 md:p-8">
+              <div className="h-full rounded-[22px] border border-navy-100 bg-white p-6 md:p-8">
                 {/* Method Selection */}
                 {!listingMethod && (
                   <div className="space-y-6">
-                    <div className="text-center">
-                      <h2 className="text-2xl font-bold mb-2">How would you like to list?</h2>
-                      <p className="text-zinc-600">Choose the fastest way to get started</p>
+                    <div>
+                      <p className="module-label"><span className="dot" aria-hidden="true" />Get started</p>
+                      <h2 className="mt-3 text-[1.75rem] font-normal tracking-[-0.035em] text-ink">How would you like to list?</h2>
+                      <p className="mt-1 text-navy-700">Choose the fastest way to get started</p>
                     </div>
 
                     {/* GMB Option */}
-                    <Card
-                      className="border-2 border-black/10 bg-white cursor-pointer hover:border-ink transition-all"
+                    <button
+                      type="button"
+                      className="block w-full rounded-[22px] border-2 border-ink bg-white p-6 text-left transition-colors hover:bg-mist focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                       onClick={handleGoogleSignIn}
                     >
-                      <CardContent className="p-6">
+                      <div>
                         <div className="flex items-start gap-4">
-                          <div className="h-14 w-14 rounded-2xl bg-white shadow-md flex items-center justify-center flex-shrink-0">
+                          <div className="h-14 w-14 rounded-full bg-white border border-navy-100 shadow-card flex items-center justify-center flex-shrink-0">
                             {isConnectingGoogle ? (
                               <Loader2 className="h-8 w-8 animate-spin text-ink" />
                             ) : (
@@ -446,55 +455,56 @@ const ListYourPracticePage = () => {
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <h3 className="font-bold text-lg">Continue with Google</h3>
-                              <span className="text-xs px-2 py-0.5 rounded-full bg-paper text-ink font-medium">Recommended</span>
+                              <h3 className="font-semibold text-lg tracking-[-0.01em] text-ink">Continue with Google</h3>
+                              <span className="text-xs px-2.5 py-1 rounded-full bg-ink text-white font-medium">Recommended</span>
                             </div>
-                            <p className="text-sm text-zinc-600 mb-3">
+                            <p className="text-sm text-navy-700 mb-3">
                               Import your business info, photos, and reviews from Google Business Profile
                             </p>
                             <div className="flex flex-wrap gap-2">
-                              <span className="text-xs px-2 py-1 rounded-full bg-paper">Auto-fill</span>
-                              <span className="text-xs px-2 py-1 rounded-full bg-paper">Show Google rating</span>
-                              <span className="text-xs px-2 py-1 rounded-full bg-paper">Verified</span>
+                              <span className="text-xs px-2.5 py-1 rounded-full bg-mist text-ink">Auto-fill</span>
+                              <span className="text-xs px-2.5 py-1 rounded-full bg-mist text-ink">Show Google rating</span>
+                              <span className="text-xs px-2.5 py-1 rounded-full bg-mist text-ink">Verified</span>
                             </div>
                           </div>
-                          <ArrowRight className="h-5 w-5 text-zinc-600" />
+                          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-white" aria-hidden="true"><ArrowRight className="h-4 w-4" /></span>
                         </div>
-                      </CardContent>
-                    </Card>
+                      </div>
+                    </button>
 
                     <div className="relative">
                       <div className="absolute inset-0 flex items-center">
-                        <span className="w-full border-t" />
+                        <span className="w-full border-t border-navy-100" />
                       </div>
                       <div className="relative flex justify-center text-xs uppercase">
-                        <span className="bg-card px-3 text-zinc-600">Or</span>
+                        <span className="bg-white px-3 text-navy-700">Or</span>
                       </div>
                     </div>
 
                     {/* Manual Option */}
-                    <Card
-                      className="border border-border cursor-pointer hover:border-ink transition-all"
+                    <button
+                      type="button"
+                      className="block w-full rounded-[22px] border border-navy-100 bg-mist/60 p-6 text-left transition-colors hover:bg-mist focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                       onClick={() => setListingMethod('manual')}
                     >
-                      <CardContent className="p-6">
+                      <div>
                         <div className="flex items-start gap-4">
-                          <div className="h-14 w-14 rounded-2xl bg-paper flex items-center justify-center flex-shrink-0">
-                            <Building2 className="h-7 w-7 text-zinc-600" />
+                          <div className="h-14 w-14 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+                            <Building2 className="h-6 w-6 text-ink" />
                           </div>
                           <div className="flex-1">
-                            <h3 className="font-bold text-lg mb-1">Fill Out Manually</h3>
-                            <p className="text-sm text-zinc-600">
+                            <h3 className="font-semibold text-lg tracking-[-0.01em] text-ink mb-1">Fill Out Manually</h3>
+                            <p className="text-sm text-navy-700">
                               Enter your practice details manually. Connect Google later.
                             </p>
                           </div>
-                          <ArrowRight className="h-5 w-5 text-zinc-600" />
+                          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-ink" aria-hidden="true"><ArrowRight className="h-4 w-4" /></span>
                         </div>
-                      </CardContent>
-                    </Card>
+                      </div>
+                    </button>
 
-                    <p className="text-xs text-center text-zinc-600">
-                      By continuing, you agree to our <Link href="/terms/" className="text-ink hover:underline">Terms</Link> and <Link href="/privacy/" className="text-ink hover:underline">Privacy Policy</Link>
+                    <p className="text-[13px] text-center text-navy-700">
+                      By continuing, you agree to our <Link href="/terms/" className="font-medium text-ink underline underline-offset-2">Terms</Link> and <Link href="/privacy/" className="font-medium text-ink underline underline-offset-2">Privacy Policy</Link>
                     </p>
                   </div>
                 )}
@@ -505,21 +515,21 @@ const ListYourPracticePage = () => {
                     <button
                       type="button"
                       onClick={() => setListingMethod(null)}
-                      className="text-sm text-zinc-600 hover:text-foreground mb-6"
+                      className="chip mb-6"
                     >
-                      ← Back to options
+                      <ArrowRight className="h-4 w-4 rotate-180" aria-hidden="true" /> Back to options
                     </button>
 
                     {/* Progress */}
                     <div className="flex items-center gap-2 mb-8">
                       {[1, 2, 3].map((s) => (
                         <div key={s} className="flex items-center gap-2 flex-1">
-                          <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${step >= s ? "bg-ink text-white" : "bg-paper text-zinc-600"
+                          <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${step >= s ? "bg-ink text-white" : "bg-mist text-navy-700"
                             }`}>
                             {step > s ? <CheckCircle className="h-5 w-5" /> : s}
                           </div>
                           {s < 3 && (
-                            <div className={`h-1 flex-1 rounded-full ${step > s ? "bg-ink" : "bg-paper"}`} />
+                            <div className={`h-1 flex-1 rounded-full ${step > s ? "bg-ink" : "bg-mist"}`} />
                           )}
                         </div>
                       ))}
@@ -530,38 +540,38 @@ const ListYourPracticePage = () => {
                       {step === 1 && (
                         <div className="space-y-6">
                           <div>
-                            <h2 className="text-2xl font-bold">Practice Information</h2>
-                            <p className="text-zinc-600">Tell us about your practice</p>
+                            <h2 className="text-[1.75rem] font-normal tracking-[-0.035em] text-ink">Practice Information</h2>
+                            <p className="text-navy-700">Tell us about your practice</p>
                           </div>
 
                           <div className="space-y-4">
                             <div>
-                              <Label htmlFor="clinicName" className="font-bold">Clinic Name *</Label>
+                              <Label htmlFor="clinicName" className="font-semibold text-ink">Clinic Name *</Label>
                               <div className="relative mt-2">
-                                <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-zinc-600" />
+                                <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-navy-700" />
                                 <Input
                                   id="clinicName"
                                   name="clinicName"
                                   placeholder="Enter clinic name"
                                   value={formData.clinicName}
                                   onChange={handleChange}
-                                  className={`pl-12 h-12 rounded-xl ${errors.clinicName ? "border-destructive" : ""}`}
+                                  className={`pl-12 h-12 rounded-full border-navy-100 bg-white ${errors.clinicName ? "border-destructive" : ""}`}
                                 />
                               </div>
                               {errors.clinicName && <p className="text-sm text-destructive mt-1">{errors.clinicName}</p>}
                             </div>
 
                             <div>
-                              <Label htmlFor="dentistName" className="font-bold">Your Name *</Label>
+                              <Label htmlFor="dentistName" className="font-semibold text-ink">Your Name *</Label>
                               <div className="relative mt-2">
-                                <User className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-zinc-600" />
+                                <User className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-navy-700" />
                                 <Input
                                   id="dentistName"
                                   name="dentistName"
                                   placeholder="Dr. First Last"
                                   value={formData.dentistName}
                                   onChange={handleChange}
-                                  className={`pl-12 h-12 rounded-xl ${errors.dentistName ? "border-destructive" : ""}`}
+                                  className={`pl-12 h-12 rounded-full border-navy-100 bg-white ${errors.dentistName ? "border-destructive" : ""}`}
                                 />
                               </div>
                               {errors.dentistName && <p className="text-sm text-destructive mt-1">{errors.dentistName}</p>}
@@ -579,25 +589,25 @@ const ListYourPracticePage = () => {
                             />
 
                             <div>
-                              <Label htmlFor="streetAddress" className="font-bold">Street Address (Optional)</Label>
+                              <Label htmlFor="streetAddress" className="font-semibold text-ink">Street Address (Optional)</Label>
                               <div className="relative mt-2">
-                                <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-zinc-600" />
+                                <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-navy-700" />
                                 <Input
                                   id="streetAddress"
                                   name="streetAddress"
                                   placeholder="Building 5, Al Maktoum Road"
                                   value={formData.streetAddress}
                                   onChange={handleChange}
-                                  className="pl-12 h-12 rounded-xl"
+                                  className="pl-12 h-12 rounded-full border-navy-100 bg-white"
                                 />
                               </div>
                             </div>
                           </div>
 
-                          <Button type="button" onClick={handleNext} className="w-full rounded-xl font-bold">
+                          <button type="button" onClick={handleNext} className="btn-ink w-full">
                             Continue
-                            <ArrowRight className="ml-2 h-4 w-4" />
-                          </Button>
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          </button>
                         </div>
                       )}
 
@@ -605,15 +615,15 @@ const ListYourPracticePage = () => {
                       {step === 2 && (
                         <div className="space-y-6">
                           <div>
-                            <h2 className="text-2xl font-bold">Contact Information</h2>
-                            <p className="text-zinc-600">How can patients reach you?</p>
+                            <h2 className="text-[1.75rem] font-normal tracking-[-0.035em] text-ink">Contact Information</h2>
+                            <p className="text-navy-700">How can patients reach you?</p>
                           </div>
 
                           <div className="space-y-4">
                             <div>
-                              <Label htmlFor="email" className="font-bold">Business Email *</Label>
+                              <Label htmlFor="email" className="font-semibold text-ink">Business Email *</Label>
                               <div className="relative mt-2">
-                                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-zinc-600" />
+                                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-navy-700" />
                                 <Input
                                   id="email"
                                   name="email"
@@ -621,16 +631,16 @@ const ListYourPracticePage = () => {
                                   placeholder="clinic@example.com"
                                   value={formData.email}
                                   onChange={handleChange}
-                                  className={`pl-12 h-12 rounded-xl ${errors.email ? "border-destructive" : ""}`}
+                                  className={`pl-12 h-12 rounded-full border-navy-100 bg-white ${errors.email ? "border-destructive" : ""}`}
                                 />
                               </div>
                               {errors.email && <p className="text-sm text-destructive mt-1">{errors.email}</p>}
                             </div>
 
                             <div>
-                              <Label htmlFor="phone" className="font-bold">Phone Number *</Label>
+                              <Label htmlFor="phone" className="font-semibold text-ink">Phone Number *</Label>
                               <div className="relative mt-2">
-                                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-zinc-600" />
+                                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-navy-700" />
                                 <Input
                                   id="phone"
                                   name="phone"
@@ -638,17 +648,17 @@ const ListYourPracticePage = () => {
                                   placeholder="+971 50 123 4567"
                                   value={formData.phone}
                                   onChange={handleChange}
-                                  className={`pl-12 h-12 rounded-xl ${errors.phone ? "border-destructive" : ""}`}
+                                  className={`pl-12 h-12 rounded-full border-navy-100 bg-white ${errors.phone ? "border-destructive" : ""}`}
                                 />
                               </div>
-                              <p className="text-xs text-zinc-600 mt-1">UAE format: +971 XX XXX XXXX</p>
+                              <p className="text-xs text-navy-700 mt-1">UAE format: +971 XX XXX XXXX</p>
                               {errors.phone && <p className="text-sm text-destructive mt-1">{errors.phone}</p>}
                             </div>
 
                             <div>
-                              <Label htmlFor="website" className="font-bold">Website (Optional)</Label>
+                              <Label htmlFor="website" className="font-semibold text-ink">Website (Optional)</Label>
                               <div className="relative mt-2">
-                                <Globe className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-zinc-600" />
+                                <Globe className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-navy-700" />
                                 <Input
                                   id="website"
                                   name="website"
@@ -656,20 +666,20 @@ const ListYourPracticePage = () => {
                                   placeholder="https://www.yourclinic.com"
                                   value={formData.website}
                                   onChange={handleChange}
-                                  className="pl-12 h-12 rounded-xl"
+                                  className="pl-12 h-12 rounded-full border-navy-100 bg-white"
                                 />
                               </div>
                             </div>
                           </div>
 
                           <div className="flex gap-3">
-                            <Button type="button" variant="outline" onClick={() => setStep(1)} className="flex-1 rounded-xl font-bold">
+                            <button type="button" onClick={() => setStep(1)} className="btn-ghost flex-1">
                               Back
-                            </Button>
-                            <Button type="button" onClick={handleNext} className="flex-1 rounded-xl font-bold">
+                            </button>
+                            <button type="button" onClick={handleNext} className="btn-ink flex-1">
                               Continue
-                              <ArrowRight className="ml-2 h-4 w-4" />
-                            </Button>
+                              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </button>
                           </div>
                         </div>
                       )}
@@ -678,16 +688,16 @@ const ListYourPracticePage = () => {
                       {step === 3 && (
                         <div className="space-y-6">
                           <div>
-                            <h2 className="text-2xl font-bold">Account Setup</h2>
-                            <p className="text-zinc-600">Set up your login credentials</p>
+                            <h2 className="text-[1.75rem] font-normal tracking-[-0.035em] text-ink">Account Setup</h2>
+                            <p className="text-navy-700">Set up your login credentials</p>
                           </div>
 
                           <div className="space-y-4">
                             {/* Password Field */}
                             <div>
-                              <Label htmlFor="password" className="font-bold">Create Password *</Label>
+                              <Label htmlFor="password" className="font-semibold text-ink">Create Password *</Label>
                               <div className="relative mt-2">
-                                <div className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-zinc-600">
+                                <div className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-navy-700">
                                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                                 </div>
                                 <Input
@@ -697,28 +707,28 @@ const ListYourPracticePage = () => {
                                   placeholder="Create a strong password"
                                   value={formData.password}
                                   onChange={handleChange}
-                                  className={`pl-12 h-12 rounded-xl ${errors.password ? "border-destructive" : ""}`}
+                                  className={`pl-12 h-12 rounded-full border-navy-100 bg-white ${errors.password ? "border-destructive" : ""}`}
                                 />
                               </div>
                               {errors.password ? (
                                 <p className="text-sm text-destructive mt-1">{errors.password}</p>
                               ) : (
-                                <p className="text-xs text-zinc-600 mt-1">
+                                <p className="text-xs text-navy-700 mt-1">
                                   Min 8 characters with uppercase, lowercase, and number
                                 </p>
                               )}
                             </div>
                           </div>
 
-                          <div className="border-t pt-6">
-                            <h2 className="text-xl font-bold mb-2">Services Offered</h2>
-                            <p className="text-zinc-600 text-sm mb-4">Select the services you provide</p>
+                          <div className="border-t border-navy-100 pt-6">
+                            <h2 className="text-xl font-normal tracking-[-0.03em] text-ink mb-1">Services Offered</h2>
+                            <p className="text-navy-700 text-sm mb-4">Select the services you provide</p>
                           </div>
 
                           <div className="space-y-4">
                             {/* Services Grid - Using native checkboxes */}
                             <div>
-                              <Label className="font-bold flex items-center gap-2 mb-3">
+                              <Label className="font-semibold text-ink flex items-center gap-2 mb-3">
                                 <Stethoscope className="h-4 w-4" />
                                 Select Your Services
                               </Label>
@@ -737,43 +747,43 @@ const ListYourPracticePage = () => {
                                 })}
                               </div>
                               {selectedServices.length > 0 && (
-                                <p className="text-xs text-zinc-600 mt-2">
+                                <p className="text-xs text-navy-700 mt-2">
                                   {selectedServices.length} service{selectedServices.length > 1 ? 's' : ''} selected
                                 </p>
                               )}
                             </div>
 
                             <div>
-                              <Label htmlFor="description" className="font-bold">About Your Practice (Optional)</Label>
+                              <Label htmlFor="description" className="font-semibold text-ink">About Your Practice (Optional)</Label>
                               <Textarea
                                 id="description"
                                 name="description"
                                 placeholder="Tell patients about your clinic, experience, and what makes you unique..."
                                 value={formData.description}
                                 onChange={handleChange}
-                                className="mt-2 rounded-xl min-h-[100px]"
+                                className="mt-2 rounded-[18px] border-navy-100 min-h-[100px]"
                               />
                             </div>
 
-                            <div className="flex items-start gap-3 p-4 rounded-xl bg-paper">
+                            <div className="flex items-start gap-3 p-4 rounded-[18px] bg-mist">
                               <Checkbox
                                 id="agreeTerms"
                                 checked={formData.agreeTerms}
                                 onCheckedChange={(checked) => setFormData(prev => ({ ...prev, agreeTerms: checked === true }))}
                               />
                               <Label htmlFor="agreeTerms" className="text-sm leading-relaxed cursor-pointer">
-                                I agree to the <Link href="/terms/" className="text-ink hover:underline">Terms & Conditions</Link> and <Link href="/privacy/" className="text-ink hover:underline">Privacy Policy</Link>. I confirm that I am authorized to list this practice.
+                                I agree to the <Link href="/terms/" className="font-medium text-ink underline underline-offset-2">Terms & Conditions</Link> and <Link href="/privacy/" className="font-medium text-ink underline underline-offset-2">Privacy Policy</Link>. I confirm that I am authorized to list this practice.
                               </Label>
                             </div>
                           </div>
 
                           <div className="flex gap-3">
-                            <Button type="button" variant="outline" onClick={() => setStep(2)} className="flex-1 rounded-xl font-bold">
+                            <button type="button" onClick={() => setStep(2)} className="btn-ghost flex-1">
                               Back
-                            </Button>
-                            <Button type="submit" disabled={isSubmitting} className="flex-1 rounded-xl font-bold">
+                            </button>
+                            <button type="submit" disabled={isSubmitting} className="btn-ink flex-1">
                               {isSubmitting ? "Submitting..." : "Submit Listing"}
-                            </Button>
+                            </button>
                           </div>
                         </div>
                       )}
@@ -784,38 +794,39 @@ const ListYourPracticePage = () => {
             </div>
 
             {/* Benefits - 2 columns */}
-            <div className="lg:col-span-2">
-              <h2 className="text-xl font-bold mb-4">Why List With Us?</h2>
-              <div className="space-y-3">
-                {benefits.map((benefit, i) => (
-                  <div key={i} className="block-card-static p-4 flex gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-paper flex items-center justify-center flex-shrink-0">
-                      <benefit.icon className="h-5 w-5 text-ink" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-sm">{benefit.title}</h3>
-                      <p className="text-xs text-zinc-600">{benefit.description}</p>
-                    </div>
-                  </div>
-                ))}
+            <div className="flex flex-col gap-2.5 md:gap-3 lg:col-span-2">
+              <div className="rounded-[22px] border border-navy-100 bg-white p-6">
+                <h2 className="module-label !text-ink"><span className="dot" aria-hidden="true" />Why List With Us?</h2>
+                <ul className="mt-4 grid gap-2.5">
+                  {benefits.map((benefit, i) => (
+                    <li key={i} className="flex gap-3 rounded-[18px] bg-mist p-4">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-ink" aria-hidden="true">
+                        <benefit.icon className="h-[18px] w-[18px]" />
+                      </span>
+                      <div>
+                        <h3 className="font-semibold text-[15px] text-ink">{benefit.title}</h3>
+                        <p className="text-sm text-navy-700">{benefit.description}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="mt-6 p-4 rounded-xl bg-paper">
-                <h3 className="font-bold text-sm mb-2">Already have a profile?</h3>
-                <p className="text-xs text-zinc-600 mb-3">
+              <div className="feature-card flex-1 p-6">
+                <span className="chip-label">Claim</span>
+                <h3 className="mt-4 text-[1.75rem] font-light leading-tight tracking-[-0.04em] text-ink">Already have a profile?</h3>
+                <p className="mt-2 text-[15px] text-ink/85">
                   If your clinic is already listed, claim and verify it instead.
                 </p>
-                <Button asChild variant="outline" size="sm" className="rounded-xl font-bold w-full">
-                  <Link href="/claim-profile/">
-                    Claim Existing Profile
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
+                <Link href="/claim-profile/" className="btn-ink mt-5 w-full">
+                  Claim Existing Profile
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
         </div>
-      </Section>
+      </section>
     </PageLayout>
   );
 };

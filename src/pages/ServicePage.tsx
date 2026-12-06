@@ -2,14 +2,12 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
-import { MarketplaceHero } from "@/components/marketplace/MarketplaceHero";
+import { PageHero } from "@/components/layout/PageHero";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Section } from "@/components/layout/Section";
 import { DentistListFrame } from "@/components/location";
 import { SEOContentBlock } from "@/components/seo/SEOContentBlock";
-import { PageIntroSection } from "@/components/seo/PageIntroSection";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -116,10 +114,10 @@ const ServicePage = ({ serviceSlugProp, seoDataProp, h1Prop, heroIntroProp, cont
 
   // For meta tags: Use SSR data if available (guaranteed), fallback to treatment name
   const metaTitle = serverTitle || `${treatmentName} in UAE — Find Specialists & Compare Prices`;
-  const metaDescription = serverDescription || `Find the best ${treatmentName.toLowerCase()} specialists across the UAE. Book appointments with verified dentists.`;
+  const metaDescription = serverDescription || `${treatmentName} in Dubai: what it involves, what to ask, and dental clinics you can contact for an appointment.`;
 
   // For UI: Use SSR content or defaults
-  const displayH1 = serverH1 || `Best ${treatmentName} in UAE — Verified Specialists`;
+  const displayH1 = serverH1 || `${treatmentName} in Dubai`;
   const displayIntro = serverHeroIntro || treatment?.description || null;
   const displayContent = serverContent || null;
   
@@ -144,7 +142,7 @@ const ServicePage = ({ serviceSlugProp, seoDataProp, h1Prop, heroIntroProp, cont
     },
     {
       q: `How do I find the best ${treatmentName} specialist in the UAE?`,
-      a: `Use our directory to compare verified specialists across Dubai, Abu Dhabi, and all emirates. All dentists are DHA/DOH/MOHAP certified.`,
+      a: `Use our directory to compare dental clinics in Dubai by area and Google rating. Check a dentist's licence on the DHA Sheryan directory before treatment.`,
     },
     {
       q: `Does insurance cover ${treatmentName}?`,
@@ -214,111 +212,142 @@ const ServicePage = ({ serviceSlugProp, seoDataProp, h1Prop, heroIntroProp, cont
         }}
       />
 
-      <MarketplaceHero
+      <PageHero
         breadcrumbs={breadcrumbs}
         badge="Treatment Marketplace"
         title={displayH1}
         description={metaDescription}
-        actions={[
-          { href: '/find-clinics/', label: 'Find a Specialist' },
-          { href: '/services/', label: 'All Treatments', variant: 'outline' },
-        ]}
-        stats={[
-          { label: 'Listed clinics', value: `${profiles?.length || 0}`, icon: <CheckCircle2 className="h-5 w-5" /> },
-          { label: 'Price range', value: minPrice > 0 ? `AED ${minPrice.toLocaleString()}+` : 'Consult', icon: <BarChart3 className="h-5 w-5" /> },
-        ]}
       >
-        {sortedByPrice.length > 0 && (
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {sortedByPrice.slice(0, 6).map((range) => (
-              <div key={range.id} className="marketplace-panel p-4">
-                <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                  <MapPin className="h-4 w-4 text-primary" />
-                  <Link href={`/${range.state?.slug}/`} className="hover:text-primary">
-                    {range.state?.name}
-                  </Link>
-                </div>
-                <div className="mt-3 text-2xl font-black text-foreground">
-                  AED {range.price_min.toLocaleString()} - {range.price_max.toLocaleString()}
-                </div>
-                <p className="mt-1 text-sm text-muted-foreground">Estimated marketplace range</p>
-              </div>
-            ))}
-          </div>
-        )}
-      </MarketplaceHero>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href="/find-clinics/" className="btn-ink">Find a Specialist <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link href="/services/" className="btn-ghost">All Treatments</Link>
+        </div>
+      </PageHero>
 
-      {/* Page Intro - H1 + hero intro paragraph */}
-      <PageIntroSection
-        title={displayH1}
-        content={displayIntro}
-      />
+      {/* Live figures + price ranges by emirate */}
+      <section className="px-3 lg:px-6">
+        <div className="glass-card mx-auto max-w-[1320px] p-2.5 md:p-3">
+          <div className="grid gap-2.5 md:gap-3 lg:grid-cols-[0.55fr_1.45fr]">
+            <dl className="grid grid-cols-2 gap-2.5 md:gap-3 lg:grid-cols-1">
+              <div className="feature-card !rounded-[22px] p-5">
+                <dt className="flex items-center gap-2 text-[13px] font-medium text-ink/80"><CheckCircle2 className="h-4 w-4" aria-hidden="true" />Listed clinics</dt>
+                <dd className="kpi mt-3 text-[2.75rem] text-ink">{`${profiles?.length || 0}`}</dd>
+              </div>
+              <div className="rounded-[22px] border border-navy-100 bg-white p-5">
+                <dt className="flex items-center gap-2 text-[13px] font-medium text-navy-700"><BarChart3 className="h-4 w-4" aria-hidden="true" />Price range</dt>
+                <dd className="kpi mt-3 text-[2.25rem] text-ink">{minPrice > 0 ? `AED ${minPrice.toLocaleString()}+` : 'Consult'}</dd>
+              </div>
+            </dl>
+            {sortedByPrice.length > 0 ? (
+              <div className="rounded-[22px] border border-navy-100 bg-white p-4 md:p-5">
+                <p className="module-label"><span className="dot" aria-hidden="true" />Estimated marketplace range by emirate</p>
+                <div className="mt-4 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+                  {sortedByPrice.slice(0, 6).map((range) => (
+                    <div key={range.id} className="rounded-[18px] bg-mist p-4">
+                      <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+                        <MapPin className="h-4 w-4 text-navy-500" aria-hidden="true" />
+                        <Link href={`/${range.state?.slug}/`} className="hover:underline">
+                          {range.state?.name}
+                        </Link>
+                      </div>
+                      <div className="mt-3 text-xl font-normal tracking-[-0.03em] text-ink">
+                        AED {range.price_min.toLocaleString()} - {range.price_max.toLocaleString()}
+                      </div>
+                      <p className="mt-1 text-sm text-navy-700">Estimated marketplace range</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col justify-between gap-4 rounded-[22px] border border-navy-100 bg-white p-5 md:p-6">
+                <p className="module-label"><span className="dot" aria-hidden="true" />{treatmentName}</p>
+                <div className="flex flex-wrap gap-3">
+                  <Link href="/find-clinics/" className="btn-ink">Find a Specialist <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                  <Link href="/list-your-practice/" className="btn-ghost">List your clinic</Link>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Hero intro paragraph (the H1 is in the hero above) */}
+      {displayIntro && (
+        <section className="px-3 pt-3 lg:px-6">
+          <div className="mx-auto max-w-[1320px] block-card-static p-6 md:p-10">
+            <p className="module-label"><span className="dot" aria-hidden="true" />Marketplace Overview</p>
+            <div className="hero-intro mt-4 max-w-3xl text-base leading-8 text-navy-800 md:text-lg">
+              <p>{displayIntro}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* AI-Optimized Structured Content Section */}
       {serverAiDefinition && (
         <Section size="lg">
           <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <span className="inline-block text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2">About This Treatment</span>
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
-                What is <span className="text-emerald-600">{treatmentName}</span>?
+            <div className="mb-8">
+              <p className="module-label mb-3"><span className="dot" aria-hidden="true" />About This Treatment</p>
+              <h2 className="heading-section">
+                What is <span className="text-navy-700">{treatmentName}</span>?
               </h2>
             </div>
-            
+
             {/* AI Definition - direct answer for AI extraction */}
-            <div className="ai-definition bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 md:p-8 mb-8">
-              <p className="text-lg text-gray-700 leading-relaxed">
+            <div className="ai-definition feature-card p-6 md:p-8 mb-8">
+              <p className="text-lg text-ink leading-relaxed">
                 {serverAiDefinition}
               </p>
             </div>
 
             {/* Process Steps - Numbered for AI */}
             {serverAiProcessSteps && serverAiProcessSteps.length > 0 && (
-              <div className="mb-8">
-                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <span className="w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center text-sm">✓</span>
+              <div className="block-card-static mb-8 p-6 md:p-8">
+                <h3 className="text-xl font-normal tracking-[-0.03em] text-ink mb-5 flex items-center gap-2">
+                  <span className="grid size-8 place-items-center rounded-full bg-ink text-white" aria-hidden="true"><CheckCircle className="h-4 w-4" /></span>
                   Treatment Process
                 </h3>
-                <div className="space-y-4">
+                <ol className="space-y-3">
                   {serverAiProcessSteps.map((step, i) => (
-                    <div key={i} className="flex gap-4">
-                      <div className="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center font-bold shrink-0">
+                    <li key={i} className="flex gap-4 rounded-[18px] bg-mist p-4">
+                      <div className="grid h-8 min-w-12 place-items-center rounded-full bg-white px-3 text-sm font-medium text-ink shrink-0">
                         {step.step}
                       </div>
                       <div className="flex-1">
-                        <h4 className="font-semibold text-gray-800">{step.title}</h4>
-                        <p className="text-gray-600 text-sm">{step.description}</p>
+                        <h4 className="font-semibold text-ink">{step.title}</h4>
+                        <p className="text-navy-700 text-sm">{step.description}</p>
                       </div>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ol>
               </div>
             )}
 
             {/* Cost Range Table - AED prices */}
             {serverAiCostRange && serverAiCostRange.length > 0 && (
-              <div className="mb-8">
-                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <span className="w-8 h-8 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-sm">₿</span>
+              <div className="block-card-static mb-8 p-6 md:p-8">
+                <h3 className="text-xl font-normal tracking-[-0.03em] text-ink mb-5 flex items-center gap-2">
+                  <span className="grid size-8 place-items-center rounded-full bg-mist text-ink" aria-hidden="true"><BarChart3 className="h-4 w-4" /></span>
                   Cost Range (AED)
                 </h3>
-                <div className="overflow-x-auto">
-                  <table className="w-full bg-white border border-gray-200 rounded-xl">
-                    <thead className="bg-gray-50">
+                <div className="overflow-x-auto rounded-[18px] border border-navy-100">
+                  <table className="w-full bg-white">
+                    <thead className="bg-mist">
                       <tr>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Treatment</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Min (AED)</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Max (AED)</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Notes</th>
+                        <th className="text-left px-4 py-3 font-semibold text-ink">Treatment</th>
+                        <th className="text-left px-4 py-3 font-semibold text-ink">Min (AED)</th>
+                        <th className="text-left px-4 py-3 font-semibold text-ink">Max (AED)</th>
+                        <th className="text-left px-4 py-3 font-semibold text-ink">Notes</th>
                       </tr>
                     </thead>
                     <tbody>
                       {serverAiCostRange.map((cost, i) => (
-                        <tr key={i} className="border-t border-gray-100">
-                          <td className="px-4 py-3 text-gray-800">{cost.treatment}</td>
-                          <td className="px-4 py-3 text-emerald-600 font-semibold">{cost.min_aed.toLocaleString()}</td>
-                          <td className="px-4 py-3 text-emerald-600 font-semibold">{cost.max_aed.toLocaleString()}</td>
-                          <td className="px-4 py-3 text-gray-500 text-sm">{cost.notes}</td>
+                        <tr key={i} className="border-t border-navy-100">
+                          <td className="px-4 py-3 text-ink">{cost.treatment}</td>
+                          <td className="px-4 py-3 text-ember font-semibold">{cost.min_aed.toLocaleString()}</td>
+                          <td className="px-4 py-3 text-ember font-semibold">{cost.max_aed.toLocaleString()}</td>
+                          <td className="px-4 py-3 text-navy-700 text-sm">{cost.notes}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -329,24 +358,24 @@ const ServicePage = ({ serviceSlugProp, seoDataProp, h1Prop, heroIntroProp, cont
 
             {/* Checklist - Is it right for me? */}
             {serverAiChecklist && serverAiChecklist.length > 0 && (
-              <div>
-                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <span className="w-8 h-8 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-sm">?</span>
+              <div className="block-card-static p-6 md:p-8">
+                <h3 className="text-xl font-normal tracking-[-0.03em] text-ink mb-5 flex items-center gap-2">
+                  <span className="grid size-8 place-items-center rounded-full bg-mist text-ink" aria-hidden="true">?</span>
                   Is It Right For Me?
                 </h3>
                 <div className="space-y-3">
                   {serverAiChecklist.map((item, i) => (
-                    <div key={i} className={`flex items-start gap-3 p-4 rounded-xl border ${item.applies ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`}>
+                    <div key={i} className={`flex items-start gap-3 p-4 rounded-[18px] border ${item.applies ? 'bg-white border-navy-100' : 'bg-mist border-transparent'}`}>
                       {item.applies ? (
-                        <CheckCircle2 className="h-5 w-5 text-green-600 mt-0.5 shrink-0" />
+                        <CheckCircle2 className="h-5 w-5 text-green-700 mt-0.5 shrink-0" aria-label="Applies" />
                       ) : (
-                        <XCircle className="h-5 w-5 text-red-600 mt-0.5 shrink-0" />
+                        <XCircle className="h-5 w-5 text-ember mt-0.5 shrink-0" aria-label="Does not apply" />
                       )}
                       <div>
-                        <span className={`font-semibold ${item.applies ? 'text-green-800' : 'text-red-800'}`}>
+                        <span className="font-semibold text-ink">
                           {item.criteria}
                         </span>
-                        <p className="text-gray-600 text-sm mt-1">{item.description}</p>
+                        <p className="text-navy-700 text-sm mt-1">{item.description}</p>
                       </div>
                     </div>
                   ))}
@@ -359,7 +388,7 @@ const ServicePage = ({ serviceSlugProp, seoDataProp, h1Prop, heroIntroProp, cont
 
       {/* Dentist List */}
       <Section size="lg">
-        <div className="container px-4">
+        <div>
           <div className="max-w-5xl mx-auto">
             <DentistListFrame
               profiles={profiles || []}
@@ -374,9 +403,9 @@ const ServicePage = ({ serviceSlugProp, seoDataProp, h1Prop, heroIntroProp, cont
       </Section>
 
       {/* SEO Content - full body content */}
-      <Section size="lg">
-        <div className="container px-4">
-          <div className="max-w-4xl mx-auto">
+      <Section size="sm">
+        <div>
+          <div className="max-w-4xl mx-auto block-card-static p-6 md:p-8">
             <SEOContentBlock
               variant="service"
               locationName="UAE"
@@ -390,22 +419,22 @@ const ServicePage = ({ serviceSlugProp, seoDataProp, h1Prop, heroIntroProp, cont
 
       {/* Find by Location */}
       {states && states.length > 0 && (
-        <Section size="lg" className="bg-gradient-to-b from-gray-50 to-white">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <span className="inline-block text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2">By Location</span>
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
-                {treatmentName} in <span className="text-emerald-600">Every Emirate</span>
+        <Section size="sm">
+          <div className="glass-card max-w-5xl mx-auto px-6 py-10 md:px-10">
+            <div className="mb-6">
+              <p className="module-label mb-3"><span className="dot" aria-hidden="true" />By Location</p>
+              <h2 className="heading-section">
+                {treatmentName} in <span className="text-navy-700">Every Emirate</span>
               </h2>
             </div>
 
-            <div className="text-center text-gray-600 leading-relaxed mb-8">
+            <div className="text-navy-800 leading-[2.4]">
               <p>
-                Find verified {treatmentName.toLowerCase()} specialists in all 7 emirates:{' '}
+                Find {treatmentName.toLowerCase()} clinics by emirate:{' '}
                 {states.map((state, i) => (
                   <span key={state.id}>
                     {i > 0 && (i === states.length - 1 ? ', and ' : ', ')}
-                    <Link href={`/${state.slug}/`} className="text-emerald-600 font-semibold hover:text-emerald-700 hover:underline">
+                    <Link href={`/${state.slug}/`} className="chip !min-h-9 !py-1">
                       {state.name}
                     </Link>
                   </span>
@@ -420,64 +449,59 @@ const ServicePage = ({ serviceSlugProp, seoDataProp, h1Prop, heroIntroProp, cont
       {/* FAQ Section */}
       <Section size="lg">
         <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-8">
-            <span className="inline-block text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2">FAQ</span>
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
-              Frequently Asked <span className="text-emerald-600">Questions</span>
+          <div className="mb-8">
+            <p className="module-label mb-3"><span className="dot" aria-hidden="true" />FAQ</p>
+            <h2 className="heading-section">
+              Frequently Asked <span className="text-navy-700">Questions</span>
             </h2>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {faqs.map((faq, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 }}
-              >
-                <Accordion type="single" collapsible className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              <div key={i}>
+                <Accordion type="single" collapsible className="bg-white rounded-[22px] border border-navy-100 shadow-card overflow-hidden">
                   <AccordionItem value={`faq-${i}`} className="border-0">
-                    <AccordionTrigger className="text-left font-semibold text-gray-800 hover:no-underline px-6 py-4 hover:bg-gray-50 transition-colors">
+                    <AccordionTrigger className="text-left font-medium text-ink hover:no-underline px-6 py-4 min-h-11 hover:bg-mist/60 transition-colors">
                       {faq.question}
                     </AccordionTrigger>
-                    <AccordionContent forceMount className="faq-answer text-gray-600 px-6 pb-4">
+                    <AccordionContent forceMount className="faq-answer text-navy-700 px-6 pb-4">
                       {faq.answer}
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </Section>
 
       {/* Clinical References - E-E-A-T Signal */}
-      <Section size="md" className="bg-muted/30">
+      <Section size="sm">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-6">
-            <span className="inline-block text-xs font-bold text-primary uppercase tracking-widest mb-2">Sources & References</span>
-            <h2 className="text-xl md:text-2xl font-bold text-foreground">Clinical References</h2>
+          <div className="mb-6">
+            <p className="module-label mb-3"><span className="dot" aria-hidden="true" />Sources & References</p>
+            <h2 className="heading-section">Clinical References</h2>
           </div>
-          <div className="bg-card border border-border rounded-xl p-5">
-            <ul className="space-y-3 text-sm text-muted-foreground">
+          <div className="block-card-static p-6">
+            <ul className="space-y-3 text-sm text-navy-700">
               <li className="flex items-start gap-3">
-                <span className="text-primary font-medium shrink-0">[1]</span>
-                <span>Dubai Health Authority (DHA). <em>Dental Treatment Guidelines & Protocols</em>. Available at: <a href="https://www.dha.gov.ae" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">dha.gov.ae</a></span>
+                <span className="text-ink font-semibold shrink-0">[1]</span>
+                <span>Dubai Health Authority (DHA). <em>Dental Treatment Guidelines & Protocols</em>. Available at: <a href="https://www.dha.gov.ae" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-2">dha.gov.ae</a></span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-primary font-medium shrink-0">[2]</span>
-                <span>World Health Organization (WHO). <em>Oral Health Fact Sheets</em>. Available at: <a href="https://www.who.int/news-room/fact-sheets/detail/oral-health" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">who.int</a></span>
+                <span className="text-ink font-semibold shrink-0">[2]</span>
+                <span>World Health Organization (WHO). <em>Oral Health Fact Sheets</em>. Available at: <a href="https://www.who.int/news-room/fact-sheets/detail/oral-health" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-2">who.int</a></span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-primary font-medium shrink-0">[3]</span>
-                <span>American Dental Association (ADA). <em>Dental Clinical Guidelines</em>. Available at: <a href="https://www.ada.org" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">ada.org</a></span>
+                <span className="text-ink font-semibold shrink-0">[3]</span>
+                <span>American Dental Association (ADA). <em>Dental Clinical Guidelines</em>. Available at: <a href="https://www.ada.org" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-2">ada.org</a></span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="text-primary font-medium shrink-0">[4]</span>
-                <span>Department of Health - Abu Dhabi (DOH). <em>Healthcare Standards & Regulations</em>. Available at: <a href="https://www.doh.gov.ae" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">doh.gov.ae</a></span>
+                <span className="text-ink font-semibold shrink-0">[4]</span>
+                <span>Department of Health - Abu Dhabi (DOH). <em>Healthcare Standards & Regulations</em>. Available at: <a href="https://www.doh.gov.ae" target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline underline-offset-2">doh.gov.ae</a></span>
               </li>
             </ul>
-            <p className="text-xs text-muted-foreground mt-4 pt-4 border-t border-border">
+            <p className="text-[13px] text-navy-700 mt-4 pt-4 border-t border-navy-100">
               Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}. Content reviewed by licensed dental professionals.
             </p>
           </div>
@@ -486,31 +510,29 @@ const ServicePage = ({ serviceSlugProp, seoDataProp, h1Prop, heroIntroProp, cont
 
       {/* Related Services */}
       {relatedTreatments && relatedTreatments.length > 0 && (
-        <Section size="lg" className="bg-gray-50">
+        <Section size="lg">
           <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-8">
-              <span className="inline-block text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2">Explore More</span>
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
-                Related <span className="text-emerald-600">Dental Services</span>
+            <div className="mb-8">
+              <p className="module-label mb-3"><span className="dot" aria-hidden="true" />Explore More</p>
+              <h2 className="heading-section">
+                Related <span className="text-navy-700">Dental Services</span>
               </h2>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {relatedTreatments.map((t, i) => (
-                <motion.div
-                  key={t.id}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: i * 0.05 }}
-                >
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {relatedTreatments.map((t) => (
+                <div key={t.id}>
                   <Link
                     href={`/services/${t.slug}/`}
-                    className="block p-6 bg-white rounded-2xl border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all"
+                    className="block-card group flex h-full items-end justify-between gap-4 p-5"
                   >
-                    <h3 className="font-semibold text-gray-900 mb-2">{t.name}</h3>
-                    <p className="text-sm text-gray-500 line-clamp-2">{t.description}</p>
+                    <span>
+                      <h3 className="font-semibold tracking-[-0.01em] text-ink mb-1">{t.name}</h3>
+                      <p className="text-sm text-navy-700 line-clamp-2">{t.description}</p>
+                    </span>
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-mist text-ink transition-colors group-hover:bg-ink group-hover:text-white" aria-hidden="true"><ArrowRight className="h-4 w-4" /></span>
                   </Link>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>

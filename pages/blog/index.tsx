@@ -3,6 +3,13 @@ import { createServerSupabaseAdmin } from '@/lib/supabaseServer';
 import BlogPageComponent from '@/pages/BlogPage';
 import retiredPosts from '@/lib/retiredPosts.json';
 import { canonicalTreatment, serviceBySlug } from '@/content';
+import { blogRewriteBySlug } from '@/content/blog';
+
+// Edited rewrites (src/content/blog) replace the database title, excerpt and image
+const withRewrite = (p: any) => {
+  const r = blogRewriteBySlug(p.slug);
+  return r ? { ...p, title: r.title, excerpt: r.excerpt, featured_image_url: null, author_name: 'AppointPanda editorial team', updated_at: r.dateModified } : p;
+};
 
 const BASE_URL = 'https://www.appointpanda.ae';
 
@@ -67,8 +74,8 @@ export const getStaticProps: GetStaticProps<BlogIndexPageProps> = async () => {
 
   return {
     props: {
-      posts: (postsResult.data || []).filter((p: any) => !(p.slug in retiredPosts)),
-      featuredPosts: (featuredResult.data || []).filter((p: any) => !(p.slug in retiredPosts)),
+      posts: (postsResult.data || []).filter((p: any) => !(p.slug in retiredPosts)).map(withRewrite),
+      featuredPosts: (featuredResult.data || []).filter((p: any) => !(p.slug in retiredPosts)).map(withRewrite),
       popularStates: statesResult.data || [],
       // Link only to live guides, under their current slugs (old database slugs redirect)
       popularTreatments: Array.from(new Map((treatmentsResult.data || [])
