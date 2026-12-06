@@ -5,13 +5,14 @@ import { SEOHead } from '@/components/seo/SEOHead';
 import Image from 'next/image';
 import { GuideCta, GuideHero, JsonLd, PageImageCredits, Section } from '@/components/guide/GuideBlocks';
 import { images, imageForService } from '@/content/images';
-import { formatAed, hasLocalGuide, services, SITE_URL, toneClass, urls, type ServiceContent } from '@/content';
+import { formatAed, hasLocalGuide, LOCAL_GUIDE_SERVICES, services, SITE_URL, toneClass, urls, type ServiceContent } from '@/content';
 import { answerOf, headingOf } from '@/content/services';
 import { breadcrumbSchema, SITE_ID } from '@/content/schema';
 import { cn } from '@/lib/utils';
 
 const GROUPS: { title: string; slugs: string[] }[] = [
-  { title: 'Check-ups, children and urgent care', slugs: ['teeth-cleaning', 'gum-treatment', 'dental-fillings', 'pediatric-dentistry', 'emergency-dentist', 'sedation-dentistry'] },
+  { title: 'Check-ups, X-rays and gum care', slugs: ['teeth-cleaning', 'dental-x-rays', 'gum-treatment', 'dental-fillings'] },
+  { title: 'Children, urgent care and nervous patients', slugs: ['pediatric-dentistry', 'dental-sealants', 'emergency-dentist', 'sedation-dentistry'] },
   { title: 'Saving and repairing teeth', slugs: ['root-canal', 'dental-crowns', 'dental-bridges', 'tooth-extraction', 'wisdom-tooth-removal'] },
   { title: 'Replacing missing teeth', slugs: ['dental-implants', 'all-on-4-implants', 'dentures'] },
   { title: 'Straightening teeth', slugs: ['invisalign', 'braces'] },
@@ -30,14 +31,16 @@ const crumbs = [
   { name: 'Treatments', path: urls.services },
 ];
 
-const DESCRIPTION = `Indicative private-clinic prices in Dubai for ${services.length} dental treatments, from a scale and polish to implants, aligners and veneers, with plain-language guides and licensed clinics.`;
+const DESCRIPTION = `Dental treatments and prices in Dubai: indicative AED ranges at private clinics for ${services.length} treatments, from a scale and polish to implants, Invisalign and veneers, with plain-language guides.`;
+// Treatments with a Dubai guide (itemised prices, clinics and areas), in hub order.
+const dubaiGuides = ordered.filter((s) => LOCAL_GUIDE_SERVICES.includes(s.slug) && hasLocalGuide(s.slug, 'dubai'));
 
 export default function ServicesIndex() {
   const pageUrl = `${SITE_URL}${urls.services}`;
   return (
     <PageLayout>
       <SEOHead
-        title="Dental Treatment Prices in Dubai (2026 Guide)"
+        title="Dental Treatments & Prices in Dubai (AED Price Guide)"
         description={DESCRIPTION}
         canonical={urls.services}
         ogImage={`${SITE_URL}${images.chairWhite.src}`}
@@ -75,7 +78,7 @@ export default function ServicesIndex() {
         title="Dental treatments and prices in Dubai"
         image={images.chairWhite}
         badge={{ label: 'Guides', value: `${services.length} treatments explained` }}
-        answer={`At private clinics in Dubai, a scale and polish typically costs AED 250 to 800, a filling AED 250 to 900, a root canal AED 1,000 to 6,000 and a single implant with its crown AED 5,000 to 12,000. Each guide below explains what the treatment involves, who it suits, how long it takes and what it costs.`}
+        answer={`At private clinics in Dubai, a scale and polish typically costs AED 250 to 800, a filling AED 250 to 900, a root canal AED 1,000 to 6,000 and a single implant with its crown AED 5,000 to 12,000. These are indicative ranges, not quotes. Each guide explains what the treatment involves, who it suits, how long it takes and what changes the price.`}
       />
 
       <div className="mx-auto max-w-6xl px-5">
@@ -98,7 +101,7 @@ export default function ServicesIndex() {
                       <th scope="row" className="px-6 py-3 font-medium">
                         <Link prefetch={false} href={urls.service(s.slug)} className="text-ink underline">{headingOf(s)}</Link>
                         {hasLocalGuide(s.slug, 'dubai') && (
-                          <Link prefetch={false} href={urls.serviceEmirate('dubai', s.slug)} className="mt-0.5 block text-xs font-normal text-primary hover:underline">Dubai clinics and areas</Link>
+                          <Link prefetch={false} href={urls.serviceEmirate('dubai', s.slug)} className="mt-0.5 block text-xs font-normal text-primary hover:underline">{headingOf(s)} prices and clinics in Dubai</Link>
                         )}
                       </th>
                       <td className="whitespace-nowrap px-6 py-3 font-semibold text-ink">{formatAed(s.price.from)} – {formatAed(s.price.to)}</td>
@@ -118,6 +121,32 @@ export default function ServicesIndex() {
             <Link prefetch={false} href={urls.dubaiReasons} className="btn-ghost">Find care by reason for your visit</Link>
           </div>
         </Section>
+
+        <Section id="how-prices" eyebrow="About these prices" title="How to read dental prices in Dubai">
+          <div className="prose-guide max-w-3xl">
+            <p>
+              Dubai has no fixed tariff for private dental treatment, so the same procedure can be quoted very differently from one clinic to the next. The ranges here are AppointPanda&apos;s indicative ranges for private clinics in Dubai. They are a starting point for comparing quotes, not a price any clinic has agreed to.
+            </p>
+            <p>
+              Most of the gap between quotes comes from what is bundled: X-rays and scans, the material and lab used, temporary teeth, review visits and, for orthodontics, retainers. Whether the treating dentist is a specialist also matters. Cosmetic treatment such as whitening, veneers and a Hollywood smile is generally not covered by insurance; check-ups, fillings and root canals often are when your plan has a dental benefit.
+            </p>
+          </div>
+        </Section>
+
+        {dubaiGuides.length > 0 && (
+          <Section id="dubai-guides" eyebrow="Dubai guides" title="Prices, clinics and areas in Dubai by treatment">
+            <p className="prose-guide mb-5 max-w-3xl">
+              For these treatments, a separate Dubai guide has the full itemised price table, what quotes usually leave out, DHA and DHCC licensing, insurance and the Dubai areas where clinics are.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {dubaiGuides.map((s) => (
+                <Link prefetch={false} key={s.slug} href={urls.serviceEmirate('dubai', s.slug)} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink hover:border-ink">
+                  {headingOf(s)} in Dubai
+                </Link>
+              ))}
+            </div>
+          </Section>
+        )}
 
         {grouped.map((group) => group.items.length === 0 ? null : (
           <Section key={group.title} title={group.title}>

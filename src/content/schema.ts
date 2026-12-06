@@ -88,8 +88,8 @@ export const procedureNode = (s: ServiceContent) => ({
   // MedicalProcedureType has two values only; set it only when one applies.
   ...(s.procedureType ? { procedureType: `https://schema.org/${s.procedureType}` } : {}),
   howPerformed: s.steps.map((st) => `${st.title}: ${st.detail}`).join(' '),
-  preparation: s.steps[0]?.detail,
-  followup: s.recovery,
+  preparation: s.preparation ?? s.steps[0]?.detail,
+  followup: [s.recovery, ...(s.aftercare ?? [])].join(' '),
 });
 
 export const servicePageSchema = (s: ServiceContent, img?: SiteImage) => {

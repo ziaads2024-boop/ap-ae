@@ -36,6 +36,29 @@ export interface CostTable {
  */
 export type ProcedureSchemaType = 'MedicalProcedure' | 'SurgicalProcedure' | 'TherapeuticProcedure' | 'DiagnosticProcedure';
 
+/** An extra H2 section on a treatment guide (types, bone grafting, insurance and so on). */
+export interface GuideSection {
+  /** Anchor id, unique on the page */
+  id: string;
+  /** The H2, ideally phrased as the question people search */
+  title: string;
+  paragraphs: string[];
+  bullets?: string[];
+  /** Where the section sits: after the overview, or after the cost and comparison blocks (default) */
+  after?: 'overview' | 'cost';
+}
+
+/** A side-by-side comparison rendered as an HTML table (e.g. implant vs bridge vs denture). */
+export interface ComparisonTable {
+  /** The H2, e.g. "Implant vs bridge vs denture" */
+  title: string;
+  intro?: string;
+  /** Column headings; the first one labels the row headers */
+  columns: string[];
+  rows: { label: string; cells: string[]; slug?: string }[];
+  note?: string;
+}
+
 export type InsuranceCategory = 'preventive' | 'restorative' | 'surgical' | 'orthodontic' | 'cosmetic' | 'emergency' | 'pediatric';
 
 export interface ServiceContent {
@@ -86,6 +109,25 @@ export interface ServiceContent {
   insuranceCategory: InsuranceCategory;
   /** Accent block colour used for this service across the site */
   tone: Tone;
+  /** H2 for the overview, e.g. "What is a dental implant?" (defaults to "What is <phrase>?") */
+  overviewTitle?: string;
+  /**
+   * Short AED summary shown on the national guide when a Dubai guide owns the
+   * full itemised price table (the table itself stays in costTable).
+   */
+  costSummary?: string;
+  /** Anchor text for the link to the Dubai guide, e.g. "Invisalign prices and clinics in Dubai" */
+  dubaiLinkLabel?: string;
+  /** Side-by-side comparison with the options people weigh up */
+  comparison?: ComparisonTable;
+  /** "How long does it last?" section */
+  lifespan?: { title: string; paragraphs: string[] };
+  /** Aftercare instructions, one per item */
+  aftercare?: string[];
+  /** Extra H2 sections (types, bone grafting, insurance in Dubai and so on) */
+  sections?: GuideSection[];
+  /** What the patient does or has done before treatment (schema.org preparation) */
+  preparation?: string;
 }
 
 export type Tone = 'lemon' | 'sky' | 'blush' | 'lime' | 'sand';

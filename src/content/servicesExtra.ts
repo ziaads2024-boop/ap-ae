@@ -1,4 +1,7 @@
-import type { ServiceContent } from './types';
+import type { ServiceContent, Source } from './types';
+
+const DHA: Source = { label: 'Dubai Health Authority (DHA)', url: 'https://www.dha.gov.ae/' };
+const MH = (topic: string, label: string): Source => ({ label: `American Dental Association (MouthHealthy): ${label}`, url: `https://www.mouthhealthy.org/all-topics-a-z/${topic}` });
 
 // Additional hand-written treatment guides. Slugs match existing database
 // treatment slugs so older URLs consolidate onto these pages.
@@ -12,9 +15,9 @@ export const extraServices: ServiceContent[] = [
     shortName: 'All-on-4',
     summary:
       'All-on-4 replaces a full arch of teeth with a fixed bridge held on four to six implants. Dubai private clinics typically charge AED 25,000 to 65,000 per arch. A temporary bridge is often fitted within days of surgery and the final bridge 3 to 6 months later. It suits adults who have lost most teeth in one jaw.',
-    metaTitle: 'All-on-4 Implants in Dubai: Cost, Process & Recovery',
+    metaTitle: 'All-on-4 Implants in Dubai: Cost per Arch & Recovery',
     metaDescription:
-      'What All-on-4 full-arch implants involve, who they suit, healing time, risks and indicative AED costs per arch at private clinics in Dubai.',
+      'All-on-4 full-arch implants in Dubai: indicative AED cost per arch, surgery day, teeth in a day, All-on-4 vs All-on-6 vs overdentures, recovery and lifespan.',
     intro: [
       'All-on-4 (also called full-arch implants, fixed implant dentures or "teeth in a day") replaces every tooth in the upper or lower jaw with one fixed bridge. The bridge is screwed onto four implants: two straight at the front and two angled at the back. Angling the back implants lets the surgeon use the denser bone at the front of the jaw, so a bone graft or sinus lift is needed less often than when each tooth gets its own implant.',
       'All-on-4 is a brand name from Nobel Biocare, but most implant systems offer a similar concept. Some clinics place five or six implants per arch, especially in the upper jaw where bone is softer. The bridge cannot be removed at home; only the dentist can unscrew it.',
@@ -71,13 +74,52 @@ export const extraServices: ServiceContent[] = [
       'What happens, and what does it cost, if an implant fails or the bridge breaks?',
       'How often will the bridge be removed for cleaning, and is that charged?',
     ],
+    overviewTitle: 'What are All-on-4 implants?',
+    preparation: 'A CBCT scan, photographs and a medical review (diabetes, smoking, bone medicines), a digital plan of implant positions and written instructions for sedation and fasting on surgery day.',
+    aftercare: [
+      'Keep to a soft diet for 6 to 8 weeks: nothing you need to bite through with the front teeth or chew hard.',
+      'Use cold packs for the first 24 to 48 hours and sleep with your head raised to limit swelling.',
+      'Rinse gently as instructed and do not smoke; smoking raises the risk of implants failing to fuse.',
+      'Clean under the bridge every day with a water flosser or interdental brushes.',
+      'Attend hygiene visits every 3 to 6 months; the dentist removes the bridge from time to time for a deeper clean.',
+    ],
+    lifespan: {
+      title: 'How long do All-on-4 implants last?',
+      paragraphs: [
+        'The implants themselves can last many years with good cleaning and regular reviews. The bridge on top wears faster: acrylic teeth on a metal frame commonly need new teeth or a remake after several years, while zirconia bridges resist wear better but can chip.',
+        'Budget for that from the start. Ask what replacing the bridge would cost later, and whether the clinic keeps the digital design so a new one can be made without starting again.',
+      ],
+    },
+    comparison: {
+      title: 'All-on-4 vs All-on-6 vs overdenture vs single implants',
+      columns: ['Option', 'How it works', 'Removable?', 'Indicative Dubai cost'],
+      rows: [
+        { label: 'All-on-4', cells: ['Fixed bridge on four implants, back two angled', 'Only by the dentist', 'AED 25,000 to 65,000 per arch'] },
+        { label: 'All-on-6', cells: ['Fixed bridge on six implants; spreads the load, often chosen for the softer upper jaw', 'Only by the dentist', 'Upper end of the same range'] },
+        { label: 'Implant-retained overdenture', slug: 'dentures', cells: ['Denture that clips onto two to four implants', 'Yes, for cleaning', 'AED 15,000 to 35,000 per arch'] },
+        { label: 'Single implants and implant bridges', slug: 'dental-implants', cells: ['An implant per tooth or per short span; more surgery and often grafting', 'No', 'AED 5,000 to 12,000 per implant crown'] },
+        { label: 'Conventional full denture', slug: 'dentures', cells: ['Sits on the gums; suction holds the upper one', 'Yes', 'AED 2,500 to 8,000 per arch'] },
+      ],
+    },
+    sections: [
+      {
+        id: 'choosing-dubai',
+        title: 'Choosing a clinic for All-on-4 in Dubai',
+        paragraphs: [
+          'Full-arch surgery is a large, mostly irreversible treatment, so the team matters more than the headline price. In Dubai, check the surgeon\'s DHA licence (or DHCC licence for clinics in Dubai Healthcare City) and ask whether they are an oral surgeon, periodontist, prosthodontist or a general dentist with implant training.',
+          'Ask where the bridge is made: clinics with their own lab and CBCT scanner can turn round the temporary bridge faster, while others send work out. Ask too who gives the IV sedation and how you are monitored.',
+        ],
+      },
+    ],
     faqs: [
       { q: 'How much does All-on-4 cost in Dubai?', a: 'At private clinics, indicative prices are around AED 25,000 to 65,000 per arch. Lower quotes often cover only the temporary acrylic bridge, so ask whether the final bridge, extractions, sedation and scans are included.' },
-      { q: 'Is All-on-4 covered by insurance in the UAE?', a: 'Usually not. Basic plans exclude implants, and employer plans with dental cover tend to have annual limits far below the cost of a full arch. Some insurers contribute towards extractions; ask the clinic to request pre-approval.' },
+      { q: 'All-on-4 vs All-on-6: which is better?', a: 'All-on-6 uses six implants per arch. The extra implants spread the load, which some dentists prefer in the upper jaw or for people with a strong bite. It costs more. Neither is better for everyone.' },
       { q: 'Do I really get teeth on the same day?', a: 'Often, but not always. A temporary bridge is attached within 1 to 3 days only if the implants are firmly anchored at surgery. If they are not, you wear a denture while they heal.' },
       { q: 'How long does an All-on-4 bridge last?', a: 'The implants can last many years with good care. Acrylic bridges commonly need replacing or relining after several years; zirconia bridges are harder wearing but can chip.' },
       { q: 'Is All-on-4 painful?', a: 'Surgery is done under local anaesthetic, usually with sedation. Afterwards, expect soreness and swelling for several days, managed with painkillers your dentist prescribes.' },
-      { q: 'What is the difference between All-on-4 and All-on-6?', a: 'All-on-6 uses six implants per arch. The extra implants spread the load, which some dentists prefer in the upper jaw or for people with a strong bite. It costs more.' },
+      { q: 'All-on-4 or dentures: what is the difference?', a: 'All-on-4 teeth are fixed and do not cover the palate; dentures come out and rest on the gums. A clip-on overdenture on implants sits between the two in cost and stability.' },
+      { q: 'How many visits does All-on-4 take?', a: 'Usually a consultation and scan, surgery day, one or two checks while healing, then 2 to 4 appointments for the final bridge 3 to 6 months later.' },
+      { q: 'Is All-on-4 covered by insurance in Dubai?', a: 'Usually not. Basic plans exclude implants, and employer plans with dental cover tend to have annual limits far below the cost of a full arch. Some insurers contribute towards extractions; ask the clinic to request pre-approval.' },
     ],
     related: ['dental-implants', 'dentures', 'sedation-dentistry', 'tooth-extraction'],
     insuranceCategory: 'surgical',
@@ -89,9 +131,9 @@ export const extraServices: ServiceContent[] = [
     shortName: 'Gum Treatment',
     summary:
       'Gum disease treatment removes the plaque and tartar that inflame the gums (gingivitis) or destroy the bone around teeth (periodontitis). In Dubai, a full-mouth deep clean typically costs AED 600 to 3,000 at private clinics, over 1 to 4 visits. It suits anyone with bleeding gums, gum pockets or loose teeth.',
-    metaTitle: 'Gum Disease Treatment in Dubai: Cost & Deep Cleaning',
+    metaTitle: 'Gum Disease Treatment in Dubai: Periodontist & Cost',
     metaDescription:
-      'Gingivitis and periodontitis treatment explained: deep cleaning (scaling and root planing), gum surgery, recovery and indicative AED costs in Dubai.',
+      'Gum disease treatment in Dubai: stages of gingivitis and periodontitis, deep cleaning vs gum surgery, seeing a periodontist, aftercare and indicative AED costs.',
     intro: [
       'Gum disease starts as gingivitis: red, swollen gums that bleed when you brush. At this stage it can be reversed with a professional clean and better brushing. Left alone, it can progress to periodontitis, where the gum pulls away from the tooth to form pockets, the supporting bone is slowly lost and teeth can become loose.',
       'The main treatment for periodontitis is non-surgical periodontal therapy, often called a deep clean or scaling and root planing. Under local anaesthetic, the dentist or hygienist cleans below the gum line to remove hardened tartar and bacteria from the root surfaces. This is more thorough than a routine scale and polish.',
@@ -143,13 +185,66 @@ export const extraServices: ServiceContent[] = [
       'Is the re-evaluation visit included in the price?',
       'How often will I need maintenance visits afterwards?',
     ],
+    overviewTitle: 'What is gum disease treatment?',
+    preparation: 'A full periodontal chart (pocket depths around every tooth) and X-rays to check bone levels, a medical history including diabetes and smoking, and coaching on cleaning between the teeth.',
+    aftercare: [
+      'Expect tender gums and cold sensitivity for a few days; a sensitive toothpaste helps.',
+      'Keep brushing and cleaning between teeth from the next day, gently at first. Plaque returning quickly undoes the treatment.',
+      'Use interdental brushes sized by your hygienist rather than guessing.',
+      'If you smoke, stopping is one of the most effective things you can do for your gums.',
+      'Keep maintenance visits, usually every 3 to 4 months at first.',
+    ],
+    lifespan: {
+      title: 'Can gum disease be cured, and how long do results last?',
+      paragraphs: [
+        'Gingivitis can be fully reversed with a clean and better daily cleaning. Periodontitis can be stopped from getting worse, but lost bone does not grow back by itself, so the aim is to keep it stable for life.',
+        'Results last as long as plaque control does. People who keep their maintenance visits and clean between their teeth daily usually stay stable; those who drop off often see pockets deepen again within a year or two.',
+      ],
+    },
+    comparison: {
+      title: 'Deep cleaning vs laser vs gum surgery',
+      columns: ['Treatment', 'What it does', 'Used for', 'Indicative Dubai cost'],
+      rows: [
+        { label: 'Deep cleaning (scaling and root planing)', cells: ['Cleans root surfaces inside pockets under local anaesthetic', 'First treatment for periodontitis', 'AED 600 to 3,000 full mouth, or AED 200 to 750 per quarter'] },
+        { label: 'Laser-assisted cleaning', cells: ['A laser used alongside scaling in some clinics', 'Offered as an add-on; it does not replace mechanical cleaning', 'Varies; ask what the laser adds'] },
+        { label: 'Flap surgery', cells: ['The gum is lifted to clean deep roots and reshape bone', 'Pockets that stay deep after re-evaluation', 'AED 2,000 to 8,000 per area'] },
+        { label: 'Gum graft', cells: ['Tissue placed to cover exposed roots or thicken thin gum', 'Gum recession causing sensitivity or concern about looks', 'AED 2,000 to 8,000 per area'] },
+      ],
+      note: 'Gum contouring (gingivectomy) for a "gummy smile" is cosmetic and priced separately.',
+    },
+    sections: [
+      {
+        id: 'stages',
+        title: 'Stages of gum disease',
+        after: 'overview',
+        paragraphs: [
+          'Dentists describe gum disease by how much support has been lost. The current international classification uses stages I to IV for severity and grades A to C for how fast it is progressing; your dentist may simply call it mild, moderate or severe.',
+        ],
+        bullets: [
+          'Gingivitis: red, puffy gums that bleed when you brush; no bone loss and fully reversible',
+          'Early periodontitis: pockets of about 4 to 5 mm and early bone loss',
+          'Moderate periodontitis: deeper pockets, more bone loss, gums starting to recede',
+          'Advanced periodontitis: loose or drifting teeth and a risk of losing teeth',
+        ],
+      },
+      {
+        id: 'periodontist-dubai',
+        title: 'Seeing a gum specialist (periodontist) in Dubai',
+        paragraphs: [
+          'A general dentist or hygienist treats most gum disease. A periodontist is a specialist in gums and the bone around teeth, and is usually involved for advanced bone loss, pockets that do not respond to a deep clean, gum grafts and implant problems.',
+          'In Dubai you can usually book a periodontist directly at a private clinic, though some insurers need a referral before they pay. The specialist title should appear on the dentist\'s DHA licence (or DHCC licence inside Dubai Healthcare City). Ask for your periodontal chart so you can see the numbers before and after treatment.',
+        ],
+      },
+    ],
     faqs: [
-      { q: 'How much does deep cleaning cost in Dubai?', a: 'Indicative prices at private clinics range from about AED 600 to 3,000 for the full mouth, depending on severity and who does it. Ask whether the clinic charges per quarter of the mouth, and whether X-rays and the review are included.' },
-      { q: 'Is gum treatment covered by insurance in the UAE?', a: 'Plans that include a dental benefit often cover periodontal treatment as basic care, subject to a co-payment and an annual limit. Basic plans usually exclude it. Ask the clinic to request pre-approval with your periodontal chart.' },
-      { q: 'Is deep cleaning painful?', a: 'It is normally done with local anaesthetic, so you should feel vibration and pressure rather than pain. Gums can be sore and teeth sensitive for a few days afterwards.' },
+      { q: 'How much does gum disease treatment cost in Dubai?', a: 'Indicative private-clinic prices range from about AED 600 to 3,000 for a full-mouth deep clean, or AED 200 to 750 per quarter of the mouth. Gum surgery or grafting by a periodontist costs about AED 2,000 to 8,000 per area.' },
       { q: 'Can gum disease be cured?', a: 'Gingivitis can be fully reversed. Periodontitis can be stopped from getting worse, but lost bone does not grow back by itself, so long-term maintenance is needed.' },
-      { q: 'What is the difference between a scale and polish and a deep clean?', a: 'A scale and polish removes tartar above and just below the gum line. A deep clean reaches further down the root surface inside gum pockets and usually needs anaesthetic.' },
+      { q: 'What is a periodontist?', a: 'A dentist with specialist training in the gums and the bone that supports the teeth. They treat advanced gum disease, carry out gum surgery and grafts, and manage problems around implants.' },
+      { q: 'Is deep cleaning painful?', a: 'It is normally done with local anaesthetic, so you should feel vibration and pressure rather than pain. Gums can be sore and teeth sensitive for a few days afterwards.' },
+      { q: 'Can receding gums grow back?', a: 'Not by themselves. Treating the cause stops further recession, and a gum graft can cover exposed roots in suitable cases.' },
       { q: 'Why do my gums bleed when I brush?', a: 'Bleeding is usually a sign of gum inflammation caused by plaque. Keep brushing gently and see a dentist; bleeding that does not settle should be checked.' },
+      { q: 'What is the difference between a scale and polish and a deep clean?', a: 'A scale and polish removes tartar above and just below the gum line. A deep clean reaches further down the root surface inside gum pockets and usually needs anaesthetic.' },
+      { q: 'Is gum treatment covered by insurance in Dubai?', a: 'Plans that include a dental benefit often cover periodontal treatment as basic care, subject to a co-payment and an annual limit. Basic plans usually exclude it. Ask the clinic to request pre-approval with your periodontal chart.' },
     ],
     related: ['teeth-cleaning', 'tooth-extraction', 'dental-implants', 'dentures'],
     insuranceCategory: 'preventive',
@@ -161,9 +256,9 @@ export const extraServices: ServiceContent[] = [
     shortName: 'Extraction',
     summary:
       'A tooth extraction removes a tooth that cannot be saved, either simply with forceps or surgically through a small cut in the gum. In Dubai, private clinics typically charge AED 300 to 2,500 per tooth. Most extractions take one visit of 20 to 60 minutes. It suits teeth that are badly broken, infected or loose.',
-    metaTitle: 'Tooth Extraction in Dubai: Cost, Recovery & Aftercare',
+    metaTitle: 'Tooth Extraction in Dubai: Cost, Procedure & Recovery',
     metaDescription:
-      'Simple and surgical tooth extraction explained: when it is needed, what happens, recovery, dry socket risk and indicative AED costs in Dubai.',
+      'Tooth extraction in Dubai: simple vs surgical, indicative AED cost per tooth, what happens, healing time, what to eat, dry socket and replacing the tooth.',
     intro: [
       'Dentists usually try to save a tooth with a filling, root canal or crown. Extraction is advised when a tooth is too broken down to restore, has severe infection or gum disease, is blocking other teeth during orthodontic treatment, or is a problem wisdom tooth.',
       'A simple extraction is done on a tooth that is visible in the mouth. After numbing, the dentist loosens it and lifts it out. A surgical extraction is needed for teeth that are broken at the gum line, have curved roots or are not fully through the gum. The dentist makes a small cut, may remove a little bone, and sometimes divides the tooth into pieces. Stitches are often placed afterwards.',
@@ -216,13 +311,53 @@ export const extraServices: ServiceContent[] = [
       'Do I need to stop any medicines before the extraction?',
       'Who do I call if bleeding or pain gets worse after hours?',
     ],
+    overviewTitle: 'What is a tooth extraction?',
+    preparation: 'An examination and X-ray, a review of medicines (especially blood thinners and bone medicines such as bisphosphonates), and a plan for replacing the tooth before it comes out.',
+    aftercare: [
+      'Bite on the gauze for 30 to 45 minutes. If bleeding restarts, bite on a fresh damp gauze for another 20 minutes.',
+      'For the first 24 hours, do not rinse, spit hard, drink through a straw or smoke.',
+      'From the next day, rinse gently with warm salt water after meals for about a week.',
+      'Eat soft, lukewarm food and chew on the other side for a few days.',
+      'Call the clinic if bleeding will not stop, swelling grows after day 3, or pain gets worse instead of better.',
+    ],
+    lifespan: {
+      title: 'How long does it take to heal after a tooth extraction?',
+      paragraphs: [
+        'Bleeding usually stops within a few hours. Soreness and swelling are common for 2 to 3 days, longer after a surgical extraction. The gum closes over in 1 to 2 weeks and the bone fills in over a few months.',
+        'If you plan an implant, the dentist may wait 2 to 3 months for the socket to heal, place the implant on the same day, or add a bone graft to preserve the ridge. Decide this before the extraction, not after.',
+      ],
+    },
+    comparison: {
+      title: 'Simple vs surgical extraction',
+      columns: ['', 'Simple extraction', 'Surgical extraction'],
+      rows: [
+        { label: 'Used for', cells: ['A tooth that is visible and in one piece', 'A tooth broken at the gum line, with curved roots or not fully erupted'] },
+        { label: 'What happens', cells: ['The tooth is loosened and lifted out', 'A small gum flap is lifted, some bone may be removed and the tooth divided'] },
+        { label: 'Time', cells: ['20 to 30 minutes', 'Up to an hour'] },
+        { label: 'Stitches', cells: ['Rarely', 'Often'] },
+        { label: 'Indicative Dubai cost', cells: ['AED 300 to 1,000 per tooth', 'AED 1,000 to 2,500 per tooth'] },
+      ],
+      note: 'Wisdom teeth are priced separately because impacted ones need more surgery.',
+    },
+    sections: [
+      {
+        id: 'replace',
+        title: 'Should you replace an extracted tooth?',
+        paragraphs: [
+          'A missing back tooth that does not show is sometimes left, especially at the very back. Elsewhere, neighbouring teeth can tilt into the gap and the opposite tooth can over-erupt, which affects the bite over time. Front teeth are almost always replaced for appearance.',
+          'The three options are an implant (AED 5,000 to 12,000 per tooth in Dubai), a bridge (about AED 3,600 to 12,000 for three units) or a partial denture (AED 1,500 to 6,000 per arch). Ask for all three to be costed before the extraction.',
+        ],
+      },
+    ],
     faqs: [
-      { q: 'How much does a tooth extraction cost in Dubai?', a: 'Indicative private-clinic prices range from about AED 300 to 800 for a simple extraction and AED 1,000 to 2,500 for a surgical one. Sedation and bone grafting are extra.' },
-      { q: 'Is tooth extraction covered by insurance in Dubai?', a: 'Plans with a dental benefit commonly cover extractions as basic or surgical treatment, subject to a co-payment and an annual limit. Basic plans may only cover emergency treatment. Check your policy and ask the clinic to get pre-approval.' },
+      { q: 'How much does a tooth extraction cost in Dubai?', a: 'Indicative private-clinic prices range from about AED 300 to 1,000 for a simple extraction and AED 1,000 to 2,500 for a surgical one. Sedation and bone grafting are extra.' },
       { q: 'Does having a tooth pulled hurt?', a: 'The area is numbed, so you should feel pressure but not sharp pain. Once the anaesthetic wears off, soreness is usually controlled with paracetamol or ibuprofen if these are suitable for you.' },
-      { q: 'What can I eat after a tooth extraction?', a: 'Stick to soft, lukewarm food for the first day or two, and chew on the other side. Avoid hot drinks while you are numb.' },
+      { q: 'How long does it take to heal after an extraction?', a: 'The gum usually closes within 1 to 2 weeks, and the bone fills in over a few months. Most people feel normal within a few days of a simple extraction.' },
+      { q: 'What can I eat after a tooth extraction?', a: 'Soft, lukewarm food for the first day or two, chewing on the other side. Avoid hot drinks while you are numb and crunchy food that can lodge in the socket.' },
       { q: 'How do I avoid dry socket?', a: 'For the first few days, do not smoke, use straws or rinse hard. From the next day, gentle warm salt-water rinses help keep the area clean.' },
+      { q: 'Can I smoke after an extraction?', a: 'It is best not to for at least 72 hours, and longer after a surgical extraction. Smoking is one of the biggest risk factors for dry socket.' },
       { q: 'Do I need to replace an extracted tooth?', a: 'Not always. Your dentist will explain whether the gap affects your bite or appearance. Options include an implant, a bridge or a partial denture.' },
+      { q: 'Is tooth extraction covered by insurance in Dubai?', a: 'Plans with a dental benefit commonly cover extractions as basic or surgical treatment, subject to a co-payment and an annual limit. Basic plans may only cover emergency treatment. Ask the clinic to get pre-approval.' },
     ],
     related: ['wisdom-tooth-removal', 'dental-implants', 'dental-bridges', 'emergency-dentist'],
     insuranceCategory: 'surgical',
@@ -234,9 +369,9 @@ export const extraServices: ServiceContent[] = [
     shortName: 'Fillings',
     summary:
       'A dental filling repairs a tooth damaged by decay or a small fracture, using tooth-coloured composite, silver amalgam or glass ionomer. In Dubai, private clinics typically charge AED 250 to 900 per tooth. Most fillings take a single visit of 20 to 60 minutes. It suits small to medium cavities.',
-    metaTitle: 'Dental Fillings in Dubai: Cost, Types & What to Expect',
+    metaTitle: 'Dental Fillings in Dubai: Composite vs Amalgam & Cost',
     metaDescription:
-      'Composite, amalgam and glass-ionomer fillings compared: how fillings are done, how long they last, insurance and indicative AED costs in Dubai.',
+      'Dental fillings in Dubai: composite vs amalgam vs glass ionomer, indicative AED cost per tooth, what happens, pain after a filling, lifespan and insurance.',
     intro: [
       'When decay breaks through the enamel it forms a cavity. The dentist removes the decayed part of the tooth and fills the space to stop the decay spreading and restore the shape of the tooth. Small cavities often cause no symptoms, which is why many are found on check-up X-rays.',
       'Most fillings placed in Dubai clinics today are composite resin, a tooth-coloured material bonded to the tooth and set with a blue light. Amalgam (silver) fillings are hard wearing but have become less common, partly for appearance and partly because international agreements are phasing down its use. Glass ionomer releases fluoride and is often used for children, for decay near the gum line and as a temporary filling.',
@@ -286,13 +421,57 @@ export const extraServices: ServiceContent[] = [
       'Does the price change if the cavity turns out larger than expected?',
       'Do any of my old fillings need replacing, or are they fine?',
     ],
+    overviewTitle: 'What is a dental filling?',
+    preparation: 'A check-up and usually a bitewing X-ray to see how deep the decay goes; tell the dentist if the tooth already aches, which can mean the nerve is involved.',
+    aftercare: [
+      'Wait until the numbness wears off before eating or drinking anything hot.',
+      'Composite sets fully under the curing light, so you can eat once you have feeling back; amalgam is best kept off hard food for 24 hours.',
+      'Mild sensitivity to cold or biting for a few days to two weeks is common after deep fillings.',
+      'If the bite feels high, go back for a quick adjustment rather than waiting for it to settle.',
+      'A fluoride toothpaste, fewer sugary snacks and check-ups help stop new decay at the edges.',
+    ],
+    lifespan: {
+      title: 'How long do fillings last?',
+      paragraphs: [
+        'There is no fixed lifespan. Small fillings in teeth that are cleaned well can last a decade or more; large fillings on back molars, in people who grind or who get decay easily, fail sooner.',
+        'Fillings usually fail at the edges, where new decay starts or a piece chips. That is why check-up X-rays matter: catching a leaking edge early often means a small repair instead of a crown.',
+      ],
+    },
+    comparison: {
+      title: 'Composite vs amalgam vs glass ionomer vs inlay',
+      columns: ['Material', 'Looks', 'Good to know', 'Indicative Dubai cost'],
+      rows: [
+        { label: 'Composite (white)', cells: ['Tooth-coloured', 'Bonded to the tooth, so less healthy tooth is removed; most common choice in Dubai', 'AED 300 to 900 per tooth'] },
+        { label: 'Amalgam (silver)', cells: ['Silver-grey', 'Very durable on back teeth; now placed less often as its use is phased down internationally', 'Varies; fewer clinics offer it'] },
+        { label: 'Glass ionomer', cells: ['Tooth-coloured, less glossy', 'Releases fluoride; used for children, near the gum line and as a temporary filling', 'AED 250 to 500 per tooth'] },
+        { label: 'Inlay or onlay', cells: ['Tooth-coloured ceramic or composite', 'Lab-made or milled; stronger than a large filling', 'AED 1,500 to 3,500 per tooth'] },
+      ],
+    },
+    sections: [
+      {
+        id: 'signs',
+        title: 'Signs you might need a filling',
+        after: 'overview',
+        paragraphs: [
+          'Early decay often causes no symptoms at all, which is why many cavities are found on check-up X-rays. When symptoms do appear, they usually look like this:',
+        ],
+        bullets: [
+          'A short twinge with sweet, cold or hot food in one tooth',
+          'Food catching in the same place every time you eat',
+          'A rough edge, hole or dark spot you can feel with your tongue',
+          'A filling that has cracked, fallen out or feels loose',
+        ],
+      },
+    ],
     faqs: [
-      { q: 'How much does a filling cost in Dubai?', a: 'Indicative private-clinic prices are around AED 250 to 900 per tooth. Size, number of surfaces and material are the main factors.' },
-      { q: 'Are fillings covered by insurance in Dubai?', a: 'Plans with dental cover usually treat fillings as basic restorative care, often with a co-payment and an annual limit. Some policies only pay the amalgam rate for back teeth. Basic plans often exclude routine dental work.' },
-      { q: 'Are white fillings better than silver fillings?', a: 'Composite fillings match the tooth and need less healthy tooth removed. Amalgam is very durable on back teeth. Your dentist will advise based on cavity size and position.' },
-      { q: 'How long does a filling last?', a: 'It varies with size, material, bite and hygiene. Many fillings last for years, but they wear and can develop new decay at the edges, so check-ups matter.' },
-      { q: 'Should I replace my old amalgam fillings?', a: 'If they are intact and decay-free, most dental bodies do not recommend replacing them routinely. Removing sound fillings also removes some healthy tooth.' },
+      { q: 'How much does a filling cost in Dubai?', a: 'Indicative private-clinic prices are around AED 250 to 900 per tooth. Size, number of surfaces and material are the main factors; inlays and onlays cost AED 1,500 to 3,500.' },
       { q: 'Does getting a filling hurt?', a: 'With local anaesthetic you should feel pressure and vibration, not pain. Tell the dentist if you feel anything sharp so they can top up the anaesthetic.' },
+      { q: 'How long do fillings last?', a: 'It varies with size, material, bite and hygiene. Many fillings last for years, but they wear and can develop new decay at the edges, so check-ups matter.' },
+      { q: 'Composite or amalgam: which is better?', a: 'Composite matches the tooth and needs less healthy tooth removed. Amalgam is very durable on large back-tooth fillings. Your dentist will advise based on cavity size and position.' },
+      { q: 'Can a cavity heal without a filling?', a: 'Very early enamel decay, before a hole forms, can sometimes be stopped with fluoride and better cleaning. Once there is a cavity, it will not heal by itself.' },
+      { q: 'Why does my tooth hurt after a filling?', a: 'Some sensitivity after a deep filling is normal and settles over days or weeks. Pain on biting often means the filling is high. Throbbing or lingering pain should be checked, as the nerve may be inflamed.' },
+      { q: 'Should I replace my old amalgam fillings?', a: 'If they are intact and decay-free, most dental bodies do not recommend replacing them routinely. Removing sound fillings also removes some healthy tooth.' },
+      { q: 'Are fillings covered by insurance in Dubai?', a: 'Plans with dental cover usually treat fillings as basic restorative care, often with a co-payment and an annual limit. Some policies only pay the amalgam rate for back teeth. Basic plans often exclude routine dental work.' },
     ],
     related: ['root-canal', 'dental-crowns', 'dental-bonding', 'teeth-cleaning'],
     insuranceCategory: 'restorative',
@@ -304,9 +483,9 @@ export const extraServices: ServiceContent[] = [
     shortName: 'Dentures',
     summary:
       'Dentures are removable replacement teeth: a full denture replaces every tooth in a jaw, a partial fills gaps between natural teeth, and implant-retained dentures clip onto implants. In Dubai, conventional dentures typically cost AED 1,500 to 8,000 each at private clinics, over 4 to 6 visits. They suit people missing several or all teeth.',
-    metaTitle: 'Dentures in Dubai: Cost, Types & Implant Options',
+    metaTitle: 'Dentures in Dubai: Full, Partial & Implant Options, Cost',
     metaDescription:
-      'Full, partial and implant-retained dentures explained: how they are made, getting used to them, care and indicative AED costs in Dubai.',
+      'Dentures in Dubai: full, partial, flexible and implant-retained options, indicative AED cost per arch, how they are made, getting used to them and care.',
     intro: [
       'A full (complete) denture sits on the gums and replaces all the teeth in the upper or lower jaw. Upper dentures stay in place by suction against the palate. Lower dentures have less to grip, so they tend to move more when eating and speaking.',
       'A partial denture replaces one or more missing teeth and is held by clasps around remaining teeth. The base can be acrylic, which is cheaper and easier to add teeth to, or a cast metal (cobalt-chrome) frame, which is thinner and stronger. Flexible nylon partials are another option for some gaps.',
@@ -359,13 +538,52 @@ export const extraServices: ServiceContent[] = [
       'How often will the denture need relining or replacing?',
       'Can you add a tooth to this denture if I lose another one?',
     ],
+    overviewTitle: 'What are dentures?',
+    preparation: 'An examination and X-rays, treatment of any decay or gum disease in remaining teeth, and extractions where needed; an immediate denture is made before the teeth come out.',
+    aftercare: [
+      'Take dentures out at night and keep them in water or a soaking solution so they do not dry out.',
+      'Brush the denture daily with a soft brush and non-abrasive cleaner; regular toothpaste scratches acrylic.',
+      'Brush your gums, tongue and any remaining teeth, especially those that hold clasps.',
+      'Start with soft food cut into small pieces and chew on both sides at once.',
+      'Book adjustments for sore spots instead of filing the denture yourself.',
+    ],
+    lifespan: {
+      title: 'How long do dentures last?',
+      paragraphs: [
+        'The gums and jawbone slowly shrink after teeth are lost, so a denture that fitted well becomes loose. Most dentures need relining after a few years and replacing after several more; your dentist checks the fit at reviews.',
+        'An immediate denture fitted on the day of extraction loosens quickly as the gums heal and usually needs relining within months.',
+      ],
+    },
+    comparison: {
+      title: 'Acrylic vs cobalt-chrome vs flexible vs implant-retained dentures',
+      columns: ['Type', 'Good to know', 'Indicative Dubai cost'],
+      rows: [
+        { label: 'Acrylic partial', cells: ['Lowest cost and easy to add teeth to; thicker and covers more of the gum', 'AED 1,500 to 3,500 per arch'] },
+        { label: 'Cobalt-chrome (cast metal) partial', cells: ['Thin, strong metal frame; more comfortable and rests on the teeth', 'AED 3,000 to 6,000 per arch'] },
+        { label: 'Flexible (nylon) partial', cells: ['Gum-coloured clasps, no metal showing; harder to reline or add to', 'Similar to acrylic or chrome; ask'] },
+        { label: 'Full denture', cells: ['Replaces every tooth in a jaw; upper ones hold by suction', 'AED 2,500 to 8,000 per arch'] },
+        { label: 'Implant-retained overdenture', slug: 'all-on-4-implants', cells: ['Clips onto two to four implants; far more stable, still removable', 'AED 15,000 to 35,000 per arch, including implants'] },
+      ],
+    },
+    sections: [
+      {
+        id: 'vs-implants',
+        title: 'Dentures vs implants: which is better for you?',
+        paragraphs: [
+          'Dentures cost less, need no surgery and can be made in a few weeks. Implants are fixed or clip on firmly, do not cover the palate and slow bone loss under them, but cost several times more and take months.',
+          'Many people choose a middle route: two implants under a lower denture. It is the jaw where conventional dentures move most, and two implants often make the biggest difference to eating and confidence for the money.',
+        ],
+      },
+    ],
     faqs: [
-      { q: 'How much do dentures cost in Dubai?', a: 'Indicative private-clinic prices range from about AED 1,500 to 8,000 per denture for conventional full or partial dentures. Implant-retained dentures cost substantially more because of the implants.' },
-      { q: 'Are dentures covered by insurance in the UAE?', a: 'Some plans with dental cover include dentures as major restorative treatment, often with a waiting period, co-payment and annual limit. Basic plans usually exclude them. Ask the clinic to request pre-approval.' },
+      { q: 'How much do dentures cost in Dubai?', a: 'Indicative private-clinic prices range from about AED 1,500 to 8,000 per denture for conventional full or partial dentures. Implant-retained dentures cost about AED 15,000 to 35,000 per arch including the implants.' },
+      { q: 'Full or partial dentures: what is the difference?', a: 'A full denture replaces every tooth in a jaw and rests on the gums. A partial fills gaps between your own teeth and is held by clasps or a metal frame.' },
+      { q: 'Are flexible dentures better?', a: 'They look neat because no metal clasps show, and some people find them comfortable. They are harder to adjust, reline or add teeth to than acrylic or chrome dentures.' },
       { q: 'How long does it take to get used to dentures?', a: 'Most people need a few weeks to adapt to eating and speaking with new dentures. Reading aloud and starting with soft food help.' },
+      { q: 'Can you eat normally with dentures?', a: 'Most foods become manageable with practice. Very hard, sticky or tough food stays difficult, particularly with a lower full denture. Implant-retained dentures improve chewing a lot.' },
       { q: 'Should I sleep with my dentures in?', a: 'Dentists generally advise taking them out at night to let the gums rest and to reduce the risk of fungal infection. Keep them clean and moist overnight.' },
-      { q: 'How long do dentures last?', a: 'The gums and bone change shape over time, so dentures usually need relining after a few years and replacing after several more. Your dentist will check the fit at reviews.' },
-      { q: 'Can I get dentures the same day my teeth are removed?', a: 'Yes. An immediate denture is made before extraction and fitted on the day. It needs relining or replacing once the gums have healed, which adds to the cost.' },
+      { q: 'How long do dentures last?', a: 'Dentures usually need relining after a few years and replacing after several more, because the gums and bone change shape. Your dentist will check the fit at reviews.' },
+      { q: 'Are dentures covered by insurance in Dubai?', a: 'Some plans with dental cover include dentures as major restorative treatment, often with a waiting period, co-payment and annual limit. Basic plans usually exclude them. Ask the clinic to request pre-approval.' },
     ],
     related: ['all-on-4-implants', 'dental-implants', 'dental-bridges', 'tooth-extraction'],
     insuranceCategory: 'restorative',
@@ -377,9 +595,9 @@ export const extraServices: ServiceContent[] = [
     shortName: 'Bridges',
     summary:
       'A dental bridge is a fixed replacement for one or more missing teeth, made of a false tooth joined to crowns on the neighbouring teeth or on implants. In Dubai, private clinics typically charge AED 1,200 to 4,000 per unit, so a three-unit bridge is around AED 3,600 to 12,000. It takes 2 to 3 visits.',
-    metaTitle: 'Dental Bridges in Dubai: Cost, Types & Alternatives',
+    metaTitle: 'Dental Bridges in Dubai: Cost per Unit, Types & Options',
     metaDescription:
-      'How dental bridges work, traditional vs Maryland vs implant bridges, the fitting process, lifespan and indicative AED costs per unit in Dubai.',
+      'Dental bridges in Dubai: indicative AED cost per unit, traditional vs Maryland vs implant bridges, bridge vs implant vs denture, fitting, cleaning and lifespan.',
     intro: [
       'A bridge "bridges" a gap left by a missing tooth. In a traditional bridge, the teeth on either side of the gap are shaped and covered with crowns, and a false tooth (called a pontic) is attached between them. The whole piece is cemented and cannot be removed at home.',
       'A resin-bonded or Maryland bridge is more conservative: the false tooth has a thin wing glued to the back of a neighbouring tooth, so little or no drilling is needed. It suits front teeth with a light bite. A cantilever bridge is held by a crown on one side only. An implant-supported bridge uses implants instead of natural teeth and is used for longer gaps.',
@@ -431,13 +649,40 @@ export const extraServices: ServiceContent[] = [
       'Are my supporting teeth healthy enough, or will they need treatment first?',
       'Is there a guarantee if the bridge comes loose or chips?',
     ],
+    overviewTitle: 'What is a dental bridge?',
+    preparation: 'X-rays to check the supporting teeth and gums, any root canals or build-ups those teeth need, and a comparison of costs with an implant before the teeth are prepared.',
+    aftercare: [
+      'Supporting teeth can be sensitive for a few days to weeks; a sensitive toothpaste helps.',
+      'Clean under the false tooth every day with a floss threader, superfloss or a water flosser.',
+      'Avoid biting very hard food such as ice and bones on the bridge.',
+      'If the bridge feels loose or the bite changes, see the dentist promptly; a loose end can let decay start underneath.',
+    ],
+    lifespan: {
+      title: 'How long does a dental bridge last?',
+      paragraphs: [
+        'Many bridges last 10 years or more with good cleaning and check-ups. The weak point is usually not the bridge but the supporting teeth: decay at a crown edge or a supporting tooth needing a root canal.',
+        'Because the units are joined, if one supporting tooth fails the whole bridge usually has to be replaced. Factor that into the comparison with an implant.',
+      ],
+    },
+    comparison: {
+      title: 'Bridge vs implant vs partial denture',
+      columns: ['Option', 'Time', 'Effect on neighbouring teeth', 'Indicative Dubai cost (one missing tooth)'],
+      rows: [
+        { label: 'Traditional bridge', cells: ['1 to 3 weeks', 'Both neighbours shaped for crowns', 'AED 3,600 to 12,000 (three units)'] },
+        { label: 'Maryland (resin-bonded) bridge', cells: ['1 to 2 weeks', 'Little or no drilling; a wing bonded behind one or both neighbours', 'AED 1,500 to 4,000'] },
+        { label: 'Single implant', slug: 'dental-implants', cells: ['3 to 9 months', 'None', 'AED 5,000 to 12,000'] },
+        { label: 'Partial denture', slug: 'dentures', cells: ['3 to 6 weeks', 'Clasps rest on neighbouring teeth', 'AED 1,500 to 6,000 per arch'] },
+      ],
+      note: 'A cantilever bridge is held on one side only and suits limited situations. An implant-supported bridge uses implants at each end for longer gaps and is priced as implants plus units.',
+    },
     faqs: [
       { q: 'How much does a dental bridge cost in Dubai?', a: 'Indicative private-clinic prices are about AED 1,200 to 4,000 per unit. A three-unit bridge replacing one tooth is therefore roughly AED 3,600 to 12,000, depending on material.' },
-      { q: 'Are bridges covered by insurance in the UAE?', a: 'Some plans with dental cover include bridges as major restorative treatment, with co-payments and annual limits. Basic plans usually exclude them. Pre-approval is normally required.' },
       { q: 'Bridge or implant: which is better?', a: 'An implant avoids reshaping the neighbouring teeth and is easier to clean. A bridge is faster and has no surgery. If the neighbours already need crowns, a bridge can make sense.' },
       { q: 'How long does a bridge last?', a: 'Many last 10 years or more with good cleaning and check-ups. The supporting teeth are the usual weak point.' },
       { q: 'Does getting a bridge hurt?', a: 'The teeth are numbed while they are prepared. Some sensitivity afterwards is common and usually settles.' },
+      { q: 'How do you clean under a bridge?', a: 'Thread floss under the false tooth with a floss threader or superfloss, or use a water flosser. Your hygienist can show you the easiest method for your bridge.' },
       { q: 'What is a Maryland bridge?', a: 'A bridge with a false tooth held by thin wings bonded to the back of the neighbouring teeth. It needs little drilling but is less strong, so it is mainly used for front teeth.' },
+      { q: 'Are bridges covered by insurance in Dubai?', a: 'Some plans with dental cover include bridges as major restorative treatment, with co-payments and annual limits. Basic plans usually exclude them. Pre-approval is normally required.' },
     ],
     related: ['dental-crowns', 'dental-implants', 'dentures', 'root-canal'],
     insuranceCategory: 'restorative',
@@ -449,9 +694,9 @@ export const extraServices: ServiceContent[] = [
     shortName: 'Bonding',
     summary:
       'Dental bonding uses tooth-coloured composite resin, shaped by hand and hardened with a light, to repair chips, close small gaps or reshape teeth. In Dubai, private clinics typically charge AED 400 to 1,500 per tooth. Most cases are done in one visit with little or no drilling. It suits minor cosmetic changes.',
-    metaTitle: 'Dental Bonding in Dubai: Cost, Results & Lifespan',
+    metaTitle: 'Composite Bonding in Dubai: Cost per Tooth & Lifespan',
     metaDescription:
-      'Composite bonding explained: what it can fix, how it compares with veneers, how long it lasts, aftercare and indicative AED costs per tooth in Dubai.',
+      'Composite and edge bonding in Dubai: what it fixes, indicative AED cost per tooth, bonding vs veneers, how long it lasts, aftercare and whitening first.',
     intro: [
       'Bonding (also called composite bonding or cosmetic bonding) adds resin to the surface of a tooth. The dentist roughens the enamel slightly, applies a bonding agent, then builds up the composite in layers, sets each one with a curing light and polishes it. Usually no enamel is removed, so the process can be reversed or redone.',
       'It is used to repair small chips, cover marks, close small gaps, even out uneven edges and make a tooth look slightly longer or wider. Composite veneers are a fuller version, where the whole front surface of the tooth is covered.',
@@ -503,13 +748,58 @@ export const extraServices: ServiceContent[] = [
       'Should I whiten my teeth first?',
       'Would veneers or aligners give me a better result?',
     ],
+    overviewTitle: 'What is composite bonding?',
+    preparation: 'A check of teeth and gums, any whitening done first (composite does not whiten), and a shade match in daylight; anaesthetic is usually not needed.',
+    aftercare: [
+      'Avoid coffee, tea, red sauces, turmeric and smoking for the first 48 hours, when composite stains most easily.',
+      'Do not bite nails, pens or ice with bonded edges.',
+      'Wear a night guard if you grind; edge bonding chips first in grinders.',
+      'Have the bonding polished at hygiene visits to keep its shine.',
+    ],
+    lifespan: {
+      title: 'How long does composite bonding last?',
+      paragraphs: [
+        'Small repairs and edge bonding often last about 4 to 8 years before they need redoing, with polishing and small repairs along the way. Diet, grinding and smoking make the biggest difference.',
+        'Because little or no enamel is removed, worn bonding can usually be refreshed or replaced without harming the tooth. That flexibility is the main advantage over porcelain.',
+      ],
+    },
+    comparison: {
+      title: 'Bonding vs veneers',
+      columns: ['', 'Composite bonding', 'Porcelain or E.max veneers'],
+      rows: [
+        { label: 'Visits', cells: ['Usually one', 'Two to three over 1 to 3 weeks'] },
+        { label: 'Enamel removed', cells: ['Usually none', 'Usually a thin layer'] },
+        { label: 'Stain resistance', cells: ['Stains and dulls over time', 'Keeps its colour'] },
+        { label: 'Lasts about', cells: ['4 to 8 years, with repairs', '10 to 15 years'] },
+        { label: 'Indicative Dubai cost', cells: ['AED 400 to 1,500 per tooth', 'AED 2,000 to 5,000 per tooth'] },
+      ],
+      note: 'Bonding suits small changes on healthy teeth. For large changes in shape or colour, porcelain is more durable.',
+    },
+    sections: [
+      {
+        id: 'what-it-fixes',
+        title: 'What can bonding fix?',
+        after: 'overview',
+        paragraphs: [
+          'Bonding works best for small changes on otherwise healthy teeth. It is less suitable for large changes in colour, very crooked teeth or heavy biting edges in someone who grinds.',
+        ],
+        bullets: [
+          'Chipped or worn front teeth (edge bonding)',
+          'Small gaps between front teeth, including a gap between the two upper front teeth (diastema)',
+          'Slightly short, uneven or misshapen teeth',
+          'White or brown marks that whitening cannot lift',
+        ],
+      },
+    ],
     faqs: [
       { q: 'How much does dental bonding cost in Dubai?', a: 'Indicative private-clinic prices are about AED 400 to 1,500 per tooth, depending on how much composite is used. Ask for a per-tooth price if several teeth are involved.' },
-      { q: 'Is bonding covered by insurance in the UAE?', a: 'Cosmetic bonding is usually excluded. Bonding to repair a broken tooth after an accident may be covered under a dental benefit with pre-approval.' },
-      { q: 'How long does bonding last?', a: 'It varies with diet, habits and bite. Expect to need polishing and some repairs over the years, and eventual replacement.' },
+      { q: 'How long does tooth bonding last?', a: 'Often about 4 to 8 years, with polishing and small repairs along the way. Diet, grinding and smoking make the biggest difference.' },
       { q: 'Bonding or veneers: which is better?', a: 'Bonding is cheaper, done in one visit and usually removes no enamel. Porcelain veneers cost more but resist staining and chipping better.' },
       { q: 'Does bonding damage your teeth?', a: 'Usually no enamel is drilled away, only lightly roughened. The composite can be removed or replaced later.' },
+      { q: 'Can bonding close gaps between teeth?', a: 'Yes, small gaps. Larger gaps can make teeth look too wide when closed with composite, so aligners may be suggested first.' },
       { q: 'Can bonded teeth be whitened?', a: 'No. Composite does not respond to whitening, so whiten first and match the bonding to the new shade.' },
+      { q: 'Is edge bonding available in Dubai?', a: 'Yes. Edge bonding to repair or even out the biting edges of front teeth is offered by many general and cosmetic dentists in Dubai. Ask to see examples of the dentist\'s own work.' },
+      { q: 'Is bonding covered by insurance in Dubai?', a: 'Cosmetic bonding is usually excluded. Bonding to repair a broken tooth after an accident may be covered under a dental benefit with pre-approval.' },
     ],
     related: ['veneers', 'teeth-whitening', 'dental-fillings', 'hollywood-smile'],
     insuranceCategory: 'cosmetic',
@@ -520,10 +810,10 @@ export const extraServices: ServiceContent[] = [
     name: 'Sedation Dentistry',
     shortName: 'Sedation',
     summary:
-      'Sedation dentistry uses medicine to help you relax during treatment: laughing gas (nitrous oxide), oral tablets or intravenous (IV) sedation. In Dubai, private clinics typically charge AED 300 to 4,000 per session on top of the treatment itself. It suits anxious patients, long procedures and people with a strong gag reflex.',
-    metaTitle: 'Sedation Dentistry in Dubai: Cost, Options & Safety',
+      'Sedation dentistry uses medicine to help you relax during treatment: laughing gas (nitrous oxide), oral tablets or intravenous (IV) sedation. In Dubai, private clinics typically charge AED 300 to 3,000 per session on top of the treatment itself. It suits anxious patients, long procedures and people with a strong gag reflex.',
+    metaTitle: 'Sedation Dentistry in Dubai: IV, Laughing Gas & Cost',
     metaDescription:
-      'Laughing gas, oral and IV sedation for dental treatment explained: who it suits, safety checks, what to expect and indicative AED costs in Dubai.',
+      'IV sedation, laughing gas and oral sedation in Dubai: who provides it, safety and monitoring, driving afterwards and indicative AED costs per session.',
     intro: [
       'Sedation is not the same as general anaesthesia. With conscious sedation you stay awake and able to respond, but feel calm and often remember little afterwards. Local anaesthetic is still used to numb the tooth.',
       'There are three common types. Nitrous oxide (laughing gas) is breathed through a small nose mask, works within minutes and wears off quickly, so you can usually go home alone. Oral sedation is a tablet taken before the appointment. IV sedation is given through a vein in the arm or hand and is used for longer or more complex treatment such as implant surgery or several extractions.',
@@ -547,7 +837,7 @@ export const extraServices: ServiceContent[] = [
       { title: 'Monitoring during treatment', detail: 'Your oxygen level, pulse and blood pressure are monitored throughout by a trained team member.' },
       { title: 'Recovery and discharge', detail: 'You rest until you are steady. After oral or IV sedation, a responsible adult takes you home.' },
     ],
-    price: { from: 300, to: 4000, unit: 'per session, on top of the dental treatment', note: 'Indicative only. Laughing gas sits at the lower end and IV sedation at the upper end. General anaesthesia in a hospital or day-surgery unit costs more.' },
+    price: { from: 300, to: 3000, unit: 'per session, on top of the dental treatment', note: 'Indicative only. Laughing gas sits at the lower end and IV sedation at the upper end. General anaesthesia in a hospital or day-surgery unit costs more.' },
     priceFactors: [
       'Type of sedation: nitrous oxide, oral or IV',
       'Length of the appointment',
@@ -574,16 +864,335 @@ export const extraServices: ServiceContent[] = [
       'Is the sedation fee included in the treatment quote?',
       'What should I eat, drink and take on the day?',
     ],
+    overviewTitle: 'What is sedation dentistry?',
+    preparation: 'A medical assessment (conditions, medicines, allergies, blood pressure), written fasting instructions for oral or IV sedation, and an adult arranged to take you home.',
+    aftercare: [
+      'After oral or IV sedation, have a responsible adult with you for the rest of the day.',
+      'Do not drive, operate machinery, sign important documents or drink alcohol until the next day.',
+      'Start with fluids and light food, and follow the aftercare for the dental treatment itself.',
+      'Call the clinic if you feel unusually drowsy, short of breath or keep vomiting.',
+    ],
+    comparison: {
+      title: 'Laughing gas vs oral vs IV sedation vs general anaesthesia',
+      columns: ['Type', 'How it feels', 'Getting home', 'Indicative Dubai cost (per session)'],
+      rows: [
+        { label: 'Laughing gas (nitrous oxide)', cells: ['Relaxed and light-headed; wears off within minutes', 'Usually on your own', 'AED 300 to 800'] },
+        { label: 'Oral sedation (tablet)', cells: ['Drowsy and calm; effect varies between people', 'Escort needed', 'AED 300 to 1,000'] },
+        { label: 'IV (conscious) sedation', cells: ['Deeply relaxed, still able to respond; often little memory afterwards', 'Escort needed', 'AED 1,000 to 3,000'] },
+        { label: 'General anaesthesia', cells: ['Fully asleep, given by an anaesthetist', 'Escort needed; often a hospital or day-surgery unit', 'AED 4,000 to 15,000 including facility fees'] },
+      ],
+      note: 'Sedation is charged on top of the dental treatment. Local anaesthetic is still used to numb the tooth with every type of sedation.',
+    },
+    sections: [
+      {
+        id: 'iv-sedation-dubai',
+        title: 'IV sedation in Dubai: who provides it and what to check',
+        paragraphs: [
+          'In Dubai, sedation is provided under the clinic\'s DHA licence (or DHCC licence inside Dubai Healthcare City) by dentists or anaesthetists trained for it. Some clinics bring in a visiting anaesthetist for IV sedation; others have a dentist with sedation training. Ask who will give and monitor the sedation, and whether a second trained person is in the room.',
+          'Monitoring should include pulse oximetry (oxygen level and pulse) and blood pressure, with oxygen and emergency drugs to hand. If a quote does not mention sedation separately, ask, because it is almost always an extra fee.',
+        ],
+      },
+    ],
     faqs: [
-      { q: 'How much does sedation dentistry cost in Dubai?', a: 'Indicative private-clinic prices are about AED 300 to 800 for laughing gas and roughly AED 1,500 to 4,000 for IV sedation per session, charged on top of the treatment.' },
-      { q: 'Is dental sedation covered by insurance in the UAE?', a: 'Sometimes, when it is medically necessary for covered treatment such as surgical extractions, and usually only with pre-approval. Sedation for anxiety alone is often excluded.' },
+      { q: 'How much does sedation dentistry cost in Dubai?', a: 'Indicative private-clinic prices are about AED 300 to 800 for laughing gas, AED 300 to 1,000 for oral sedation and AED 1,000 to 3,000 for IV sedation per session, charged on top of the treatment.' },
+      { q: 'What types of sedation are used in dentistry?', a: 'Laughing gas (nitrous oxide), oral sedation with a tablet, and IV sedation through a vein. General anaesthesia, where you are fully asleep, is used for major surgery and some children or people with special needs.' },
       { q: 'Will I be asleep during sedation?', a: 'Not with conscious sedation. You stay awake and can respond, but feel relaxed and may remember little. Only general anaesthesia puts you fully to sleep.' },
-      { q: 'Is dental sedation safe?', a: 'It is widely used when patients are assessed beforehand and monitored throughout by a trained team. Tell the dentist about every medical condition and medicine you take.' },
+      { q: 'Is IV sedation safe?', a: 'It is widely used when patients are assessed beforehand and monitored throughout by a trained team. Tell the dentist about every medical condition and medicine you take.' },
+      { q: 'Is laughing gas safe?', a: 'Nitrous oxide is mild and wears off within minutes once you breathe normal air. It is used for adults and children, though it is avoided in some conditions and early pregnancy.' },
       { q: 'Can I drive after dental sedation?', a: 'After laughing gas you can usually drive once you feel normal. After oral or IV sedation you should not drive for the rest of the day and need an adult to take you home.' },
       { q: 'Can children have dental sedation?', a: 'Laughing gas is often used for children. Deeper sedation or general anaesthesia for children is handled by paediatric dentists and anaesthetists in suitable settings.' },
+      { q: 'Is dental sedation covered by insurance in Dubai?', a: 'Sometimes, when it is medically necessary for covered treatment such as surgical extractions, and usually only with pre-approval. Sedation for anxiety alone is often excluded.' },
     ],
     related: ['emergency-dentist', 'wisdom-tooth-removal', 'all-on-4-implants', 'pediatric-dentistry'],
     insuranceCategory: 'surgical',
     tone: 'lemon',
+  },
+  {
+    slug: 'dental-sealants',
+    name: 'Dental Sealants',
+    shortName: 'Sealants',
+    headingName: 'Dental Sealants',
+    h1: 'Fissure sealants in Dubai: what they are, cost and how long they last',
+    phrase: 'dental sealants',
+    costQuestion: 'How much do dental sealants cost in Dubai?',
+    overviewTitle: 'What are dental sealants?',
+    summary:
+      'Dental sealants (fissure sealants) are a thin protective coating painted into the grooves of back teeth to keep food and bacteria out. In Dubai, private clinics typically charge AED 150 to 400 per tooth. Each tooth takes a few minutes, with no drilling or injection. They suit children\'s new adult molars and some adults prone to decay.',
+    metaTitle: 'Dental Sealants in Dubai: Cost, Procedure & Lifespan',
+    metaDescription:
+      'Fissure sealants explained: which teeth and ages they suit, how they are applied, how long they last, safety and indicative AED prices per tooth in Dubai.',
+    alternateName: ['fissure sealants', 'pit and fissure sealants', 'tooth sealants'],
+    schemaType: 'MedicalProcedure',
+    procedureType: 'NoninvasiveProcedure',
+    bodyLocation: 'Back teeth (molars and premolars)',
+    preparation: 'A check-up to make sure the tooth has no decay, sometimes with a bitewing X-ray; the tooth must be fully through the gum so it can be kept dry.',
+    costTable: {
+      caption: 'Indicative dental sealant prices at private clinics in Dubai',
+      rows: [
+        { item: 'Resin fissure sealant', from: 150, to: 400, unit: 'per tooth' },
+        { item: 'Glass ionomer sealant (interim, for part-erupted teeth)', from: 150, to: 350, unit: 'per tooth' },
+        { item: 'Child\'s check-up (often booked with sealants)', from: 200, to: 500, unit: 'per visit' },
+        { item: 'Fluoride varnish', from: 100, to: 300, unit: 'per application' },
+        { item: 'Repair or top-up of a sealant', from: 100, to: 250, unit: 'per tooth', note: 'Some clinics redo worn sealants at check-ups free of charge' },
+      ],
+      note: 'Sealing all four first adult molars typically costs AED 600 to 1,600. Family plans with a dental benefit sometimes cover sealants for children under an age limit; check the policy.',
+    },
+    sources: [
+      MH('sealants', 'Sealants'),
+      { label: 'American Academy of Pediatric Dentistry: Resources for parents', url: 'https://www.aapd.org/resources/parent/' },
+      { label: 'NHS: Taking care of children\'s teeth', url: 'https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/' },
+      { label: 'CDC: Dental sealants', url: 'https://www.cdc.gov/oral-health/prevention/dental-sealants.html' },
+    ],
+    intro: [
+      'The chewing surfaces of back teeth have deep grooves called fissures. Toothbrush bristles often cannot reach the bottom of them, so plaque sits there and decay starts. A sealant is a thin layer of resin or glass ionomer that flows into the grooves and sets hard, turning a deep groove into a smooth surface that is easy to brush.',
+      'Sealants are most often placed on a child\'s first adult molars, which come through around age 6, and the second molars, around age 12. They are quick and painless: no drilling and no injection. Dentists in Dubai often suggest them at a routine children\'s check-up, especially for children who have already had fillings in baby teeth.',
+      'Sealants prevent decay; they do not treat it. If a groove already has a cavity, it needs a filling instead. A sealed tooth still needs brushing with fluoride toothpaste, because sealants protect the biting surface only, not the sides of the tooth or the gaps between teeth.',
+    ],
+    goodFor: [
+      'Children\'s first and second adult molars, soon after they come through',
+      'Children who have had decay in baby teeth',
+      'Teeth with deep, narrow grooves',
+      'Teenagers with braces, who find back teeth harder to clean',
+      'Some adults with deep grooves and a history of decay',
+    ],
+    notIdealFor: [
+      'Teeth that already have a cavity, which need a filling',
+      'Teeth that are not far enough through the gum to be kept dry, where a temporary glass ionomer sealant may be used instead',
+      'Shallow, self-cleaning grooves in someone with a low risk of decay',
+    ],
+    steps: [
+      { title: 'Check', detail: 'The dentist checks the tooth for decay, sometimes with an X-ray. Sealants only go on sound teeth.' },
+      { title: 'Clean and dry', detail: 'The grooves are cleaned and the tooth is isolated with cotton rolls so saliva cannot get in.' },
+      { title: 'Prepare the surface', detail: 'A mild gel roughens the enamel slightly so the sealant bonds. It is rinsed off after a few seconds.' },
+      { title: 'Apply and set', detail: 'The liquid sealant is painted into the grooves and hardened with a blue curing light in a few seconds.' },
+      { title: 'Check the bite', detail: 'The dentist checks the seal and the bite. The child can eat straight away.' },
+    ],
+    price: { from: 150, to: 400, unit: 'per tooth', note: 'Indicative only. Sealing four molars at one visit typically costs AED 600 to 1,600; a check-up is usually charged separately.' },
+    priceFactors: [
+      'Number of teeth sealed at one visit',
+      'Resin or glass ionomer material',
+      'Whether a specialist pediatric dentist or a general dentist treats your child',
+      'Whether the check-up and any X-ray are bundled',
+    ],
+    duration: 'A few minutes per tooth; four molars usually take one visit of 20 to 30 minutes',
+    recovery: 'None. Your child can eat and drink normally straight after.',
+    aftercare: [
+      'Brush twice a day with fluoride toothpaste; sealants protect the grooves only.',
+      'Avoid chewing ice or very hard sweets, which can chip a sealant.',
+      'Ask the dentist to check the sealants at every check-up and top up any worn areas.',
+    ],
+    lifespan: {
+      title: 'How long do sealants last?',
+      paragraphs: [
+        'Resin sealants commonly last several years, and many stay in place through the teenage years when decay risk is highest. They wear down with chewing and can chip or lift at the edges.',
+        'A sealant that is partly lost can trap plaque, so dentists check them at each visit and repair or replace them as needed. Glass ionomer sealants wear faster and are often treated as a temporary measure until the tooth is fully through.',
+      ],
+    },
+    comparison: {
+      title: 'Sealants vs fluoride varnish vs fillings',
+      columns: ['Option', 'What it does', 'When it is used', 'Indicative Dubai cost'],
+      rows: [
+        { label: 'Fissure sealant', cells: ['Seals the grooves of the biting surface', 'Healthy back teeth with deep grooves', 'AED 150 to 400 per tooth'] },
+        { label: 'Fluoride varnish', cells: ['Strengthens enamel on all surfaces for a few months', 'All children, often 2 to 4 times a year if at higher risk', 'AED 100 to 300 per application'] },
+        { label: 'Filling', slug: 'dental-fillings', cells: ['Removes decay and restores the tooth', 'Once a cavity has formed', 'AED 250 to 900 per tooth'] },
+      ],
+      note: 'Sealants and fluoride varnish work together: varnish protects the smooth surfaces, sealants protect the grooves.',
+    },
+    sections: [
+      {
+        id: 'which-age',
+        title: 'Which teeth, and at what age?',
+        after: 'overview',
+        paragraphs: [
+          'Timing matters because the grooves are most at risk in the first few years after a tooth comes through. Ask about sealants at the check-up after each new set of molars appears.',
+        ],
+        bullets: [
+          'Around age 6: first permanent molars (the "six-year molars")',
+          'Around age 11 to 13: second permanent molars (the "twelve-year molars")',
+          'Premolars with deep grooves, in children at higher risk of decay',
+          'Baby molars only occasionally, when a young child has deep grooves and high decay risk',
+        ],
+      },
+      {
+        id: 'safety',
+        title: 'Are sealants safe?',
+        paragraphs: [
+          'Sealants have been used for decades and are considered safe by dental bodies including the American Dental Association. Some resin sealants contain tiny amounts of BPA-related compounds; the exposure from a sealant is very small, far less than from everyday sources such as food packaging. If you prefer, ask the dentist about a BPA-free product or a glass ionomer sealant.',
+        ],
+      },
+    ],
+    risks: [
+      'A sealant can chip or wear and needs a top-up',
+      'A partly lost sealant can trap plaque if it is not checked',
+      'If placed over undetected decay, the decay can continue underneath, which is why the tooth is checked first',
+    ],
+    alternatives: [
+      { name: 'Fluoride varnish', note: 'Protects all tooth surfaces for a few months; often used together with sealants.' },
+      { name: 'Children\'s dentist check-ups', note: 'Regular checks and diet advice to catch early decay.', slug: 'pediatric-dentistry' },
+      { name: 'Filling', note: 'Needed instead of a sealant once a cavity has formed.', slug: 'dental-fillings' },
+    ],
+    questionsToAsk: [
+      'Which of my child\'s teeth would benefit from sealants, and why?',
+      'Is the tooth fully through the gum yet, or should we wait?',
+      'Do you use resin or glass ionomer, and is it BPA-free?',
+      'Are repairs at later check-ups included or charged?',
+      'Does our insurance cover sealants at my child\'s age?',
+    ],
+    faqs: [
+      { q: 'How much do dental sealants cost in Dubai?', a: 'Indicative private-clinic prices are AED 150 to 400 per tooth, so sealing four first molars typically costs AED 600 to 1,600. The check-up is usually charged separately.' },
+      { q: 'Are fissure sealants worth it?', a: 'For many children, yes, especially those with deep grooves or past decay. They protect the biting surfaces of back teeth, where much childhood decay starts. For low-risk teeth with shallow grooves the benefit is smaller.' },
+      { q: 'At what age should sealants be applied?', a: 'Usually soon after the first adult molars come through around age 6, and again for the second molars around age 12.' },
+      { q: 'Do sealants hurt?', a: 'No. There is no drilling and no injection. Most children find the hardest part is keeping their mouth open and the tooth dry for a few minutes.' },
+      { q: 'How long do sealants last?', a: 'Often several years. They wear with chewing, so the dentist checks them at each visit and tops them up if part has come away.' },
+      { q: 'Can adults get sealants?', a: 'Yes, on healthy back teeth with deep grooves and no fillings, particularly for adults who get decay easily. They are less commonly needed than in children.' },
+      { q: 'Are dental sealants safe?', a: 'Yes. Dental bodies consider them safe. The BPA-related exposure from a resin sealant is very small; ask for a BPA-free or glass ionomer product if you prefer.' },
+      { q: 'Does insurance in Dubai cover sealants?', a: 'Some family plans with a dental benefit cover sealants as preventive care for children, often with an age limit. Basic plans usually exclude routine dental care. Check your policy or ask the clinic to confirm with your insurer.' },
+    ],
+    related: ['pediatric-dentistry', 'dental-fillings', 'teeth-cleaning', 'dental-x-rays'],
+    insuranceCategory: 'pediatric',
+    tone: 'lime',
+  },
+  {
+    slug: 'dental-x-rays',
+    name: 'Dental X-Rays (OPG & CBCT)',
+    shortName: 'X-Rays',
+    headingName: 'Dental X-Rays',
+    h1: 'Dental X-rays in Dubai: OPG, CBCT, cost and safety',
+    phrase: 'dental X-rays',
+    costQuestion: 'How much does a dental X-ray cost in Dubai?',
+    overviewTitle: 'What are dental X-rays, and which type do you need?',
+    summary:
+      'Dental X-rays show decay between teeth, roots, bone and teeth still under the gum. In Dubai, private clinics typically charge AED 50 to 200 for a small X-ray, AED 150 to 500 for a panoramic OPG and AED 300 to 1,000 for a 3D CBCT scan. Each takes seconds to a few minutes, at a low radiation dose.',
+    metaTitle: 'Dental X-Rays in Dubai: OPG, CBCT, Cost & Safety',
+    metaDescription:
+      'Bitewing, periapical, panoramic (OPG) and 3D CBCT dental X-rays explained: when each is used, radiation safety, pregnancy and indicative AED prices in Dubai.',
+    alternateName: ['dental radiograph', 'OPG', 'panoramic dental X-ray', 'orthopantomogram', 'CBCT scan', 'cone beam CT', 'bitewing X-ray'],
+    schemaType: 'DiagnosticProcedure',
+    procedureType: 'NoninvasiveProcedure',
+    bodyLocation: 'Teeth, jaws and surrounding bone',
+    preparation: 'Remove earrings, glasses, piercings, removable dentures and hairpins; tell the dentist if you are or may be pregnant, and bring any recent X-rays from another clinic so they need not be repeated.',
+    costTable: {
+      caption: 'Indicative dental X-ray prices at private clinics in Dubai',
+      rows: [
+        { item: 'Bitewing or periapical X-ray (small, intraoral)', from: 50, to: 200, unit: 'per image', note: 'Often included in a check-up' },
+        { item: 'Panoramic X-ray (OPG)', from: 150, to: 500, unit: 'per scan' },
+        { item: 'Lateral cephalometric X-ray (for orthodontics)', from: 150, to: 500, unit: 'per scan' },
+        { item: 'CBCT (3D) scan, one jaw or a small area', from: 300, to: 1000, unit: 'per scan', note: 'Sometimes included in an implant consultation' },
+        { item: 'Check-up, cleaning and X-rays together', from: 350, to: 1000, unit: 'per visit' },
+      ],
+      note: 'Ask for a digital copy of every X-ray. It saves repeat scans (and cost) if you change clinic or need a second opinion.',
+    },
+    sources: [
+      MH('x-rays', 'X-rays'),
+      { label: 'RadiologyInfo (ACR and RSNA): Radiation dose in X-ray and CT exams', url: 'https://www.radiologyinfo.org/en/info/safety-xray' },
+      { label: 'U.S. FDA: Dental cone-beam computed tomography', url: 'https://www.fda.gov/radiation-emitting-products/medical-x-ray-imaging/dental-cone-beam-computed-tomography' },
+      { label: 'Federal Authority for Nuclear Regulation (FANR)', url: 'https://www.fanr.gov.ae/' },
+      DHA,
+    ],
+    intro: [
+      'A dentist can only see the surfaces of the teeth. X-rays show what is hidden: decay between teeth and under old fillings, infection at the tip of a root, bone levels around teeth and implants, and wisdom teeth or adult teeth still under the gum. Most clinics in Dubai now use digital X-rays, which show the image on screen within seconds.',
+      'There are two families. Intraoral X-rays (bitewing and periapical) use a small sensor inside the mouth and show a few teeth in detail. Extraoral X-rays are taken from outside: the panoramic OPG shows both jaws in one image, a lateral ceph shows the jaw and skull from the side for braces planning, and a CBCT scan builds a 3D model for implants, wisdom teeth and complex root canals.',
+      'X-rays are prescribed for a reason, not routinely at every visit. How often you need them depends on your risk of decay and gum disease. If another clinic took X-rays recently, bring or request them; a new dentist can often use them instead of taking new ones.',
+    ],
+    goodFor: [
+      'Finding decay between teeth and under fillings at a check-up',
+      'Checking a painful tooth before a root canal or extraction',
+      'Planning implants, wisdom tooth removal and orthodontic treatment',
+      'Monitoring bone levels in gum disease and around implants',
+      'Children\'s developing teeth when a problem is suspected',
+    ],
+    notIdealFor: [
+      'Routine X-rays at every visit "just in case"; the interval should match your risk',
+      'Non-urgent X-rays during pregnancy, which are often postponed',
+      'A CBCT scan where a simple 2D X-ray answers the question',
+    ],
+    steps: [
+      { title: 'Reason and history', detail: 'The dentist explains why an X-ray is needed, checks for recent X-rays elsewhere and asks about pregnancy.' },
+      { title: 'Positioning', detail: 'For a bitewing or periapical, you bite on a small sensor holder. For an OPG or CBCT, you stand or sit in the machine and bite on a small guide.' },
+      { title: 'Exposure', detail: 'You keep still for a moment: a fraction of a second for small X-rays, about 10 to 20 seconds while an OPG or CBCT arm rotates around your head.' },
+      { title: 'Review', detail: 'Digital images appear within seconds or minutes. A CBCT is reviewed on a computer in 3D slices.' },
+      { title: 'Report and copy', detail: 'The dentist explains the findings. Ask for a digital copy; for CBCT scans, a written report may be provided.' },
+    ],
+    price: { from: 50, to: 1000, unit: 'per X-ray or scan', note: 'Indicative only. Small intraoral X-rays sit at the lower end and CBCT scans at the upper end. X-rays are often bundled into a check-up or consultation.' },
+    priceFactors: [
+      'Type of X-ray: intraoral, panoramic, ceph or CBCT',
+      'CBCT field of view: a small area costs less than both jaws',
+      'Whether the X-ray is bundled into a check-up, implant or orthodontic consultation',
+      'Clinic with its own scanner versus a separate imaging centre',
+      'Whether a written radiology report is included',
+    ],
+    duration: 'Seconds for a small X-ray; about 10 to 20 seconds of scanning for an OPG or CBCT, with the whole visit taking 5 to 15 minutes',
+    recovery: 'None. You can go back to normal activities straight away.',
+    aftercare: [
+      'Ask for a digital copy of your X-rays and keep it with your medical records.',
+      'Share recent X-rays with any new dentist before they take more.',
+      'Follow up on anything the dentist found, such as early decay or bone loss.',
+    ],
+    comparison: {
+      title: 'Bitewing vs periapical vs OPG vs CBCT',
+      columns: ['Type', 'What it shows', 'Typical use', 'Indicative Dubai cost'],
+      rows: [
+        { label: 'Bitewing', cells: ['Crowns of upper and lower back teeth and the bone between them', 'Decay between teeth, routine check-ups', 'AED 50 to 200 per image'] },
+        { label: 'Periapical', cells: ['A whole tooth from crown to root tip', 'Toothache, abscess, root canal treatment', 'AED 50 to 200 per image'] },
+        { label: 'Panoramic (OPG)', cells: ['Both jaws, all teeth, sinuses and jaw joints in one 2D image', 'Wisdom teeth, orthodontics, first visits, children\'s development', 'AED 150 to 500'] },
+        { label: 'Lateral ceph', cells: ['Side view of jaws and skull', 'Braces and aligner planning', 'AED 150 to 500'] },
+        { label: 'CBCT (3D)', cells: ['3D model of bone, nerves, sinus and roots', 'Implants, impacted teeth, complex root canals', 'AED 300 to 1,000'] },
+      ],
+      note: 'An OPG is a good overview but less detailed than a bitewing for small decay between teeth. A CBCT gives the most information at a higher dose than 2D X-rays, so it is used when the 3D detail changes the treatment.',
+    },
+    lifespan: {
+      title: 'How often do you need dental X-rays?',
+      paragraphs: [
+        'There is no fixed schedule. Dentists base it on your risk: adults with healthy teeth and few fillings may need bitewings every one to two years or less often, while children and people who get decay easily may need them more frequently.',
+        'An OPG is often taken at a first visit with a new clinic, before orthodontic treatment and when wisdom teeth are assessed. A CBCT is taken for a specific plan, such as an implant, rather than as a routine check.',
+      ],
+    },
+    sections: [
+      {
+        id: 'safety',
+        title: 'Are dental X-rays safe?',
+        paragraphs: [
+          'Dental X-rays use a low dose of radiation. RadiologyInfo, run by the American College of Radiology and the Radiological Society of North America, puts a dental X-ray at roughly the natural background radiation a person receives in about a day. A CBCT scan gives a higher dose than 2D dental X-rays but is still low compared with a medical CT of the head; dentists use the smallest scan area that answers the question.',
+          'Recent American Dental Association guidance says lead aprons and thyroid collars are no longer routinely needed with modern equipment, because the beam is narrow and well controlled; some clinics in Dubai still use them, and you can ask for one. In the UAE, X-ray equipment is regulated by the Federal Authority for Nuclear Regulation (FANR), and clinics are licensed by DHA, or by DHCC inside Dubai Healthcare City.',
+        ],
+      },
+      {
+        id: 'pregnancy',
+        title: 'Dental X-rays during pregnancy',
+        paragraphs: [
+          'Tell the dentist if you are or might be pregnant. Routine X-rays are usually postponed until after the birth. If you have pain, swelling or an infection that needs diagnosing, a dental X-ray can usually still be taken, because the beam is aimed at the mouth, not the abdomen, and untreated infection carries its own risks. The decision is the dentist\'s, made with you.',
+        ],
+      },
+    ],
+    risks: [
+      'A small radiation dose, kept low by taking X-rays only when they will change treatment',
+      'Repeat X-rays and extra cost if earlier images are not shared between clinics',
+      'Gagging with intraoral sensors, which smaller sensors or an OPG can sometimes avoid',
+    ],
+    alternatives: [
+      { name: 'Clinical examination alone', note: 'Enough for some visits; cannot see between teeth or below the gum.' },
+      { name: 'Using recent X-rays from another clinic', note: 'Often avoids a repeat; ask your previous clinic for digital copies.' },
+      { name: 'Teeth cleaning and check-up', note: 'Where routine bitewings are usually taken.', slug: 'teeth-cleaning' },
+    ],
+    questionsToAsk: [
+      'Why do I need this X-ray, and will it change my treatment?',
+      'Can you use the X-rays I had recently at another clinic?',
+      'Is the X-ray included in the consultation or check-up price?',
+      'For a CBCT: how large an area will be scanned, and will I get a report?',
+      'Can I have a digital copy of my images?',
+    ],
+    faqs: [
+      { q: 'How much does a dental X-ray cost in Dubai?', a: 'Indicative private-clinic prices are AED 50 to 200 for a small bitewing or periapical X-ray, AED 150 to 500 for a panoramic OPG and AED 300 to 1,000 for a CBCT scan. X-rays are often bundled into a check-up or consultation.' },
+      { q: 'What is an OPG X-ray?', a: 'An orthopantomogram (OPG) is a panoramic X-ray that shows all the teeth, both jaws, the sinuses and the jaw joints in one image. The machine rotates around your head for about 10 to 20 seconds.' },
+      { q: 'What is the difference between an OPG and a CBCT?', a: 'An OPG is a flat 2D overview. A CBCT builds a 3D model, so the dentist can measure bone and see exactly where nerves and the sinus are. CBCT is used for implants and complex cases and gives a higher dose.' },
+      { q: 'Are dental X-rays safe?', a: 'Yes, when taken for a clear reason. A small dental X-ray gives a very low dose, roughly the natural background radiation of about a day. Dentists aim to use the fewest and smallest X-rays that answer the clinical question.' },
+      { q: 'Can I have a dental X-ray while pregnant?', a: 'Tell the dentist first. Routine X-rays are usually postponed, but an X-ray needed to diagnose pain or infection can usually still be taken. The dentist will decide with you.' },
+      { q: 'How often should I have dental X-rays?', a: 'It depends on your risk. Some adults need bitewings every one to two years or less; children and people with frequent decay may need them more often.' },
+      { q: 'Do I need a CBCT scan before an implant?', a: 'Most implant dentists take one to measure bone and find the nerve and sinus before planning. In Dubai it typically costs AED 300 to 1,000 and is sometimes included in the implant consultation.' },
+      { q: 'Does insurance in Dubai cover dental X-rays?', a: 'Plans with a dental benefit usually cover diagnostic X-rays linked to covered treatment or a check-up. Basic plans generally exclude routine dental care. A CBCT for implants may be excluded if the implant is.' },
+    ],
+    related: ['teeth-cleaning', 'dental-implants', 'wisdom-tooth-removal', 'root-canal'],
+    insuranceCategory: 'preventive',
+    tone: 'sky',
   },
 ];
