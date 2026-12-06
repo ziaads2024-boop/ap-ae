@@ -3,6 +3,7 @@ import { createServerSupabaseAdmin } from '@/lib/supabaseServer';
 import { ClinicProfile, type ClinicProfileProps } from '@/components/profile/ClinicProfile';
 import { liveImage } from '@/lib/liveImage';
 import { isJunkSlug, isListable, isNonDental } from '@/lib/clinicQuality';
+import { serviceBySlug } from '@/content';
 
 // Public clinic profile. Only public listing fields are selected: the clinics
 // table also holds scraped claim emails, owner ids and raw GMB data, which must
@@ -12,7 +13,20 @@ const CLINIC_COLUMNS = [
   'id', 'name', 'slug', 'description', 'address', 'phone', 'whatsapp', 'website', 'google_maps_url',
   'cover_image_url', 'logo_url', 'latitude', 'longitude', 'rating', 'review_count', 'average_rating', 'total_reviews',
   'verification_status', 'claim_status', 'updated_at', 'google_place_id',
+  // Facts from the clinic's own website (scripts/crawl-clinic-websites.js)
+  'services_on_website', 'languages', 'social_links', 'booking_url', 'website_logo_url', 'website_image_urls', 'media_permission',
 ].join(', ');
+
+const SOCIAL_HOSTS: Record<string, RegExp> = {
+  facebook: /^https:\/\/(www\.|m\.)?facebook\.com\//, instagram: /^https:\/\/(www\.)?instagram\.com\//, linkedin: /^https:\/\/([a-z]+\.)?linkedin\.com\//,
+  tiktok: /^https:\/\/(www\.)?tiktok\.com\//, youtube: /^https:\/\/(www\.)?youtube\.com\//, x: /^https:\/\/(www\.)?(twitter|x)\.com\//,
+};
+/** Only well-formed links to the known networks, so a bad crawl value never reaches the page. */
+function cleanSocial(raw: any): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (raw && typeof raw === 'object') for (const [k, re] of Object.entries(SOCIAL_HOSTS)) if (typeof raw[k] === 'string' && re.test(raw[k])) out[k] = raw[k];
+  return out;
+}
 
 export const getStaticPaths: GetStaticPaths = async () => {
   try {
@@ -61,6 +75,16 @@ export const getStaticProps: GetStaticProps<ClinicProfileProps> = async (ctx) =>
     ? (seo.data as any).faqs.map((f: any) => ({ q: f.q || f.question, a: f.a || f.answer })).filter((f: any) => f.q && f.a)
     : [];
 
+  const mediaAllowed = c.media_permission === 'granted';
+  const confirmed = (treatments.data || [])
+    .filter((t: any) => t.treatment)
+    .map((t: any) => ({ name: t.treatment.name, slug: t.treatment.slug, priceFrom: t.price_from ?? null, priceTo: t.price_to ?? null }));
+  // Treatments the clinic names on its own website, when it has not confirmed any here
+  const fromWebsite = (Array.isArray(c.services_on_website) ? c.services_on_website : [])
+    .map((slug: string) => serviceBySlug(slug))
+    .filter(Boolean)
+    .map((sv: any) => ({ name: sv.name, slug: sv.slug, priceFrom: null, priceTo: null }));
+
   return {
     props: {
       clinic: {
@@ -74,7 +98,7 @@ export const getStaticProps: GetStaticProps<ClinicProfileProps> = async (ctx) =>
         website: c.website || null,
         googleMapsUrl: c.google_maps_url || null,
         coverImageUrl: liveImage(c.cover_image_url),
-        logoUrl: liveImage(c.logo_url),
+        logoUrl: liveImage(c.logo_url) || (mediaAllowed ? liveImage(c.website_logo_url) : null),
         latitude: c.latitude ?? null,
         longitude: c.longitude ?? null,
         rating: Number(c.rating || c.average_rating) || null,
@@ -86,10 +110,12 @@ export const getStaticProps: GetStaticProps<ClinicProfileProps> = async (ctx) =>
         city: c.city ? { name: c.city.name, slug: c.city.slug } : null,
         emirate: c.city?.state ? { name: c.city.state.name, slug: c.city.state.slug } : null,
         area: c.area ? { name: c.area.name } : null,
+        languages: Array.isArray(c.languages) ? c.languages.slice(0, 10) : [],
+        social: cleanSocial(c.social_links),
+        bookingUrl: typeof c.booking_url === 'string' && /^https:\/\//.test(c.booking_url) ? c.booking_url : null,
       },
-      treatments: (treatments.data || [])
-        .filter((t: any) => t.treatment)
-        .map((t: any) => ({ name: t.treatment.name, slug: t.treatment.slug, priceFrom: t.price_from ?? null, priceTo: t.price_to ?? null })),
+      treatments: confirmed.length ? confirmed : fromWebsite,
+      treatmentSource: confirmed.length ? 'clinic' : fromWebsite.length ? 'website' : null,
       dentists: (dentists.data || []).map((d: any) => ({
         name: d.name,
         slug: d.slug,
@@ -99,7 +125,11 @@ export const getStaticProps: GetStaticProps<ClinicProfileProps> = async (ctx) =>
         photoUrl: liveImage(d.photo_url) || liveImage(d.image_url),
         yearsExperience: d.years_experience || d.experience_years || null,
       })),
-      images: (images.data || []).map((i: any) => ({ url: liveImage(i.image_url), alt: i.alt_text || i.caption || null })).filter((i: any) => i.url),
+      images: [
+        ...(images.data || []).map((i: any) => ({ url: liveImage(i.image_url), alt: i.alt_text || i.caption || null })),
+        // Photos on the clinic's own site appear only once the clinic has allowed it
+        ...(mediaAllowed ? (c.website_image_urls || []).slice(0, 8).map((u: string) => ({ url: liveImage(u), alt: null })) : []),
+      ].filter((i: any) => i.url),
       hours: (hours.data || []).map((h: any) => ({ day: h.day_of_week, open: h.open_time, close: h.close_time, closed: !!h.is_closed })),
       insurances: (insurances.data || []).map((i: any) => i.insurance).filter(Boolean).map((i: any) => ({ name: i.name, slug: i.slug || null })),
       faqs,

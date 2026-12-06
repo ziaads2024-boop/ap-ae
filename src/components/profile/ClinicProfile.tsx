@@ -19,8 +19,11 @@ export interface ClinicProfileProps {
     coverImageUrl: string | null; logoUrl: string | null; latitude: number | null; longitude: number | null;
     rating: number | null; reviewCount: number | null; verified: boolean; claimed: boolean; updatedAt: string | null; googlePlaceId?: string | null;
     city: { name: string; slug: string } | null; emirate: { name: string; slug: string } | null; area: { name: string } | null;
+    languages?: string[]; social?: Record<string, string>; bookingUrl?: string | null;
   };
   treatments: { name: string; slug: string; priceFrom: number | null; priceTo: number | null }[];
+  /** 'clinic' = confirmed on AppointPanda; 'website' = named on the clinic's own website */
+  treatmentSource?: 'clinic' | 'website' | null;
   dentists: { name: string; slug: string; title: string | null; specializations: string[]; languages: string[]; photoUrl: string | null; yearsExperience: number | null }[];
   images: { url: string; alt: string | null }[];
   hours: { day: number; open: string | null; close: string | null; closed: boolean }[];
@@ -29,6 +32,7 @@ export interface ClinicProfileProps {
   nearby: { name: string; slug: string; rating: number | null; reviewCount: number | null; imageUrl: string | null }[];
 }
 
+const SOCIAL_LABEL: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', tiktok: 'TikTok', youtube: 'YouTube', x: 'X' };
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const SCHEMA_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const hhmm = (t: string | null) => (t ? t.slice(0, 5) : '');
@@ -330,7 +334,14 @@ export function ClinicProfile(props: ClinicProfileProps) {
                   {mapsHref && <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="chip"><Navigation className="h-4 w-4" aria-hidden="true" /> Directions</a>}
                   {whatsappHref && <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="chip"><MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp</a>}
                   {clinic.website && <a href={clinic.website} target="_blank" rel="noopener noreferrer nofollow" className="chip"><Globe className="h-4 w-4" aria-hidden="true" /> Website</a>}
+                  {clinic.bookingUrl && <a href={clinic.bookingUrl} target="_blank" rel="noopener noreferrer nofollow" className="chip"><ExternalLink className="h-4 w-4" aria-hidden="true" /> Book on clinic site</a>}
+                  {Object.entries(clinic.social || {}).map(([k, href]) => (
+                    <a key={k} href={href} target="_blank" rel="noopener noreferrer nofollow" className="chip">{SOCIAL_LABEL[k] || k}</a>
+                  ))}
                 </div>
+                {clinic.languages && clinic.languages.length > 0 && (
+                  <p className="mt-4 text-sm text-navy-700"><span className="font-medium text-ink">Languages on the clinic&apos;s website:</span> {clinic.languages.join(', ')}</p>
+                )}
               </div>
 
               {/* Visual + quick figures (only figures from the listing) */}
@@ -426,7 +437,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
             <section id="treatments" aria-labelledby="treatments-h" className="scroll-mt-24 block-card-static p-6 md:p-8">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="module-label"><span className="dot" aria-hidden="true" />{treatments.length} listed{pricedTreatments.length ? ` · ${pricedTreatments.length} with clinic prices` : ''}</p>
+                  <p className="module-label"><span className="dot" aria-hidden="true" />{treatments.length} {props.treatmentSource === 'website' ? "named on the clinic's website" : 'listed'}{pricedTreatments.length ? ` · ${pricedTreatments.length} with clinic prices` : ''}</p>
                   <h2 id="treatments-h" className="heading-section mt-3">Treatments</h2>
                 </div>
               </div>
