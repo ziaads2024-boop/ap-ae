@@ -3,7 +3,7 @@ import { ArrowRight, LocateFixed } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import {
-  emirates, hasLocalGuide, insuranceNote, services, urls,
+  hasLocalGuide, insuranceNote, services, urls,
   type EmirateContent, type ServiceContent, type ServiceEmirateContent, SITE_URL,
 } from '@/content';
 import { breadcrumbSchema, clinicListSchema, faqSchema, serviceEmiratePageSchema } from '@/content/schema';
@@ -36,7 +36,6 @@ export function ServiceEmirateGuide({
     { name: service.name, path },
   ];
   const faqs = [...local.faqs, emirate.faqs[0]].filter(Boolean);
-  const otherEmirates = emirates.filter((e) => e.slug !== emirate.slug && hasLocalGuide(service.slug, e.slug));
   const otherServices = services.filter((s) => s.slug !== service.slug && hasLocalGuide(s.slug, emirate.slug));
   const heroImage = imageForEmirate(emirate.slug);
   const treatmentImage = imageForService(service.slug);
@@ -156,21 +155,6 @@ export function ServiceEmirateGuide({
         {otherServices.length > 0 && (
           <Section eyebrow={`More in ${emirate.name}`} title="Other treatments">
             <LinkTiles columns={4} links={otherServices.map((s) => ({ href: urls.serviceEmirate(emirate.slug, s.slug), title: `${s.shortName} in ${emirate.name}`, tone: s.tone, image: imageForService(s.slug) }))} />
-          </Section>
-        )}
-
-        {otherEmirates.length > 0 && (
-          <Section eyebrow="Other emirates" title={`${service.shortName} elsewhere in the UAE`}>
-            <div className="flex flex-wrap gap-2">
-              {otherEmirates.map((e) => (
-                <Link prefetch={false} key={e.slug} href={urls.serviceEmirate(e.slug, service.slug)} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink hover:border-ink">
-                  {service.shortName} in {e.name}
-                </Link>
-              ))}
-              <Link prefetch={false} href={urls.emirate(emirate.slug)} className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white">
-                All dentists in {emirate.name}
-              </Link>
-            </div>
           </Section>
         )}
 

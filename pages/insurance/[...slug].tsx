@@ -23,15 +23,15 @@ export default function InsurerPage({ insurer, others }: Props) {
   return (
     <PageLayout>
       <SEOHead
-        title={`${insurer.name} Dental Insurance in the UAE | AppointPanda`}
-        description={`Check ${insurer.name} dental cover in the UAE. Review available clinic listings and confirm your network, pre-approval and co-payment with your insurer.`}
+        title={`${insurer.name} Dental Insurance in Dubai | AppointPanda`}
+        description={`Check ${insurer.name} dental cover in Dubai. Review available clinic listings and confirm your network, pre-approval and co-payment with your insurer.`}
         canonical={path}
         noindex={!indexable}
       />
       <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(faqs)]} />
       <PageHero
         kicker="Insurance"
-        title={`${insurer.name} dental cover in the UAE`}
+        title={`${insurer.name} dental cover in Dubai`}
         subtitle={`Whether ${insurer.name} pays for dental treatment depends on your plan. Check your dental benefit and network, then confirm with the clinic before treatment.`}
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Insurance', href: '/insurance/' }, { label: insurer.name }]}
         tone="lime"
@@ -59,7 +59,7 @@ export default function InsurerPage({ insurer, others }: Props) {
         </Section>
 
         <p className="rounded-2xl bg-tone-lime p-5 text-sm text-ink">
-          <Link href="/insurance/#check-cover" className="font-semibold underline">Read the UAE dental insurance checklist</Link>{' '}
+          <Link href="/insurance/#check-cover" className="font-semibold underline">Read the Dubai dental insurance checklist</Link>{' '}
           for help with direct billing, exclusions and annual limits.
         </p>
 
@@ -94,8 +94,10 @@ export const getStaticProps: GetStaticProps<Props> = async (ctx) => {
   if (!segs[0]) return { notFound: true };
   const insurer = await fetchInsurer(segs[0]);
   if (!insurer) return { notFound: true, revalidate: 86400 };
-  // Legacy location pages consolidate into the insurer’s UAE-wide directory.
-  if (segs.length > 1) return { redirect: { destination: `/insurance/${insurer.slug}/`, permanent: true } };
+  if (segs.length > 1) {
+    if (segs.length !== 2 || !['dubai', 'dxb'].includes(segs[1])) return { notFound: true };
+    return { redirect: { destination: `/insurance/${insurer.slug}/`, permanent: true } };
+  }
   const others = (await fetchInsurers().catch(() => [])).filter((i) => i.slug !== insurer.slug).slice(0, 12).map((i) => ({ name: i.name, slug: i.slug }));
   return { props: { insurer, others }, revalidate: 86400 };
 };

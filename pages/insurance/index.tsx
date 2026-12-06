@@ -18,14 +18,14 @@ export default function InsuranceHub({ insurers }: Props) {
   return (
     <PageLayout>
       <SEOHead
-        title="Dental Insurance in Dubai and the UAE: What Is Covered"
+        title="Dental Insurance in Dubai: What Is Covered"
         description="How dental cover works on UAE health insurance: annual limits, direct billing, pre-approval and cosmetic exclusions, plus the questions to ask your insurer and clinic."
         canonical="/insurance/"
       />
       <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(insuranceFaqs)]} />
       <PageHero
         kicker="Insurance"
-        title="Dental insurance in Dubai and the UAE"
+        title="Dental insurance in Dubai"
         subtitle="Check your dental benefit, find clinics that list your insurer, and confirm your plan’s network before you book."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Insurance' }]}
         tone="lime"
@@ -66,7 +66,7 @@ export default function InsuranceHub({ insurers }: Props) {
           )}
         </Section>
 
-        <Section eyebrow="The basics" title="How dental cover works in the UAE">
+        <Section eyebrow="The basics" title="How dental cover works in Dubai">
           <div className="grid gap-4 md:grid-cols-2">
             {insuranceBasics.map((b) => (
               <div key={b.title} className="rounded-3xl border border-black/10 bg-white p-6">

@@ -3,7 +3,7 @@ import { ArrowRight, LocateFixed } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import {
-  emirates, hasLocalGuide, isLiveEmirate, serviceBySlug, urls,
+  hasLocalGuide, serviceBySlug, urls,
   type ServiceContent, SITE_URL,
 } from '@/content';
 import { breadcrumbSchema, faqSchema, servicePageSchema, clinicListSchema } from '@/content/schema';
@@ -11,7 +11,7 @@ import {
   BulletList, ClinicList, FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, MedicalNote, PageImageCredits, Section,
   type ClinicSummary,
 } from './GuideBlocks';
-import { imageForEmirate, imageForService } from '@/content/images';
+import { imageForService } from '@/content/images';
 import { ServiceGuideCosts, ServiceGuideNavigation } from './ServiceGuideDetails';
 
 export function ServiceGuide({ service, clinics }: { service: ServiceContent; clinics: ClinicSummary[] }) {
@@ -23,17 +23,20 @@ export function ServiceGuide({ service, clinics }: { service: ServiceContent; cl
   ];
   const related = service.related.map(serviceBySlug).filter(Boolean) as ServiceContent[];
   const heroImage = imageForService(service.slug);
+  const localGuide = hasLocalGuide(service.slug, 'dubai') ? urls.serviceEmirate('dubai', service.slug) : null;
+  const title = localGuide ? `${service.name}: What to Expect` : `${service.name} in Dubai: What to Expect`;
+  const description = `Learn what ${service.name.toLowerCase()} involves, what to ask about costs and risks, and how to find dental care in Dubai.`;
   const clinicSearch = `/find-clinics/?specialty=${service.slug}`;
 
   return (
     <PageLayout>
-      <SEOHead title={service.metaTitle} description={service.metaDescription} canonical={path} ogImage={`${SITE_URL}${heroImage.src}`} />
+      <SEOHead title={title} description={description} canonical={path} ogImage={`${SITE_URL}${heroImage.src}`} />
       <JsonLd
         data={[
-          servicePageSchema(service, heroImage),
+          servicePageSchema({ ...service, metaTitle: title, metaDescription: description }, heroImage),
           breadcrumbSchema(crumbs),
           faqSchema(service.faqs),
-          clinicListSchema(`${service.name} clinics in the UAE`, clinics),
+          clinicListSchema(`${service.name} clinics in Dubai`, clinics),
         ]}
       />
 
@@ -41,7 +44,7 @@ export function ServiceGuide({ service, clinics }: { service: ServiceContent; cl
         tone={service.tone}
         crumbs={crumbs}
         label="Treatment guide"
-        title={`${service.name} in the UAE`}
+        title={localGuide ? service.name : `${service.name} in Dubai`}
         answer={service.summary}
         image={heroImage}
       >
@@ -130,16 +133,11 @@ export function ServiceGuide({ service, clinics }: { service: ServiceContent; cl
           </ol>
         </Section>
 
-        <Section id="by-emirate" eyebrow="Local guides" title="Where to find care">
-          <LinkTiles
-            columns={4}
-            links={emirates.map((e) =>
-              hasLocalGuide(service.slug, e.slug)
-                ? { href: urls.serviceEmirate(e.slug, service.slug), title: `${service.shortName} in ${e.name}`, text: isLiveEmirate(e.slug) ? `Local guide · ${e.regulator.short}-licensed clinics` : 'Coming soon · guide for information', tone: isLiveEmirate(e.slug) ? e.tone : undefined, image: imageForEmirate(e.slug) }
-                : { href: urls.emirate(e.slug), title: `Dentists in ${e.name}`, text: isLiveEmirate(e.slug) ? 'Emirate guide' : 'Coming soon', image: imageForEmirate(e.slug) }
-            )}
-          />
-        </Section>
+        {localGuide && (
+          <Section id="dubai-guide" title="Planning your visit in Dubai">
+            <Link prefetch={false} href={localGuide} className="btn-ghost">See the Dubai clinic and cost guide</Link>
+          </Section>
+        )}
 
         <Section id="faq" eyebrow="FAQ" title="Common questions">
           <FaqList faqs={service.faqs} />
@@ -151,7 +149,7 @@ export function ServiceGuide({ service, clinics }: { service: ServiceContent; cl
 
         <div className="pb-6">
           <MedicalNote />
-          <PageImageCredits images={[heroImage, ...emirates.map((e) => imageForEmirate(e.slug)), ...related.map((r) => imageForService(r.slug))]} />
+          <PageImageCredits images={[heroImage, ...related.map((r) => imageForService(r.slug))]} />
         </div>
       </div>
 

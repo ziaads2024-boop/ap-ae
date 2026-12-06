@@ -51,7 +51,7 @@ export default function DentalCostCalculator() {
     <PageLayout>
       <SEOHead
         title="Dental Cost Calculator: Typical Prices in Dubai (AED)"
-        description="Estimate the typical cost of dental implants, veneers, Invisalign, crowns, root canals and more in Dubai and the UAE, in AED, with what changes the price."
+        description="Estimate the typical cost of dental implants, veneers, Invisalign, crowns, root canals and more before visiting a Dubai clinic, in AED, with what changes the price."
         canonical="/tools/dental-cost-calculator/"
       />
       <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(faqs)]} />

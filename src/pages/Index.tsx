@@ -9,7 +9,7 @@ import { SEOHead } from '@/components/seo/SEOHead';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { FaqList, JsonLd, PageImageCredits } from '@/components/guide/GuideBlocks';
 import { images, imageForService } from '@/content/images';
-import { emirates, services, toneClass, urls, formatAed, serviceBySlug, isLiveEmirate } from '@/content';
+import { services, toneClass, urls, formatAed, serviceBySlug } from '@/content';
 import { faqSchema, organizationSchema, websiteSchema } from '@/content/schema';
 import { dubaiAreas, DUBAI_AREA_GROUPS, visitReasons } from '@/content/dubai';
 import { cn } from '@/lib/utils';
@@ -18,7 +18,7 @@ import type { HomePageData } from '../../pages/index';
 const HOME_FAQS = [
   {
     q: 'How does AppointPanda choose which clinics to list?',
-    a: 'We list dental clinics operating in the UAE and show the licensing authority for each emirate so you can check a clinic yourself. Being listed is not a recommendation. Our verification policy explains what a "verified" label means.',
+    a: 'We list dental clinics in Dubai and explain how to check their licence with the relevant regulator. Being listed is not a recommendation. Our verification policy explains what a "verified" label means.',
   },
   {
     q: 'Are the prices on AppointPanda quotes?',
@@ -30,7 +30,7 @@ const HOME_FAQS = [
   },
   {
     q: 'Will my insurance cover dental treatment?',
-    a: 'It depends on your plan. Basic mandatory plans in the UAE usually cover little routine dental care; employer plans often add a dental benefit with an annual limit. Each emirate guide explains the basics, and the clinic can check cover with your insurer.',
+    a: 'It depends on your plan. Basic mandatory plans in the UAE usually cover little routine dental care; employer plans often add a dental benefit with an annual limit. Our Dubai insurance guide explains what to confirm with your clinic and insurer.',
   },
   {
     q: 'What should I do in a dental emergency?',
@@ -51,8 +51,7 @@ export default function IndexPage({ pageData }: IndexPageProps) {
 
   const go = (near = false) => {
     const params = new URLSearchParams();
-    if (where.startsWith('e:')) params.set('emirate', where.slice(2));
-    else if (where) params.set('area', where);
+    if (where) params.set('area', where);
     if (what.startsWith('t:')) params.set('specialty', what.slice(2));
     else if (what) params.set('reason', what);
     if (near) params.set('near', 'me');
@@ -60,7 +59,6 @@ export default function IndexPage({ pageData }: IndexPageProps) {
     router.push(`/find-clinics/${qs ? `?${qs}` : ''}`);
   };
 
-  const reviewCount = pageData?.reviewCount || 0;
   const topClinics = (pageData?.topDentalClinics || []).slice(0, 6);
 
   return (
@@ -103,9 +101,6 @@ export default function IndexPage({ pageData }: IndexPageProps) {
                 <select id="home-location" value={where} onChange={(e) => setWhere(e.target.value)} className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-ink">
                   <option value="">All of Dubai</option>
                   {dubaiAreas.map((a) => <option key={a.slug} value={a.slug}>{a.name}</option>)}
-                  <optgroup label="Other emirates">
-                    {emirates.filter((e) => e.slug !== 'dubai').map((e) => <option key={e.slug} value={`e:${e.slug}`}>{e.name}</option>)}
-                  </optgroup>
                 </select>
               </div>
               <button type="button" onClick={() => go(true)} className="btn-ghost min-h-12 !rounded-xl !px-2">
@@ -153,9 +148,7 @@ export default function IndexPage({ pageData }: IndexPageProps) {
             <div>
               <p className="font-semibold text-ink">Ratings, unedited</p>
               <p className="mt-1 text-sm leading-relaxed text-zinc-600">
-                {reviewCount > 0
-                  ? `${reviewCount.toLocaleString()} Google reviews in our directory. Ratings and review counts are shown as reported.`
-                  : 'Clinic ratings come from Google and are shown as reported. We never write or edit reviews.'}
+                Clinic ratings come from Google and are shown as reported.
               </p>
             </div>
           </li>

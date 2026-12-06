@@ -79,7 +79,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
   const areaName = clinic.area?.name || clinic.city?.name;
   const emirateName = clinic.emirate?.name;
   const place = [areaName === emirateName ? null : areaName, emirateName].filter(Boolean).join(', ');
-  const requestsOpen = !clinic.emirate || isLiveEmirate(clinic.emirate.slug);
+  const requestsOpen = isLiveEmirate(clinic.emirate?.slug);
   const hasReviews = Boolean(clinic.rating && clinic.reviewCount) || googleReviews.length > 0 || internalReviews.length > 0;
   const sections = [
     clinic.description && { id: 'overview', label: 'Overview' },
@@ -147,7 +147,7 @@ export function ClinicProfile(props: ClinicProfileProps) {
 
   return (
     <PageLayout>
-      <SEOHead title={title} description={description} canonical={path} ogImage={heroImage || undefined} />
+      <SEOHead title={title} description={description} canonical={path} noindex={!requestsOpen} ogImage={heroImage || undefined} />
       <JsonLd data={[dentistSchema, breadcrumbSchema(crumbs), faqSchema(faqs)]} />
 
       <div className="mx-auto max-w-6xl px-5 pt-6">

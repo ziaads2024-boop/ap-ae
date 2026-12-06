@@ -23,13 +23,12 @@ function buildGuideUrls(content) {
   const lastmod = content.CONTENT_REVIEWED;
   const urls = [
     { loc: normalizeUrl(content.urls.services), lastmod, priority: 0.9, changefreq: 'monthly' },
-    { loc: normalizeUrl(content.urls.emirates), lastmod, priority: 0.9, changefreq: 'monthly' },
   ];
   const { imageForService, imageForEmirate } = content.images;
   for (const service of content.services) {
     urls.push({ loc: normalizeUrl(content.urls.service(service.slug)), lastmod, priority: 0.9, changefreq: 'monthly', images: [imageEntry(imageForService(service.slug))] });
   }
-  for (const emirate of content.emirates) {
+  for (const emirate of content.emirates.filter((emirate) => content.isLiveEmirate(emirate.slug))) {
     urls.push({ loc: normalizeUrl(content.urls.emirate(emirate.slug)), lastmod, priority: 0.9, changefreq: 'monthly', images: [imageEntry(imageForEmirate(emirate.slug))] });
     for (const service of content.services) {
       if (content.hasLocalGuide(service.slug, emirate.slug)) {
@@ -58,7 +57,7 @@ function buildLlmsTxt(content) {
   const lines = [
     '# AppointPanda',
     '',
-    '> Find a dentist in Dubai: a directory of Dubai dental clinics with online appointment requests, plus independent guides to dental treatment in the UAE. Other emirates are coming soon. Guide prices are indicative AED ranges, not quotes. Clinic ratings come from Google and are shown as reported.',
+    '> Find a dentist in Dubai: a directory of Dubai dental clinics with online appointment requests, plus independent dental treatment guides. Guide prices are indicative AED ranges, not quotes. Clinic ratings come from Google and are shown as reported.',
     '',
     `Content last reviewed: ${content.CONTENT_REVIEWED}. Editorial policy: ${abs('/editorial-policy/')}`,
     '',
@@ -333,11 +332,11 @@ async function buildServiceLocationUrls(supabase, content) {
 
 async function buildProfileUrls(supabase) {
   const [clinics, dentists] = await Promise.all([
-    fetchAll(supabase, 'clinics', 'id, slug, updated_at, is_duplicate', { is_active: true }),
+    fetchAll(supabase, 'clinics', 'id, slug, updated_at, is_duplicate, city:cities!inner(state:states!inner(slug))', { is_active: true, 'city.state.slug': 'dubai' }),
     fetchAll(supabase, 'dentists', 'slug, updated_at, clinic_id, bio, qualifications, specializations', { is_active: true }),
   ]);
-  const activeClinicIds = new Set(clinics.map((clinic) => clinic.id));
-  const activeClinics = clinics.filter((clinic) => clinic.slug && clinic.is_duplicate === false);
+  const activeClinicIds = new Set(clinics.filter((clinic) => clinic.city?.state?.slug === 'dubai').map((clinic) => clinic.id));
+  const activeClinics = clinics.filter((clinic) => clinic.slug && activeClinicIds.has(clinic.id) && clinic.is_duplicate === false);
   // Match the public dentist page: an active linked clinic and useful professional details.
   const eligibleDentists = dentists.filter((dentist) => /^[a-z0-9-]{1,120}$/i.test(dentist.slug || '') &&
     activeClinicIds.has(dentist.clinic_id) && (dentist.bio?.trim() ||
@@ -368,10 +367,11 @@ async function buildPostUrls(supabase) {
 async function buildInsuranceUrls(supabase) {
   const [insurances, links] = await Promise.all([
     fetchAll(supabase, 'insurances', 'id, slug, updated_at', { is_active: true }),
-    fetchAll(supabase, 'clinic_insurances', 'insurance_id, clinic_id, clinic:clinics!inner(is_active)', { 'clinic.is_active': true }),
+    fetchAll(supabase, 'clinic_insurances', 'insurance_id, clinic_id, clinic:clinics!inner(is_active, city:cities!inner(state:states!inner(slug)))', { 'clinic.is_active': true, 'clinic.city.state.slug': 'dubai' }),
   ]);
   const counts = new Map();
   for (const l of links) {
+    if (l.clinic?.city?.state?.slug !== 'dubai') continue;
     if (!counts.has(l.insurance_id)) counts.set(l.insurance_id, new Set());
     counts.get(l.insurance_id).add(l.clinic_id);
   }
@@ -463,6 +463,10 @@ async function main() {
     try {
       return [filename, sm(await load())];
     } catch (error) {
+      if (['sitemap-profiles.xml', 'sitemap-insurance.xml'].includes(filename)) {
+        console.warn(`[generate-sitemaps] Could not verify Dubai eligibility for ${filename}:`, error);
+        return [filename, sm([])];
+      }
       console.warn(`[generate-sitemaps] Could not refresh ${filename}; keeping its checked-in snapshot:`, error);
       return [filename, (await fs.readFile(path.join(PUBLIC_DIR, filename), 'utf8')).trimEnd()];
     }

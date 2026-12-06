@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Menu, ChevronDown, LocateFixed, ArrowRight } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
-import { services, emirates, urls, isLiveEmirate } from '@/content';
+import { services, urls } from '@/content';
 import { dubaiAreas, DUBAI_AREA_GROUPS, visitReasons } from '@/content/dubai';
 
 type MenuKey = 'treatments' | 'emirates' | null;
@@ -146,16 +146,6 @@ export function Navbar() {
                     ))}
                   </div>
                 </div>
-                <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">Coming soon</p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {emirates.filter((e) => !isLiveEmirate(e.slug)).map((e) => (
-                      <Link key={e.slug} href={urls.emirate(e.slug)} onClick={() => setMobileOpen(false)} className="rounded-xl bg-white px-3 py-2 text-sm font-medium">
-                        {e.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
                 <div className="flex flex-col gap-1">
                   {[...simpleLinks, { label: 'For clinics', href: '/list-your-practice/' }].map((l) => (
                     <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="rounded-xl px-3 py-2.5 text-[15px] font-medium hover:bg-white">
@@ -213,10 +203,6 @@ export function Navbar() {
             <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-black/5 pt-4">
               <Link href={urls.emirate('dubai')} className="inline-flex items-center gap-1 rounded-full bg-tone-lemon px-4 py-2 text-sm font-semibold text-ink">All of Dubai <ArrowRight className="h-4 w-4" /></Link>
               <Link href={urls.dubaiReasons} className="text-sm font-semibold text-ink underline">All reasons</Link>
-              <span className="text-sm text-zinc-500">Coming soon:</span>
-              {emirates.filter((e) => !isLiveEmirate(e.slug)).map((e) => (
-                <Link key={e.slug} href={urls.emirate(e.slug)} className="text-sm text-zinc-400 hover:text-ink">{e.name}</Link>
-              ))}
             </div>
           </div>
         )}

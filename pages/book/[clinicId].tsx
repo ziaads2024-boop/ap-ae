@@ -16,7 +16,9 @@ export const getServerSideProps: GetServerSideProps = async ({ params }) => {
   if (!supabase || !key) return { notFound: true };
   const { data } = await supabase
     .from('clinics')
-    .select('slug')
+    .select('slug, city:cities!inner(state:states!inner(slug))')
+    .eq('is_active', true)
+    .eq('city.state.slug', 'dubai')
     .eq(UUID.test(key) ? 'id' : 'slug', key)
     .maybeSingle();
   if (!data?.slug) return { notFound: true };

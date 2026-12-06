@@ -9,7 +9,7 @@ import { Crumbs } from '@/components/guide/GuideBlocks';
 import { AppointmentRequest } from '@/components/booking/AppointmentRequest';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
-import { dbSlugsFor, emirates, hasLocalGuide, isLiveEmirate, services, urls } from '@/content';
+import { dbSlugsFor, hasLocalGuide, services, urls } from '@/content';
 import { dubaiAreas, dubaiAreaBySlug, visitReasons, visitReasonBySlug } from '@/content/dubai';
 import { liveImage } from '@/lib/liveImage';
 import { cn } from '@/lib/utils';
@@ -76,24 +76,17 @@ export interface SearchResult {
   unverified: ('treatment' | 'insurance')[];
 }
 
-async function fetchClinics(opts: { emirate: string; area: string; treatments: string[]; insurance: string; q: string; sort: Sort; geo?: { lat: number; lng: number }; limit: number }): Promise<SearchResult> {
-  let cityIds: string[] | null = null;
-  if (opts.area) {
-    const area = dubaiAreaBySlug(opts.area);
-    const slugs = area ? [area.slug, ...(area.aliases || [])] : [opts.area];
-    const { data: cities, error } = await supabase.from('cities').select('id').in('slug', slugs);
-    if (error) throw error;
-    cityIds = (cities || []).map((c) => c.id);
-    if (cityIds.length === 0) return { rows: [], unverified: [] };
-  } else if (opts.emirate) {
-    const { data: state, error: stateError } = await supabase.from('states').select('id').eq('slug', opts.emirate).maybeSingle();
-    if (stateError) throw stateError;
-    if (!state) return { rows: [], unverified: [] };
-    const { data: cities, error: cityError } = await supabase.from('cities').select('id').eq('state_id', state.id);
-    if (cityError) throw cityError;
-    cityIds = (cities || []).map((c) => c.id);
-    if (cityIds.length === 0) return { rows: [], unverified: [] };
-  }
+async function fetchClinics(opts: { area: string; treatments: string[]; insurance: string; q: string; sort: Sort; geo?: { lat: number; lng: number }; limit: number }): Promise<SearchResult> {
+  const { data: state, error: stateError } = await supabase.from('states').select('id').eq('slug', 'dubai').maybeSingle();
+  if (stateError) throw stateError;
+  if (!state) return { rows: [], unverified: [] };
+  const area = dubaiAreaBySlug(opts.area);
+  let cityQuery = supabase.from('cities').select('id').eq('state_id', state.id);
+  if (opts.area) cityQuery = cityQuery.in('slug', area ? [area.slug, ...(area.aliases || [])] : [opts.area]);
+  const { data: cities, error: cityError } = await cityQuery;
+  if (cityError) throw cityError;
+  const cityIds = (cities || []).map((city) => city.id);
+  if (!cityIds.length) return { rows: [], unverified: [] };
 
   const [tf, inf] = await Promise.all([treatmentFilter(opts.treatments), insuranceFilter(opts.insurance)]);
   const unverified: SearchResult['unverified'] = [];
@@ -110,7 +103,7 @@ async function fetchClinics(opts: { emirate: string; area: string; treatments: s
       useInsurance ? 'inf:clinic_insurances!inner(insurance_id)' : '',
     ].filter(Boolean).join(', ');
     let query = supabase.from('clinics').select(select).eq('is_active', true);
-    if (cityIds) query = query.in('city_id', cityIds);
+    query = query.in('city_id', cityIds);
     if (useTreatment) query = query.in('tf.treatment_id', useTreatment);
     if (useInsurance) query = query.eq('inf.insurance_id', useInsurance);
     if (opts.q) query = query.ilike('name', `%${opts.q.replace(/[%_,()]/g, ' ')}%`);
@@ -142,10 +135,8 @@ async function fetchClinics(opts: { emirate: string; area: string; treatments: s
 export default function FindClinicsPage() {
   const router = useRouter();
   const param = (k: string) => (typeof router.query[k] === 'string' ? (router.query[k] as string) : '');
-  // Dubai is the default market; "all" searches every emirate.
-  const emirateParam = param('emirate');
-  const emirate = emirateParam === 'all' ? '' : emirateParam || 'dubai';
-  const area = emirate === 'dubai' ? param('area') : '';
+  const emirate = 'dubai';
+  const area = param('area');
   const reasonSlug = param('reason');
   const specialty = param('specialty');
   const insurance = param('insurance');
@@ -193,8 +184,6 @@ export default function FindClinicsPage() {
     router.replace({ pathname: '/find-clinics/', query }, undefined, { shallow: true, scroll: false });
   };
 
-  // Appointment requests are only open in live emirates (Dubai).
-  const requestsOpen = isLiveEmirate(emirate);
   const clearFilters = () => {
     setQ('');
     setGeo({ status: 'idle' });
@@ -215,14 +204,14 @@ export default function FindClinicsPage() {
 
   const { data: result, isPending, isError, refetch } = useQuery({
     queryKey: ['find-clinics', emirate, area, treatmentFilter.join(','), insurance, debouncedQ, sort, geoCoords?.lat, geoCoords?.lng, limit],
-    queryFn: () => fetchClinics({ emirate, area, treatments: treatmentFilter, insurance, q: debouncedQ, sort, geo: geoCoords, limit }),
+    queryFn: () => fetchClinics({ area, treatments: treatmentFilter, insurance, q: debouncedQ, sort, geo: geoCoords, limit }),
     enabled: router.isReady,
     staleTime: 5 * 60 * 1000,
   });
   const clinics = result?.rows || [];
   const unverified = result?.unverified || [];
 
-  const emirateName = emirates.find((e) => e.slug === emirate)?.name;
+  const emirateName = 'Dubai';
   const selectedArea = dubaiAreaBySlug(area);
   const areaName = selectedArea?.name;
   const service = services.find((s) => s.slug === specialty);
@@ -230,12 +219,12 @@ export default function FindClinicsPage() {
     const what = reason ? `Dentists for ${reason.label.toLowerCase()}` : service ? `Clinics for ${service.name.toLowerCase()}` : 'Dentists';
     if (geoCoords) return `${what} near you`;
     if (areaName) return `${what} in ${areaName}`;
-    return emirateName ? `${what} in ${emirateName}` : `${what} in the UAE`;
+    return `${what} in Dubai`;
   }, [reason, service, emirateName, areaName, geoCoords]);
 
   const select = 'h-11 w-full rounded-xl border border-black/10 bg-white px-3 text-base sm:text-sm';
   const fieldLabel = 'mb-1.5 block text-sm font-medium text-ink';
-  const hasFilters = Boolean(emirateParam || area || reasonSlug || specialty || insurance || q || geoCoords || wantsNear);
+  const hasFilters = Boolean(area || reasonSlug || specialty || insurance || q || geoCoords || wantsNear);
   const guideHref = service && emirate && hasLocalGuide(service.slug, emirate)
     ? urls.serviceEmirate(emirate, service.slug)
     : service ? urls.service(service.slug) : null;
@@ -276,17 +265,11 @@ export default function FindClinicsPage() {
               </label>
               <label>
                 <span className={fieldLabel}>Location</span>
-                <select value={emirate === 'dubai' ? area : `e:${emirate || 'all'}`} onChange={(e) => {
-                  const v = e.target.value;
-                  if (v.startsWith('e:')) setParams({ emirate: v.slice(2), area: '' });
-                  else setParams({ emirate: 'dubai', area: v });
+                <select value={area} onChange={(e) => {
+                  setParams({ emirate: '', area: e.target.value });
                 }} className={select}>
                   <option value="">All of Dubai</option>
                   {dubaiAreas.map((a) => <option key={a.slug} value={a.slug}>{a.name}</option>)}
-                  <optgroup label="Other emirates">
-                    {emirates.filter((e) => !isLiveEmirate(e.slug)).map((e) => <option key={e.slug} value={`e:${e.slug}`}>{e.name}</option>)}
-                  </optgroup>
-                  <option value="e:all">All emirates</option>
                 </select>
               </label>
               <label>
@@ -327,12 +310,6 @@ export default function FindClinicsPage() {
                   <Link prefetch={false} href={urls.dubaiReason(reason.slug)} className="font-semibold underline">What to expect</Link>
                 </p>
               </div>
-            )}
-            {emirate && !requestsOpen && (
-              <p className="mt-4 rounded-2xl bg-ink p-4 text-sm text-white" role="status">
-                <strong className="text-tone-lemon">{emirateName ? `Coming soon to ${emirateName}.` : 'Outside Dubai, coming soon.'}</strong>{' '}
-                Online appointment requests are open for Dubai clinics only. You can still view listings and contact clinics directly.
-              </p>
             )}
             {geo.status === 'error' && <p className="mt-3 text-sm text-ink/80" role="status">{geo.message}</p>}
             {geoCoords && (
@@ -380,8 +357,8 @@ export default function FindClinicsPage() {
             <ul className="space-y-3">
               {clinics.map((c) => {
                 const ins = (c.clinic_insurances || []).map((x) => x.insurance?.name).filter(Boolean) as string[];
-                const place = c.area?.name || c.city?.name || 'UAE';
-                const canRequest = requestsOpen || (!emirate && isLiveEmirate(c.city?.state?.slug));
+                const place = c.area?.name || c.city?.name || 'Dubai';
+                const canRequest = c.city?.state?.slug === 'dubai';
                 return (
                   <li key={c.id} className="block-card grid grid-cols-[48px_minmax(0,1fr)] gap-3 p-3 sm:grid-cols-[72px_minmax(0,1fr)] sm:p-4 lg:grid-cols-[96px_minmax(0,1fr)_auto] lg:items-center">
                     <Link prefetch={false} href={`/clinic/${c.slug}/`} className="block size-12 overflow-hidden rounded-xl bg-paper sm:size-[72px] lg:size-24" tabIndex={-1} aria-hidden="true">

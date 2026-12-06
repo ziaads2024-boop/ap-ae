@@ -17,7 +17,7 @@ export async function fetchInsurers(): Promise<InsurerSummary[]> {
   if (!supabase) return [];
   const [{ data: insurers }, { data: links }] = await Promise.all([
     supabase.from('insurances').select('id, name, slug').eq('is_active', true).order('display_order').order('name'),
-    supabase.from('clinic_insurances').select('insurance_id, clinic_id, clinic:clinics!inner(is_active)').eq('clinic.is_active', true).limit(20000),
+    supabase.from('clinic_insurances').select('insurance_id, clinic_id, clinic:clinics!inner(is_active, city:cities!inner(state:states!inner(slug)))').eq('clinic.is_active', true).eq('clinic.city.state.slug', 'dubai').limit(20000),
   ]);
   const counts = new Map<string, Set<string>>();
   for (const l of (links || []) as any[]) {
@@ -36,9 +36,9 @@ export async function fetchInsurer(slug: string): Promise<{ name: string; slug: 
   if (!ins) return null;
   const { data: links } = await supabase
     .from('clinic_insurances')
-    .select('clinic:clinics!inner(id, name, slug, rating, review_count, verification_status, is_active, city:cities(name, state:states(slug)), area:areas(name))')
+    .select('clinic:clinics!inner(id, name, slug, rating, review_count, verification_status, is_active, city:cities!inner(name, state:states!inner(slug)), area:areas(name))')
     .eq('insurance_id', ins.id)
-    .eq('clinic.is_active', true)
+    .eq('clinic.is_active', true).eq('clinic.city.state.slug', 'dubai')
     .limit(500);
   const rows = Array.from(new Map(((links || []) as any[]).map((l) => [l.clinic.id, l.clinic])).values())
     .sort((a: any, b: any) => (Number(b.review_count) || 0) - (Number(a.review_count) || 0));

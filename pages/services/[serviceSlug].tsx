@@ -70,7 +70,7 @@ export const getStaticProps: GetStaticProps = async (ctx) => {
     }
     // Hand-written guides (src/content) render without the database; clinics are a live extra.
     if (slug && serviceBySlug(slug)) {
-        const guideClinics = await fetchGuideClinics({ treatmentSlug: slug, limit: 10 });
+        const guideClinics = await fetchGuideClinics({ emirateSlug: 'dubai', treatmentSlug: slug, limit: 10 });
         return { props: { guideSlug: slug, guideClinics, serviceSlug: slug }, revalidate: 86400 };
     }
     return legacyGetStaticProps(ctx);

@@ -29,14 +29,14 @@ export default function AboutPage() {
     <PageLayout>
       <SEOHead
         title="About AppointPanda and the Dubai Dental Directory"
-        description="Learn how AppointPanda lists dental clinics in Dubai, reports Google reviews and publishes dental treatment guides for patients in the UAE."
+        description="Learn how AppointPanda lists dental clinics in Dubai, reports Google reviews and publishes dental treatment guides for patients in Dubai."
         canonical="/about/"
       />
       <JsonLd data={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }])]} />
 
       <PageHero
         title="About AppointPanda"
-        subtitle="Compare dental clinics in Dubai and read plain-language guides to treatment, costs and insurance in the UAE."
+        subtitle="Compare dental clinics in Dubai and read plain-language guides to treatment, costs and insurance for your Dubai visit."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
         tone="sky"
       >

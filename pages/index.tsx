@@ -55,8 +55,9 @@ export const getStaticProps: GetStaticProps = async () => {
     const dentalKeywords = ['dental', 'dentist', 'dentistry', 'orthodont', 'smile', 'oral', 'endodont', 'periodont', 'veneers', 'invisalign', 'braces'];
     const { data: topClinics } = await supabase
       .from('clinics')
-      .select('id, name, slug, cover_image_url, average_rating, total_reviews, city_id')
+      .select('id, name, slug, cover_image_url, average_rating, total_reviews, city_id, city:cities!inner(state:states!inner(slug))')
       .eq('is_active', true)
+      .eq('city.state.slug', 'dubai')
       .not('cover_image_url', 'is', null)
       .gt('total_reviews', 10)
       .or(dentalKeywords.map(k => 'name.ilike.%' + k + '%').join(','))

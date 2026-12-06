@@ -26,7 +26,7 @@ export default function BlogPage({ posts, featuredSlugs }: BlogPageProps) {
     <PageLayout>
       <SEOHead
         title="Dental Health Articles and Patient Guides"
-        description="Read about dental symptoms, treatment, recovery and costs in the UAE. Find patient guides and links to dental clinics in Dubai."
+        description="Read about dental symptoms, treatment, recovery and costs for Dubai patients. Find patient guides and links to dental clinics in Dubai."
         canonical="/blog/"
       />
       <JsonLd data={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Dental articles', path: '/blog/' }])]} />

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { services, emirates, urls, LOCAL_GUIDE_SERVICES, serviceBySlug, isLiveEmirate } from '@/content';
+import { services, urls, LOCAL_GUIDE_SERVICES, serviceBySlug } from '@/content';
 import { dubaiAreaBySlug } from '@/content/dubai';
 import { Logo } from '@/components/Navbar';
 
@@ -34,7 +34,7 @@ export function Footer() {
             <div className="max-w-md">
               <Logo inverted />
               <p className="mt-4 text-sm leading-relaxed text-slate-300">
-                Compare Dubai dental clinics, request an appointment, and read independent UAE treatment guides.
+                Compare Dubai dental clinics, request an appointment, and read independent dental treatment guides.
               </p>
             </div>
             <Link href="/find-clinics/?near=me" className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-tone-lemon">
@@ -60,12 +60,6 @@ export function Footer() {
                   return area ? <li key={a}><Link href={urls.dubaiArea(a)} className="hover:text-white">{area.name}</Link></li> : null;
                 })}
               </ul>
-              <p className="mt-4 text-xs text-slate-300">
-                Coming soon:{' '}
-                {emirates.filter((e) => !isLiveEmirate(e.slug)).map((e, i) => (
-                  <span key={e.slug}>{i > 0 && ', '}<Link href={urls.emirate(e.slug)} className="hover:text-white">{e.name}</Link></span>
-                ))}
-              </p>
             </div>
             <div>
               <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-white">Dubai treatment guides</h2>

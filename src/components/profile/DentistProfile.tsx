@@ -66,7 +66,7 @@ export function DentistProfile(props: DentistProfileProps) {
   const path = `/dentist/${dentist.slug}/`;
   const role = (dentist.title || 'Dentist').replace(/^./, (c) => c.toUpperCase());
   const place = clinic?.city?.name;
-  const live = !clinic?.emirate || isLiveEmirate(clinic.emirate.slug);
+  const live = isLiveEmirate(clinic?.emirate?.slug);
   const area = clinic?.emirate?.slug === 'dubai' && clinic.city ? dubaiAreaBySlug(clinic.city.slug) : undefined;
   const placeHref = area ? urls.dubaiArea(area.slug) : clinic?.emirate ? urls.emirate(clinic.emirate.slug) : null;
 
@@ -122,7 +122,7 @@ export function DentistProfile(props: DentistProfileProps) {
 
   return (
     <PageLayout>
-      <SEOHead title={title} description={description} canonical={path} ogType="profile" noindex={!indexable} ogImage={dentist.photoUrl || undefined} />
+      <SEOHead title={title} description={description} canonical={path} ogType="profile" noindex={!live || !indexable} ogImage={dentist.photoUrl || undefined} />
       <JsonLd data={[personSchema, breadcrumbSchema(crumbs), faqSchema(faqs)]} />
 
       <section className="px-3 pt-4 lg:px-6">
