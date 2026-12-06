@@ -77,7 +77,7 @@ function buildLlmsTxt(content, areaCounts) {
   const lines = [
     '# AppointPanda',
     '',
-    '> Find a dentist in Dubai: a directory of Dubai dental clinics with online appointment requests, plus independent guides to dental treatment in the UAE. Other emirates are coming soon. Guide prices are indicative AED ranges, not quotes. Clinic ratings come from Google and are shown as reported.',
+    '> Find a dentist in Dubai: a directory of Dubai dental clinics with online appointment requests, plus independent guides to dental treatment and prices in Dubai. Other emirates are coming soon. Guide prices are indicative AED ranges, not quotes. Clinic ratings come from Google and are shown as reported.',
     '',
     `Content last reviewed: ${content.CONTENT_REVIEWED}. Editorial policy: ${abs('/editorial-policy/')}`,
     '',
