@@ -14,6 +14,8 @@ export function isNonDental(name: string | null | undefined): boolean {
   if (/\bdental (lab|laboratory|supplies|supply|depot)\b/i.test(n)) return true;
   // Any dental word in the name (dentist, dental spa, dental beauty clinic) means a practice
   if (DENTAL_SIGNAL.test(n)) return false;
+  // A listing that is only a mall's name ("Dubai Hills Mall"), not a clinic inside one
+  if (/\bmall\b/i.test(n) && !/\b(clinic|medical|centre|center|hospital|polyclinic|health)\b/i.test(n)) return true;
   return NON_DENTAL.test(n);
 }
 
