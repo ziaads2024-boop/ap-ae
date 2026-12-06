@@ -50,11 +50,11 @@ export function PageHero({ kicker, badge, title, subtitle, description, highligh
             </nav>
           )}
           {label && <span className="chip-label">{label}</span>}
-          <h1 className="display mt-5 text-[clamp(2.25rem,6vw,4.75rem)] text-ink">
+          <h1 className="display mt-5 max-w-4xl text-[clamp(2.1rem,5vw,4rem)] text-ink">
             {title}
             {highlight ? ` ${highlight}` : ''}
           </h1>
-          {text && <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink/80">{text}</p>}
+          {text && <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink/80 md:text-xl">{text}</p>}
           {children && <div className="mt-8">{children}</div>}
         </div>
       </div>

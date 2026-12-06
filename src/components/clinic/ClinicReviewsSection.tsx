@@ -112,7 +112,7 @@ export function ClinicReviewsSection({
                     key={i} 
                     className={cn(
                       "h-5 w-5",
-                      i < Math.round(avgRating) ? "fill-current" : "text-muted"
+                      i < Math.round(avgRating) ? "fill-current" : "text-muted-foreground"
                     )} 
                   />
                 ))}
@@ -256,7 +256,7 @@ export function ClinicReviewsSection({
                         key={i} 
                         className={cn(
                           "h-3.5 w-3.5",
-                          i < review.rating ? "fill-current" : "text-muted"
+                          i < review.rating ? "fill-current" : "text-muted-foreground"
                         )} 
                       />
                     ))}

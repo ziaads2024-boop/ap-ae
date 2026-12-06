@@ -378,7 +378,7 @@ export default function ReputationSurveysTab({ clinicId, clinicName }: Reputatio
                         {item.rating && (
                           <div className="flex gap-0.5">
                             {[1, 2, 3, 4, 5].map(i => (
-                              <Star key={i} className={`h-3 w-3 ${i <= item.rating ? 'text-amber-500 fill-amber-500' : 'text-muted'}`} />
+                              <Star key={i} className={`h-3 w-3 ${i <= item.rating ? 'text-amber-500 fill-amber-500' : 'text-muted-foreground'}`} />
                             ))}
                           </div>
                         )}

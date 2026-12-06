@@ -389,7 +389,7 @@ const ClaimProfilePage = () => {
         title="Claim your profile"
         subtitle="Verify ownership of your clinic or practice to unlock management features."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "For clinics", href: "/for-clinics/" }, { label: "Claim profile" }]}
-        tone="lime"
+        tone="blush"
       />
 
       <Section size="md" className="!bg-transparent">
@@ -678,8 +678,8 @@ const ClaimProfilePage = () => {
                         className="w-full p-4 rounded-xl border-2 border-border hover:border-ink transition-all text-left group"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
-                            <Globe className="h-5 w-5 text-blue-500" />
+                          <div className="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0">
+                            <Globe className="h-5 w-5 text-brand-700" />
                           </div>
                           <div className="flex-1">
                             <p className="font-medium">Use any @{clinicDomain} email</p>

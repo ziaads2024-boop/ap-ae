@@ -49,7 +49,7 @@ export default function ContactPage() {
         title="Contact us"
         subtitle="Questions about a request, your clinic's listing, or something on the site that looks wrong? Send us a message."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
-        tone="sand"
+        tone="sky"
       />
 
       <div className="mx-auto grid max-w-5xl gap-8 px-5 py-12 md:grid-cols-[1fr_1.2fr]">

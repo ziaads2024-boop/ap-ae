@@ -246,7 +246,7 @@ export default function ReputationOverviewTab({ clinicId, isAdmin }: Props) {
             <p className="text-sm text-muted-foreground">Avg Rating ({kpis.totalGoogleReviews} reviews)</p>
             <div className="flex gap-0.5 mt-3">
               {[1, 2, 3, 4, 5].map((i) => (
-                <Star key={i} className={`h-4 w-4 ${i <= Math.round(kpis.avgGoogleRating) ? 'text-amber-500 fill-amber-500' : 'text-muted'}`} />
+                <Star key={i} className={`h-4 w-4 ${i <= Math.round(kpis.avgGoogleRating) ? 'text-amber-500 fill-amber-500' : 'text-muted-foreground'}`} />
               ))}
             </div>
           </CardContent>
@@ -445,7 +445,7 @@ export default function ReputationOverviewTab({ clinicId, isAdmin }: Props) {
                 <div key={review.id} className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
                   <div className="flex items-center gap-1">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className={`h-3 w-3 ${i < review.rating ? 'text-amber-500 fill-amber-500' : 'text-muted'}`} />
+                      <Star key={i} className={`h-3 w-3 ${i < review.rating ? 'text-amber-500 fill-amber-500' : 'text-muted-foreground'}`} />
                     ))}
                   </div>
                   <div className="flex-1 min-w-0">

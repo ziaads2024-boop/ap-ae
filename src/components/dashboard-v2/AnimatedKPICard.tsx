@@ -106,7 +106,7 @@ export function AnimatedKPICard({
                 stroke="currentColor"
                 strokeWidth="6"
                 fill="none"
-                className="text-muted/30"
+                className="text-muted-foreground/30"
               />
               {/* Progress circle with animation */}
               <circle

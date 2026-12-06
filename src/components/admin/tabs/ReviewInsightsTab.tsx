@@ -268,7 +268,7 @@ export default function ReviewInsightsTab() {
               <p className="text-2xl font-bold">{kpis.avgRating.toFixed(1)}</p>
               <div className="flex items-center gap-1 mt-1">
                 {[1,2,3,4,5].map(i => (
-                  <Star key={i} className={`h-3 w-3 ${i <= kpis.avgRating ? 'text-gold fill-gold' : 'text-muted'}`} />
+                  <Star key={i} className={`h-3 w-3 ${i <= kpis.avgRating ? 'text-gold fill-gold' : 'text-muted-foreground'}`} />
                 ))}
               </div>
             </CardContent>
@@ -495,7 +495,7 @@ export default function ReviewInsightsTab() {
                           {Array.from({ length: 5 }).map((_, i) => (
                             <Star
                               key={i}
-                              className={`h-3.5 w-3.5 ${i < (review.rating || 0) ? 'text-gold fill-gold' : 'text-muted'}`}
+                              className={`h-3.5 w-3.5 ${i < (review.rating || 0) ? 'text-gold fill-gold' : 'text-muted-foreground'}`}
                             />
                           ))}
                         </div>
@@ -583,7 +583,7 @@ export default function ReviewInsightsTab() {
                             {Array.from({ length: 5 }).map((_, i) => (
                               <Star
                                 key={i}
-                                className={`h-3.5 w-3.5 ${i < feedback.rating ? 'text-gold fill-gold' : 'text-muted'}`}
+                                className={`h-3.5 w-3.5 ${i < feedback.rating ? 'text-gold fill-gold' : 'text-muted-foreground'}`}
                               />
                             ))}
                           </div>

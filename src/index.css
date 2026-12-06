@@ -4,62 +4,127 @@
 
 @layer base {
   :root {
-    --background: #F6F5F0;
-    --foreground: #18181B;
-    --surface: #F6F5F0;
-    --surface-elevated: #F4F4F5;
-    --surface-muted: #F4F4F5;
+    /*
+     * AppointPanda palette, built from the brand mark: panda navy on a teal tile.
+     * Contrast (WCAG 2.1): ink #1F1D33 on every surface/tone >= 12:1;
+     * brand-700 #0F6F66 on white 6.0:1, on paper 5.6:1, on every tone >= 4.5:1;
+     * brand-500 #2DB4A5 on navy 6.4:1 (use for accents on dark sections).
+     */
+    --brand-50: #EDF8F6;
+    --brand-100: #D9F0EA;
+    --brand-200: #B3E1D7;
+    --brand-300: #7FCDBF;
+    --brand-400: #4DBDAF;
+    --brand-500: #2DB4A5; /* logo tile */
+    --brand-600: #1E9384;
+    --brand-700: #0F6F66; /* text, links, primary buttons (AA on light) */
+    --brand-800: #0B5A53;
+    --brand-900: #0A4843;
+
+    --navy-50: #F1F0F6;
+    --navy-100: #E3E2EC;
+    --navy-200: #C7C5D6;
+    --navy-300: #A9A7BD;
+    --navy-500: #6B6984;
+    --navy-700: #3A3856;
+    --navy-800: #2A2843;
+    --navy-900: #1F1D33; /* panda navy */
+    --navy-950: #16152A;
+
+    --background: #F8F6F1;
+    --foreground: #1F1D33;
+    --surface: #F8F6F1;
+    --surface-elevated: #F3F1EA;
+    --surface-muted: #F3F1EA;
     --card: #FFFFFF;
-    --card-foreground: #18181B;
+    --card-foreground: #1F1D33;
     --popover: #FFFFFF;
-    --popover-foreground: #18181B;
+    --popover-foreground: #1F1D33;
 
-    --primary: #0E7C66;
-    --primary-hover: #0A5F4E;
+    --primary: var(--brand-700);
+    --primary-hover: var(--brand-800);
     --primary-foreground: #FFFFFF;
-    --primary-light: rgba(14, 124, 102, 0.1);
-    --primary-glow: rgba(14, 124, 102, 0.2);
+    --primary-light: rgba(15, 111, 102, 0.1);
+    --primary-glow: rgba(15, 111, 102, 0.2);
 
-    --secondary: #18181B;
-    --secondary-hover: #27272A;
-    --secondary-foreground: #FAFAFA;
+    --secondary: var(--navy-900);
+    --secondary-hover: var(--navy-800);
+    --secondary-foreground: #FFFFFF;
 
-    --accent: #18181B;
-    --accent-foreground: #FAFAFA;
+    --accent: var(--navy-900);
+    --accent-foreground: #FFFFFF;
 
     --info: #2563EB;
     --info-foreground: #FFFFFF;
-    --success: #059669;
+    --success: #0F7A4F;
     --success-foreground: #FFFFFF;
-    --destructive: #DC2626;
+    --destructive: #C62828;
     --destructive-foreground: #FFFFFF;
 
-    --muted: #71717A;
-    --muted-hover: #52525B;
-    --muted-foreground: #A1A1AA;
-    --border: #E4E4E7;
-    --border-strong: #D4D4D8;
-    --input: #E4E4E7;
-    --ring: #0E7C66;
+    --muted: #EEEDF3;
+    --muted-hover: #E3E2EC;
+    --muted-foreground: #6B6984;
+    --border: #E5E2DA;
+    --border-strong: #D3CFC4;
+    --input: #E5E2DA;
+    --ring: var(--brand-700);
 
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
     --radius-xl: 24px;
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.04);
-    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.06), 0 4px 6px rgba(0, 0, 0, 0.04);
-    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.08), 0 8px 10px rgba(0, 0, 0, 0.04);
+    --shadow-sm: 0 1px 2px rgba(31, 29, 51, 0.05);
+    --shadow-md: 0 6px 16px -4px rgba(31, 29, 51, 0.08), 0 2px 4px rgba(31, 29, 51, 0.04);
+    --shadow-lg: 0 14px 30px -8px rgba(31, 29, 51, 0.12), 0 4px 8px rgba(31, 29, 51, 0.04);
+    --shadow-xl: 0 24px 48px -12px rgba(31, 29, 51, 0.18), 0 8px 12px rgba(31, 29, 51, 0.05);
 
-    /* Brand refresh: ink + pastel colour blocks */
-    --ink: #121212;
-    --paper: #F6F5F0;
-    --tone-lemon: #F2EF6E;
-    --tone-sky: #C6D2F5;
-    --tone-blush: #F3C5E5;
-    --tone-lime: #D6F07C;
-    --tone-sand: #EFE2C6;
+    /* Core brand roles */
+    --ink: var(--navy-900);   /* text and dark sections */
+    --paper: #F8F6F1;         /* warm off-white page */
+
+    /*
+     * Soft tints. The token names are kept so existing pages keep working;
+     * the values are now derived from the brand teal, sky and warm sand.
+     *   lemon -> mint (brand tint, the main accent surface)
+     *   lime  -> seafoam (stronger teal tint)
+     *   sky   -> clinical sky
+     *   blush -> shell (warm clay)
+     *   sand  -> sand
+     */
+    --tone-lemon: #D9F0EA;
+    --tone-lime: #C3E6DD;
+    --tone-sky: #DCE7F2;
+    --tone-blush: #F5E4DC;
+    --tone-sand: #F2E9D8;
+
+    /* RGB channels so Tailwind opacity modifiers (bg-ink/90, text-brand-700/80) work */
+    --brand-50-rgb: 237 248 246;
+    --brand-100-rgb: 217 240 234;
+    --brand-200-rgb: 179 225 215;
+    --brand-300-rgb: 127 205 191;
+    --brand-400-rgb: 77 189 175;
+    --brand-500-rgb: 45 180 165;
+    --brand-600-rgb: 30 147 132;
+    --brand-700-rgb: 15 111 102;
+    --brand-800-rgb: 11 90 83;
+    --brand-900-rgb: 10 72 67;
+    --navy-50-rgb: 241 240 246;
+    --navy-100-rgb: 227 226 236;
+    --navy-200-rgb: 199 197 214;
+    --navy-300-rgb: 169 167 189;
+    --navy-500-rgb: 107 105 132;
+    --navy-700-rgb: 58 56 86;
+    --navy-800-rgb: 42 40 67;
+    --navy-900-rgb: 31 29 51;
+    --navy-950-rgb: 22 21 42;
+    --tone-lemon-rgb: 217 240 234;
+    --tone-lime-rgb: 195 230 221;
+    --tone-sky-rgb: 220 231 242;
+    --tone-blush-rgb: 245 228 220;
+    --tone-sand-rgb: 242 233 216;
+    --ink-rgb: 31 29 51;
+    --paper-rgb: 248 246 241;
   }
 }
 
@@ -95,7 +160,7 @@
 
   /* Keyboard focus: visible 3px ring everywhere (WCAG 2.4.7 / 2.4.11) */
   :focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--brand-700);
     outline-offset: 2px;
   }
   :focus:not(:focus-visible) {
@@ -112,7 +177,7 @@
   }
 
   ::selection {
-    background: var(--tone-lemon);
+    background: var(--brand-200);
     color: var(--ink);
   }
 }
@@ -127,27 +192,27 @@
 
   .card-default {
     background: #FFFFFF;
-    border: 1px solid #E4E4E7;
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .card-default:hover {
-    border-color: #D4D4D8;
+    border-color: var(--border-strong);
     box-shadow: var(--shadow-md);
   }
 
   .card-hover-amber {
     background: #FFFFFF;
-    border: 1px solid #E4E4E7;
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .card-hover-amber:hover {
-    border-color: rgba(217, 119, 6, 0.25);
+    border-color: var(--brand-300);
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
   }
@@ -160,24 +225,15 @@
     padding: 0.25rem 0.75rem;
     font-size: 11px;
     font-weight: 600;
-    background: rgba(5, 150, 105, 0.1);
-    color: #059669;
-    border: 1px solid rgba(5, 150, 105, 0.2);
+    background: var(--brand-50);
+    color: var(--brand-800);
+    border: 1px solid var(--brand-200);
   }
 
+  /* Legacy name: now a flat navy surface */
   .gradient-dark-hero {
-    background: linear-gradient(135deg, #18181B 0%, #09090B 100%);
+    background: var(--navy-900);
     position: relative;
-  }
-
-  .gradient-dark-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 40% 40% at 20% 20%, rgba(217, 119, 6, 0.15), transparent 60%),
-      radial-gradient(ellipse 40% 40% at 80% 60%, rgba(217, 119, 6, 0.1), transparent 60%);
-    pointer-events: none;
   }
 
   .pill-chip {
@@ -188,15 +244,15 @@
     font-size: 12px;
     font-weight: 500;
     background: #FFFFFF;
-    border: 1px solid #E4E4E7;
+    border: 1px solid var(--border);
     border-radius: 9999px;
-    color: #18181B;
+    color: var(--ink);
     transition: all 0.2s;
   }
 
   .pill-chip:hover {
-    border-color: #D97706;
-    color: #D97706;
+    border-color: var(--brand-700);
+    color: var(--brand-700);
   }
 
   @keyframes fadeInUp {
@@ -218,80 +274,108 @@
 }
 
 @layer components {
-  /* Condensed display headline, used for section and hero titles */
+  /*
+   * Display headline for heroes and statement titles. Sentence case, tight
+   * Instrument Sans: calmer and more clinical than the old condensed caps.
+   */
   .display {
-    font-family: var(--font-display), 'Arial Narrow', sans-serif;
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: -0.01em;
-    line-height: 0.92;
+    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    text-wrap: balance;
   }
+  /* Utility sizes written for the old condensed face run wide in a regular
+     sans; keep them inside cards on small screens. */
+  .display.text-5xl { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; }
+  .display.text-4xl { font-size: clamp(1.75rem, 5vw, 2.25rem); line-height: 1.1; }
+  .display.text-3xl { font-size: clamp(1.5rem, 4vw, 1.875rem); line-height: 1.15; }
 
+  /* Small eyebrow label above hero titles */
   .chip-label {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
     border-radius: 9999px;
-    background: var(--ink);
-    color: var(--tone-lemon);
-    padding: 0.25rem 0.75rem;
-    font-size: 11px;
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--brand-800);
+    border: 1px solid rgba(15, 111, 102, 0.18);
+    padding: 0.3rem 0.8rem;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
   }
+  .chip-label::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--brand-500);
+  }
+  .bg-ink .chip-label { background: rgba(255, 255, 255, 0.08); color: var(--brand-200); border-color: rgba(255, 255, 255, 0.14); }
 
+  /* Primary action: brand teal (AA: white on #0F6F66 is 6.0:1) */
   .btn-ink {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    min-height: 44px;
     border-radius: 9999px;
-    background: var(--ink);
+    background: var(--brand-700);
     color: #fff;
     padding: 0.75rem 1.4rem;
     font-weight: 600;
-    font-size: 0.9rem;
-    transition: transform 0.15s ease, background 0.15s ease;
+    font-size: 0.9375rem;
+    box-shadow: 0 1px 2px rgba(11, 90, 83, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   }
-  .btn-ink:hover { background: #2a2a2a; transform: translateY(-1px); }
-  .btn-ink { min-height: 44px; }
-  .btn-ink:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
-  /* On dark surfaces, ring in lemon so it stays visible */
-  .bg-ink .btn-ink:focus-visible,
-  .bg-ink :focus-visible { outline-color: var(--tone-lemon); }
+  .btn-ink:hover { background: var(--brand-800); color: #fff; box-shadow: 0 6px 16px -6px rgba(11, 90, 83, 0.45); }
+  .btn-ink:active { transform: translateY(1px); }
+  .btn-ink:focus-visible { outline: 3px solid var(--brand-700); outline-offset: 3px; }
+  .btn-ink:disabled, .btn-ink[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 
+  /* On navy surfaces the primary action flips to the logo teal with navy text (6.4:1) */
+  .bg-ink .btn-ink { background: var(--brand-500); color: var(--navy-900); box-shadow: none; }
+  .bg-ink .btn-ink:hover { background: var(--brand-300); color: var(--navy-900); }
+  .bg-ink :focus-visible,
+  .bg-ink .btn-ink:focus-visible { outline-color: var(--brand-300); }
+
+  /* Secondary action */
   .btn-ghost {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    min-height: 44px;
     border-radius: 9999px;
     background: #fff;
     color: var(--ink);
     padding: 0.75rem 1.4rem;
     font-weight: 600;
-    font-size: 0.9rem;
-    border: 1px solid rgba(18, 18, 18, 0.12);
-    transition: border-color 0.15s ease;
+    font-size: 0.9375rem;
+    border: 1px solid rgba(31, 29, 51, 0.16);
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
   }
-  .btn-ghost:hover { border-color: var(--ink); }
-  .btn-ghost { min-height: 44px; }
-  .btn-ghost:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--brand-700); color: var(--brand-800); }
+  .btn-ghost:focus-visible { outline: 3px solid var(--brand-700); outline-offset: 2px; border-color: var(--brand-700); }
+  .bg-ink .btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+  .bg-ink .btn-ghost:hover { border-color: #fff; color: #fff; }
 
   .block-card {
     background: #fff;
     border-radius: 1.25rem;
-    border: 1px solid rgba(18, 18, 18, 0.08);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(31, 29, 51, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
-  .block-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(18, 18, 18, 0.08); }
-  .block-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .block-card:hover { transform: translateY(-2px); border-color: rgba(15, 111, 102, 0.28); box-shadow: var(--shadow-lg); }
+  .block-card:focus-visible { outline: 3px solid var(--brand-700); outline-offset: 3px; }
 
   /* Same look as .block-card for boxes that are not links (no hover lift) */
   .block-card-static {
     background: #fff;
     border-radius: 1.25rem;
-    border: 1px solid rgba(18, 18, 18, 0.08);
+    border: 1px solid rgba(31, 29, 51, 0.08);
   }
 
   /* Tappable chip / pill: 44px target, clear focus */
@@ -303,14 +387,15 @@
     border-radius: 9999px;
     background: #fff;
     color: var(--ink);
-    border: 1px solid rgba(18, 18, 18, 0.12);
+    border: 1px solid rgba(31, 29, 51, 0.14);
     padding: 0.5rem 1rem;
     font-size: 0.875rem;
     font-weight: 500;
-    transition: border-color 0.15s ease, background 0.15s ease;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   }
-  .chip:hover { border-color: var(--ink); }
-  .chip[aria-current="true"], .chip[aria-pressed="true"], .chip-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip:hover { border-color: var(--brand-700); color: var(--brand-800); }
+  .chip[aria-current="true"], .chip[aria-pressed="true"], .chip-active { background: var(--brand-700); color: #fff; border-color: var(--brand-700); }
+  .chip[aria-current="true"]:hover, .chip[aria-pressed="true"]:hover, .chip-active:hover { color: #fff; }
 
   /* Skip link: hidden until focused */
   .skip-link {
@@ -326,9 +411,9 @@
     font-size: 0.9rem;
     transition: top 0.15s ease;
   }
-  .skip-link:focus { top: 0.75rem; outline: 3px solid var(--tone-lemon); outline-offset: 2px; }
+  .skip-link:focus { top: 0.75rem; outline: 3px solid var(--brand-300); outline-offset: 2px; }
 
-  summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 0.5rem; }
+  summary:focus-visible { outline: 3px solid var(--brand-700); outline-offset: 4px; border-radius: 0.5rem; }
 
   /* Default H2: strong sentence-case sans, calmer than the Anton display face */
   .heading-section {
@@ -343,7 +428,7 @@
 
   /* Long-form article body (blog posts, legal pages). No typography plugin needed. */
   .blog-content {
-    color: #3f3f46;
+    color: #3B394F;
     font-size: 1.0625rem;
     line-height: 1.75;
     overflow-wrap: anywhere;
@@ -374,7 +459,7 @@
   .blog-content > :first-child > :first-child { margin-top: 0; }
   .blog-content p { line-height: 1.75; }
   .blog-content a {
-    color: var(--ink);
+    color: var(--brand-700);
     font-weight: 500;
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -388,17 +473,17 @@
   .blog-content li { padding-left: 0.25em; }
   .blog-content li + li { margin-top: 0.45em; }
   .blog-content li > ul, .blog-content li > ol { margin-top: 0.45em; margin-bottom: 0; }
-  .blog-content li::marker { color: var(--ink); }
+  .blog-content li::marker { color: var(--brand-600); }
   .blog-content blockquote {
-    border-left: 4px solid var(--tone-lemon);
+    border-left: 4px solid var(--brand-500);
     background: #fff;
     border-radius: 0 1rem 1rem 0;
     padding: 1rem 1.25rem;
     color: var(--ink);
   }
   .blog-content img { max-width: 100%; height: auto; border-radius: 1rem; }
-  .blog-content hr { border: 0; border-top: 1px solid rgba(18, 18, 18, 0.1); margin: 2.5em 0; }
-  .blog-content code { background: rgba(18, 18, 18, 0.06); border-radius: 0.375rem; padding: 0.1em 0.35em; font-size: 0.9em; }
+  .blog-content hr { border: 0; border-top: 1px solid rgba(31, 29, 51, 0.1); margin: 2.5em 0; }
+  .blog-content code { background: rgba(31, 29, 51, 0.06); border-radius: 0.375rem; padding: 0.1em 0.35em; font-size: 0.9em; }
   .blog-content pre { overflow-x: auto; background: var(--ink); color: #fff; border-radius: 1rem; padding: 1rem 1.25rem; }
   .blog-content pre code { background: none; padding: 0; }
   .blog-content table {
@@ -411,7 +496,7 @@
     line-height: 1.5;
   }
   .blog-content th, .blog-content td {
-    border: 1px solid rgba(18, 18, 18, 0.12);
+    border: 1px solid rgba(31, 29, 51, 0.12);
     padding: 0.6rem 0.85rem;
     text-align: left;
     vertical-align: top;
@@ -427,28 +512,24 @@
   .card-modern {
     background: #fff;
     border-radius: 1.25rem;
-    border: 1px solid rgba(18, 18, 18, 0.08);
+    border: 1px solid rgba(31, 29, 51, 0.08);
   }
   .text-gradient { color: var(--ink); }
 
-  .prose-guide p { margin-bottom: 1rem; color: #3f3f46; line-height: 1.75; }
+  .prose-guide p { margin-bottom: 1rem; color: #3B394F; line-height: 1.75; }
   .prose-guide p:last-child { margin-bottom: 0; }
 }
 
 @layer utilities {
-  .text-gradient-amber {
-    background: linear-gradient(135deg, #D97706, #F59E0B);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  /* Legacy name: plain brand text, no gradient */
+  .text-gradient-amber { color: var(--brand-700); }
 
   .bg-surface {
-    background-color: #FAFAFA;
+    background-color: var(--surface);
   }
 
   .bg-surface-muted {
-    background-color: #F4F4F5;
+    background-color: var(--surface-muted);
   }
 }
 
@@ -489,7 +570,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn-ink:hover, .block-card:hover { transform: none; }
+  .btn-ink:active, .block-card:hover { transform: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

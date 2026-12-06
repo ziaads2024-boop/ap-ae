@@ -30,19 +30,22 @@ const COMPANY_LINKS = [
 export function Footer() {
   return (
     <footer className="px-3 pb-3 lg:px-6 lg:pb-6">
-      <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] bg-ink text-zinc-400">
+      <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] bg-ink text-navy-300">
         <div className="px-6 pb-6 pt-14 lg:px-14">
-          <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-8 border-b border-white/[0.08] pb-10 md:flex-row md:items-end">
             <div className="max-w-md">
               <Logo inverted />
-              <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+              <p className="mt-4 text-sm leading-relaxed text-navy-300">
                 Independent guides to dental treatment in the UAE, and a directory of licensed dental clinics. Live in Dubai; other emirates coming soon.
                 Information on this site is general and does not replace advice from your dentist.
               </p>
             </div>
-            <Link href="/find-clinics/?near=me" className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-tone-lemon">
-              <ArrowRight className="h-4 w-4" /> Find a dentist near you
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/find-clinics/?near=me" className="btn-ink">
+                Find a dentist near you <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link href="/list-your-practice/" className="btn-ghost">List your clinic</Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 py-10 md:grid-cols-4">
@@ -63,7 +66,7 @@ export function Footer() {
                   return area ? <li key={a}><Link href={urls.dubaiArea(a)} className="inline-block py-1 hover:text-white hover:underline">{area.name}</Link></li> : null;
                 })}
               </ul>
-              <p className="mt-4 text-xs leading-relaxed text-zinc-400">
+              <p className="mt-4 text-xs leading-relaxed text-navy-300">
                 Coming soon:{' '}
                 {emirates.filter((e) => !isLiveEmirate(e.slug)).map((e, i) => (
                   <span key={e.slug}>{i > 0 && ', '}<Link href={urls.emirate(e.slug)} className="inline-block py-1 hover:text-white hover:underline">{e.name}</Link></span>
@@ -92,12 +95,12 @@ export function Footer() {
 
         {/* Oversized wordmark, as a closing visual */}
         <div aria-hidden="true" className="select-none px-4 leading-none">
-          <p className="display -mb-[0.12em] whitespace-nowrap text-center text-[17vw] text-white/[0.07] lg:text-[13.5rem]">
-            appointpanda
+          <p className="display -mb-[0.12em] whitespace-nowrap text-center text-[15vw] tracking-[-0.05em] text-white/[0.05] lg:text-[12rem]">
+            AppointPanda
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-white/10 px-6 py-5 text-xs text-zinc-400 md:flex-row md:justify-between lg:px-14">
+        <div className="flex flex-col gap-2 border-t border-white/[0.08] px-6 py-5 text-xs text-navy-300 md:flex-row md:justify-between lg:px-14">
           <p>© {new Date().getFullYear()} AppointPanda. All rights reserved.</p>
           <p>In a medical emergency in the UAE call 998 for an ambulance.</p>
         </div>

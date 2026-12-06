@@ -410,7 +410,7 @@ export default function ReviewRequestPage() {
                           <Star
                             className={`h-10 w-10 transition-all duration-200 ${star <= (hoveredRating || rating)
                               ? 'text-gold fill-gold'
-                              : 'text-muted hover:text-gold/50'
+                              : 'text-muted-foreground hover:text-gold/50'
                               }`}
                           />
                         </button>

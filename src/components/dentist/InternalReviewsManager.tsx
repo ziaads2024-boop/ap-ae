@@ -199,7 +199,7 @@ export default function InternalReviewsManager({ clinicId }: InternalReviewsMana
                         {[1, 2, 3, 4, 5].map((star) => (
                           <Star
                             key={star}
-                            className={`h-4 w-4 ${star <= review.rating ? 'text-gold fill-gold' : 'text-muted'}`}
+                            className={`h-4 w-4 ${star <= review.rating ? 'text-gold fill-gold' : 'text-muted-foreground'}`}
                           />
                         ))}
                       </div>
@@ -269,7 +269,7 @@ export default function InternalReviewsManager({ clinicId }: InternalReviewsMana
                   {[1, 2, 3, 4, 5].map((star) => (
                     <Star
                       key={star}
-                      className={`h-6 w-6 ${star <= selectedReview.rating ? 'text-gold fill-gold' : 'text-muted'}`}
+                      className={`h-6 w-6 ${star <= selectedReview.rating ? 'text-gold fill-gold' : 'text-muted-foreground'}`}
                     />
                   ))}
                   <span className="ml-2 text-sm text-muted-foreground">({selectedReview.rating}/5)</span>

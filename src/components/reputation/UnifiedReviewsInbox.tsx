@@ -320,7 +320,7 @@ export default function UnifiedReviewsInbox({ clinicId, googlePlaceId, showAISug
   const getRatingStars = (rating: number) => (
     <div className="flex items-center gap-0.5">
       {[1, 2, 3, 4, 5].map(i => (
-        <Star key={i} className={`h-4 w-4 ${i <= rating ? 'text-gold fill-gold' : 'text-muted'}`} />
+        <Star key={i} className={`h-4 w-4 ${i <= rating ? 'text-gold fill-gold' : 'text-muted-foreground'}`} />
       ))}
     </div>
   );

@@ -40,7 +40,7 @@ export function SectionHeader({
           {title}{highlight ? <span className="text-primary"> {highlight}</span> : null}
         </h2>
         {description && (
-          <p className={cn('mt-3 text-muted leading-relaxed', center ? 'max-w-2xl' : 'max-w-xl')}>
+          <p className={cn('mt-3 text-muted-foreground leading-relaxed', center ? 'max-w-2xl' : 'max-w-xl')}>
             {description}
           </p>
         )}

@@ -57,7 +57,7 @@ export default function EmiratesIndex() {
                 <span className="block px-6 pt-5">
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="display text-4xl text-ink">{e.name}</span>
-                    <span className="text-lg text-ink/60" lang="ar">{e.nameAr}</span>
+                    <span className="text-lg text-ink/75" lang="ar">{e.nameAr}</span>
                   </span>
                   <span className="mt-3 block text-sm leading-relaxed text-ink/75">{e.summary}</span>
                 </span>

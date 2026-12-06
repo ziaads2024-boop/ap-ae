@@ -236,7 +236,7 @@ export default function SeoTab() {
           <CardContent className="p-6 text-center">
             <div className="relative w-32 h-32 mx-auto mb-4">
               <svg className="w-full h-full transform -rotate-90">
-                <circle cx="64" cy="64" r="56" fill="none" stroke="currentColor" strokeWidth="8" className="text-muted/20" />
+                <circle cx="64" cy="64" r="56" fill="none" stroke="currentColor" strokeWidth="8" className="text-muted-foreground/20" />
                 <circle 
                   cx="64" cy="64" r="56" fill="none" stroke="currentColor" strokeWidth="8" 
                   className={seoScore >= 70 ? 'text-teal' : seoScore >= 40 ? 'text-gold' : 'text-coral'}

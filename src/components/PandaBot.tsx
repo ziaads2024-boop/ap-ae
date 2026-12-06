@@ -246,11 +246,11 @@ export function PandaBot({ className, iconUrl = '/favicon.png' }: PandaBotProps)
         onClick={() => setIsOpen(true)}
         aria-label="Open the AppointPanda chat assistant"
         className={cn(
-          // Plain ink circle; sits above the mobile sticky action bar and the iOS home indicator
-          "fixed right-4 z-40 grid size-12 place-items-center rounded-full bg-ink text-white md:right-6 md:size-14",
+          // Brand tile (panda on teal); sits above the mobile sticky action bar and the iOS home indicator
+          "fixed right-4 z-40 grid size-12 place-items-center rounded-2xl bg-brand-500 text-ink md:right-6 md:size-14",
           "bottom-[calc(5.5rem+env(safe-area-inset-bottom))] lg:bottom-6",
-          "shadow-[0_6px_20px_rgba(18,18,18,0.22)] ring-1 ring-white/20 transition-colors hover:bg-[#2a2a2a]",
-          "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ink",
+          "shadow-[0_8px_24px_rgba(31,29,51,0.22)] ring-2 ring-white transition-colors hover:bg-brand-400",
+          "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-brand-700",
           className
         )}
       >
@@ -283,7 +283,7 @@ export function PandaBot({ className, iconUrl = '/favicon.png' }: PandaBotProps)
       {/* Header */}
       <div className="bg-ink text-white p-3 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-white/90 flex items-center justify-center overflow-hidden">
+          <div className="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center overflow-hidden">
             <img
               src={iconUrl}
               alt="Assistant"
@@ -385,7 +385,7 @@ export function PandaBot({ className, iconUrl = '/favicon.png' }: PandaBotProps)
                       "max-w-[85%] rounded-xl px-3 py-2 text-sm",
                       message.role === 'user'
                         ? "bg-ink text-white"
-                        : "bg-muted"
+                        : "bg-paper text-ink"
                     )}
                   >
                     {message.content ? (
@@ -443,7 +443,7 @@ export function PandaBot({ className, iconUrl = '/favicon.png' }: PandaBotProps)
                 type="submit"
                 size="icon"
                 disabled={isLoading || !input.trim()}
-                className="h-11 w-11 bg-ink text-white hover:bg-[#2a2a2a]"
+                className="h-11 w-11 bg-brand-700 text-white hover:bg-brand-800"
                 aria-label="Send message"
               >
                 <Send className="h-4 w-4" />

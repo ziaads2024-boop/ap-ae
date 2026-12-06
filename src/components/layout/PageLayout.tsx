@@ -15,7 +15,7 @@ function ComingSoonBanner() {
   const name = emirateBySlug(slug)?.name || 'this emirate';
   return (
     <div className="mx-3 mt-3 rounded-2xl bg-ink px-5 py-3 text-sm text-white lg:mx-6" role="status">
-      <strong className="text-tone-lemon">Coming soon to {name}.</strong>{' '}
+      <strong className="text-brand-300">Coming soon to {name}.</strong>{' '}
       AppointPanda is live in Dubai. Listings and guides for {name} are for information only and online appointment requests are not open here yet.{' '}
       <Link href="/dubai/" className="font-semibold underline">Find a dentist in Dubai</Link>
     </div>

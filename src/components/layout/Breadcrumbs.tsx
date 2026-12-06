@@ -19,7 +19,7 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
     <nav aria-label="Breadcrumb" className={cn('flex items-center gap-1.5 text-sm', className)}>
       <Link
         href="/"
-        className="flex items-center gap-1 text-muted hover:text-primary transition-all duration-300 text-sm"
+        className="flex items-center gap-1 text-muted-foreground hover:text-primary transition-all duration-300 text-sm"
       >
         <Home className="h-3.5 w-3.5" />
         <span className="sr-only">Home</span>
@@ -30,7 +30,7 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
           {item.href ? (
             <Link
               href={item.href}
-              className="text-muted hover:text-primary transition-all duration-300 text-sm"
+              className="text-muted-foreground hover:text-primary transition-all duration-300 text-sm"
             >
               {item.label}
             </Link>

@@ -92,7 +92,7 @@ export default function FaqPage() {
         title="Questions, answered"
         subtitle="Licensing, costs, insurance and how AppointPanda works. For treatment-specific questions, see the treatment guides."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
-        tone="lemon"
+        tone="sky"
       />
       <div className="mx-auto max-w-4xl px-5">
         <Section eyebrow="Patients" title="For patients">

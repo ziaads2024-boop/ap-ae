@@ -121,7 +121,7 @@ export function MarketplaceHero({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.35 }}
             className={cn(
-              'mt-4 text-muted text-base md:text-lg max-w-2xl leading-relaxed',
+              'mt-4 text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed',
               isCentered && 'mx-auto'
             )}
           >

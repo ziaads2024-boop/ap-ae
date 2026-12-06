@@ -330,7 +330,7 @@ export default function ReputationGrowthTab() {
                     stroke="currentColor"
                     strokeWidth="12"
                     fill="none"
-                    className="text-muted"
+                    className="text-muted-foreground"
                   />
                   <circle
                     cx="64"
@@ -562,7 +562,7 @@ export default function ReputationGrowthTab() {
                               {Array.from({ length: 5 }).map((_, i) => (
                                 <Star
                                   key={i}
-                                  className={`h-4 w-4 ${i < event.rating! ? 'text-gold fill-gold' : 'text-muted'}`}
+                                  className={`h-4 w-4 ${i < event.rating! ? 'text-gold fill-gold' : 'text-muted-foreground'}`}
                                 />
                               ))}
                             </div>

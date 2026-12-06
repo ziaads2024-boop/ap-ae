@@ -404,7 +404,7 @@ export default function ReputationReviewsTab({ clinicId, isAdmin }: Props) {
                           {[...Array(5)].map((_, i) => (
                             <Star
                               key={i}
-                              className={`h-3 w-3 ${i < review.rating ? 'text-amber-500 fill-amber-500' : 'text-muted'}`}
+                              className={`h-3 w-3 ${i < review.rating ? 'text-amber-500 fill-amber-500' : 'text-muted-foreground'}`}
                             />
                           ))}
                         </div>
@@ -468,7 +468,7 @@ export default function ReputationReviewsTab({ clinicId, isAdmin }: Props) {
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
-                          className={`h-5 w-5 ${i < selectedReview.rating ? 'text-amber-500 fill-amber-500' : 'text-muted'}`}
+                          className={`h-5 w-5 ${i < selectedReview.rating ? 'text-amber-500 fill-amber-500' : 'text-muted-foreground'}`}
                         />
                       ))}
                     </div>

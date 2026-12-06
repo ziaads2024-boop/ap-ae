@@ -381,7 +381,7 @@ export default function ReviewManager({ clinicId, clinicName, googlePlaceId }: R
                               {Array.from({ length: 5 }).map((_, i) => (
                                 <Star
                                   key={i}
-                                  className={`h-4 w-4 ${i < event.rating! ? 'text-gold fill-gold' : 'text-muted'}`}
+                                  className={`h-4 w-4 ${i < event.rating! ? 'text-gold fill-gold' : 'text-muted-foreground'}`}
                                 />
                               ))}
                             </div>

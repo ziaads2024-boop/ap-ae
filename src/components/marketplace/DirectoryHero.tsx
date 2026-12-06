@@ -66,7 +66,7 @@ export function DirectoryHero({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.35 }}
-          className="mt-4 text-muted text-lg md:text-xl max-w-2xl leading-relaxed"
+          className="mt-4 text-muted-foreground text-lg md:text-xl max-w-2xl leading-relaxed"
         >
           {description}
         </motion.p>
@@ -94,7 +94,7 @@ export function DirectoryHero({
               >
                 {stat.icon && <div className="text-primary mb-2 flex justify-center">{stat.icon}</div>}
                 <div className="text-2xl md:text-3xl font-bold text-foreground">{stat.value}</div>
-                <div className="text-xs text-muted mt-1">{stat.label}</div>
+                <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
               </div>
             ))}
           </motion.div>

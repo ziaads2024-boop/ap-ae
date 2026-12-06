@@ -152,7 +152,7 @@ export function SearchBox({ variant = 'compact', className, onSearch }: SearchBo
             key={`${opt.type}-${opt.id}`}
             type="button"
             onClick={() => handleSelect(opt, field)}
-            className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-muted hover:text-foreground hover:bg-primary-light transition-all duration-300 text-left"
+            className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-primary-light transition-all duration-300 text-left"
           >
             {opt.label}
             <span className="ml-auto text-[10px] uppercase tracking-wider text-primary">{opt.group}</span>
@@ -168,9 +168,9 @@ export function SearchBox({ variant = 'compact', className, onSearch }: SearchBo
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {/* Location */}
           <div ref={locationRef} className="relative">
-            <label className="block text-xs font-medium text-muted mb-1.5">Location</label>
+            <label className="block text-xs font-medium text-muted-foreground mb-1.5">Location</label>
             <div className="relative">
-              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
                 type="text"
                 value={location}
@@ -180,7 +180,7 @@ export function SearchBox({ variant = 'compact', className, onSearch }: SearchBo
                 className={inputBase}
               />
               {location && (
-                <button onClick={() => { setLocation(''); setFocusedField(null); }} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-foreground transition-all duration-300">
+                <button onClick={() => { setLocation(''); setFocusedField(null); }} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-all duration-300">
                   <X className="h-3.5 w-3.5" />
                 </button>
               )}
@@ -190,9 +190,9 @@ export function SearchBox({ variant = 'compact', className, onSearch }: SearchBo
 
           {/* Treatment */}
           <div ref={treatmentRef} className="relative">
-            <label className="block text-xs font-medium text-muted mb-1.5">Treatment</label>
+            <label className="block text-xs font-medium text-muted-foreground mb-1.5">Treatment</label>
             <div className="relative">
-              <Stethoscope className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
+              <Stethoscope className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
                 type="text"
                 value={treatment}
@@ -202,7 +202,7 @@ export function SearchBox({ variant = 'compact', className, onSearch }: SearchBo
                 className={inputBase}
               />
               {treatment && (
-                <button onClick={() => { setTreatment(''); setFocusedField(null); }} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-foreground transition-all duration-300">
+                <button onClick={() => { setTreatment(''); setFocusedField(null); }} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-all duration-300">
                   <X className="h-3.5 w-3.5" />
                 </button>
               )}
@@ -212,9 +212,9 @@ export function SearchBox({ variant = 'compact', className, onSearch }: SearchBo
 
           {/* Insurance */}
           <div ref={insuranceRef} className="relative">
-            <label className="block text-xs font-medium text-muted mb-1.5">Insurance</label>
+            <label className="block text-xs font-medium text-muted-foreground mb-1.5">Insurance</label>
             <div className="relative">
-              <ShieldCheck className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
+              <ShieldCheck className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
                 type="text"
                 value={insurance}
@@ -224,7 +224,7 @@ export function SearchBox({ variant = 'compact', className, onSearch }: SearchBo
                 className={inputBase}
               />
               {insurance && (
-                <button onClick={() => { setInsurance(''); setFocusedField(null); }} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-foreground transition-all duration-300">
+                <button onClick={() => { setInsurance(''); setFocusedField(null); }} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-all duration-300">
                   <X className="h-3.5 w-3.5" />
                 </button>
               )}
@@ -251,7 +251,7 @@ export function SearchBox({ variant = 'compact', className, onSearch }: SearchBo
   return (
     <div className={cn('flex flex-col sm:flex-row gap-2', className)}>
       <div className="relative flex-1">
-        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
+        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <input
           type="text"
           value={location}
@@ -262,7 +262,7 @@ export function SearchBox({ variant = 'compact', className, onSearch }: SearchBo
         />
       </div>
       <div className="relative flex-1">
-        <Stethoscope className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
+        <Stethoscope className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <input
           type="text"
           value={treatment}

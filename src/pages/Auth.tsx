@@ -246,7 +246,7 @@ export default function Auth() {
                     required
                   />
                 </div>
-                <Button type="submit" className="h-12 w-full rounded-full bg-ink text-base font-semibold text-white hover:bg-[#2a2a2a]" disabled={isSubmitting} aria-busy={isSubmitting}>
+                <Button type="submit" className="h-12 w-full rounded-full bg-brand-700 text-base font-semibold text-white hover:bg-brand-800" disabled={isSubmitting} aria-busy={isSubmitting}>
                   {isSubmitting ? 'Signing in...' : 'Sign In'}
                 </Button>
               </form>
@@ -292,7 +292,7 @@ export default function Auth() {
                     required
                   />
                 </div>
-                <Button type="submit" className="h-12 w-full rounded-full bg-ink text-base font-semibold text-white hover:bg-[#2a2a2a]" disabled={isSubmitting} aria-busy={isSubmitting}>
+                <Button type="submit" className="h-12 w-full rounded-full bg-brand-700 text-base font-semibold text-white hover:bg-brand-800" disabled={isSubmitting} aria-busy={isSubmitting}>
                   {isSubmitting ? 'Creating account...' : 'Create Account'}
                 </Button>
               </form>

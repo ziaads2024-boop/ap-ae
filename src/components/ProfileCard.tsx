@@ -48,7 +48,7 @@ function formatReviewCount(reviewCount: number | undefined): string {
 
 function ProfileMeta({ icon: Icon, children }: { icon: typeof MapPin; children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-sm text-muted">
+    <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
       <Icon className="h-4 w-4 text-primary/70" />
       <span className="truncate">{children}</span>
     </span>

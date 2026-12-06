@@ -38,7 +38,7 @@ export default function ForClinicsPage() {
         title={`Grow your practice with ${SITE_NAME}`}
         subtitle="Claim or create your clinic profile, keep your treatments and hours up to date, and let patients searching your emirate find you."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'For clinics' }]}
-        tone="lime"
+        tone="blush"
       >
         <div className="flex flex-wrap gap-3">
           <Link href="/list-your-practice/" className="btn-ink">

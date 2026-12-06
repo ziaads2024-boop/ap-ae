@@ -409,7 +409,7 @@ const ListYourPracticePage = () => {
         title="List your practice"
         subtitle="Add your clinic to AppointPanda so patients searching for dental care in your area can find and contact you."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "For clinics", href: "/for-clinics/" }, { label: "List your practice" }]}
-        tone="lime"
+        tone="blush"
       />
 
       <Section size="lg" className="!bg-transparent">

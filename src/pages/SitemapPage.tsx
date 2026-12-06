@@ -219,7 +219,7 @@ const SitemapPage = () => {
                 href="/sitemap.xml"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white rounded-xl font-semibold hover:bg-[#2a2a2a] transition-colors shadow-lg"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-brand-700 text-white rounded-full font-semibold hover:bg-brand-800 transition-colors"
               >
                 View sitemap.xml
                 <ArrowRight className="h-4 w-4" />

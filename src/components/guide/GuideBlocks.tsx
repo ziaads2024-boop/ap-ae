@@ -59,7 +59,7 @@ export function GuideHero({
           <div>
             <Crumbs items={crumbs} />
             <span className="chip-label">{label}</span>
-            <h1 className="display mt-5 text-[clamp(2.4rem,7vw,5.75rem)] text-ink">{title}</h1>
+            <h1 className="display mt-5 text-[clamp(2.25rem,5.5vw,4.5rem)] text-ink">{title}</h1>
             {/* The quick answer: a self-contained summary that search and AI answers can quote */}
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/80 md:text-xl">{answer}</p>
             <p className="mt-5 text-xs text-ink/80">
@@ -71,7 +71,7 @@ export function GuideHero({
           </div>
           {image && (
             <div className="relative mx-auto w-full max-w-xl">
-              <div aria-hidden="true" className="absolute -right-3 -top-3 h-full w-full rotate-3 rounded-[2.25rem] bg-ink/90" />
+              <div aria-hidden="true" className="absolute -right-3 -top-3 h-full w-full rotate-2 rounded-[2.25rem] bg-brand-500" />
               <CreditedImage
                 image={image}
                 priority
@@ -79,7 +79,7 @@ export function GuideHero({
                 className="aspect-[4/3] rounded-[2.25rem] ring-4 ring-white"
               />
               {badge && (
-                <div className="absolute -bottom-5 left-5 rounded-2xl bg-white px-4 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.15)]">
+                <div className="absolute -bottom-5 left-5 rounded-2xl bg-white px-4 py-3 shadow-[0_12px_30px_rgba(31,29,51,0.15)]">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-600">{badge.label}</p>
                   <p className="text-sm font-semibold text-ink">{badge.value}</p>
                 </div>
@@ -93,16 +93,16 @@ export function GuideHero({
 }
 
 /**
- * Content section with an H2. The default "plain" heading is sentence-case
- * Instrument Sans; use variant="statement" (Anton) for at most one short
+ * Content section with an H2. The default "plain" heading is the section
+ * size; use variant="statement" (larger display size) for at most one short
  * statement heading per page.
  */
 export function Section({ id, eyebrow, title, children, className, variant = 'plain' }: { id?: string; eyebrow?: string; title: string; children: ReactNode; className?: string; variant?: 'plain' | 'statement' }) {
   return (
     <section id={id} className={cn('scroll-mt-24 py-10 lg:py-14', className)}>
-      {eyebrow && <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-600">{eyebrow}</p>}
+      {eyebrow && <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">{eyebrow}</p>}
       {variant === 'statement'
-        ? <h2 className="display text-[clamp(2rem,4.4vw,3.4rem)] text-ink">{title}</h2>
+        ? <h2 className="display text-[clamp(1.9rem,3.8vw,3rem)] text-ink">{title}</h2>
         : <h2 className="heading-section">{title}</h2>}
       <div className="mt-6">{children}</div>
     </section>
@@ -113,7 +113,7 @@ export function FactGrid({ facts }: { facts: { label: string; value: string; not
   return (
     <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {facts.map((f) => (
-        <div key={f.label} className="rounded-2xl border border-black/10 bg-white p-5">
+        <div key={f.label} className="rounded-2xl border border-navy-100 bg-white p-5">
           <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-600">{f.label}</dt>
           <dd className="mt-2 text-lg font-semibold leading-snug text-ink">{f.value}</dd>
           {f.note && <dd className="mt-1 text-sm text-zinc-600">{f.note}</dd>}
@@ -127,8 +127,8 @@ export function BulletList({ items, tone = 'lime' }: { items: string[]; tone?: T
   return (
     <ul className="space-y-2.5">
       {items.map((item) => (
-        <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-zinc-700">
-          <span className={cn('mt-2 size-2 shrink-0 rounded-full', toneClass[tone], 'ring-1 ring-black/20')} aria-hidden="true" />
+        <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-navy-700">
+          <span className={cn('mt-2 size-2 shrink-0 rounded-full', toneClass[tone], 'ring-1 ring-brand-700/40')} aria-hidden="true" />
           {item}
         </li>
       ))}
@@ -138,14 +138,14 @@ export function BulletList({ items, tone = 'lime' }: { items: string[]; tone?: T
 
 export function FaqList({ faqs }: { faqs: Faq[] }) {
   return (
-    <div className="divide-y divide-black/10 rounded-3xl border border-black/10 bg-white">
+    <div className="divide-y divide-navy-100 rounded-3xl border border-navy-100 bg-white">
       {faqs.map((f) => (
         <details key={f.q} className="group px-6 py-5 [&_summary::-webkit-details-marker]:hidden">
           <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-4 text-base font-semibold text-ink">
             <h3>{f.q}</h3>
-            <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-paper text-sm transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-brand-50 text-base font-medium text-brand-700 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
           </summary>
-          <p className="mt-3 text-[15px] leading-relaxed text-zinc-600">{f.a}</p>
+          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-navy-700">{f.a}</p>
         </details>
       ))}
     </div>
@@ -166,9 +166,9 @@ export function LinkTiles({ links, columns = 3 }: { links: { href: string; title
           <span className="flex flex-1 flex-col justify-between p-5">
             <span>
               <span className="block text-base font-semibold text-ink">{l.title}</span>
-              {l.text && <span className="mt-1 block text-sm leading-snug text-ink/65">{l.text}</span>}
+              {l.text && <span className="mt-1 block text-sm leading-snug text-ink/75">{l.text}</span>}
             </span>
-            <ArrowRight className="mt-4 h-4 w-4 text-ink transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="mt-4 h-4 w-4 text-brand-700 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </span>
         </Link>
       ))}
@@ -211,7 +211,7 @@ export function ClinicList({ clinics, emptyText, moreHref }: { clinics: ClinicSu
               <span className="flex shrink-0 flex-col items-end gap-1 text-xs">
                 {c.rating && c.reviewCount ? (
                   <span className="flex items-center gap-1 font-semibold text-ink">
-                    <Star className="h-3.5 w-3.5 fill-ink" /> {c.rating.toFixed(1)}
+                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" aria-hidden="true" /> {c.rating.toFixed(1)}
                     <span className="font-normal text-zinc-600">({c.reviewCount} Google reviews)</span>
                   </span>
                 ) : null}
@@ -233,9 +233,9 @@ export function ClinicList({ clinics, emptyText, moreHref }: { clinics: ClinicSu
 export function GuideCta({ title, text, href, cta }: { title: string; text: string; href: string; cta: string }) {
   return (
     <section className="px-3 py-10 lg:px-6">
-      <div className="mx-auto max-w-[1400px] rounded-[2rem] bg-tone-lemon px-6 py-14 text-center lg:py-20">
-        <h2 className="display mx-auto max-w-4xl text-[clamp(2.4rem,6vw,5rem)] text-ink">{title}</h2>
-        <p className="mx-auto mt-4 max-w-xl text-ink/75">{text}</p>
+      <div className="bg-ink mx-auto max-w-[1400px] rounded-[2rem] px-6 py-14 text-center lg:py-20">
+        <h2 className="display mx-auto max-w-3xl text-[clamp(2.1rem,4.8vw,3.75rem)] text-white">{title}</h2>
+        <p className="mx-auto mt-4 max-w-xl text-navy-200">{text}</p>
         <Link prefetch={false} href={href} className="btn-ink mt-8">{cta} <ArrowRight className="h-4 w-4" /></Link>
       </div>
     </section>
@@ -244,7 +244,7 @@ export function GuideCta({ title, text, href, cta }: { title: string; text: stri
 
 export function MedicalNote() {
   return (
-    <aside className="rounded-2xl border border-black/10 bg-white p-5 text-sm leading-relaxed text-zinc-600">
+    <aside className="rounded-2xl border border-navy-100 bg-white p-5 text-sm leading-relaxed text-zinc-600">
       <strong className="text-ink">Medical information notice.</strong> This guide is general information to help you prepare for a conversation with a dentist. It is not a diagnosis or a treatment recommendation. Prices are indicative ranges for private clinics in the UAE and are not quotes. In an emergency, call 998.
     </aside>
   );

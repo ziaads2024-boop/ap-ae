@@ -55,7 +55,7 @@ export default function PricingPage() {
         title="Pricing for every practice"
         subtitle="From a free starter listing to a full growth platform. No commission, no hidden fees."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'For clinics', href: '/for-clinics/' }, { label: 'Pricing' }]}
-        tone="lime"
+        tone="blush"
       >
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-ink">
           <li className="flex items-center gap-1.5"><Check className="h-4 w-4" aria-hidden="true" /> No setup fee</li>
