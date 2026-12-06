@@ -8,7 +8,7 @@ import { canonicalTreatment, emirateBySlug, isLiveEmirate, serviceBySlug, SITE_U
 import { dubaiAreaBySlug } from '@/content/dubai';
 import { breadcrumbSchema, faqSchema } from '@/content/schema';
 import { cn } from '@/lib/utils';
-import { clip, fitTitle } from '@/lib/metaText';
+import { clip } from '@/lib/metaText';
 import { clinicIndexable, hasDentalName, uaePhone } from '@/lib/clinicQuality';
 
 export interface ClinicProfileProps {
@@ -123,13 +123,18 @@ export function ClinicProfile(props: ClinicProfileProps) {
   const areaName = clinic.area?.name || clinic.city?.name || '';
   // Avoid "Marina Clinic Dubai Marina – Dentist in Dubai Marina": skip the place when the name already has it
   const nameHasPlace = areaName && clinic.name.toLowerCase().includes(areaName.toLowerCase());
-  const title = fitTitle(nameHasPlace ? `${clinic.name}, Dubai Dentist` : `${clinic.name}${areaName ? ` – Dentist in ${areaName}` : ''}`, ', Dubai', 50);
+  // People search clinic names with "reviews", "timings" and "location", so the title answers those
+  const titleBase = nameHasPlace || !areaName ? clinic.name : `${clinic.name}, ${areaName}`;
+  const title = [': Reviews, Hours & Location', ': Reviews & Hours', ' – Dentist']
+    .map((suffix) => `${titleBase}${suffix}`)
+    .find((t) => t.length <= 55) || titleBase;
   const summary = factualSummary(props, place, regulator);
   const phone = uaePhone(clinic.phone);
   // Emirates that are not live yet stay out of the index, like their hub pages
   const indexable = (!clinic.emirate || isLiveEmirate(clinic.emirate.slug)) && clinicIndexable({ name: clinic.name, phone: clinic.phone, hasHours: hours.some((h) => !h.closed && h.open), reviewCount: clinic.reviewCount, claimed: clinic.claimed });
   const googleReviewsHref = clinic.googlePlaceId ? `https://search.google.com/local/reviews?placeid=${encodeURIComponent(clinic.googlePlaceId)}` : clinic.googleMapsUrl;
-  const description = clip(`${clinic.name}${place ? ` in ${place}` : ''}: ${treatments.length ? `${treatments.slice(0, 4).map((t) => t.name.toLowerCase()).join(', ')}` : 'dental care'}${insurances.length ? `, accepts ${insurances.slice(0, 3).map((i) => i.name).join(', ')}` : ''}. See opening hours, location and Google rating, and request an appointment.`);
+  const openDays = openingSummary(hours);
+  const description = clip(`${clinic.name}${place ? `, ${place}` : ''}: ${clinic.rating && clinic.reviewCount ? `rated ${clinic.rating.toFixed(1)} from ${clinic.reviewCount.toLocaleString()} Google reviews. ` : ''}${openDays ? `Open ${openDays}. ` : ''}Opening hours, location, phone and directions; request an appointment.`);
   const heroImage = clinic.coverImageUrl || images[0]?.url || null;
   const avatar = clinic.logoUrl || heroImage || '';
 

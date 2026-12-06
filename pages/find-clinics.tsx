@@ -403,6 +403,7 @@ export default function FindClinicsPage() {
           {areaName && emirate === 'dubai' && <Link prefetch={false} href={`/dubai/${dubaiAreaBySlug(area)!.slug}/`} className="rounded-full bg-white px-4 py-2 text-sm font-medium ring-1 ring-black/10">Guide to dentists in {areaName}</Link>}
           {service && <Link prefetch={false} href={urls.service(service.slug)} className="rounded-full bg-white px-4 py-2 text-sm font-medium ring-1 ring-black/10">Read the {service.name.toLowerCase()} guide</Link>}
           {emirateName && !areaName && <Link prefetch={false} href={urls.emirate(emirate)} className="rounded-full bg-white px-4 py-2 text-sm font-medium ring-1 ring-black/10">Guide to dentists in {emirateName}</Link>}
+          <Link prefetch={false} href="/clinics/" className="rounded-full bg-white px-4 py-2 text-sm font-medium ring-1 ring-black/10">All Dubai dental clinics A–Z</Link>
         </div>
       </div>
 
