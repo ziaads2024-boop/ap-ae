@@ -5,13 +5,21 @@ import { SEOHead } from '@/components/seo/SEOHead';
 import { DubaiMap } from '@/components/map/DubaiMap';
 import { LocationHero } from '@/components/location/LocationHero';
 import { StatTiles } from '@/components/location/StatTiles';
-import { emirateBySlug, hasLocalGuide, services, urls, type EmirateContent, SITE_URL } from '@/content';
+import { emirateBySlug, hasLocalGuide, serviceBySlug, services, urls, type EmirateContent, SITE_URL } from '@/content';
 import { breadcrumbSchema, clinicListSchema, emiratePageSchema, faqSchema } from '@/content/schema';
 import {
   BulletList, ClinicList, FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, Section,
   type ClinicSummary,
 } from './GuideBlocks';
 import { imageForEmirate, imageForService } from '@/content/images';
+import { headingOf } from '@/content/services';
+
+/** Area + treatment pages with the most Dubai search demand (Search Console). */
+const MOST_SEARCHED: [string, string][] = [
+  ['jumeirah-beach-residence', 'veneers'], ['palm-jumeirah', 'veneers'], ['mirdif', 'invisalign'], ['umm-suqeim', 'veneers'],
+  ['dubai-marina', 'veneers'], ['palm-jumeirah', 'invisalign'], ['mirdif', 'dental-implants'], ['al-warqa', 'veneers'],
+  ['palm-jumeirah', 'root-canal'], ['jumeirah', 'invisalign'], ['bur-dubai', 'veneers'], ['al-warqa', 'root-canal'],
+];
 import { dubaiAreas, dubaiHub, DUBAI_AREA_GROUPS, visitReasons } from '@/content/dubai';
 
 export interface CityLink {
@@ -259,7 +267,7 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
           <Section id="treatments" eyebrow="Local treatment guides" title={`Treatments in ${emirate.name}`}>
             <LinkTiles
               columns={4}
-              links={localGuides.map((s) => ({ href: urls.serviceEmirate(emirate.slug, s.slug), title: `${s.shortName} in ${emirate.name}`, tone: s.tone, image: imageForService(s.slug) }))}
+              links={localGuides.map((s) => ({ href: urls.serviceEmirate(emirate.slug, s.slug), title: `${headingOf(s)} in ${emirate.name}`, tone: s.tone, image: imageForService(s.slug) }))}
             />
             {otherServices.length > 0 && (
               <p className="mt-4 text-sm text-zinc-600">
@@ -271,6 +279,23 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
                   </span>
                 ))}.
               </p>
+            )}
+            {isDubai && (
+              <nav aria-labelledby="most-searched" className="glass-card mt-5 p-5 sm:p-6">
+                <p id="most-searched" className="module-label mb-3"><span className="dot" aria-hidden="true" />Most searched in Dubai</p>
+                <ul className="flex flex-wrap gap-2">
+                  {MOST_SEARCHED.map(([a, sv]) => {
+                    const area = dubaiAreas.find((x) => x.slug === a);
+                    const service = serviceBySlug(sv);
+                    if (!area || !service) return null;
+                    return (
+                      <li key={`${a}/${sv}`}>
+                        <Link prefetch={false} href={urls.dubaiAreaService(a, sv)} className="chip">{service.name} in {area.name}</Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
             )}
           </Section>
         )}

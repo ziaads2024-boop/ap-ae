@@ -128,3 +128,30 @@ export const clinicListSchema = (name: string, clinics: { name: string; slug: st
           name: c.name,
         })),
       };
+
+/** Area + treatment page: the procedure in a named Dubai neighbourhood, with its centre point when known. */
+export const areaServicePageSchema = (
+  s: ServiceContent,
+  area: { slug: string; name: string },
+  path: string,
+  title: string,
+  description: string,
+  geo?: [number, number],
+  img?: SiteImage,
+) => {
+  const procedure = procedureNode(s);
+  return {
+    ...webPage(path, title, description, GUIDES_UPDATED),
+    ...(img ? { primaryImageOfPage: imageObject(img) } : {}),
+    about: [
+      procedure,
+      {
+        '@type': 'Place',
+        name: `${area.name}, Dubai`,
+        containedInPlace: { '@type': 'City', name: 'Dubai, United Arab Emirates' },
+        ...(geo ? { geo: { '@type': 'GeoCoordinates', latitude: geo[0], longitude: geo[1] } } : {}),
+      },
+    ],
+    mainEntity: { '@id': procedure['@id'] },
+  };
+};

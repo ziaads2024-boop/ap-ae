@@ -32,7 +32,7 @@ export default function ClinicDirectory({ groups, total }: Props) {
   return (
     <PageLayout>
       <SEOHead
-        title="All Dental Clinics in Dubai: A–Z by Area"
+        title="Dubai Dental Clinic Directory: A–Z List"
         description={`Directory of ${total.toLocaleString()} dental clinics in Dubai, grouped by area. Open a clinic for its opening hours, location, Google rating and appointment requests.`}
         canonical="/clinics/"
       />
@@ -40,7 +40,7 @@ export default function ClinicDirectory({ groups, total }: Props) {
       <PortalHero
         kicker="Directory"
         live
-        title={<>Dental clinics in Dubai, <span className="text-navy-700">by area</span></>}
+        title={<>Every listed dental clinic in Dubai, <span className="text-navy-700">A–Z</span></>}
         subtitle={`${total.toLocaleString()} dental clinics listed on AppointPanda, A to Z within each area. Listing is not a recommendation; each profile shows the source of its rating and how to check a licence.`}
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Dubai', href: urls.emirate('dubai') }, { label: 'All clinics' }]}
         actions={

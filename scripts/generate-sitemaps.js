@@ -472,12 +472,15 @@ async function buildPostUrls(supabase) {
     }));
 }
 
-// Insurer pages are indexable only once enough clinics have confirmed the plan
+// Insurer pages are indexable only once enough Dubai clinics have confirmed the plan
 // (MIN_CLINICS_FOR_INSURER_INDEX in src/lib/insuranceData.ts).
 async function buildInsuranceUrls(supabase) {
   const [insurances, links] = await Promise.all([
     fetchAll(supabase, 'insurances', 'id, slug, updated_at', { is_active: true }),
-    fetchAll(supabase, 'clinic_insurances', 'insurance_id, clinic_id'),
+    fetchAll(supabase, 'clinic_insurances', 'insurance_id, clinic_id, clinic:clinics!inner(is_active, city:cities!inner(state:states!inner(slug)))', {
+      'clinic.is_active': true,
+      'clinic.city.state.slug': 'dubai',
+    }),
   ]);
   const counts = new Map();
   for (const l of links) {

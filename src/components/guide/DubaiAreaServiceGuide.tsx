@@ -8,7 +8,8 @@ import { StatTiles, type StatTile } from '@/components/location/StatTiles';
 import { ClinicShowcase } from '@/components/location/ClinicShowcase';
 import { emirateBySlug, formatAed, hasLocalGuide, insuranceNote, services, SITE_URL, urls, type ServiceContent } from '@/content';
 import { dubaiAreas, isAreaServiceIndexable, MIN_AREA_CLINICS_TO_INDEX, neighboursOf, reasonsForService, type DubaiArea } from '@/content/dubai';
-import { breadcrumbSchema, clinicListSchema, faqSchema } from '@/content/schema';
+import { areaServicePageSchema, breadcrumbSchema, clinicListSchema, faqSchema } from '@/content/schema';
+import { dubaiAreaGeo } from '@/content/dubaiGeo';
 import { imageForService } from '@/content/images';
 import type { AreaServiceData } from '@/lib/dubaiData';
 import { AreaFacts, LateWeekendList } from './DubaiAreaGuide';
@@ -104,7 +105,7 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
   return (
     <PageLayout>
       <SEOHead title={title} description={description} canonical={path} noindex={!indexable} ogImage={`${SITE_URL}${image.src}`} />
-      <JsonLd data={[breadcrumbSchema(crumbs), faqSchema(faqs), clinicListSchema(`${service.name} clinics in ${placeName}`, data.clinics)]} />
+      <JsonLd data={[areaServicePageSchema(service, area, path, title, description, dubaiAreaGeo[area.slug], image), breadcrumbSchema(crumbs), faqSchema(faqs), clinicListSchema(`${service.name} clinics in ${placeName}`, data.clinics)]} />
 
       <LocationHero
         crumbs={crumbs}

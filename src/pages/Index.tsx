@@ -115,7 +115,7 @@ export default function IndexPage({ pageData }: IndexPageProps) {
   return (
     <PageLayout>
       <SEOHead
-        title="Find a Dentist in Dubai | AppointPanda"
+        title="AppointPanda: Book a Dentist in Dubai Online"
         description="Find a licensed dentist in Dubai by area, reason for visit or insurance. Compare Google ratings and clinic-listed prices, read plain-language treatment guides and request an appointment."
         canonical="/"
       />

@@ -7,13 +7,16 @@ import { LocationHero } from '@/components/location/LocationHero';
 import { StatTiles, type StatTile } from '@/components/location/StatTiles';
 import { ClinicShowcase } from '@/components/location/ClinicShowcase';
 import { emirateBySlug, formatAed, hasLocalGuide, serviceBySlug, services, SITE_URL, urls } from '@/content';
-import { dubaiAreas, MIN_AREA_CLINICS_TO_INDEX, neighboursOf, visitReasons, type DubaiArea } from '@/content/dubai';
+import { AREA_SERVICE_RULE, dubaiAreas, MIN_AREA_CLINICS_TO_INDEX, neighboursOf, visitReasons, type DubaiArea } from '@/content/dubai';
 import { breadcrumbSchema, faqSchema } from '@/content/schema';
 import { imageForService } from '@/content/images';
 import type { AreaData, AreaStats, LateClinic } from '@/lib/dubaiData';
 import { FaqList, GuideCta, JsonLd, LinkTiles, Section } from './GuideBlocks';
 import { clip, fitTitle } from '@/lib/metaText';
 import { areaServiceNote } from '@/content/areaService';
+
+/** Dubai search demand by treatment (Search Console, Apr–Dec 2026), highest first. */
+const TREATMENT_DEMAND = ['veneers', 'invisalign', 'dental-implants', 'root-canal', 'teeth-whitening', 'pediatric-dentistry', 'teeth-cleaning', 'braces', 'emergency-dentist', 'hollywood-smile', 'tooth-extraction', 'wisdom-tooth-removal', 'dental-crowns', 'dental-fillings', 'sedation-dentistry', 'gum-treatment'];
 
 /** Area name for titles: drop the ", Dubai" when the name already says Dubai. */
 const withCity = (name: string) => (/dubai/i.test(name) || name.length > 34 ? name : `${name}, Dubai`);
@@ -128,11 +131,15 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
   const isDhcc = area.slug === 'healthcare-city';
   const regulator = isDhcc ? 'Dubai Healthcare City Authority' : dubai.regulator.name;
   const thin = data.loaded !== false && data.clinicCount < MIN_AREA_CLINICS_TO_INDEX;
-  // Treatments with a written local page for this area come first, then by confirmed clinics
+  // Treatments with a written local page come first, then treatments at least
+  // AREA_SERVICE_RULE.minTreatmentClinics clinics here confirm, each ordered by
+  // Dubai search demand, then by confirmed clinics.
+  const rank = (slug: string) => { const i = TREATMENT_DEMAND.indexOf(slug); return i < 0 ? 99 : i; };
   const treatmentLinks = services
     .map((s) => ({ s, n: data.treatmentCounts[s.slug] || 0, note: !!areaServiceNote(area.slug, s.slug) }))
-    .sort((a, b) => Number(b.note) - Number(a.note) || b.n - a.n);
-  const tileCount = Math.max(6, treatmentLinks.filter((t) => t.note).length);
+    .filter((t) => t.note || t.n >= AREA_SERVICE_RULE.minTreatmentClinics)
+    .sort((a, b) => Number(b.note) - Number(a.note) || rank(a.s.slug) - rank(b.s.slug) || b.n - a.n);
+  const tileCount = Math.min(16, treatmentLinks.length);
   const nearby = neighboursOf(area.slug);
   const dubaiGuides = services.filter((s) => hasLocalGuide(s.slug, 'dubai'));
   const allListed = [...data.clinics, ...data.moreClinics];
@@ -357,7 +364,7 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
         </Section>
 
         <Section id="treatments" eyebrow="Treatments" title={`Treatments in ${area.name}`}>
-          <LinkTiles
+          {tileCount > 0 && <LinkTiles
             columns={4}
             links={treatmentLinks.slice(0, tileCount).map(({ s, n }) => ({
               href: urls.dubaiAreaService(area.slug, s.slug),
@@ -366,7 +373,7 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
               tone: s.tone,
               image: imageForService(s.slug),
             }))}
-          />
+          />}
           <div className="glass-card mt-5 space-y-3 p-5 text-sm leading-relaxed text-navy-700 sm:p-6">
             <p>
               Dubai prices and clinics by treatment:{' '}

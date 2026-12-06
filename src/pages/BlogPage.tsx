@@ -21,7 +21,7 @@ interface BlogPageProps {
   popularTreatments?: { name: string; slug: string }[];
 }
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 50;
 
 const BlogPage = ({
   posts: postsProp = [],
