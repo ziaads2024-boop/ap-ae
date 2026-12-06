@@ -18,15 +18,15 @@ const from = (slug: string) => {
 const patients: Faq[] = [
   {
     q: 'How do I check that a dentist in Dubai is licensed?',
-    a: 'Dentists in Dubai are licensed by the Dubai Health Authority (DHA), or by the Dubai Healthcare City Authority for clinics inside Dubai Healthcare City. You can look up a practitioner on the DHA Sheryan portal. Being listed on AppointPanda does not mean we have checked a licence; a "verified" label means only what our verification policy describes.',
+    a: 'Dentists in Dubai are licensed by the Dubai Health Authority (DHA), or by the Dubai Healthcare City Authority inside Healthcare City. Our Dubai dentist guide gives the lookup steps. Being listed on AppointPanda does not mean we have checked a licence.',
   },
   {
     q: 'What does dental treatment cost in Dubai?',
-    a: `Prices are set by each clinic. As a guide, private clinics in the UAE usually charge from ${from('teeth-cleaning')} for a scale and polish, from ${from('teeth-whitening')} for professional whitening, from ${from('root-canal')} for a root canal and from ${from('dental-implants')} per implant. Each treatment guide gives a full range and what pushes a quote up or down. Ask for an itemised quote in writing.`,
+    a: `Each clinic sets its own prices. Our Dubai dentist guide and the dental cost calculator give typical private-clinic ranges, from ${from('teeth-cleaning')} for a scale and polish. Ask for an itemised quote in writing.`,
   },
   {
-    q: 'Does my health insurance cover dental treatment?',
-    a: 'Only if your plan has a dental benefit. The basic plans that meet the legal minimum in Dubai usually include little or no routine dental care; employer and enhanced plans often add dental cover with an annual limit and a co-payment. Cosmetic treatment is usually excluded. Our insurance guide lists the questions to ask your insurer.',
+    q: 'Does AppointPanda check my insurance cover?',
+    a: 'No. The clinic checks cover with your insurer before treatment. Our dental insurance guide explains how dental benefits usually work and what to ask.',
   },
   {
     q: 'Can I see a dentist the same day in an emergency?',

@@ -18,7 +18,7 @@ import { DubaiMap } from '@/components/map/DubaiMap';
 const HOME_FAQS = [
   {
     q: 'How does AppointPanda choose which clinics to list?',
-    a: 'We list dental clinics operating in the UAE and show the licensing authority for each emirate so you can check a clinic yourself. Being listed is not a recommendation. Our verification policy explains what a "verified" label means.',
+    a: 'We list dental clinics operating in Dubai and show who licenses each one (the DHA, or the Dubai Healthcare City Authority inside Healthcare City) so you can check a clinic yourself. Being listed is not a recommendation. Our verification policy explains what a "verified" label means.',
   },
   {
     q: 'Are the prices on AppointPanda quotes?',
@@ -29,8 +29,8 @@ const HOME_FAQS = [
     a: 'Ratings and review counts on clinic listings come from Google and are shown as reported. We do not write, buy or edit reviews.',
   },
   {
-    q: 'Will my insurance cover dental treatment?',
-    a: 'It depends on your plan. Basic mandatory plans in the UAE usually cover little routine dental care; employer plans often add a dental benefit with an annual limit. Each emirate guide explains the basics, and the clinic can check cover with your insurer.',
+    q: 'Can I search for clinics that take my insurance?',
+    a: 'Yes. Use the insurance filter on Find a dentist. Whether your plan covers a treatment depends on its dental benefit; our dental insurance guide explains what to ask your insurer.',
   },
   {
     q: 'What should I do in a dental emergency?',
