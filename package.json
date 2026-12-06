@@ -8,7 +8,7 @@
   "packageManager": "npm@10.0.0",
   "scripts": {
     "dev": "next dev",
-    "build": "npm run generate:sitemaps && next build",
+    "build": "node scripts/generate-nav.js && npm run generate:sitemaps && next build",
     "generate:sitemaps": "node scripts/generate-sitemaps.js",
     "audit:html": "node scripts/audit-built-html.js",
     "audit:locations": "node scripts/audit-location-coverage.js",
