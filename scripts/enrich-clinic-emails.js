@@ -24,6 +24,7 @@ const { createClient } = require('@supabase/supabase-js');
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : def; };
 const APPLY = args.includes('--apply');
+const DEEP = args.includes('--deep');
 const OUT = opt('--out', path.join(process.cwd(), '.audit/email-enrichment.json'));
 const LIMIT = Number(opt('--limit', 0)) || Infinity;
 const CONCURRENCY = Number(opt('--concurrency', 8));
@@ -159,6 +160,15 @@ async function enrich(clinic) {
     if (!(await allowed(u))) continue;
     const r = await get(link);
     if (r.ok) pages.push({ url: link, emails: extractEmails(r.body) });
+  }
+  // Nothing yet: try the usual contact paths directly (many menus are built in JavaScript)
+  if (DEEP && !pages.some((p) => p.emails.length)) {
+    for (const p of ['/contact-us/', '/contact/', '/contactus', '/contact-us.html', '/contact.html', '/about-us/', '/en/contact-us/', '/book-appointment/']) {
+      const u = new URL(p, finalUrl.origin);
+      if (pages.some((x) => x.url === u.href) || !(await allowed(u))) continue;
+      const r = await get(u.href);
+      if (r.ok && r.body) { const emails = extractEmails(r.body); pages.push({ url: r.url || u.href, emails }); if (emails.length) break; }
+    }
   }
   const sourceOf = new Map();
   for (const p of pages) for (const e of p.emails) if (!sourceOf.has(e)) sourceOf.set(e, p.url);
