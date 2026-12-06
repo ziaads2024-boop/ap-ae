@@ -8,7 +8,7 @@ import { MIN_AREA_CLINICS_TO_INDEX, neighboursOf, visitReasons, type DubaiArea }
 import { breadcrumbSchema, faqSchema } from '@/content/schema';
 import { imageForService } from '@/content/images';
 import type { AreaData, AreaStats, LateClinic } from '@/lib/dubaiData';
-import { FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, PageImageCredits, Section } from './GuideBlocks';
+import { FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, Section } from './GuideBlocks';
 import { clip, fitTitle } from '@/lib/metaText';
 import { areaServiceNote } from '@/content/areaService';
 
@@ -200,7 +200,7 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
 
   return (
     <PageLayout>
-      <SEOHead title={title} description={description} canonical={path} noindex={thin} ogImage={`${SITE_URL}/images/emirates/dubai.jpg`} />
+      <SEOHead title={title} description={description} canonical={path} noindex={thin} ogImage={`${SITE_URL}/og-image.png`} />
       <JsonLd data={[pageSchema, breadcrumbSchema(crumbs), faqSchema(faqs)]} />
 
       <GuideHero
@@ -336,7 +336,6 @@ export function DubaiAreaGuide({ area, data }: { area: DubaiArea; data: AreaData
           <Link prefetch={false} href="/clinics/" className="font-semibold text-ink underline">All dental clinics in Dubai, A–Z</Link>
         </p>
 
-        <PageImageCredits images={Array.from(new Set(treatmentLinks.slice(0, tileCount).map(({ s }) => imageForService(s.slug))))} />
       </div>
 
       <GuideCta

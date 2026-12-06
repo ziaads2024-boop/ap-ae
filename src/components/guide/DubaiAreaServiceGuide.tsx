@@ -9,7 +9,7 @@ import { breadcrumbSchema, clinicListSchema, faqSchema } from '@/content/schema'
 import { imageForService } from '@/content/images';
 import type { AreaServiceData } from '@/lib/dubaiData';
 import { AreaFacts, LateWeekendList } from './DubaiAreaGuide';
-import { BulletList, FaqList, GuideCta, GuideHero, JsonLd, MedicalNote, PageImageCredits, Section } from './GuideBlocks';
+import { BulletList, FaqList, GuideCta, GuideHero, JsonLd, MedicalNote, Section } from './GuideBlocks';
 import { clip, fitTitle } from '@/lib/metaText';
 import { areaServiceNote } from '@/content/areaService';
 
@@ -208,7 +208,6 @@ export function DubaiAreaServiceGuide({ area, service, data }: { area: DubaiArea
 
         <div className="pb-6">
           <MedicalNote />
-          <PageImageCredits images={[image]} />
         </div>
       </div>
 

@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 import { ArrowUpRight, LocateFixed, MapPin, Search, ShieldCheck, Star, Receipt, MessageCircleQuestion, Stethoscope, PhoneCall, ListChecks } from 'lucide-react';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { PageLayout } from '@/components/layout/PageLayout';
-import { FaqList, JsonLd, PageImageCredits } from '@/components/guide/GuideBlocks';
+import { FaqList, JsonLd } from '@/components/guide/GuideBlocks';
 import { images, imageForService } from '@/content/images';
 import { emirates, services, urls, formatAed, serviceBySlug, isLiveEmirate } from '@/content';
 import { faqSchema, organizationSchema, websiteSchema } from '@/content/schema';
@@ -465,7 +465,6 @@ export default function IndexPage({ pageData }: IndexPageProps) {
       </section>
 
       <div className="mx-auto max-w-[1320px] px-5 lg:px-9">
-        <PageImageCredits images={[images.chairWhite, ...featured.map((s) => imageForService(s.slug))]} />
       </div>
 
       {/* Closing CTA */}

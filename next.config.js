@@ -22,6 +22,7 @@ const nextConfig = {
       // Retired pages: redirected here (served by the CDN) rather than by a
       // server function on every request.
       { source: '/ai-search', destination: '/find-clinics/', permanent: true },
+      { source: '/image-credits', destination: '/', permanent: true },
       { source: '/find-dentist', destination: '/find-clinics/', permanent: true },
       { source: '/tools/insurance-checker', destination: '/insurance/', permanent: true },
       { source: '/compare/:path*', destination: '/emirates/', permanent: true },

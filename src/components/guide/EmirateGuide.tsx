@@ -5,7 +5,7 @@ import { SEOHead } from '@/components/seo/SEOHead';
 import { emirateBySlug, hasLocalGuide, services, urls, type EmirateContent, SITE_URL } from '@/content';
 import { breadcrumbSchema, clinicListSchema, emiratePageSchema, faqSchema } from '@/content/schema';
 import {
-  BulletList, ClinicList, FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, PageImageCredits, Section,
+  BulletList, ClinicList, FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, Section,
   type ClinicSummary,
 } from './GuideBlocks';
 import { imageForEmirate, imageForService } from '@/content/images';
@@ -255,7 +255,6 @@ export function EmirateGuide({ emirate, clinics, cities, areaCounts }: { emirate
           </Section>
         )}
 
-        <PageImageCredits images={[heroImage, ...localGuides.map((s) => imageForService(s.slug)), ...neighbours.map((n) => imageForEmirate(n.slug))]} />
       </div>
 
       <GuideCta

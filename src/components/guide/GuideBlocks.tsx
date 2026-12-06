@@ -8,7 +8,6 @@ import { CONTENT_REVIEWED, CONTENT_REVIEWED_LABEL, toneClass } from '@/content';
 import type { Faq, Tone } from '@/content';
 import type { SiteImage } from '@/content/images';
 import { CreditedImage } from './CreditedImage';
-import { LICENSE_URLS } from '@/content/images';
 
 export function JsonLd({ data }: { data: (object | null)[] }) {
   return (
@@ -270,23 +269,3 @@ export function MedicalNote() {
   );
 }
 
-/** Credits for every photo shown on the page (required for CC BY / CC BY-SA images). */
-export function PageImageCredits({ images }: { images: SiteImage[] }) {
-  const unique = images.filter((img, i) => images.findIndex((x) => x.src === img.src) === i);
-  if (unique.length === 0) return null;
-  return (
-    <aside aria-label="Image credits" className="mt-4 text-xs leading-relaxed text-navy-500">
-      <p className="font-semibold text-navy-700">Image credits</p>
-      <ul className="mt-1 space-y-0.5">
-        {unique.map((img) => (
-          <li key={img.src}>
-            {img.caption}: {img.credit.author},{' '}
-            <a href={LICENSE_URLS[img.credit.license]} target="_blank" rel="noopener noreferrer license" className="underline">{img.credit.license}</a>, via{' '}
-            <a href={img.credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{img.credit.sourceName}</a>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-1">Treatment photos are illustrative and do not show clinics listed on AppointPanda. <Link prefetch={false} href="/image-credits/" className="underline">All image credits</Link></p>
-    </aside>
-  );
-}

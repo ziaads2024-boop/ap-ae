@@ -257,7 +257,6 @@ function buildStaticUrls() {
     { loc: normalizeUrl('/how-it-works'), priority: 0.6, changefreq: 'monthly' },
     { loc: normalizeUrl('/pricing'), priority: 0.6, changefreq: 'monthly' },
     { loc: normalizeUrl('/sitemap'), priority: 0.4, changefreq: 'weekly' },
-    { loc: normalizeUrl('/image-credits'), priority: 0.2, changefreq: 'yearly' },
     { loc: normalizeUrl('/terms'), priority: 0.3, changefreq: 'yearly' },
     { loc: normalizeUrl('/privacy'), priority: 0.3, changefreq: 'yearly' },
     { loc: normalizeUrl('/verification-policy'), priority: 0.3, changefreq: 'yearly' },

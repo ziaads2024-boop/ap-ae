@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import Image from 'next/image';
-import { GuideCta, GuideHero, JsonLd, PageImageCredits, Section } from '@/components/guide/GuideBlocks';
+import { GuideCta, GuideHero, JsonLd, Section } from '@/components/guide/GuideBlocks';
 import { imageForEmirate } from '@/content/images';
 import { emirates, isLiveEmirate, SITE_URL, toneClass, urls } from '@/content';
 import { breadcrumbSchema } from '@/content/schema';
@@ -95,7 +95,6 @@ export default function EmiratesIndex() {
         </Section>
       </div>
 
-      <div className="mx-auto max-w-6xl px-5"><PageImageCredits images={emirates.map((e) => imageForEmirate(e.slug))} /></div>
 
       <GuideCta title="Find a dentist near you" text="Use your location to see licensed clinics closest to you, wherever you are in the UAE." href="/find-clinics/?near=me" cta="Use my location" />
     </PageLayout>

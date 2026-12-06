@@ -1,19 +1,15 @@
 import { SITE_URL, CONTENT_REVIEWED, urls } from './index';
 import type { EmirateContent, Faq, ServiceContent } from './types';
 import { GUIDES_UPDATED } from './services';
-import { LICENSE_URLS, type SiteImage } from './images';
+import type { SiteImage } from './images';
 
-/** ImageObject with licence metadata (Google image licence fields). */
+/** ImageObject for a site photo (all CC0). */
 export const imageObject = (img: SiteImage) => ({
   '@type': 'ImageObject',
   contentUrl: `${SITE_URL}${img.src}`,
   width: img.width,
   height: img.height,
   caption: img.caption,
-  creditText: `${img.credit.author} / ${img.credit.sourceName}`,
-  creator: { '@type': 'Person', name: img.credit.author },
-  license: LICENSE_URLS[img.credit.license],
-  acquireLicensePage: img.credit.sourceUrl,
 });
 
 // JSON-LD builders. Only describe what is visibly on the page: no ratings,

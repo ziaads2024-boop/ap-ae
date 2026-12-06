@@ -3,7 +3,7 @@ import { ArrowRight, Calculator } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
 import Image from 'next/image';
-import { GuideCta, GuideHero, JsonLd, PageImageCredits, Section } from '@/components/guide/GuideBlocks';
+import { GuideCta, GuideHero, JsonLd, Section } from '@/components/guide/GuideBlocks';
 import { images, imageForService } from '@/content/images';
 import { formatAed, hasLocalGuide, LOCAL_GUIDE_SERVICES, services, SITE_URL, toneClass, urls, type ServiceContent } from '@/content';
 import { answerOf, headingOf } from '@/content/services';
@@ -171,7 +171,6 @@ export default function ServicesIndex() {
         ))}
       </div>
 
-      <div className="mx-auto max-w-6xl px-5"><PageImageCredits images={[images.chairWhite, ...services.map((s) => imageForService(s.slug))]} /></div>
 
       <GuideCta title="Not sure what you need?" text="A check-up is the right first step. Find a licensed clinic near you and book a consultation." href="/find-clinics/?near=me" cta="Find a dentist near me" />
     </PageLayout>

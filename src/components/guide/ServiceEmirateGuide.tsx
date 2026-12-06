@@ -10,7 +10,7 @@ import { answerOf, costQuestionOf, costTableOf, headingOf, phraseOf } from '@/co
 import { dubaiAreaBySlug, reasonsForService } from '@/content/dubai';
 import { breadcrumbSchema, clinicListSchema, faqSchema, serviceEmiratePageSchema } from '@/content/schema';
 import {
-  BulletList, ClinicList, FactGrid, FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, MedicalNote, PageImageCredits, Section,
+  BulletList, ClinicList, FactGrid, FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, MedicalNote, Section,
   type ClinicSummary,
 } from './GuideBlocks';
 import { CreditedImage } from './CreditedImage';
@@ -276,7 +276,6 @@ export function ServiceEmirateGuide({
 
         <div className="pb-6">
           <MedicalNote />
-          <PageImageCredits images={[heroImage, treatmentImage, ...otherServices.map((s) => imageForService(s.slug))]} />
         </div>
       </div>
 

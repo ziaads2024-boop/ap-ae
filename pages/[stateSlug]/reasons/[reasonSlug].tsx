@@ -3,7 +3,7 @@ import type { GetStaticPaths, GetStaticProps } from 'next';
 import { AlertTriangle, ArrowRight, MessageSquareText } from 'lucide-react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEOHead } from '@/components/seo/SEOHead';
-import { FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, MedicalNote, PageImageCredits, Section } from '@/components/guide/GuideBlocks';
+import { FaqList, GuideCta, GuideHero, JsonLd, LinkTiles, MedicalNote, Section } from '@/components/guide/GuideBlocks';
 import { CONTENT_REVIEWED, formatAed, hasLocalGuide, serviceBySlug, SITE_URL, urls, type ServiceContent } from '@/content';
 import { clip, fitTitle } from '@/lib/metaText';
 import { DUBAI_BIGGEST_AREAS, dubaiAreaBySlug, visitReasons, visitReasonBySlug, type DubaiArea, type VisitReason } from '@/content/dubai';
@@ -132,7 +132,6 @@ export default function DubaiReasonPage({ reasonSlug }: { reasonSlug: string }) 
 
         <div className="pb-6">
           <MedicalNote />
-          <PageImageCredits images={[image, ...treatments.map((t) => imageForService(t.slug))]} />
         </div>
       </div>
 

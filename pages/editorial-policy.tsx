@@ -49,7 +49,7 @@ export default function EditorialPolicy() {
         {
           title: 'AI and images',
           body: (
-            <p>We do not publish AI-generated photos. Photos on guides are real, credited images used under their licences; see <Link href="/image-credits/">image credits</Link>. Treatment photos are illustrative and do not show clinics listed on AppointPanda.</p>
+            <p>We do not publish AI-generated photos. Photos on our guides are public-domain (CC0) images of dental treatment rooms and equipment; they are illustrative and do not show clinics listed on AppointPanda.</p>
           ),
         },
         {
