@@ -16,11 +16,9 @@ import { buildClinicLocationOrFilter } from '@/lib/location/buildClinicLocationF
 const NEAREST_GUIDE: Record<string, string> = {
     'smile-makeover': 'hollywood-smile',
     'cosmetic-dentistry': 'hollywood-smile',
-    'all-on-4-implants': 'dental-implants',
     'bone-grafting': 'dental-implants',
-    'deep-cleaning': 'teeth-cleaning',
+    'deep-cleaning': 'gum-treatment',
     'dental-checkup': 'teeth-cleaning',
-    'gum-treatment': 'teeth-cleaning',
 };
 
 const ServiceLocationPageWithSEO = ({ stateSlug, citySlug, serviceSlug, stateData, cityData, treatmentData, seoData, faqs, seoH1, heroIntro, content, priceMin, priceMax, priceNote, quickAnswer, lastReviewedBy, expertCredential, medicalAccuracyVerified, processSteps, treatmentOptions, benefits, candidates, alternatives, relatedQuestions, processTimeMonths, processTimeNote, allSeoData, clinicProfilesProp, allEmirateCitiesProp }: {
